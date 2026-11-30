@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://apps.apple.com/app/id6799129931"><img src="https://img.shields.io/itunes/v/6799129931?label=App%20Store&logo=apple&color=0D96F6" alt="App Store version"></a>
-  <a href="https://github.com/southfox/ventus/actions/workflows/ios-testflight.yml?query=branch%3Adev"><img src="https://github.com/southfox/ventus/actions/workflows/ios-testflight.yml/badge.svg?branch=dev" alt="TestFlight"></a>
+  <img src="https://img.shields.io/badge/TestFlight-Xcode%20Cloud-0D96F6?logo=xcode&logoColor=white" alt="TestFlight via Xcode Cloud">
   <a href="https://github.com/southfox/ventus/actions/workflows/ios-pr.yml"><img src="https://github.com/southfox/ventus/actions/workflows/ios-pr.yml/badge.svg?event=pull_request" alt="PR checks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/southfox/ventus" alt="License"></a>
 </p>
@@ -49,7 +49,7 @@ The editable source for this diagram is [docs/architecture.puml](docs/architectu
 | Support | [ventus-52c5b.web.app/support](https://ventus-52c5b.web.app/support/) |
 | Privacy policy | [ventus-52c5b.web.app/privacy](https://ventus-52c5b.web.app/privacy/) |
 
-Ventus is a single universal purchase (`org.forescoop.iOSnowatch`): buying it once covers every platform as each one is released. Every merge to `dev` uploads the iOS, macOS, tvOS and visionOS builds to TestFlight with the same version and build number.
+Ventus is a single universal purchase (`org.forescoop.iOSnowatch`): buying it once covers every platform as each one is released. Every merge to `dev` is built by Xcode Cloud, which uploads the iOS, macOS, tvOS and visionOS builds to TestFlight with the same version and build number. Pull requests are tested and built on GitHub Actions.
 
 ## Compatibility
 

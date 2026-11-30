@@ -41,20 +41,35 @@ def linked_issues(repo, pull):
     return issues
 
 
-def upsert_comment(repo, number, marker, body):
+def table_body(title, rows):
+    lines = [f"### {title}", "", "| Platform | Status |", "| --- | --- |"]
+    lines += [f"| {key} | {value} |" for key, value in rows]
+    return "\n".join(lines) + "\n"
+
+
+def existing_rows(body):
+    rows = []
+    for line in body.splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if line.startswith("| ") and len(cells) == 2 and cells[0] not in ("Platform", "---"):
+            rows.append((cells[0], cells[1]))
+    return rows
+
+
+def upsert_comment(repo, number, marker, render):
     tag = f"<!-- ventus:{marker} -->"
-    text = f"{tag}\n{body}"
     page = 1
     while True:
         comments = request("GET", f"/repos/{repo}/issues/{number}/comments?per_page=100&page={page}") or []
         for comment in comments:
             if comment.get("body", "").startswith(tag):
-                request("PATCH", f"/repos/{repo}/issues/comments/{comment['id']}", {"body": text})
+                previous = comment["body"][len(tag):].lstrip("\n")
+                request("PATCH", f"/repos/{repo}/issues/comments/{comment['id']}", {"body": f"{tag}\n{render(previous)}"})
                 return "updated"
         if len(comments) < 100:
             break
         page += 1
-    request("POST", f"/repos/{repo}/issues/{number}/comments", {"body": text})
+    request("POST", f"/repos/{repo}/issues/{number}/comments", {"body": f"{tag}\n{render('')}"})
     return "created"
 
 
@@ -62,13 +77,29 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", required=True)
     parser.add_argument("--marker", required=True)
-    parser.add_argument("--body-file", required=True)
+    parser.add_argument("--body-file")
+    parser.add_argument("--title")
+    parser.add_argument("--row", nargs=2, metavar=("KEY", "VALUE"))
     parser.add_argument("--pr", type=int)
     parser.add_argument("--sha")
     parser.add_argument("--skip-pr", action="store_true")
     args = parser.parse_args()
 
-    body = open(args.body_file, encoding="utf-8").read()
+    if args.row:
+        if not args.title:
+            sys.exit("--row requires --title")
+
+        def render(previous):
+            rows = [row for row in existing_rows(previous) if row[0] != args.row[0]]
+            return table_body(args.title, rows + [tuple(args.row)])
+    elif args.body_file:
+        body = open(args.body_file, encoding="utf-8").read()
+
+        def render(previous):
+            return body
+    else:
+        sys.exit("Pass --body-file, or --title with --row")
+
     if args.pr:
         pull = request("GET", f"/repos/{args.repo}/pulls/{args.pr}")
     elif args.sha:
@@ -84,7 +115,7 @@ def main():
     targets += linked_issues(args.repo, pull)
     for number in targets:
         try:
-            result = upsert_comment(args.repo, number, args.marker, body)
+            result = upsert_comment(args.repo, number, args.marker, render)
             print(f"#{number}: comment {result}")
         except urllib.error.HTTPError as error:
             print(f"#{number}: could not comment ({error.code})")
