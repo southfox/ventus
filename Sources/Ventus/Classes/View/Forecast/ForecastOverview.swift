@@ -156,7 +156,7 @@ public struct ForecastOverview: View {
     }
 
     private var precipitationAgreement: ForecastPrecipitationAgreement? {
-        modelForecasts.precipitationAgreement(hour: selectedHour ?? forecast.currentForecastHour)
+        modelForecasts.precipitationAgreement(hour: selectedHour ?? forecast.currentForecastHour, relativeTo: forecast)
     }
 
     private var temperature: String {

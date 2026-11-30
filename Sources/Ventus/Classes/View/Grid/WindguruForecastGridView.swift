@@ -248,12 +248,7 @@ public struct WindguruForecastGridView: View {
     }
 
     private func hh(_ canonicalHour: String, source: SpotForecast?) -> String {
-        guard let source,
-              let sourceInitStamp = source.forecast?.initStamp, sourceInitStamp > 0,
-              let baseInitStamp = forecast.forecast?.initStamp, baseInitStamp > 0,
-              let canonicalOffset = Int(canonicalHour) else { return canonicalHour }
-        let nativeOffsetSeconds = TimeInterval(canonicalOffset) * 3_600 + TimeInterval(baseInitStamp - sourceInitStamp)
-        return String(Int((nativeOffsetSeconds / 3_600).rounded()))
+        source?.nativeHour(canonicalHour, relativeTo: forecast) ?? canonicalHour
     }
 
     @ViewBuilder
@@ -277,7 +272,7 @@ public struct WindguruForecastGridView: View {
 
     private func gridBody(includesHeader: Bool) -> some View {
         HStack(alignment: .top, spacing: cellSpacing) {
-            LazyVStack(alignment: .leading, spacing: cellSpacing) {
+            VStack(alignment: .leading, spacing: cellSpacing) {
                 if includesHeader {
                     labelHeader
                 } else {
@@ -525,7 +520,7 @@ public struct WindguruForecastGridView: View {
         }
         gridRow(id: "freezingLevel", label: unitLabel("0° isotherm (\(viewModel.freezingLevelUnit.label))", icon: "snowflake", selection: $viewModel.freezingLevelUnit, unitLabel: \.label), values: { freezingLevel($0) }, comparisonValues: { freezingLevel($1, source: $0) }, in: column)
         cloudRows(in: column)
-        gridRow(id: "precipitation", label: unitLabel("Precip. (\(viewModel.precipitationUnit.label))", icon: "cloud.rain", selection: $viewModel.precipitationUnit, unitLabel: \.label), values: { precipitation($0) }, comparisonValues: { precipitation($1, source: $0) }, background: precipitationColor, in: column)
+        gridRow(id: "precipitation", label: unitLabel("Precip. (\(viewModel.precipitationUnit.label)/1h)", icon: "cloud.rain", selection: $viewModel.precipitationUnit, unitLabel: \.label), values: { precipitation($0) }, comparisonValues: { precipitation($1, source: $0) }, background: precipitationColor, in: column)
         gridRow(id: "pressure", label: unitLabel("Pressure (\(viewModel.pressureUnit.label))", icon: "gauge.medium", selection: $viewModel.pressureUnit, unitLabel: \.label), values: { pressure($0) }, comparisonValues: { pressure($1, source: $0) }, background: pressureColor, in: column)
         gridRow(id: "humidity", label: rowLabel("Humidity (%)", icon: "humidity"), values: { humidity($0) }, comparisonValues: { humidity($1, source: $0) }, background: humidityColor, in: column)
         if hasWaveData {
@@ -690,7 +685,7 @@ public struct WindguruForecastGridView: View {
     }
 
     private func hourColumn(for hour: String) -> some View {
-        LazyVStack(spacing: cellSpacing) {
+        VStack(spacing: cellSpacing) {
             gridRows(in: .value(hour))
         }
         .frame(width: columnWidth)
@@ -1034,9 +1029,9 @@ public struct WindguruForecastGridView: View {
     private func precipitationAgreement(for hour: String) -> ForecastPrecipitationAgreement? {
         if let event = ForecastEventKey.decode(hour) {
             guard event.symbolName.hasPrefix("moonphase.") else { return nil }
-            return viewModel.displayedModelForecasts.precipitationAgreement(hour: event.nextHour)
+            return viewModel.displayedModelForecasts.precipitationAgreement(hour: event.nextHour, relativeTo: forecast)
         }
-        return viewModel.displayedModelForecasts.precipitationAgreement(hour: hour)
+        return viewModel.displayedModelForecasts.precipitationAgreement(hour: hour, relativeTo: forecast)
     }
 
     private func precipitationSymbol(for hour: String) -> String {
@@ -1143,10 +1138,7 @@ public struct WindguruForecastGridView: View {
             )
         }
         let resolvedHour = hh(hour, source: source)
-        let sourceWeather = weather(for: source)
-        let accumulatedPrecipitation = sourceWeather?.precipitation(hh: resolvedHour)
-        let millimeters = accumulatedPrecipitation ?? sourceWeather?.precipitation1(hh: resolvedHour)
-        guard let millimeters else { return .blank }
+        guard let millimeters = weather(for: source)?.precipitationPerHour(hh: resolvedHour) else { return .blank }
         let converted = Precipitation(millimeters: millimeters).value(in: viewModel.precipitationUnit)
         let phase = (source ?? forecast).precipitationPhase(hh: resolvedHour)
         return GridCell(
@@ -1154,7 +1146,7 @@ public struct WindguruForecastGridView: View {
             text: precipitationText(converted),
             colorValue: millimeters,
             isSnow: millimeters > 0 && phase != .rain,
-            usesAccumulatedPrecipitation: accumulatedPrecipitation != nil
+            usesAccumulatedPrecipitation: false
         )
     }
 

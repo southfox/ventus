@@ -49,6 +49,7 @@ enum TypeOfWeather: String {
     case FLHGT //  Freezing Level height in meters (0 degree isoterm)
     case APCP //  Precip. (mm/3h)
     case APCP1 // Precip. (mm/1h)
+    case APCP6
     case WINDSPD //  Wind speed (knots)
     case WINDDIR //  Wind direction
     case WINDIRNAME //  wind direction (name)
@@ -219,6 +220,17 @@ public extension Forecast {
     /// APCP1: Precip. (mm/1h)
     func precipitation1(hh: String?) -> Double? {
         weathers?[TypeOfWeather.APCP1.rawValue]?.value(hh: hh)
+    }
+
+    func precipitation6(hh: String?) -> Double? {
+        weathers?[TypeOfWeather.APCP6.rawValue]?.value(hh: hh)
+    }
+
+    func precipitationPerHour(hh: String?) -> Double? {
+        if let hourly = precipitation1(hh: hh) { return hourly }
+        if let threeHours = precipitation(hh: hh) { return threeHours / 3 }
+        if let sixHours = precipitation6(hh: hh) { return sixHours / 6 }
+        return nil
     }
 
     func precipitationCeiling(hh: String?) -> Double? {

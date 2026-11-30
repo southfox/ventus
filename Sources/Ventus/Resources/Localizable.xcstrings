@@ -8089,30 +8089,30 @@
         }
       }
     },
-    "Precip. (%@)" : {
+    "Precip. (%@/1h)" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niederschl. (%@)"
+            "value" : "Niederschl. (%@/1h)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Precip. (%@)"
+            "value" : "Precip. (%@/1h)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Précip. (%@)"
+            "value" : "Précip. (%@/1h)"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Precip. (%@)"
+            "value" : "Precip. (%@/1h)"
           }
         }
       }
