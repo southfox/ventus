@@ -1,12 +1,6 @@
 name: TestFlight
 
 on:
-  push:
-    branches: [dev]
-    paths-ignore:
-      - "Website/**"
-      - "**.md"
-      - ".github/pull_request_template.md"
   workflow_dispatch:
 
 concurrency:
