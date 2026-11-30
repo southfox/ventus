@@ -30,7 +30,7 @@ public struct WindguruForecastGridView: View {
 
     @State private var expandedComparisonRows = Set<String>()
     @State private var modelComparisonMode: ModelComparisonMode = .off
-    @State private var showsCloudLayers = false
+    @State private var showsCloudLayers = true
     @State private var showsRowTitles = true
     @Environment(\.displayScale) private var displayScale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -382,15 +382,28 @@ public struct WindguruForecastGridView: View {
         Button {
             toggleRowTitles()
         } label: {
-            Image(systemName: displaysRowTitles
-                  ? "arrow.right.and.line.vertical.and.arrow.left"
-                  : "arrow.left.and.line.vertical.and.arrow.right")
-                .font(.caption.bold())
-                .padding(.horizontal, 4)
-                .frame(width: rowLabelWidth, height: gridHeaderHeight, alignment: displaysRowTitles ? .leading : .center)
-                .background(gridLabelBackground)
-                .ventusGlassEffect(theme: theme, in: Rectangle())
-                .contentShape(Rectangle())
+            VStack(alignment: .leading, spacing: 4) {
+                Image(systemName: displaysRowTitles
+                      ? "arrow.right.and.line.vertical.and.arrow.left"
+                      : "arrow.left.and.line.vertical.and.arrow.right")
+                    .font(.caption.bold())
+                if displaysRowTitles, let lastUpdatedAt = viewModel.lastUpdatedAt {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("Updated")
+                        Text(updatedTimestamp(lastUpdatedAt))
+                            .bold()
+                    }
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                }
+            }
+            .padding(.horizontal, 4)
+            .frame(width: rowLabelWidth, height: gridHeaderHeight, alignment: displaysRowTitles ? .leading : .center)
+            .background(gridLabelBackground)
+            .ventusGlassEffect(theme: theme, in: Rectangle())
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .foregroundStyle(displaysRowTitles ? gridAccentColor : .secondary)
@@ -398,6 +411,13 @@ public struct WindguruForecastGridView: View {
         .highPriorityGesture(
             TapGesture().onEnded { toggleRowTitles() }
         )
+    }
+
+    private func updatedTimestamp(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = AppLanguageStore.currentLocale
+        formatter.setLocalizedDateFormatFromTemplate("ddMMHHmm")
+        return formatter.string(from: date)
     }
 
     private func toggleRowTitles() {
@@ -495,23 +515,23 @@ public struct WindguruForecastGridView: View {
     }
 
     @ViewBuilder private func gridRows(in column: GridColumn) -> some View {
-        gridRow(id: "windSpeed", label: unitLabel(title("Wind speed (\(viewModel.windSpeedUnit.label))", "Wind (\(viewModel.windSpeedUnit.label))"), icon: "wind", selection: $viewModel.windSpeedUnit, unitLabel: \.label), values: { windSpeed($0) }, comparisonValues: { windSpeed($1, source: $0) }, background: windColor, in: column)
-        gridRow(id: "windGusts", label: unitLabel(title("Wind gusts (\(viewModel.windSpeedUnit.label))", "Gusts (\(viewModel.windSpeedUnit.label))"), icon: "wind.circle.fill", selection: $viewModel.windSpeedUnit, unitLabel: \.label), values: { windGusts($0) }, comparisonValues: { windGusts($1, source: $0) }, background: gustColor, in: column)
+        gridRow(id: "windSpeed", label: unitLabel("Wind speed (\(viewModel.windSpeedUnit.label))", icon: "wind", selection: $viewModel.windSpeedUnit, unitLabel: \.label), values: { windSpeed($0) }, comparisonValues: { windSpeed($1, source: $0) }, background: windColor, in: column)
+        gridRow(id: "windGusts", label: unitLabel("Wind gusts (\(viewModel.windSpeedUnit.label))", icon: "wind.circle.fill", selection: $viewModel.windSpeedUnit, unitLabel: \.label), values: { windGusts($0) }, comparisonValues: { windGusts($1, source: $0) }, background: gustColor, in: column)
         gridRow(id: "windDirection", label: windDirectionLabel, values: { windDirection($0) }, comparisonValues: { windDirection($1, source: $0) }, in: column)
-        gridRow(id: "temperature", label: unitLabel(title("Temperature (\(viewModel.temperatureUnit.label))", "Temp. (\(viewModel.temperatureUnit.label))"), icon: "thermometer.medium", selection: $viewModel.temperatureUnit, unitLabel: \.label), values: { temperature($0) }, comparisonValues: { temperature($1, source: $0) }, background: temperatureColor, in: column)
-        gridRow(id: "temperatureReal", label: unitLabel(title("Real temperature (\(viewModel.temperatureUnit.label))", "Real temp. (\(viewModel.temperatureUnit.label))"), icon: "thermometer.variable.and.figure", selection: $viewModel.temperatureUnit, unitLabel: \.label), values: { temperatureReal($0) }, comparisonValues: { temperatureReal($1, source: $0) }, background: temperatureColor, in: column)
+        gridRow(id: "temperature", label: unitLabel("Temperature (\(viewModel.temperatureUnit.label))", icon: "thermometer.medium", selection: $viewModel.temperatureUnit, unitLabel: \.label), values: { temperature($0) }, comparisonValues: { temperature($1, source: $0) }, background: temperatureColor, in: column)
+        gridRow(id: "temperatureReal", label: unitLabel("Real temperature (\(viewModel.temperatureUnit.label))", icon: "thermometer.variable.and.figure", selection: $viewModel.temperatureUnit, unitLabel: \.label), values: { temperatureReal($0) }, comparisonValues: { temperatureReal($1, source: $0) }, background: temperatureColor, in: column)
         if hasWindChillData {
-            gridRow(id: "windChill", label: unitLabel(title("Wind chill (\(viewModel.temperatureUnit.label))", "Chill (\(viewModel.temperatureUnit.label))"), icon: "thermometer.snowflake", selection: $viewModel.temperatureUnit, unitLabel: \.label), values: { windChill($0) }, comparisonValues: { windChill($1, source: $0) }, background: temperatureColor, in: column)
+            gridRow(id: "windChill", label: unitLabel("Wind chill (\(viewModel.temperatureUnit.label))", icon: "thermometer.snowflake", selection: $viewModel.temperatureUnit, unitLabel: \.label), values: { windChill($0) }, comparisonValues: { windChill($1, source: $0) }, background: temperatureColor, in: column)
         }
-        gridRow(id: "freezingLevel", label: unitLabel(title("Freezing level (\(viewModel.freezingLevelUnit.label))", "0° level (\(viewModel.freezingLevelUnit.label))"), icon: "snowflake", selection: $viewModel.freezingLevelUnit, unitLabel: \.label), values: { freezingLevel($0) }, comparisonValues: { freezingLevel($1, source: $0) }, in: column)
+        gridRow(id: "freezingLevel", label: unitLabel("0° isotherm (\(viewModel.freezingLevelUnit.label))", icon: "snowflake", selection: $viewModel.freezingLevelUnit, unitLabel: \.label), values: { freezingLevel($0) }, comparisonValues: { freezingLevel($1, source: $0) }, in: column)
         cloudRows(in: column)
-        gridRow(id: "precipitation", label: unitLabel(title("Precipitation (\(viewModel.precipitationUnit.label))", "Precip. (\(viewModel.precipitationUnit.label))"), icon: "cloud.rain", selection: $viewModel.precipitationUnit, unitLabel: \.label), values: { precipitation($0) }, comparisonValues: { precipitation($1, source: $0) }, background: precipitationColor, in: column)
+        gridRow(id: "precipitation", label: unitLabel("Precip. (\(viewModel.precipitationUnit.label))", icon: "cloud.rain", selection: $viewModel.precipitationUnit, unitLabel: \.label), values: { precipitation($0) }, comparisonValues: { precipitation($1, source: $0) }, background: precipitationColor, in: column)
         gridRow(id: "pressure", label: unitLabel("Pressure (\(viewModel.pressureUnit.label))", icon: "gauge.medium", selection: $viewModel.pressureUnit, unitLabel: \.label), values: { pressure($0) }, comparisonValues: { pressure($1, source: $0) }, background: pressureColor, in: column)
-        gridRow(id: "humidity", label: rowLabel(title("Humidity (%)", "Humid. (%)"), icon: "humidity"), values: { humidity($0) }, comparisonValues: { humidity($1, source: $0) }, background: humidityColor, in: column)
+        gridRow(id: "humidity", label: rowLabel("Humidity (%)", icon: "humidity"), values: { humidity($0) }, comparisonValues: { humidity($1, source: $0) }, background: humidityColor, in: column)
         if hasWaveData {
             gridRow(id: "waveHeight", label: unitLabel("Wave (\(viewModel.waveHeightUnit.label))", icon: "water.waves", selection: $viewModel.waveHeightUnit, unitLabel: \.label), values: { waveHeight($0) }, comparisonValues: { waveHeight($1, source: $0) }, background: waveColor, in: column)
-            gridRow(id: "wavePeriod", label: rowLabel(title("Wave period (s)", "Period (s)"), icon: "waveform"), values: { wavePeriod($0) }, comparisonValues: { wavePeriod($1, source: $0) }, background: wavePeriodColor, in: column)
-            gridRow(id: "waveDirection", label: rowLabel(title("Wave direction", "Wave dir."), icon: "location.north.line"), values: { waveDirection($0) }, comparisonValues: { waveDirection($1, source: $0) }, in: column)
+            gridRow(id: "wavePeriod", label: rowLabel("Wave period (s)", icon: "waveform"), values: { wavePeriod($0) }, comparisonValues: { wavePeriod($1, source: $0) }, background: wavePeriodColor, in: column)
+            gridRow(id: "waveDirection", label: rowLabel("Wave direction", icon: "location.north.line"), values: { waveDirection($0) }, comparisonValues: { waveDirection($1, source: $0) }, in: column)
         }
     }
 
@@ -581,7 +601,7 @@ public struct WindguruForecastGridView: View {
         if showsCloudLayers {
             cloudLayerRows(in: column)
         } else {
-            gridRow(id: "cloudCover", label: cloudCoverLabel(title("Cloud cover (%)", "Clouds (%)")), values: { cloudCover($0) }, comparisonValues: { cloudCover($1, source: $0) }, background: cloudColor, in: column)
+            gridRow(id: "cloudCover", label: cloudCoverLabel("Cloud cover (%)"), values: { cloudCover($0) }, comparisonValues: { cloudCover($1, source: $0) }, background: cloudColor, in: column)
         }
     }
 
@@ -604,52 +624,31 @@ public struct WindguruForecastGridView: View {
                     Button {
                         showsCloudLayers.toggle()
                     } label: {
-                        ZStack(alignment: .topLeading) {
-                            VStack(alignment: .leading, spacing: cellSpacing) {
-                                HStack(spacing: 4) {
-                                    Color.clear.frame(width: 16)
-                                    Text(title("Cloud cover (%)", "Clouds (%)"))
-                                        .lineLimit(usesCompactLayout ? 1 : 2)
-                                        .multilineTextAlignment(.leading)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                        .layoutPriority(1)
-                                        .offset(x: -6)
-                                    Spacer(minLength: 4)
-                                    Image(systemName: "arrow.up")
-                                        .frame(width: 16, alignment: .center)
-                                }
-                                .frame(height: gridRowHeight)
-                                HStack(spacing: 4) {
-                                    Spacer()
-                                    Image(systemName: "arrow.left.and.right")
-                                        .frame(width: 16, alignment: .center)
-                                }
-                                .frame(height: gridRowHeight)
-
-                                HStack(spacing: 4) {
-                                    Spacer()
-                                    Image(systemName: "arrow.down")
-                                        .frame(width: 16, alignment: .center)
-                                }
-                                .frame(height: gridRowHeight)
-                            }
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-
+                        HStack(spacing: 4) {
                             rowIcon("cloud.fill")
-                                .frame(height: gridRowHeight, alignment: .leading)
-                                .offset(x: -6)
+                            if displaysRowTitles {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    Text("Cloud cover (%)")
+                                    Text("high / mid / low")
+                                }
+                                .lineLimit(1)
+                                .minimumScaleFactor(usesCompactLayout ? 0.75 : 1)
+                            }
                         }
                         .foregroundStyle(gridAccentColor)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("Cloud cover")
+                    .accessibilityHint("Shows total cloud cover")
 #if os(tvOS)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
 #endif
                 }
                 .font(gridRowTitleFont)
-                .padding(.horizontal, 8)
+                .padding(.horizontal, 2)
                 .frame(width: rowLabelWidth, height: gridRowHeight * 3 + cellSpacing * 2, alignment: .leading)
                 .background(gridLabelBackground)
 
@@ -767,9 +766,10 @@ public struct WindguruForecastGridView: View {
             Text(cell.text)
                 .font(valueFont(for: cell))
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.6)
                 .monospacedDigit()
                 .foregroundStyle(cell.isSnow ? .blue : .primary)
+                .frame(width: max(0, columnWidth - 2))
                 .frame(width: columnWidth, height: cellHeight)
                 .background(background(cell))
         }
@@ -795,7 +795,7 @@ public struct WindguruForecastGridView: View {
         Button {
             windDirectionDisplayMode = windDirectionDisplayMode.next
         } label: {
-            rowLabel(title("Wind direction (\(windDirectionDisplayMode.indicator))", "Direction (\(windDirectionDisplayMode.indicator))"), icon: "location.north.line", isInteractive: true)
+            rowLabel("Wind direction (\(windDirectionDisplayMode.indicator))", icon: "location.north.line", isInteractive: true)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
         }
@@ -850,10 +850,6 @@ public struct WindguruForecastGridView: View {
         .foregroundStyle(isInteractive ? gridAccentColor : Color.primary)
     }
 
-    private func title(_ full: LocalizedStringKey, _ short: LocalizedStringKey) -> LocalizedStringKey {
-        usesCompactLayout ? short : full
-    }
-
     private func rowIcon(_ name: String) -> some View {
         Image(systemName: name)
             .foregroundColor(.blue)
@@ -868,11 +864,11 @@ public struct WindguruForecastGridView: View {
         if usesCompactLayout {
             switch dynamicTypeSize {
             case .xSmall, .small, .medium, .large:
-                return 112
+                return 140
             case .xLarge, .xxLarge:
-                return 128
+                return 160
             case .xxxLarge:
-                return 148
+                return 180
             default:
                 break
             }
@@ -893,7 +889,7 @@ public struct WindguruForecastGridView: View {
 #if os(tvOS)
         124
 #else
-        usesCompactLayout ? 56 : 76
+        usesCompactLayout ? 66 : 76
 #endif
     }
     private var gridRowHeight: CGFloat {
@@ -990,28 +986,19 @@ public struct WindguruForecastGridView: View {
 
     private func day(for hour: String) -> String {
         guard let date = displayDate(for: hour) else { return "" }
-        return date.forecastShortWeekdayAndDay()
+        guard usesCompactLayout else { return date.forecastShortWeekdayAndDay() }
+        let locale = AppLanguageStore.currentLocale
+        let weekday = date.formatted(.dateTime.weekday(.short).locale(locale))
+            .trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        return "\(weekday.prefix(1).uppercased(with: locale))\(weekday.dropFirst().lowercased(with: locale))\n\(date.formatted(.dateTime.day().locale(locale)))"
     }
 
     private func time(for hour: String) -> String {
         guard let date = displayDate(for: hour) else { return hour }
         let formatter = DateFormatter()
-        formatter.locale = AppLanguageStore.currentLocale
-        // Sunrise/sunset rarely land on the hour, so those columns need
-        // minute precision ("jm") — real forecast hours are always on the
-        // hour, so "j" alone is enough for them.
-        formatter.setLocalizedDateFormatFromTemplate(ForecastEventKey.decode(hour) != nil ? "jm" : "j")
-        guard formatter.dateFormat.contains("a") else {
-            formatter.dateFormat = ForecastEventKey.decode(hour) != nil ? "HH:mm" : "HH"
-            return "\(formatter.string(from: date))h"
-        }
-        let timeString = formatter.string(from: date)
-        guard usesCompactLayout else { return timeString }
-        return [formatter.amSymbol, formatter.pmSymbol].compactMap { $0 }.reduce(timeString) { result, symbol in
-            result.replacingOccurrences(of: symbol, with: String(symbol.prefix(1)).lowercased())
-        }
-        .replacingOccurrences(of: " ", with: "")
-        .replacingOccurrences(of: "\u{202F}", with: "")
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = ForecastEventKey.decode(hour) != nil ? "HH:mm" : "HH"
+        return "\(formatter.string(from: date))h"
     }
 
     private func daylightColumnOverlay(for hour: String) -> Color {
@@ -1122,30 +1109,30 @@ public struct WindguruForecastGridView: View {
     }
 
     private func cloudCover(_ hour: String, source: SpotForecast? = nil) -> GridCell {
-        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.cloudCoverTotal(hh: $0).map(Double.init) }) else { return .empty }
-        return GridCell(value: value, text: "\(Int(value.rounded()))")
+        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.cloudCoverTotal(hh: $0).map(Double.init) }) else { return .blank }
+        return GridCell(value: value, text: percentageText(value))
     }
 
     private func cloudCoverHigh(_ hour: String, source: SpotForecast? = nil) -> GridCell {
-        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.cloudCoverHigh(hh: $0).map(Double.init) }) else { return .empty }
-        return GridCell(value: value, text: "\(Int(value.rounded()))")
+        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.cloudCoverHigh(hh: $0).map(Double.init) }) else { return .blank }
+        return GridCell(value: value, text: percentageText(value))
     }
 
     private func cloudCoverMid(_ hour: String, source: SpotForecast? = nil) -> GridCell {
-        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.cloudCoverMid(hh: $0).map(Double.init) }) else { return .empty }
-        return GridCell(value: value, text: "\(Int(value.rounded()))")
+        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.cloudCoverMid(hh: $0).map(Double.init) }) else { return .blank }
+        return GridCell(value: value, text: percentageText(value))
     }
 
     private func cloudCoverLow(_ hour: String, source: SpotForecast? = nil) -> GridCell {
-        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.cloudCoverLow(hh: $0).map(Double.init) }) else { return .empty }
-        return GridCell(value: value, text: "\(Int(value.rounded()))")
+        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.cloudCoverLow(hh: $0).map(Double.init) }) else { return .blank }
+        return GridCell(value: value, text: percentageText(value))
     }
 
     private func precipitation(_ hour: String, source: SpotForecast? = nil) -> GridCell {
         if let event = ForecastEventKey.decode(hour) {
             let a = precipitation(event.previousHour, source: source)
             let b = precipitation(event.nextHour, source: source)
-            guard let av = a.value, let bv = b.value else { return .empty }
+            guard let av = a.value, let bv = b.value else { return .blank }
             let averaged = (av + bv) / 2
             return GridCell(
                 value: averaged,
@@ -1159,7 +1146,7 @@ public struct WindguruForecastGridView: View {
         let sourceWeather = weather(for: source)
         let accumulatedPrecipitation = sourceWeather?.precipitation(hh: resolvedHour)
         let millimeters = accumulatedPrecipitation ?? sourceWeather?.precipitation1(hh: resolvedHour)
-        guard let millimeters else { return .empty }
+        guard let millimeters else { return .blank }
         let converted = Precipitation(millimeters: millimeters).value(in: viewModel.precipitationUnit)
         let phase = (source ?? forecast).precipitationPhase(hh: resolvedHour)
         return GridCell(
@@ -1174,8 +1161,11 @@ public struct WindguruForecastGridView: View {
     private func pressure(_ hour: String, source: SpotForecast? = nil) -> GridCell {
         guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.seaLevelPressure(hh: $0) }) else { return .empty }
         let converted = AtmosphericPressure(hectopascals: value).value(in: viewModel.pressureUnit)
-        let precision = viewModel.pressureUnit == .inchesOfMercury ? 2 : 0
-        let text = converted.formatted(.number.grouping(.never).precision(.fractionLength(precision)).locale(AppLanguageStore.currentLocale))
+        if usesCompactLayout, viewModel.pressureUnit != .inchesOfMercury {
+            let lastTwoDigits = Int(converted.rounded()) % 100
+            return GridCell(value: converted, text: String(format: "%02d", lastTwoDigits))
+        }
+        let text = converted.formatted(.number.grouping(.never).precision(.fractionLength(0)).locale(AppLanguageStore.currentLocale))
         return GridCell(value: converted, text: text)
     }
 
@@ -1200,8 +1190,13 @@ public struct WindguruForecastGridView: View {
         return GridCell(value: value, text: WindDirectionDisplayMode.arrow(forTravelToward: value), isDirection: true)
     }
 
+    private func percentageText(_ value: Double) -> String {
+        let rounded = Int(value.rounded())
+        return rounded == 0 ? "" : "\(rounded)"
+    }
+
     private func precipitationText(_ value: Double) -> String {
-        guard value != 0 else { return "0" }
+        guard value != 0 else { return "" }
         return number(value, precision: viewModel.precipitationUnit == .inches ? 2 : 1)
     }
 
@@ -1286,6 +1281,7 @@ public struct WindguruForecastGridView: View {
         var usesAccumulatedPrecipitation = false
 
         static let empty = GridCell(value: nil, text: "—", colorValue: nil)
+        static let blank = GridCell(value: nil, text: "", colorValue: nil)
     }
 }
 

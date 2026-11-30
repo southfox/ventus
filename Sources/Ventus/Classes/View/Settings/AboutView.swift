@@ -107,7 +107,7 @@ public struct AboutView: View {
                         Image(systemName: "heart")
                     }
                 }
-                Text("Thank you to Asad Awan for sharing these free Lottie weather animations.")
+                Text("Thank you to Asad Awan for sharing these free lottie weather animations.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

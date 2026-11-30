@@ -108,9 +108,10 @@ struct ForecastGridHourCell: View {
                     weatherSymbols(hour).count > 1
                 Text(day(hour))
                     .font(dayFont)
-                    .lineLimit(1)
+                    .lineLimit(isCompact ? 2 : 1)
+                    .multilineTextAlignment(.center)
                     .minimumScaleFactor(isCompact ? 0.6 : 0.75)
-                    .frame(width: max(0, columnWidth - 2), height: isCompact ? 11 : 13)
+                    .frame(width: max(0, columnWidth - 2), height: isCompact ? 24 : 13)
                 Text(time(hour))
                     .font(timeFont)
                     .lineLimit(1)

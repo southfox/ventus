@@ -35,7 +35,7 @@
                     <rect key="frame" x="20" y="337" width="440" height="50.5"/>
                     <string key="text">Version 0.1.0 • Windguru forecasts
 Lottie weather animations
-iOS</string>
+iOS watchOS visionOS tvOS macOS</string>
                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                     <color key="textColor" red="0.27000000000000002" green="0.34000000000000002" blue="0.40000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <nil key="highlightedColor"/>

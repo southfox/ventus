@@ -1169,7 +1169,7 @@ public struct ForecastDashboardView: View {
             .background(.thinMaterial)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Forecast update unavailable. \(errorMessage)")
-        } else if let lastUpdatedAt {
+        } else if let lastUpdatedAt, content != .grid, content != .workspace {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 HStack(spacing: 5) {
                     Image(systemName: "clock")
