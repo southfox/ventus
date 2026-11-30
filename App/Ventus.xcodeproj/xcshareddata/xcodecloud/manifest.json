@@ -1,0 +1,9 @@
+{
+  "id" : "f1e880f6-4bd5-4b0c-a34f-f5d5daa4b1d6",
+  "targets" : [
+    {
+      "id" : "07e57ce0-b93c-4ed3-ad54-25b3945d749e",
+      "name" : "VentusIOS"
+    }
+  ]
+}
