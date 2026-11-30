@@ -1,11 +1,3 @@
-//
-//  AboutView.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 07/31/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 import Foundation
 import SwiftUI
 
@@ -45,12 +37,12 @@ public struct AboutView: View {
 
             Section("Supported devices") {
                 LabeledContent("Minimum Apple OS", value: "Version 26 or later")
-//                supportedDevice("macOS", symbol: "laptopcomputer")
+                supportedDevice("macOS", symbol: "laptopcomputer")
                 supportedDevice("iOS", symbol: "iphone")
                 supportedDevice("iPadOS", symbol: "ipad")
-//                supportedDevice("watchOS", symbol: "applewatch")
-//                supportedDevice("visionOS", symbol: "visionpro")
-//                supportedDevice("tvOS", symbol: "appletv")
+                supportedDevice("watchOS", symbol: "applewatch")
+                supportedDevice("visionOS", symbol: "visionpro")
+                supportedDevice("tvOS", symbol: "appletv")
             }
 
             Section("External libraries") {
@@ -115,7 +107,7 @@ public struct AboutView: View {
                         Image(systemName: "heart")
                     }
                 }
-                Text("Thank you to Asad Awan for sharing these free Lottie weather animations.")
+                Text("Thank you to Asad Awan for sharing these free lottie weather animations.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

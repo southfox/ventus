@@ -64,10 +64,10 @@ public struct VentusHelpView: View {
                         HStack(alignment: .top, spacing: 14) {
                             HelpPlatformPreview(name: "iPhone".localized, systemImage: "iphone", layout: .phone)
                             HelpPlatformPreview(name: "iPad".localized, systemImage: "ipad", layout: .split)
-//                            HelpPlatformPreview(name: "Mac".localized, systemImage: "laptopcomputer", layout: .split)
-//                            HelpPlatformPreview(name: "Vision".localized, systemImage: "visionpro", layout: .spatial)
-//                            HelpPlatformPreview(name: "Watch".localized, systemImage: "applewatch", layout: .watch)
-//                            HelpPlatformPreview(name: "Apple TV".localized, systemImage: "appletv", layout: .television)
+                            HelpPlatformPreview(name: "Mac".localized, systemImage: "laptopcomputer", layout: .split)
+                            HelpPlatformPreview(name: "Vision".localized, systemImage: "visionpro", layout: .spatial)
+                            HelpPlatformPreview(name: "Watch".localized, systemImage: "applewatch", layout: .watch)
+                            HelpPlatformPreview(name: "Apple TV".localized, systemImage: "appletv", layout: .television)
                         }
                         .padding(.vertical, 2)
                     }
@@ -78,7 +78,7 @@ public struct VentusHelpView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         HelpFeature(symbol: "cpu", title: "Models depend on the location".localized, detail: "Each spot exposes the forecast models that cover it. The available selection can change when you choose another location or sign in to a different account tier.".localized)
                         HelpFeature(symbol: "circle.hexagongrid", title: "Ventus Mix", detail: "When multiple sources are selected, Ventus presents a Ventus Mix: one continuous forecast assembled from the selected model data available for each hour.".localized)
-                        HelpFeature(symbol: "arrow.left.and.right", title: "Compare before relying on a forecast".localized, detail: "In Forecast Grid, use Compare models to reveal source values row by row, or Compare all to expand every forecast field at once.".localized)
+                        HelpFeature(symbol: "square.stack.3d.up", title: "Compare before relying on a forecast".localized, detail: "In Forecast Grid, use Compare models to reveal source values row by row, or Compare all to expand every forecast field at once.".localized)
                         HelpFeature(symbol: "checklist", title: "Choose the sources".localized, detail: "Tap the Ventus Mix model summary below the grid to expand the checkbox list. Keep at least one model selected, then use the mix and comparison tools to judge agreement.".localized)
                     }
                     .padding(.vertical, 4)
@@ -165,7 +165,7 @@ public struct VentusHelpView: View {
                         tvHelpPage("Quick guide", items: [
                             ("Choose a location", "Use the location button to search Windguru spots, choose a saved place, or use your current location.", "mappin.and.ellipse"),
                             ("Pick the forecast view", "Switch between Dashboard, Forecast Grid, Graph, and Overview from the menu or Settings.", "rectangle.3.group"),
-                            ("Read and compare", "Select a grid hour for the dashboard, adjust units from row labels, and compare forecast models.", "arrow.left.and.right")
+                            ("Read and compare", "Select a grid hour for the dashboard, adjust units from row labels, and compare forecast models.", "square.stack.3d.up")
                         ])
                     }
                     tvHelpCard("Forecast essentials", detail: "Learn the grid, dashboard, overview, models, and saved locations.", symbol: "book") {
@@ -180,7 +180,7 @@ public struct VentusHelpView: View {
                         tvHelpPage("Understanding models", items: [
                             ("Models depend on the location", "Each spot exposes only the forecast models that cover it.", "cpu"),
                             ("Ventus Mix", "Ventus builds one continuous forecast from the selected sources available at each hour.", "circle.hexagongrid"),
-                            ("Compare before relying", "Use Compare models in the grid to reveal source values row by row.", "arrow.left.and.right")
+                            ("Compare before relying", "Use Compare models in the grid to reveal source values row by row.", "square.stack.3d.up")
                         ])
                     }
                     tvHelpCard("Reading the icons", detail: "Understand real temperature, weather conditions, and wind symbols.", symbol: "eye") {
