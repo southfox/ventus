@@ -28,6 +28,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         window.makeKeyAndOrderFront(nil)
         self.window = window
         addWidgetMenu()
+        connectAppMenus()
         ForecastAlertMacBackgroundRefresh.start()
     }
 
@@ -45,6 +46,36 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let widgetsMenuItem = NSMenuItem(title: "Widgets".localized, action: nil, keyEquivalent: "")
         widgetsMenuItem.submenu = widgetsMenu
         NSApp.mainMenu?.addItem(widgetsMenuItem)
+    }
+
+    private func connectAppMenus() {
+        let items = NSApp.mainMenu?.items.compactMap(\.submenu).flatMap(\.items) ?? []
+        for item in items {
+            switch item.action {
+            case #selector(NSApplication.showHelp(_:)):
+                item.target = self
+                item.action = #selector(showVentusHelp(_:))
+            case #selector(NSApplication.orderFrontStandardAboutPanel(_:)):
+                item.target = self
+                item.action = #selector(showVentusAbout(_:))
+            default:
+                break
+            }
+        }
+    }
+
+    @objc private func showVentusHelp(_ sender: Any?) {
+        present(.ventusShowHelp)
+    }
+
+    @objc private func showVentusAbout(_ sender: Any?) {
+        present(.ventusShowAbout)
+    }
+
+    private func present(_ notification: Notification.Name) {
+        window?.makeKeyAndOrderFront(nil)
+        NSApp.activate()
+        NotificationCenter.default.post(name: notification, object: nil)
     }
 
     @objc private func addVentusWidget(_ sender: Any?) {
