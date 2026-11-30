@@ -23,6 +23,7 @@ struct ForecastLocationHeader: View {
                 Button(action: onSelectLocation) {
                     Label(locationName, systemImage: "mappin.and.ellipse")
                         .font(.headline.weight(.semibold))
+                        .labelStyle(.titleAndIcon)
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }

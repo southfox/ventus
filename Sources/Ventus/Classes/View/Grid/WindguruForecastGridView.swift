@@ -40,6 +40,7 @@ public struct WindguruForecastGridView: View {
     @State private var displayedHoursCache = ForecastGridHoursCache()
 #if os(iOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 #endif
 #if os(tvOS)
     @FocusState private var focusedGridHour: String?
@@ -47,10 +48,26 @@ public struct WindguruForecastGridView: View {
 
     private var usesCompactLayout: Bool {
 #if os(iOS)
-        horizontalSizeClass == .compact
+        horizontalSizeClass == .compact || isPhoneLandscape
 #else
         false
 #endif
+    }
+
+    private var isPhoneLandscape: Bool {
+#if os(iOS)
+        verticalSizeClass == .compact
+#else
+        false
+#endif
+    }
+
+    private var locationHeader: ForecastLocationHeader {
+        ForecastLocationHeader(
+            locationName: forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),
+            onSelectLocation: onSelectLocation,
+            onShowMap: onShowMap
+        )
     }
 
     private var columnWidth: CGFloat {
@@ -103,11 +120,9 @@ public struct WindguruForecastGridView: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ForecastLocationHeader(
-                locationName: forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),
-                onSelectLocation: onSelectLocation,
-                onShowMap: onShowMap
-            )
+            if !isPhoneLandscape {
+                locationHeader
+            }
 
             frozenGrid(scrollsVertically: true)
             ForecastGridModelSelector(
@@ -143,6 +158,11 @@ public struct WindguruForecastGridView: View {
             identifier: "forecast.grid"
         )
         .toolbar {
+            if isPhoneLandscape {
+                ToolbarItem(placement: .principal) {
+                    locationHeader
+                }
+            }
             ToolbarItemGroup(placement: .primaryAction) {
                 if viewModel.displayedModelForecasts.count > 1 {
 #if os(tvOS)
@@ -446,7 +466,8 @@ public struct WindguruForecastGridView: View {
             daylightOverlay: daylightColumnOverlay(for:),
             selectedHour: viewModel.selectedHour,
             onSelectHour: selectHour,
-            isCompact: usesCompactLayout
+            isCompact: usesCompactLayout,
+            showsSymbols: !isPhoneLandscape
         )
     }
 
@@ -734,7 +755,8 @@ public struct WindguruForecastGridView: View {
                     daylightOverlay: daylightColumnOverlay(for:),
                     isSelected: viewModel.selectedHour == hour,
                     onSelect: selectHour,
-                    isCompact: usesCompactLayout
+                    isCompact: usesCompactLayout,
+                    showsSymbols: !isPhoneLandscape
                 )
 #endif
             }
@@ -894,7 +916,7 @@ public struct WindguruForecastGridView: View {
 #if os(tvOS)
         124
 #else
-        usesCompactLayout ? 66 : 76
+        isPhoneLandscape ? 50 : (usesCompactLayout ? 66 : 76)
 #endif
     }
     private var gridRowHeight: CGFloat {

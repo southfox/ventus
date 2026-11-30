@@ -24,6 +24,7 @@ struct ForecastGridHourHeader: View {
     let selectedHour: String?
     let onSelectHour: (String) -> Void
     var isCompact = false
+    var showsSymbols = true
 #if os(tvOS)
     @FocusState private var focusedHour: String?
 #endif
@@ -61,7 +62,8 @@ struct ForecastGridHourHeader: View {
                     daylightOverlay: daylightOverlay,
                     isSelected: selectedHour == hour,
                     onSelect: onSelectHour,
-                    isCompact: isCompact
+                    isCompact: isCompact,
+                    showsSymbols: showsSymbols
                 )
 #endif
             }
@@ -94,6 +96,7 @@ struct ForecastGridHourCell: View {
     let focusedHour: FocusState<String?>.Binding
 #endif
     var isCompact = false
+    var showsSymbols = true
 
     var body: some View {
         Button {
@@ -102,8 +105,8 @@ struct ForecastGridHourCell: View {
             VStack(spacing: isCompact ? 1 : 2) {
                 let agreement = precipitationAgreement(hour)
                 let isMoonPhase = daylightSymbol(hour)?.hasPrefix("moonphase.") == true
-                let showsPrecipitationInWeatherRow = !isMoonPhase && weatherSymbols(hour).isEmpty && (agreement?.percentage ?? 0) > 0
-                let spreadsWeatherSymbols = !isMoonPhase &&
+                let showsPrecipitationInWeatherRow = showsSymbols && !isMoonPhase && weatherSymbols(hour).isEmpty && (agreement?.percentage ?? 0) > 0
+                let spreadsWeatherSymbols = showsSymbols && !isMoonPhase &&
                     (agreement?.percentage ?? 0) == 0 &&
                     weatherSymbols(hour).count > 1
                 Text(day(hour))
@@ -114,35 +117,38 @@ struct ForecastGridHourCell: View {
                     .frame(width: max(0, columnWidth - 2), height: isCompact ? 24 : 13)
                 Text(time(hour))
                     .font(timeFont)
+                    .foregroundStyle(eventTint)
                     .lineLimit(1)
                     .minimumScaleFactor(isCompact ? 0.6 : 0.75)
                     .frame(width: max(0, columnWidth - 2), height: isCompact ? 12 : 15)
-                HStack(spacing: 2) {
-                    if let daylightSymbol = daylightSymbol(hour) {
-                        Image(systemName: daylightSymbol)
-                            .font(isCompact ? .footnote : .title3)
-                            .foregroundStyle(daylightSymbol.hasPrefix("moon") ? .indigo : .orange)
-                    }
-                    if !isMoonPhase {
-                        let displayedWeatherSymbols = spreadsWeatherSymbols
-                            ? weatherSymbols(hour).prefix(1)
-                            : weatherSymbols(hour).prefix(3)
-                        let n = displayedWeatherSymbols.count + (showsPrecipitationInWeatherRow ? 1 : 0)
-                        ForEach(displayedWeatherSymbols, id: \.self) { symbol in
-                            Image(systemName: symbol)
-                                .font(weatherSymbolFont(count: n))
+                if showsSymbols {
+                    HStack(spacing: 2) {
+                        if let daylightSymbol = daylightSymbol(hour) {
+                            Image(systemName: daylightSymbol)
+                                .font(isCompact ? .footnote : .title3)
+                                .foregroundStyle(daylightSymbol.hasPrefix("moon") ? .indigo : .orange)
                         }
-                        if showsPrecipitationInWeatherRow {
-                            Image(systemName: precipitationSymbol(hour))
-                                .font(weatherSymbolFont(count: n))
+                        if !isMoonPhase {
+                            let displayedWeatherSymbols = spreadsWeatherSymbols
+                                ? weatherSymbols(hour).prefix(1)
+                                : weatherSymbols(hour).prefix(3)
+                            let n = displayedWeatherSymbols.count + (showsPrecipitationInWeatherRow ? 1 : 0)
+                            ForEach(displayedWeatherSymbols, id: \.self) { symbol in
+                                Image(systemName: symbol)
+                                    .font(weatherSymbolFont(count: n))
+                            }
+                            if showsPrecipitationInWeatherRow {
+                                Image(systemName: precipitationSymbol(hour))
+                                    .font(weatherSymbolFont(count: n))
+                            }
                         }
                     }
+                    .font(.caption2)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(.secondary)
+                    .frame(height: isCompact ? 16 : 22)
                 }
-                .font(.caption2)
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.secondary)
-                .frame(height: isCompact ? 16 : 22)
-                if isMoonPhase, agreement?.percentage == 0 {
+                if showsSymbols, isMoonPhase, agreement?.percentage == 0 {
                     HStack(spacing: 2) {
                         ForEach(weatherSymbols(hour).prefix(1), id: \.self) { symbol in
                             Image(systemName: symbol)
@@ -210,6 +216,11 @@ struct ForecastGridHourCell: View {
     }
 
     private var accentColor: Color { theme.accentColor(for: colorScheme) }
+
+    private var eventTint: Color {
+        guard !showsSymbols, let symbol = daylightSymbol(hour) else { return accentColor }
+        return symbol.hasPrefix("moon") ? .indigo : .orange
+    }
 
     private func weatherSymbolFont(count: Int) -> Font {
         if isCompact { return count == 1 ? .footnote : .caption2 }
