@@ -2,9 +2,15 @@ name: Android CI
 
 on:
   pull_request:
-    branches: [dev, main]
+    branches: [dev, master]
+    paths:
+      - "Android/**"
+      - ".github/workflows/android-ci.yml"
   push:
-    branches: [dev, main]
+    branches: [dev, master]
+    paths:
+      - "Android/**"
+      - ".github/workflows/android-ci.yml"
   workflow_dispatch:
 
 concurrency:
@@ -13,6 +19,10 @@ concurrency:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: Android
 
 jobs:
   checks:
@@ -29,6 +39,8 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35'
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: Android
       - name: Run unit tests and lint
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug --no-daemon
       - name: Upload test and lint reports
@@ -37,9 +49,9 @@ jobs:
         with:
           name: android-reports
           path: |
-            app/build/reports/tests/
-            app/build/test-results/
-            app/build/reports/lint-results-debug.*
+            Android/app/build/reports/tests/
+            Android/app/build/test-results/
+            Android/app/build/reports/lint-results-debug.*
           if-no-files-found: ignore
           retention-days: 14
 
@@ -58,10 +70,12 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35'
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: Android
       - run: ./gradlew :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ventus-android-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: Android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14

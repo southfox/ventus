@@ -1,9 +1,9 @@
 # Ventus for Android
 
-Android port of the Ventus/Forescoop weather app (the Swift/SwiftUI original
-lives at https://github.com/southfox/ventus). This is a **separate project** in its own
-directory/git history, started fresh rather than mixed into the Swift
-package.
+Android port of the Ventus/Forescoop weather app. It lives in the `Android/`
+folder of the [ventus](https://github.com/southfox/ventus) repository, next to the
+Swift/SwiftUI apps, as its own Gradle project. It was imported from the former
+`forescoop-android` repository with its full git history.
 
 ## Status: Advanced Features (Step 8-10)
 

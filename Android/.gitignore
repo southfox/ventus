@@ -38,3 +38,5 @@ google-services.json
 # see README.md for how to materialize it.
 gradle/wrapper/gradle-wrapper.jar
 !gradle/wrapper/gradle-wrapper.jar
+
+.kotlin/

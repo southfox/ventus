@@ -5,6 +5,7 @@ on:
     branches: [dev]
     paths-ignore:
       - "Website/**"
+      - "Android/**"
       - "**.md"
       - ".github/pull_request_template.md"
   workflow_dispatch:
