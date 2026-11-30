@@ -59,6 +59,10 @@ class DashboardViewModel(
     private val _selectedHour = MutableStateFlow<String?>(null)
     private val _error = MutableStateFlow<String?>(null)
     private val _loading = MutableStateFlow(true)
+    private val _lastUpdatedAt = MutableStateFlow<Long?>(null)
+    val lastUpdatedAt: StateFlow<Long?> = _lastUpdatedAt
+    private var retryCurrentLocation = false
+    private var retrySpotId: String? = null
 
     val windUnit = preferenceStore.getString(PreferenceStore.KEY_WIND_UNIT)
         .map { WindSpeedUnit.fromWindguruPreference(it) ?: WindSpeedUnit.KNOTS }
@@ -70,6 +74,9 @@ class DashboardViewModel(
 
     val favorites = preferenceStore.getFavorites()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val gridHourStep = preferenceStore.getInt(PreferenceStore.KEY_GRID_HOUR_STEP, 3)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 3)
 
     val isAuthenticated = accountManager.currentUser
         .map { it != null }
@@ -157,6 +164,8 @@ class DashboardViewModel(
     }
 
     fun loadForecast(spotId: String) {
+        retrySpotId = spotId
+        retryCurrentLocation = false
         viewModelScope.launch {
             _loading.value = true
             _error.value = null
@@ -182,6 +191,7 @@ class DashboardViewModel(
                 }
                 
                 _spotForecast.value = forecast
+                _lastUpdatedAt.value = System.currentTimeMillis()
                 preferenceStore.saveString("last_spot_id", spotId)
                 analytics.log(AnalyticsEvent.ForecastLoadSucceeded(spotId))
             } catch (e: Exception) {
@@ -195,6 +205,7 @@ class DashboardViewModel(
     }
 
     fun loadForecastForCurrentLocation() {
+        retryCurrentLocation = true
         viewModelScope.launch {
             _loading.value = true
             _error.value = null
@@ -224,6 +235,7 @@ class DashboardViewModel(
                 )
 
                 _spotForecast.value = forecast
+                _lastUpdatedAt.value = System.currentTimeMillis()
                 // We don't save "last_spot_id" for current location as it's dynamic
                 analytics.log(AnalyticsEvent.ForecastLoadSucceeded("current_location"))
             } catch (e: Exception) {
@@ -233,6 +245,14 @@ class DashboardViewModel(
             } finally {
                 _loading.value = false
             }
+        }
+    }
+
+    fun retry() {
+        if (retryCurrentLocation) {
+            loadForecastForCurrentLocation()
+        } else {
+            retrySpotId?.let(::loadForecast)
         }
     }
 
@@ -254,9 +274,15 @@ class DashboardViewModel(
         _selectedHour.value = hour
     }
 
+    fun selectModel(model: String) {
+        val selected = _spotForecast.value?.selectingModel(model) ?: return
+        _selectedHour.value = null
+        _spotForecast.value = selected
+    }
+
     fun nextHour() {
         val forecast = _spotForecast.value ?: return
-        val hours = forecast.availableForecastHours
+        val hours = forecast.dashboardHours(gridHourStep.value)
         val current = _selectedHour.value ?: forecast.currentForecastHour ?: return
         val index = hours.indexOf(current)
         if (index != -1 && index < hours.size - 1) {
@@ -266,7 +292,7 @@ class DashboardViewModel(
 
     fun previousHour() {
         val forecast = _spotForecast.value ?: return
-        val hours = forecast.availableForecastHours
+        val hours = forecast.dashboardHours(gridHourStep.value)
         val current = _selectedHour.value ?: forecast.currentForecastHour ?: return
         val index = hours.indexOf(current)
         if (index > 0) {
@@ -275,30 +301,36 @@ class DashboardViewModel(
     }
 
     fun toggleWindUnit() {
-        viewModelScope.launch {
-            val next = windUnit.value.next()
-            preferenceStore.saveString(PreferenceStore.KEY_WIND_UNIT, next.name.lowercase())
-        }
+        setWindUnit(windUnit.value.next())
+    }
+
+    fun setWindUnit(unit: WindSpeedUnit) {
+        viewModelScope.launch { preferenceStore.saveString(PreferenceStore.KEY_WIND_UNIT, unit.name.lowercase()) }
     }
 
     fun toggleTempUnit() {
-        viewModelScope.launch {
-            val next = tempUnit.value.next()
-            preferenceStore.saveString(PreferenceStore.KEY_TEMP_UNIT, if (next == TemperatureUnit.CELSIUS) "c" else "f")
-        }
+        setTempUnit(tempUnit.value.next())
+    }
+
+    fun setTempUnit(unit: TemperatureUnit) {
+        viewModelScope.launch { preferenceStore.saveString(PreferenceStore.KEY_TEMP_UNIT, if (unit == TemperatureUnit.CELSIUS) "c" else "f") }
     }
 
     fun togglePrecipUnit() {
-        viewModelScope.launch {
-            val next = precipitationUnit.value.next()
-            preferenceStore.saveString(PreferenceStore.KEY_PRECIP_UNIT, if (next == PrecipitationUnit.INCHES) "in" else "mm")
-        }
+        setPrecipUnit(precipitationUnit.value.next())
+    }
+
+    fun setPrecipUnit(unit: PrecipitationUnit) {
+        viewModelScope.launch { preferenceStore.saveString(PreferenceStore.KEY_PRECIP_UNIT, if (unit == PrecipitationUnit.INCHES) "in" else "mm") }
     }
 
     fun togglePressureUnit() {
+        setPressureUnit(pressureUnit.value.next())
+    }
+
+    fun setPressureUnit(unit: PressureUnit) {
         viewModelScope.launch {
-            val next = pressureUnit.value.next()
-            val prefValue = when(next) {
+            val prefValue = when(unit) {
                 PressureUnit.MILLIBARS -> "mbar"
                 PressureUnit.INCHES_OF_MERCURY -> "inHg"
                 PressureUnit.MILLIMETERS_OF_MERCURY -> "mmHg"
@@ -309,17 +341,19 @@ class DashboardViewModel(
     }
 
     fun toggleFreezingLevelUnit() {
-        viewModelScope.launch {
-            val next = freezingLevelUnit.value.next()
-            preferenceStore.saveString(PreferenceStore.KEY_FREEZING_LEVEL_UNIT, if (next == FreezingLevelUnit.FEET) "ft" else "m")
-        }
+        setFreezingLevelUnit(freezingLevelUnit.value.next())
+    }
+
+    fun setFreezingLevelUnit(unit: FreezingLevelUnit) {
+        viewModelScope.launch { preferenceStore.saveString(PreferenceStore.KEY_FREEZING_LEVEL_UNIT, if (unit == FreezingLevelUnit.FEET) "ft" else "m") }
     }
 
     fun toggleWaveUnit() {
-        viewModelScope.launch {
-            val next = waveHeightUnit.value.next()
-            preferenceStore.saveString(PreferenceStore.KEY_WAVE_HEIGHT_UNIT, if (next == WaveHeightUnit.FEET) "ft" else "m")
-        }
+        setWaveUnit(waveHeightUnit.value.next())
+    }
+
+    fun setWaveUnit(unit: WaveHeightUnit) {
+        viewModelScope.launch { preferenceStore.saveString(PreferenceStore.KEY_WAVE_HEIGHT_UNIT, if (unit == WaveHeightUnit.FEET) "ft" else "m") }
     }
 
     fun logout() {
