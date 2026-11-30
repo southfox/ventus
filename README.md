@@ -12,11 +12,12 @@
   <a href="https://apps.apple.com/app/id6799129931"><img src="https://img.shields.io/itunes/v/6799129931?label=App%20Store&logo=apple&color=0D96F6" alt="App Store version"></a>
   <img src="https://img.shields.io/badge/TestFlight-Xcode%20Cloud-0D96F6?logo=xcode&logoColor=white" alt="TestFlight via Xcode Cloud">
   <a href="https://github.com/southfox/ventus/actions/workflows/ios-pr.yml"><img src="https://github.com/southfox/ventus/actions/workflows/ios-pr.yml/badge.svg?event=pull_request" alt="PR checks"></a>
+  <a href="https://github.com/southfox/ventus/actions/workflows/android-ci.yml"><img src="https://github.com/southfox/ventus/actions/workflows/android-ci.yml/badge.svg?branch=dev" alt="Android CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/southfox/ventus" alt="License"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20tvOS%20%7C%20visionOS%20%7C%20watchOS-lightgrey" alt="Platforms">
+  <img src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20tvOS%20%7C%20visionOS%20%7C%20watchOS%20%7C%20Android-lightgrey" alt="Platforms">
   <img src="https://img.shields.io/badge/OS-26.0%2B-blue" alt="OS 26.0 or later">
   <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0A84FF" alt="SwiftUI">
@@ -64,6 +65,7 @@ The package requires Swift tools 6.2 and Apple platform version 26.0 or later.
 | Mac | macOS 26.0 | Wide dashboard, saved-location map workspace, desktop and Notification Center widgets | TestFlight |
 | Apple TV | tvOS 26.0 | Native SwiftUI forecast for the TV | TestFlight |
 | Apple Vision Pro | visionOS 26.0 | Dedicated forecast window and a separate Locations window | TestFlight |
+| Android | Android 8.0 (API 26) | Kotlin and Jetpack Compose app: dashboard, forecast grid and graph, spot search, favorites, Glance home-screen widgets | In development; see [Android/](Android/README.md) |
 
 `VentusIOS` is the iOS app target. `VentusWatchOnly` is the watchOS app, embedded in and companion to `VentusIOS`.
 

@@ -16,6 +16,7 @@ Fixes #
 - [ ] watchOS
 - [ ] macOS
 - [ ] tvOS / visionOS
+- [ ] Android
 - [ ] Website
 
 ## Screenshots
@@ -27,6 +28,8 @@ Fixes #
 ## Testing
 - [ ] `swift test` passes
 - [ ] Tested on device / simulator:
+- [ ] Android: `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug` passes (run in `Android/`)
+- [ ] Android: tested on device / emulator (include Android version):
 
 ## Checklist
 - [ ] SwiftData model changes include a migration (or none)
