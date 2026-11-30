@@ -26,6 +26,7 @@ jobs:
     uses: ./.github/workflows/testflight-upload.yml
     with:
       ref: ${{ github.event.pull_request.head.sha }}
+      platform: ios
       build-number-suffix: ${{ github.event.pull_request.number }}.${{ github.run_number }}
     secrets: inherit
     permissions:

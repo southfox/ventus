@@ -6,12 +6,15 @@ on:
       ref:
         type: string
         required: true
+      platform:
+        type: string
+        default: ios
+      build-number:
+        type: string
+        default: ""
       build-number-suffix:
         type: string
         default: ""
-      commit-build-number:
-        type: boolean
-        default: false
     outputs:
       build-number:
         value: ${{ jobs.upload.outputs.build-number }}
@@ -20,7 +23,7 @@ on:
 
 jobs:
   upload:
-    name: Archive and upload
+    name: Archive and upload ${{ inputs.platform }}
     runs-on: macos-26
     timeout-minutes: 90
     outputs:
@@ -29,6 +32,7 @@ jobs:
     steps:
       - name: Check required secrets
         env:
+          PLATFORM: ${{ inputs.platform }}
           SIGNING_CERTIFICATES_P12_BASE64: ${{ secrets.SIGNING_CERTIFICATES_P12_BASE64 }}
           SIGNING_CERTIFICATES_PASSWORD: ${{ secrets.SIGNING_CERTIFICATES_PASSWORD }}
           IOS_APP_PROFILE_BASE64: ${{ secrets.IOS_APP_PROFILE_BASE64 }}
@@ -36,12 +40,23 @@ jobs:
           IOS_WIDGETS_PROFILE_BASE64: ${{ secrets.IOS_WIDGETS_PROFILE_BASE64 }}
           WATCH_APP_PROFILE_BASE64: ${{ secrets.WATCH_APP_PROFILE_BASE64 }}
           WATCH_WIDGETS_PROFILE_BASE64: ${{ secrets.WATCH_WIDGETS_PROFILE_BASE64 }}
+          MAC_APP_PROFILE_BASE64: ${{ secrets.MAC_APP_PROFILE_BASE64 }}
+          MAC_WIDGETS_PROFILE_BASE64: ${{ secrets.MAC_WIDGETS_PROFILE_BASE64 }}
+          TVOS_APP_PROFILE_BASE64: ${{ secrets.TVOS_APP_PROFILE_BASE64 }}
           ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
           ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
           ASC_API_KEY_P8_BASE64: ${{ secrets.ASC_API_KEY_P8_BASE64 }}
         run: |
+          required=(SIGNING_CERTIFICATES_P12_BASE64 SIGNING_CERTIFICATES_PASSWORD ASC_API_KEY_ID ASC_API_ISSUER_ID ASC_API_KEY_P8_BASE64)
+          case "$PLATFORM" in
+            ios) required+=(IOS_APP_PROFILE_BASE64 IOS_CLIP_PROFILE_BASE64 IOS_WIDGETS_PROFILE_BASE64 WATCH_APP_PROFILE_BASE64 WATCH_WIDGETS_PROFILE_BASE64) ;;
+            visionos) required+=(IOS_APP_PROFILE_BASE64) ;;
+            macos) required+=(MAC_APP_PROFILE_BASE64 MAC_WIDGETS_PROFILE_BASE64) ;;
+            tvos) required+=(TVOS_APP_PROFILE_BASE64) ;;
+            *) echo "::error::Unknown platform '$PLATFORM' (expected ios, macos, tvos or visionos)"; exit 1 ;;
+          esac
           missing=()
-          for name in SIGNING_CERTIFICATES_P12_BASE64 SIGNING_CERTIFICATES_PASSWORD IOS_APP_PROFILE_BASE64 IOS_CLIP_PROFILE_BASE64 IOS_WIDGETS_PROFILE_BASE64 WATCH_APP_PROFILE_BASE64 WATCH_WIDGETS_PROFILE_BASE64 ASC_API_KEY_ID ASC_API_ISSUER_ID ASC_API_KEY_P8_BASE64; do
+          for name in "${required[@]}"; do
             [[ -n "${!name}" ]] || missing+=("$name")
           done
           if (( ${#missing[@]} )); then
@@ -66,6 +81,7 @@ jobs:
 
       - name: Install signing certificates and profiles
         env:
+          PLATFORM: ${{ inputs.platform }}
           SIGNING_CERTIFICATES_P12_BASE64: ${{ secrets.SIGNING_CERTIFICATES_P12_BASE64 }}
           SIGNING_CERTIFICATES_PASSWORD: ${{ secrets.SIGNING_CERTIFICATES_PASSWORD }}
           IOS_APP_PROFILE_BASE64: ${{ secrets.IOS_APP_PROFILE_BASE64 }}
@@ -73,6 +89,9 @@ jobs:
           IOS_WIDGETS_PROFILE_BASE64: ${{ secrets.IOS_WIDGETS_PROFILE_BASE64 }}
           WATCH_APP_PROFILE_BASE64: ${{ secrets.WATCH_APP_PROFILE_BASE64 }}
           WATCH_WIDGETS_PROFILE_BASE64: ${{ secrets.WATCH_WIDGETS_PROFILE_BASE64 }}
+          MAC_APP_PROFILE_BASE64: ${{ secrets.MAC_APP_PROFILE_BASE64 }}
+          MAC_WIDGETS_PROFILE_BASE64: ${{ secrets.MAC_WIDGETS_PROFILE_BASE64 }}
+          TVOS_APP_PROFILE_BASE64: ${{ secrets.TVOS_APP_PROFILE_BASE64 }}
         run: |
           set -euo pipefail
           KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
@@ -86,12 +105,20 @@ jobs:
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/certificates.p12"
 
+          case "$PLATFORM" in
+            ios) PROFILES=("$IOS_APP_PROFILE_BASE64" "$IOS_CLIP_PROFILE_BASE64" "$IOS_WIDGETS_PROFILE_BASE64" "$WATCH_APP_PROFILE_BASE64" "$WATCH_WIDGETS_PROFILE_BASE64") ;;
+            visionos) PROFILES=("$IOS_APP_PROFILE_BASE64") ;;
+            macos) PROFILES=("$MAC_APP_PROFILE_BASE64" "$MAC_WIDGETS_PROFILE_BASE64") ;;
+            tvos) PROFILES=("$TVOS_APP_PROFILE_BASE64") ;;
+          esac
           for DIR in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
             mkdir -p "$DIR"
-            for PROFILE in "$IOS_APP_PROFILE_BASE64" "$IOS_CLIP_PROFILE_BASE64" "$IOS_WIDGETS_PROFILE_BASE64" "$WATCH_APP_PROFILE_BASE64" "$WATCH_WIDGETS_PROFILE_BASE64"; do
-              echo "$PROFILE" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
-              UUID="$(security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" | plutil -extract UUID raw -)"
-              mv "$RUNNER_TEMP/profile.mobileprovision" "$DIR/$UUID.mobileprovision"
+            for PROFILE in "${PROFILES[@]}"; do
+              echo "$PROFILE" | base64 --decode > "$RUNNER_TEMP/profile"
+              UUID="$(security cms -D -i "$RUNNER_TEMP/profile" | plutil -extract UUID raw -)"
+              cp "$RUNNER_TEMP/profile" "$DIR/$UUID.mobileprovision"
+              cp "$RUNNER_TEMP/profile" "$DIR/$UUID.provisionprofile"
+              rm "$RUNNER_TEMP/profile"
             done
           done
 
@@ -108,15 +135,20 @@ jobs:
         env:
           ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
           ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          PLATFORM: ${{ inputs.platform }}
+          BUILD_NUMBER: ${{ inputs.build-number }}
           BUILD_NUMBER_SUFFIX: ${{ inputs.build-number-suffix }}
         run: |
           set -euo pipefail
-          if [[ -n "$BUILD_NUMBER_SUFFIX" ]]; then
+          if [[ -z "$BUILD_NUMBER" && -n "$BUILD_NUMBER_SUFFIX" ]]; then
             CURRENT="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' App/Ventus_App-Info.plist)"
-            ./upload-testflight.swift --ios-only --build-number "${CURRENT%%.*}.$BUILD_NUMBER_SUFFIX"
-          else
-            ./upload-testflight.swift --ios-only
+            BUILD_NUMBER="${CURRENT%%.*}.$BUILD_NUMBER_SUFFIX"
           fi
+          ARGS=("--$PLATFORM-only")
+          if [[ -n "$BUILD_NUMBER" ]]; then
+            ARGS+=(--build-number "$BUILD_NUMBER")
+          fi
+          ./upload-testflight.swift "${ARGS[@]}"
 
       - name: Read uploaded version
         id: result
@@ -124,25 +156,13 @@ jobs:
           echo "build-number=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' App/Ventus_App-Info.plist)" >> "$GITHUB_OUTPUT"
           echo "version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' App/Ventus_App-Info.plist)" >> "$GITHUB_OUTPUT"
 
-      - name: Commit build number
-        if: inputs.commit-build-number
-        env:
-          BUILD: ${{ steps.result.outputs.build-number }}
-          BRANCH: ${{ inputs.ref }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -u App
-          git commit -m "Bump build number to $BUILD [skip ci]"
-          git pull --rebase origin "$BRANCH"
-          git push origin "HEAD:$BRANCH"
-
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: VentusIOS-ipa-${{ github.run_id }}
-          path: build/export/ios/*.ipa
+          name: Ventus-${{ inputs.platform }}-${{ github.run_id }}
+          path: |
+            build/export/${{ inputs.platform }}/*.ipa
+            build/export/${{ inputs.platform }}/*.pkg
           if-no-files-found: ignore
           retention-days: 14
 
@@ -151,5 +171,5 @@ jobs:
         run: |
           security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true
           rm -rf ~/.appstoreconnect/private_keys
-          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles"/*.mobileprovision
-          rm -f "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"/*.mobileprovision
+          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles"/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles"/*.provisionprofile
+          rm -f "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"/*.provisionprofile
