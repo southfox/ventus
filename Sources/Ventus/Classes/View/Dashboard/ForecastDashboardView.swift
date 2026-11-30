@@ -409,13 +409,13 @@ public struct ForecastDashboardView: View {
                             Button {
                                 showsDashboardModelComparison.toggle()
                             } label: {
-                                Image(systemName: "arrow.left.and.right")
+                                Image(systemName: "square.stack.3d.up")
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel("Compare models")
                             .opacity(showsDashboardModelComparison ? 1 : 0.6)
 #else
-                            Button("Compare models", systemImage: "arrow.left.and.right") {
+                            Button("Compare models", systemImage: "square.stack.3d.up") {
                                 showsDashboardModelComparison.toggle()
                             }
                             .tint(showsDashboardModelComparison ? .accentColor : .secondary)
@@ -1177,7 +1177,7 @@ public struct ForecastDashboardView: View {
             .background(.thinMaterial)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Forecast update unavailable. \(errorMessage)")
-        } else if let lastUpdatedAt {
+        } else if let lastUpdatedAt, content != .grid, content != .workspace {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 HStack(spacing: 5) {
                     Image(systemName: "clock")
@@ -1209,13 +1209,12 @@ public struct ForecastDashboardView: View {
 
     private func forecastUpdateDescription(for date: Date, now: Date) -> String {
         let elapsed = max(0, now.timeIntervalSince(date))
-        if elapsed < 60 {
-            return RelativeDateTimeFormatter().localizedString(fromTimeInterval: -elapsed)
-        }
         if elapsed < 3_600 {
-            return RelativeDateTimeFormatter().localizedString(fromTimeInterval: -elapsed)
+            let formatter = RelativeDateTimeFormatter()
+            formatter.locale = AppLanguageStore.currentLocale
+            return formatter.localizedString(fromTimeInterval: -elapsed)
         }
-        let time = date.formatted(date: .omitted, time: .shortened)
+        let time = date.formatted(.dateTime.hour().minute().locale(AppLanguageStore.currentLocale))
         return "\("Today".localized), \(time)"
     }
 
