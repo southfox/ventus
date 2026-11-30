@@ -10,3 +10,4 @@ DerivedData
 Build
 /.build
 /.swiftpm
+App/TestFlight/
