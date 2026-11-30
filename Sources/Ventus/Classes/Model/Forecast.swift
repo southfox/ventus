@@ -118,9 +118,9 @@ public extension Forecast {
     }
 
     var cadenceDescription: String {
-        guard availableHours.count > 1 else { return "One forecast time" }
+        guard availableHours.count > 1 else { return "One forecast time".localized }
         let interval = stepIntervalHours
-        return interval == 1 ? "Hourly" : "Every \(interval) hours"
+        return interval == 1 ? "Hourly".localized : "Every %lld hours".localized(formatArguments: [interval])
     }
 
     private func greatestCommonDivisor(_ lhs: Int, _ rhs: Int) -> Int {
