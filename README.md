@@ -1,4 +1,28 @@
-# Ventus
+<p align="center">
+  <img src="docs/ventus-icon.png" width="128" height="128" alt="Ventus app icon">
+</p>
+
+<h1 align="center">Ventus</h1>
+
+<p align="center">
+  Wind and weather forecasts powered by Windguru, for every Apple device.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6799129931"><img src="https://img.shields.io/itunes/v/6799129931?label=App%20Store&logo=apple&color=0D96F6" alt="App Store version"></a>
+  <a href="https://github.com/southfox/ventus/actions/workflows/ios-testflight.yml?query=branch%3Adev"><img src="https://github.com/southfox/ventus/actions/workflows/ios-testflight.yml/badge.svg?branch=dev" alt="TestFlight"></a>
+  <a href="https://github.com/southfox/ventus/actions/workflows/ios-pr.yml"><img src="https://github.com/southfox/ventus/actions/workflows/ios-pr.yml/badge.svg?event=pull_request" alt="PR checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/southfox/ventus" alt="License"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20tvOS%20%7C%20visionOS%20%7C%20watchOS-lightgrey" alt="Platforms">
+  <img src="https://img.shields.io/badge/OS-26.0%2B-blue" alt="OS 26.0 or later">
+  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/UI-SwiftUI-0A84FF" alt="SwiftUI">
+  <img src="https://img.shields.io/badge/SwiftPM-compatible-brightgreen" alt="Swift Package Manager">
+  <a href="https://ventus-52c5b.web.app"><img src="https://img.shields.io/badge/website-ventus--52c5b.web.app-orange" alt="Website"></a>
+</p>
 
 Ventus is a SwiftUI weather-forecast app powered by Windguru. Its shared `Ventus` Swift package provides the forecast client, typed domain models, unit conversions, persistence helpers, and reusable views used by the Apple-platform app targets.
 
@@ -16,19 +40,32 @@ The editable source for this diagram is [docs/architecture.puml](docs/architectu
 - Saved map locations, public Windguru spots, and account favorites, with location-aware model availability.
 - Fixture-backed mock service for SwiftUI previews and tests that do not make network requests.
 
-## Platforms and targets
+## Download
+
+| Where | Link |
+| --- | --- |
+| App Store (iPhone and iPad) | [Ventus Forecast](https://apps.apple.com/app/id6799129931) |
+| Website | [ventus-52c5b.web.app](https://ventus-52c5b.web.app) |
+| Support | [ventus-52c5b.web.app/support](https://ventus-52c5b.web.app/support/) |
+| Privacy policy | [ventus-52c5b.web.app/privacy](https://ventus-52c5b.web.app/privacy/) |
+
+Ventus is a single universal purchase (`org.forescoop.iOSnowatch`): buying it once covers every platform as each one is released. Every merge to `dev` uploads the iOS, macOS, tvOS and visionOS builds to TestFlight with the same version and build number.
+
+## Compatibility
 
 The package requires Swift tools 6.2 and Apple platform version 26.0 or later.
 
-| Target | Experience |
-| --- | --- |
-| iOS / iPadOS | Ventus dashboard and forecast grid, spot/map picker, favorites, saved locations, model comparison, and Windguru sign-in |
-| macOS | Wide dashboard with the saved-location map workspace |
-| visionOS | Dedicated SwiftUI forecast window and a separate Locations window |
-| watchOS | Compact forecast and persistent local spot selector |
-| tvOS | Native SwiftUI forecast experience |
+| Platform | Minimum OS | Experience | Availability |
+| --- | --- | --- | --- |
+| iPhone / iPad | iOS / iPadOS 26.0 | Dashboard and Windguru-style forecast grid, spot/map picker, favorites, saved locations, model comparison, Windguru sign-in | App Store |
+| App Clip | iOS 26.0 | Instant forecast from a link or code, without installing the app | App Store |
+| Widgets | iOS / iPadOS 26.0 | Home Screen and Lock Screen forecast widgets | App Store |
+| Apple Watch | watchOS 26.0 | Compact forecast and local spot selector; ships inside the iPhone app | TestFlight (next release) |
+| Mac | macOS 26.0 | Wide dashboard, saved-location map workspace, desktop and Notification Center widgets | TestFlight |
+| Apple TV | tvOS 26.0 | Native SwiftUI forecast for the TV | TestFlight |
+| Apple Vision Pro | visionOS 26.0 | Dedicated forecast window and a separate Locations window | TestFlight |
 
-`VentusIOS` is an iOS-only app target. `VentusWatchOnly` is a separate watchOS app whose companion is `VentusIOS`.
+`VentusIOS` is the iOS app target. `VentusWatchOnly` is the watchOS app, embedded in and companion to `VentusIOS`.
 
 ## Add the framework
 
