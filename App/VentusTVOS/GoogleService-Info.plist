@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.forescoop.tvos</string>
+	<string>org.forescoop.iOSnowatch</string>
 	<key>PROJECT_ID</key>
 	<string>ventus-52c5b</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:219210080593:ios:3b52424a1c9d2c6e157370</string>
+	<string>1:219210080593:ios:88e0a95124b06695157370</string>
 </dict>
 </plist>

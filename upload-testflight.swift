@@ -26,6 +26,7 @@ let projectFilePath = "App/Ventus.xcodeproj/project.pbxproj"
 let iOSScheme = "VentusIOS"
 let tvOSScheme = "VentusTVOS"
 let macOSScheme = "VentusMacOS"
+let visionOSScheme = "VentusVisionOS"
 let teamID = "27XTSJS68A"
 let appInfoPlist = "App/Ventus_App-Info.plist"
 let clipInfoPlist = "App/VentusClip/Info.plist"
@@ -39,13 +40,15 @@ let buildDir = "build"
 let iOSArchivePath = "\(buildDir)/VentusIOS.xcarchive"
 let tvOSArchivePath = "\(buildDir)/VentusTVOS.xcarchive"
 let macOSArchivePath = "\(buildDir)/VentusMacOS.xcarchive"
+let visionOSArchivePath = "\(buildDir)/VentusVisionOS.xcarchive"
 let iOSExportDir = "\(buildDir)/export/ios"
 let tvOSExportDir = "\(buildDir)/export/tvos"
 let macOSExportDir = "\(buildDir)/export/macos"
+let visionOSExportDir = "\(buildDir)/export/visionos"
 let exportOptionsPlist = "\(buildDir)/ExportOptions.plist"
 let keychainItemName = ProcessInfo.processInfo.environment["ALTOOL_KEYCHAIN_ITEM"] ?? "Forescoop-AppStoreConnect"
-let macAppStoreProfileName = ProcessInfo.processInfo.environment["MAC_APP_STORE_PROFILE"]
-let macWidgetAppStoreProfileName = ProcessInfo.processInfo.environment["MAC_WIDGET_APP_STORE_PROFILE"]
+let macAppStoreProfileName: String? = ProcessInfo.processInfo.environment["MAC_APP_STORE_PROFILE"] ?? "Ventus Mac App Store"
+let macWidgetAppStoreProfileName: String? = ProcessInfo.processInfo.environment["MAC_WIDGET_APP_STORE_PROFILE"] ?? "Ventus Mac Widgets App Store"
 
 let bundleVersionPlists = [
     appInfoPlist,
@@ -220,6 +223,10 @@ var requestedBuildNumber: String? = nil
 let arguments = CommandLine.arguments.dropFirst()
 let iOSOnly = arguments.contains("--ios-only")
 let macOSOnly = arguments.contains("--macos-only")
+let tvOSOnly = arguments.contains("--tvos-only")
+let visionOSOnly = arguments.contains("--visionos-only")
+let setBuildNumberOnly = arguments.contains("--set-build-number-only")
+let skipUpload = arguments.contains("--skip-upload")
 if let ipaFlagIndex = arguments.firstIndex(of: "--ipa"), arguments.index(after: ipaFlagIndex) < arguments.endIndex {
     explicitIPAPath = arguments[arguments.index(after: ipaFlagIndex)]
 }
@@ -246,8 +253,12 @@ if let requestedBuildNumber,
     fail("Build number \(requestedBuildNumber) must contain one to three numeric components, for example 58 or 57.38.1.")
 }
 
-if iOSOnly, macOSOnly {
-    fail("--ios-only and --macos-only cannot be combined")
+if [iOSOnly, macOSOnly, tvOSOnly, visionOSOnly].filter({ $0 }).count > 1 {
+    fail("Only one of --ios-only, --macos-only, --tvos-only and --visionos-only can be used")
+}
+
+if setBuildNumberOnly, requestedBuildNumber == nil {
+    fail("--set-build-number-only requires --build-number")
 }
 
 if iOSOnly, explicitTVIPAPath != nil || explicitMacPackagePath != nil {
@@ -277,7 +288,9 @@ enum Credentials {
 let environment = ProcessInfo.processInfo.environment
 let credentials: Credentials
 
-if let apiKeyID = environment["ASC_API_KEY_ID"], let apiIssuerID = environment["ASC_API_ISSUER_ID"] {
+if setBuildNumberOnly {
+    credentials = .apiKey(keyID: "", issuerID: "", keyPath: "")
+} else if let apiKeyID = environment["ASC_API_KEY_ID"], let apiIssuerID = environment["ASC_API_ISSUER_ID"] {
     let keysDir = NSString(string: "~/.appstoreconnect/private_keys").expandingTildeInPath
     let standardKeyPath = "\(keysDir)/AuthKey_\(apiKeyID).p8"
     if !fileManager.fileExists(atPath: standardKeyPath) {
@@ -384,6 +397,16 @@ let allPlatforms = [
         artifactExtension: "pkg",
         explicitArtifactPath: explicitMacPackagePath
     ),
+    UploadPlatform(
+        name: "visionOS",
+        scheme: visionOSScheme,
+        destination: "generic/platform=visionOS",
+        archivePath: visionOSArchivePath,
+        exportDir: visionOSExportDir,
+        appStorePlatform: "visionos",
+        artifactExtension: "ipa",
+        explicitArtifactPath: nil
+    ),
 ]
 
 // With no artifact arguments, ship every platform. Supplying an IPA or macOS
@@ -391,8 +414,14 @@ let allPlatforms = [
 let platforms: [UploadPlatform]
 if iOSOnly {
     platforms = [allPlatforms[0]]
+} else if tvOSOnly {
+    platforms = [allPlatforms[1]]
 } else if macOSOnly {
     platforms = [allPlatforms[2]]
+} else if visionOSOnly {
+    platforms = [allPlatforms[3]]
+} else if setBuildNumberOnly {
+    platforms = allPlatforms
 } else if explicitIPAPath == nil && explicitTVIPAPath == nil && explicitMacPackagePath == nil {
     platforms = allPlatforms
 } else {
@@ -456,6 +485,11 @@ if !platformsToArchive.isEmpty {
     }
     replaceProjectBuildSetting("CURRENT_PROJECT_VERSION", value: newBuildNumber)
     print("Build number: \(currentBuildNumber) -> \(newBuildNumber)")
+}
+
+if setBuildNumberOnly {
+    print("Build number set; skipping archive and upload.")
+    exit(0)
 }
 
 func archiveAndExport(_ platform: UploadPlatform) -> String {
@@ -530,12 +564,38 @@ func archiveAndExport(_ platform: UploadPlatform) -> String {
             <string>manual</string>
             <key>signingCertificate</key>
             <string>Apple Distribution</string>
+            <key>installerSigningCertificate</key>
+            <string>3rd Party Mac Developer Installer</string>
             <key>provisioningProfiles</key>
             <dict>
                 <key>org.forescoop.iOSnowatch</key>
                 <string>\(macAppStoreProfileName)</string>
                 <key>org.forescoop.iOSnowatch.ForescoopMacWidgets</key>
                 <string>\(macWidgetAppStoreProfileName)</string>
+            </dict>
+        """
+    case "visionOS":
+        exportSigningOptions = """
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>signingCertificate</key>
+            <string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict>
+                <key>org.forescoop.iOSnowatch</key>
+                <string>Ventus iOS App Store</string>
+            </dict>
+        """
+    case "tvOS":
+        exportSigningOptions = """
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>signingCertificate</key>
+            <string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict>
+                <key>org.forescoop.iOSnowatch</key>
+                <string>Ventus tvOS App Store</string>
             </dict>
         """
     default:
@@ -603,6 +663,11 @@ for platform in platforms {
         "-t", platform.appStorePlatform,
     ] + altoolAuthArgs)
     guard validateStatus == 0 else { fail("\(platform.name) validation failed (status \(validateStatus))") }
+
+    if skipUpload {
+        print("\n✅ \(platform.name) validated; upload skipped (--skip-upload).")
+        continue
+    }
 
     // 5. Upload
     step("Uploading \(platform.name) to App Store Connect / TestFlight")

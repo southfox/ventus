@@ -568,6 +568,14 @@ public struct ForecastDashboardView: View {
                 .presentationSizing(.page)
 #endif
             }
+#if os(macOS)
+            .onReceive(NotificationCenter.default.publisher(for: .ventusShowHelp)) { _ in
+                presentFromMenu(.help)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .ventusShowAbout)) { _ in
+                presentFromMenu(.about)
+            }
+#endif
             .sheet(isPresented: sheetBinding(.about)) {
                 aboutSheet
                     .preferredReadingSize(preferredReadingSize)
@@ -1185,6 +1193,20 @@ public struct ForecastDashboardView: View {
         }
     }
 
+#if os(macOS)
+    private func presentFromMenu(_ sheet: DashboardSheet) {
+        guard activeSheet != sheet else { return }
+        guard activeSheet != nil else {
+            activeSheet = sheet
+            return
+        }
+        activeSheet = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            activeSheet = sheet
+        }
+    }
+#endif
+
     private func forecastUpdateDescription(for date: Date, now: Date) -> String {
         let elapsed = max(0, now.timeIntervalSince(date))
         if elapsed < 3_600 {
@@ -1250,5 +1272,10 @@ public struct ForecastDashboardView: View {
         previewModelForecasts: mockup.dashboardPreviewForecasts,
         environment: .preview
     )
+}
+
+public extension Notification.Name {
+    static let ventusShowHelp = Notification.Name("org.forescoop.ventus.showHelp")
+    static let ventusShowAbout = Notification.Name("org.forescoop.ventus.showAbout")
 }
 #endif

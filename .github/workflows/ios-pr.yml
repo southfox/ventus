@@ -19,6 +19,8 @@ jobs:
   test:
     name: Tests
     uses: ./.github/workflows/swift-tests.yml
+    with:
+      continue-on-error: true
     permissions:
       contents: read
       pull-requests: write
@@ -26,8 +28,10 @@ jobs:
   build:
     name: Build ${{ matrix.platform }}
     needs: test
+    if: needs.test.outputs.passed == 'true'
     runs-on: macos-26
     timeout-minutes: 45
+    continue-on-error: true
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -76,3 +80,88 @@ jobs:
             -skipPackagePluginValidation \
             -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO
+
+  result:
+    name: Result
+    needs: [test, build]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Evaluate jobs
+        id: evaluate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          jobs="$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.name != "Result") | [.id, .name, (.conclusion // .status)] | @tsv')"
+          capacity=0
+          failures=0
+          rows=""
+          while IFS=$'\t' read -r id name result; do
+            [[ -z "$id" ]] && continue
+            icon="✅"
+            detail=""
+            case "$result" in
+              skipped) icon="⏭️" ;;
+              failure|cancelled|timed_out)
+                notes="$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '[.[] | select(.annotation_level == "failure") | .message] | join(" ")' 2>/dev/null || true)"
+                if [[ "$notes" == *"not acquired by Runner"* ]]; then
+                  capacity=$((capacity + 1))
+                  icon="⚠️"
+                  detail="No GitHub macOS runner was available (capacity). Re-run this job later."
+                  echo "::warning title=$name::$detail"
+                else
+                  failures=$((failures + 1))
+                  icon="❌"
+                  detail="$(echo "${notes:-See the job log.}" | tr '\n|' '  ' | cut -c1-300)"
+                  echo "::error title=$name::$detail"
+                fi
+                ;;
+            esac
+            rows+="| $icon $name | $result | $detail |"$'\n'
+          done <<< "$jobs"
+
+          if (( failures > 0 )); then
+            title="❌ PR checks failed"
+          elif (( capacity > 0 )); then
+            title="⚠️ PR checks passed with warnings"
+          else
+            title="✅ PR checks passed"
+          fi
+          {
+            echo "### $title"
+            echo
+            echo "| Job | Result | Details |"
+            echo "| --- | --- | --- |"
+            printf "%s" "$rows"
+            echo
+            echo "Commit \`${SHA:0:7}\` · [Workflow run]($RUN_URL)"
+          } > comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          echo "failures=$failures" >> "$GITHUB_OUTPUT"
+          echo "Real failures: $failures. Skipped for runner capacity: $capacity."
+
+      - name: Comment on PR and linked issues
+        if: always() && steps.evaluate.outcome == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/post-comments.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --marker pr-checks --body-file comment.md
+
+      - name: Fail on real failures
+        if: steps.evaluate.outputs.failures != '0'
+        run: exit 1

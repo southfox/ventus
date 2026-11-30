@@ -28,13 +28,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         window.makeKeyAndOrderFront(nil)
         self.window = window
         addWidgetMenu()
+        connectAppMenus()
         ForecastAlertMacBackgroundRefresh.start()
     }
 
     private func addWidgetMenu() {
-        let widgetsMenu = NSMenu(title: "Widgets")
+        let widgetsMenu = NSMenu(title: "Widgets".localized)
         let addWidgetItem = NSMenuItem(
-            title: "Add Ventus Widget…",
+            title: "Add Ventus Widget…".localized,
             action: #selector(addVentusWidget(_:)),
             keyEquivalent: ""
         )
@@ -42,9 +43,39 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         addWidgetItem.setAccessibilityIdentifier("widgets.addForecastWidget")
         widgetsMenu.addItem(addWidgetItem)
 
-        let widgetsMenuItem = NSMenuItem(title: "Widgets", action: nil, keyEquivalent: "")
+        let widgetsMenuItem = NSMenuItem(title: "Widgets".localized, action: nil, keyEquivalent: "")
         widgetsMenuItem.submenu = widgetsMenu
         NSApp.mainMenu?.addItem(widgetsMenuItem)
+    }
+
+    private func connectAppMenus() {
+        let items = NSApp.mainMenu?.items.compactMap(\.submenu).flatMap(\.items) ?? []
+        for item in items {
+            switch item.action {
+            case #selector(NSApplication.showHelp(_:)):
+                item.target = self
+                item.action = #selector(showVentusHelp(_:))
+            case #selector(NSApplication.orderFrontStandardAboutPanel(_:)):
+                item.target = self
+                item.action = #selector(showVentusAbout(_:))
+            default:
+                break
+            }
+        }
+    }
+
+    @objc private func showVentusHelp(_ sender: Any?) {
+        present(.ventusShowHelp)
+    }
+
+    @objc private func showVentusAbout(_ sender: Any?) {
+        present(.ventusShowAbout)
+    }
+
+    private func present(_ notification: Notification.Name) {
+        window?.makeKeyAndOrderFront(nil)
+        NSApp.activate()
+        NotificationCenter.default.post(name: notification, object: nil)
     }
 
     @objc private func addVentusWidget(_ sender: Any?) {
@@ -58,9 +89,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         guard !didOpenGallery else { return }
 
         let alert = NSAlert()
-        alert.messageText = "Add Ventus Widget"
-        alert.informativeText = "Open Notification Center, click Edit Widgets, then search for “Ventus”. Choose a size and add it to Notification Center or the desktop."
-        alert.addButton(withTitle: "Done")
+        alert.messageText = "Add Ventus Widget".localized
+        alert.informativeText = "Right-click an empty area of the desktop and choose Edit Widgets, or click the date and time in the menu bar and choose Edit Widgets at the bottom. Search for “Ventus”, choose a size and drag it to the desktop or Notification Center.".localized
+        alert.addButton(withTitle: "Done".localized)
 
         if let window {
             alert.beginSheetModal(for: window)
