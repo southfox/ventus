@@ -37,4 +37,22 @@ class DashboardHoursTest {
         assertEquals(listOf("6", "9"), steppedDashboardHours(hours, "4", 3))
         assertEquals(emptyList<String>(), steppedDashboardHours(emptyList(), "0", 3))
     }
+
+    @Test
+    fun locationDisplayNameAndCoordinateSummaryBehavior() {
+        val spot = SpotForecast(
+            idSpot = "42", spotName = "Tarifa", latitude = 36.0123, longitude = -5.6045, altitude = 15
+        )
+        assertEquals("Tarifa", spot.locationDisplayName())
+        assertEquals("Custom Place", spot.locationDisplayName("Custom Place"))
+        assertEquals("36.0123, -5.6045 · 15 m", spot.coordinateSummary)
+        assertEquals(false, spot.isCoordinateLocation)
+
+        val coordSpot = SpotForecast(
+            idSpot = "0", spotName = null, latitude = 41.13, longitude = -71.30, altitude = 50
+        )
+        assertEquals(true, coordSpot.isCoordinateLocation)
+        assertEquals("Unknown location", coordSpot.locationDisplayName())
+        assertEquals("Point X", coordSpot.locationDisplayName("Point X"))
+    }
 }

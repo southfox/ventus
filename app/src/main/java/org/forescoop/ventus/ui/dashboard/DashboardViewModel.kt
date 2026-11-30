@@ -41,7 +41,9 @@ sealed class DashboardUiState {
         val isFavorite: Boolean,
         val summary: String,
         val isAuthenticated: Boolean,
-        val selectedHour: String?
+        val selectedHour: String?,
+        val isRefreshing: Boolean = false,
+        val refreshError: String? = null
     ) : DashboardUiState()
     data class Error(val message: String) : DashboardUiState()
 }
@@ -124,9 +126,9 @@ class DashboardViewModel(
         val loading = args[11] as Boolean
 
         when {
-            error != null -> DashboardUiState.Error(error)
-            loading || forecast == null -> DashboardUiState.Loading
-            else -> {
+            forecast == null && error != null -> DashboardUiState.Error(error)
+            forecast == null && loading -> DashboardUiState.Loading
+            forecast != null -> {
                 val hour = hourOverride ?: forecast.currentForecastHour
                 val summary = ForecastIntelligence.detailedSummary(
                     context = getApplication(),
@@ -145,11 +147,25 @@ class DashboardViewModel(
                     isFavorite = favs.contains(forecast.idSpot),
                     summary = summary,
                     isAuthenticated = auth,
-                    selectedHour = hour
+                    selectedHour = hour,
+                    isRefreshing = loading,
+                    refreshError = error
                 )
             }
+            else -> DashboardUiState.Loading
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DashboardUiState.Loading)
+
+    private var loadJob: kotlinx.coroutines.Job? = null
+
+    fun cancelForecastLoad() {
+        loadJob?.cancel()
+        _loading.value = false
+    }
+
+    fun dismissRefreshError() {
+        _error.value = null
+    }
 
     init {
         viewModelScope.launch {
@@ -166,7 +182,8 @@ class DashboardViewModel(
     fun loadForecast(spotId: String) {
         retrySpotId = spotId
         retryCurrentLocation = false
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _loading.value = true
             _error.value = null
             _selectedHour.value = null // Reset selected hour for new spot
@@ -206,7 +223,8 @@ class DashboardViewModel(
 
     fun loadForecastForCurrentLocation() {
         retryCurrentLocation = true
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _loading.value = true
             _error.value = null
             _selectedHour.value = null

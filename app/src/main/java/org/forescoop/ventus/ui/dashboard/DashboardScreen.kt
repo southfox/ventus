@@ -7,13 +7,14 @@
 //
 package org.forescoop.ventus.ui.dashboard
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -31,12 +32,14 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.input.pointer.pointerInput
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -94,8 +97,18 @@ fun DashboardScreen(
     ) {
         when (val state = uiState) {
             is DashboardUiState.Loading -> {
-                Box(contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        CircularProgressIndicator()
+                        Text(
+                            text = stringResource(R.string.loading_forecast),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
             is DashboardUiState.Success -> {
@@ -139,95 +152,201 @@ fun DashboardScreen(
                             isAuthenticated = state.isAuthenticated
                         )
 
-                        Row(modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(text = "Ventus", modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 24.dp, end = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Ventus",
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.headlineLarge,
+                                fontWeight = FontWeight.Bold
+                            )
                             IconButton(onClick = { viewModel.retry() }) {
-                                Icon(Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh_forecast))
+                                Icon(
+                                    imageVector = Icons.Outlined.Refresh,
+                                    contentDescription = stringResource(R.string.refresh_forecast)
+                                )
                             }
                         }
-                        lastUpdatedAt?.let { updated ->
-                            val context = LocalContext.current
-                            val time = android.text.format.DateFormat.getTimeFormat(context).format(Date(updated))
-                            Text(
-                                text = stringResource(R.string.forecast_updated_at, time),
-                                modifier = Modifier.padding(start = 24.dp, bottom = 8.dp),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+
+                        // Status banner
+                        if (state.isRefreshing) {
+                            Surface(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(16.dp),
+                                        strokeWidth = 2.dp,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(
+                                        text = stringResource(R.string.updating_forecast),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    IconButton(
+                                        onClick = { viewModel.cancelForecastLoad() },
+                                        modifier = Modifier.size(24.dp)
+                                    ) {
+                                        Icon(
+                                            Icons.Outlined.Close,
+                                            contentDescription = stringResource(R.string.stop),
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        } else if (state.refreshError != null) {
+                            Surface(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.9f)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        Icons.Outlined.WifiOff,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp),
+                                        tint = MaterialTheme.colorScheme.onErrorContainer
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(
+                                        text = state.refreshError,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onErrorContainer,
+                                        modifier = Modifier.weight(1f),
+                                        maxLines = 2
+                                    )
+                                    IconButton(
+                                        onClick = { viewModel.dismissRefreshError() },
+                                        modifier = Modifier.size(24.dp)
+                                    ) {
+                                        Icon(
+                                            Icons.Outlined.Close,
+                                            contentDescription = stringResource(R.string.dismiss),
+                                            modifier = Modifier.size(16.dp),
+                                            tint = MaterialTheme.colorScheme.onErrorContainer
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
+                            lastUpdatedAt?.let { updated ->
+                                val context = LocalContext.current
+                                val time = android.text.format.DateFormat.getTimeFormat(context).format(Date(updated))
+                                Row(
+                                    modifier = Modifier.padding(start = 24.dp, bottom = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        Icons.Outlined.Schedule,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(14.dp),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = stringResource(R.string.forecast_updated_at, time),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                    )
+                                }
+                            }
                         }
 
                         if (state.spotForecast.forecast == null || state.spotForecast.availableForecastHours.isEmpty()) {
                             ForecastUnavailable(onRetry = viewModel::retry, onSearch = onNavigateToSearch)
                         } else {
-                        ForecastHourSelector(
-                            forecast = state.spotForecast,
-                            selectedHour = state.selectedHour,
-                            step = gridHourStep,
-                            onHourSelected = { viewModel.selectHour(it) }
-                        )
-                        
-                        ForecastDaylightSummary(forecast = state.spotForecast, selectedHour = state.selectedHour)
-                        
-                        val wideLayout = LocalConfiguration.current.screenWidthDp >= 700
-                        if (wideLayout) {
-                            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    DashboardContent(
-                                        spotForecast = state.spotForecast,
-                                        selectedHour = state.selectedHour,
-                                        tempUnit = state.tempUnit,
-                                        onNavigateToSearch = onNavigateToSearch,
-                                        onSelectModel = { viewModel.selectModel(it) },
-                                        onNextHour = { viewModel.nextHour() },
-                                        onPreviousHour = { viewModel.previousHour() },
-                                        onSelectTempUnit = viewModel::setTempUnit
-                                    )
+                            ForecastHourSelector(
+                                forecast = state.spotForecast,
+                                selectedHour = state.selectedHour,
+                                step = gridHourStep,
+                                onHourSelected = { viewModel.selectHour(it) }
+                            )
+
+                            ForecastDaylightSummary(forecast = state.spotForecast, selectedHour = state.selectedHour)
+
+                            val wideLayout = LocalConfiguration.current.screenWidthDp >= 700
+                            if (wideLayout) {
+                                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        DashboardContent(
+                                            spotForecast = state.spotForecast,
+                                            selectedHour = state.selectedHour,
+                                            tempUnit = state.tempUnit,
+                                            onNavigateToSearch = onNavigateToSearch,
+                                            onSelectModel = { viewModel.selectModel(it) },
+                                            onNextHour = { viewModel.nextHour() },
+                                            onPreviousHour = { viewModel.previousHour() },
+                                            onSelectTempUnit = viewModel::setTempUnit
+                                        )
+                                    }
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        WindDetailsSection(
+                                            state.spotForecast, state.selectedHour, state.windUnit, state.tempUnit,
+                                            viewModel::setWindUnit, viewModel::setTempUnit
+                                        )
+                                        WeatherDetailsSection(
+                                            state.spotForecast, state.selectedHour, state.precipitationUnit,
+                                            state.pressureUnit, state.freezingLevelUnit, state.waveHeightUnit,
+                                            viewModel::setPrecipUnit, viewModel::setPressureUnit,
+                                            viewModel::setFreezingLevelUnit, viewModel::setWaveUnit
+                                        )
+                                    }
                                 }
-                                Column(modifier = Modifier.weight(1f)) {
-                                    WindDetailsSection(state.spotForecast, state.selectedHour, state.windUnit, state.tempUnit,
-                                        viewModel::setWindUnit, viewModel::setTempUnit)
-                                    WeatherDetailsSection(state.spotForecast, state.selectedHour, state.precipitationUnit,
-                                        state.pressureUnit, state.freezingLevelUnit, state.waveHeightUnit,
-                                        viewModel::setPrecipUnit, viewModel::setPressureUnit,
-                                        viewModel::setFreezingLevelUnit, viewModel::setWaveUnit)
-                                }
+                            } else {
+                                DashboardContent(
+                                    spotForecast = state.spotForecast,
+                                    selectedHour = state.selectedHour,
+                                    tempUnit = state.tempUnit,
+                                    onNavigateToSearch = onNavigateToSearch,
+                                    onSelectModel = { viewModel.selectModel(it) },
+                                    onNextHour = { viewModel.nextHour() },
+                                    onPreviousHour = { viewModel.previousHour() },
+                                    onSelectTempUnit = viewModel::setTempUnit
+                                )
+
+                                WindDetailsSection(
+                                    spotForecast = state.spotForecast,
+                                    selectedHour = state.selectedHour,
+                                    windUnit = state.windUnit,
+                                    tempUnit = state.tempUnit,
+                                    onSelectWindUnit = viewModel::setWindUnit,
+                                    onSelectTempUnit = viewModel::setTempUnit
+                                )
+
+                                WeatherDetailsSection(
+                                    spotForecast = state.spotForecast,
+                                    selectedHour = state.selectedHour,
+                                    precipUnit = state.precipitationUnit,
+                                    pressureUnit = state.pressureUnit,
+                                    freezingLevelUnit = state.freezingLevelUnit,
+                                    waveUnit = state.waveHeightUnit,
+                                    onSelectPrecipUnit = viewModel::setPrecipUnit,
+                                    onSelectPressureUnit = viewModel::setPressureUnit,
+                                    onSelectFreezingLevelUnit = viewModel::setFreezingLevelUnit,
+                                    onSelectWaveUnit = viewModel::setWaveUnit
+                                )
                             }
-                        } else {
-                        DashboardContent(
-                            spotForecast = state.spotForecast, 
-                            selectedHour = state.selectedHour,
-                            tempUnit = state.tempUnit, 
-                            onNavigateToSearch = onNavigateToSearch,
-                            onSelectModel = { viewModel.selectModel(it) },
-                            onNextHour = { viewModel.nextHour() },
-                            onPreviousHour = { viewModel.previousHour() },
-                            onSelectTempUnit = viewModel::setTempUnit
-                        )
-
-                        WindDetailsSection(
-                            spotForecast = state.spotForecast, 
-                            selectedHour = state.selectedHour, 
-                            windUnit = state.windUnit, 
-                            tempUnit = state.tempUnit,
-                            onSelectWindUnit = viewModel::setWindUnit,
-                            onSelectTempUnit = viewModel::setTempUnit
-                        )
-                        
-                        WeatherDetailsSection(
-                            spotForecast = state.spotForecast, 
-                            selectedHour = state.selectedHour,
-                            precipUnit = state.precipitationUnit,
-                            pressureUnit = state.pressureUnit,
-                            freezingLevelUnit = state.freezingLevelUnit,
-                            waveUnit = state.waveHeightUnit,
-                            onSelectPrecipUnit = viewModel::setPrecipUnit,
-                            onSelectPressureUnit = viewModel::setPressureUnit,
-                            onSelectFreezingLevelUnit = viewModel::setFreezingLevelUnit,
-                            onSelectWaveUnit = viewModel::setWaveUnit
-                        )
-
-                        }
-                        SummarySection(state.summary)
+                            SummarySection(state.summary)
                         }
                     }
                 }
@@ -243,15 +362,10 @@ fun DashboardScreen(
 
 @Composable
 internal fun ForecastUnavailable(message: String? = null, onRetry: () -> Unit, onSearch: () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text(stringResource(R.string.forecast_unavailable), style = MaterialTheme.typography.titleMedium)
-        if (!message.isNullOrBlank()) Text(message, color = MaterialTheme.colorScheme.error)
-        Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
-        TextButton(onClick = onSearch) { Text(stringResource(R.string.search_placeholder)) }
+    if (message != null) {
+        ForecastOfflineView(onRetry = onRetry, onSearch = onSearch, errorMessage = message)
+    } else {
+        ForecastEmptyView(onRetry = onRetry, onSearch = onSearch, message = message)
     }
 }
 
@@ -270,6 +384,7 @@ fun DashboardContent(
     val hour = selectedHour ?: spotForecast.currentForecastHour
     val condition = remember(spotForecast, hour) { WeatherBackgroundCondition(spotForecast, hour) }
     val contentColor = if (condition.isNight) Color.White else MaterialTheme.colorScheme.onBackground
+    val uriHandler = LocalUriHandler.current
 
     Column(
         modifier = Modifier
@@ -290,22 +405,72 @@ fun DashboardContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = spotForecast.spot?.takeIf { it.isNotBlank() } ?: spotForecast.displayName,
-            style = MaterialTheme.typography.headlineMedium,
-            color = contentColor,
-            modifier = Modifier.clickable { onNavigateToSearch() }
-        )
+        // Location Header
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier
+                .clickable { onNavigateToSearch() }
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Place,
+                contentDescription = stringResource(R.string.choose_location),
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = spotForecast.locationDisplayName(),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = contentColor
+            )
+        }
+        if (spotForecast.isCoordinateLocation) {
+            Text(
+                text = spotForecast.coordinateSummary,
+                style = MaterialTheme.typography.bodySmall,
+                color = contentColor.copy(alpha = 0.75f)
+            )
+        }
+
+        // Model Summary
         val availableModels = spotForecast.forecasts.filter { it.model != null && it.info != null }
         var modelMenuExpanded by remember { mutableStateOf(false) }
-        (forecast?.modelName ?: spotForecast.forecastModel?.model)?.let { model ->
+        val modelTitle = forecast?.modelName ?: spotForecast.forecastModel?.model ?: stringResource(R.string.forecast_model)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(top = 2.dp)
+        ) {
             Box {
-                Text(
-                    text = model,
-                    modifier = if (availableModels.size > 1) Modifier.clickable { modelMenuExpanded = true } else Modifier,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = contentColor.copy(alpha = 0.8f)
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = if (availableModels.size > 1) Modifier.clickable { modelMenuExpanded = true } else Modifier
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Memory,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = contentColor.copy(alpha = 0.8f)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = modelTitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = contentColor.copy(alpha = 0.85f)
+                    )
+                    if (availableModels.size > 1) {
+                        Icon(
+                            imageVector = Icons.Outlined.ArrowDropDown,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                            tint = contentColor.copy(alpha = 0.8f)
+                        )
+                    }
+                }
                 DropdownMenu(expanded = modelMenuExpanded, onDismissRequest = { modelMenuExpanded = false }) {
                     availableModels.forEach { source ->
                         DropdownMenuItem(
@@ -318,17 +483,31 @@ fun DashboardContent(
                     }
                 }
             }
+            IconButton(
+                onClick = { uriHandler.openUri("https://www.windguru.cz/help.php?sec=models") },
+                modifier = Modifier.size(28.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    contentDescription = stringResource(R.string.about_models),
+                    modifier = Modifier.size(15.dp),
+                    tint = contentColor.copy(alpha = 0.7f)
+                )
+            }
         }
+
+        // Cadence
         forecast?.let {
             Text(
                 text = if (it.stepIntervalHours == 1) stringResource(R.string.forecast_hourly)
                     else pluralStringResource(R.plurals.forecast_every_hours, it.stepIntervalHours, it.stepIntervalHours),
                 style = MaterialTheme.typography.bodySmall,
-                color = contentColor.copy(alpha = 0.8f)
+                color = contentColor.copy(alpha = 0.75f)
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
 
+        // Weather Icon
         val icon = when (spotForecast.weatherSymbolName(hour)) {
             "wb_sunny" -> Icons.Outlined.WbSunny
             "wb_cloudy", "cloud" -> Icons.Outlined.Cloud
@@ -339,39 +518,113 @@ fun DashboardContent(
             else -> Icons.Outlined.WbSunny
         }
         Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(42.dp), tint = contentColor)
+
+        // Precipitation Agreement
         spotForecast.forecasts.precipitationAgreement(hour)?.let { agreement ->
             if (agreement.percentage > 0) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.WaterDrop, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.Cyan)
-                    Text("${agreement.percentage}%", style = MaterialTheme.typography.labelLarge, color = Color.Cyan)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.padding(top = 4.dp)
+                ) {
+                    Icon(Icons.Outlined.WaterDrop, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.Cyan)
+                    Text("${agreement.percentage}%", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = Color.Cyan)
                 }
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+
+        // Temperature with ThermalLabel
         val rawTemp = forecast?.temperature(hour) ?: forecast?.temperatureReal(hour)
+        val celsius = rawTemp ?: 0.0
+        val tempColor = WeatherColorScale.temperatureColor(celsius)
         val displayTemp = rawTemp?.let { Temperature(it).value(tempUnit).roundToInt() }
+        val thermalIcon = when {
+            celsius < 0 -> Icons.Outlined.AcUnit
+            celsius < 18 -> Icons.Outlined.DeviceThermostat
+            else -> Icons.Outlined.WbSunny
+        }
+
         UnitMenu(TemperatureUnit.entries, { it.label }, onSelectTempUnit, selected = tempUnit) { open ->
-            Text(
-                text = "${displayTemp ?: "—"}${tempUnit.label}",
-                style = MaterialTheme.typography.displayMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.clickable(onClick = open)
-            )
+            ) {
+                Icon(
+                    imageVector = thermalIcon,
+                    contentDescription = null,
+                    tint = tempColor,
+                    modifier = Modifier.size(34.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = "${displayTemp ?: "—"}${tempUnit.label}",
+                    style = MaterialTheme.typography.displayMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = tempColor
+                )
+            }
         }
+
+        // Daily Temperature Range
         spotForecast.dailyTemperatureRange(hour)?.let { (low, high) ->
-            Text(
-                text = "↓ ${Temperature(low).value(tempUnit).roundToInt()}°  ↑ ${Temperature(high).value(tempUnit).roundToInt()}°",
-                style = MaterialTheme.typography.bodyMedium,
-                color = contentColor.copy(alpha = 0.8f)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.padding(top = 4.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Outlined.ArrowDownward,
+                        contentDescription = "Daily low",
+                        modifier = Modifier.size(14.dp),
+                        tint = contentColor.copy(alpha = 0.7f)
+                    )
+                    Spacer(modifier = Modifier.width(2.dp))
+                    Text(
+                        text = "${Temperature(low).value(tempUnit).roundToInt()}°",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = contentColor.copy(alpha = 0.8f)
+                    )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Outlined.ArrowUpward,
+                        contentDescription = "Daily high",
+                        modifier = Modifier.size(14.dp),
+                        tint = contentColor.copy(alpha = 0.7f)
+                    )
+                    Spacer(modifier = Modifier.width(2.dp))
+                    Text(
+                        text = "${Temperature(high).value(tempUnit).roundToInt()}°",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = contentColor.copy(alpha = 0.8f)
+                    )
+                }
+            }
         }
+
+        // Real Temperature
         forecast?.temperatureReal(hour)?.let { real ->
-            Text(
-                text = "${stringResource(R.string.real_temperature)}: ${Temperature(real).value(tempUnit).roundToInt()}${tempUnit.label}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
+            val realTempColor = WeatherColorScale.temperatureColor(real)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(top = 4.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Thermostat,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = realTempColor
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = "${stringResource(R.string.real_temperature)}: ${Temperature(real).value(tempUnit).roundToInt()}${tempUnit.label}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
     }
 }
@@ -382,21 +635,36 @@ fun SummarySection(summary: String) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
         )
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(R.string.forecast_insight),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.AutoAwesome,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = stringResource(R.string.overview),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+            Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = parseMarkdown(summary),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                lineHeight = 22.sp
             )
         }
     }
@@ -419,11 +687,21 @@ fun WindDetailsSection(
         UnitDetailRow(
             icon = Icons.Outlined.Air,
             label = stringResource(R.string.wind_speed),
-            value = formatDashboardWindSpeed(forecast.windSpeed(hour), windUnit), options = WindSpeedUnit.entries, unitLabel = { it.label }, onSelect = onSelectWindUnit, selected = windUnit)
+            value = formatDashboardWindSpeed(forecast.windSpeed(hour), windUnit),
+            options = WindSpeedUnit.entries,
+            unitLabel = { it.label },
+            onSelect = onSelectWindUnit,
+            selected = windUnit
+        )
         UnitDetailRow(
             icon = Icons.Outlined.WindPower,
             label = stringResource(R.string.wind_gusts),
-            value = formatDashboardWindSpeed(forecast.windGustsKnots(hour), windUnit), options = WindSpeedUnit.entries, unitLabel = { it.label }, onSelect = onSelectWindUnit, selected = windUnit)
+            value = formatDashboardWindSpeed(forecast.windGustsKnots(hour), windUnit),
+            options = WindSpeedUnit.entries,
+            unitLabel = { it.label },
+            onSelect = onSelectWindUnit,
+            selected = windUnit
+        )
         DetailRow(
             icon = Icons.Outlined.Explore,
             label = stringResource(R.string.wind_direction),
@@ -434,7 +712,12 @@ fun WindDetailsSection(
             UnitDetailRow(
                 icon = Icons.Outlined.AcUnit,
                 label = stringResource(R.string.wind_chill),
-                value = "${Temperature(chill).value(tempUnit).roundToInt()}${tempUnit.label}", options = TemperatureUnit.entries, unitLabel = { it.label }, onSelect = onSelectTempUnit, selected = tempUnit)
+                value = "${Temperature(chill).value(tempUnit).roundToInt()}${tempUnit.label}",
+                options = TemperatureUnit.entries,
+                unitLabel = { it.label },
+                onSelect = onSelectTempUnit,
+                selected = tempUnit
+            )
         }
     }
 }
@@ -455,13 +738,39 @@ fun WeatherDetailsSection(
     val forecast = spotForecast.forecast ?: return
     val hour = selectedHour ?: spotForecast.currentForecastHour ?: return
     val hasWaveData = forecast.waveHeight(hour) != null
-    
+    var showCloudBreakdown by rememberSaveable { mutableStateOf(false) }
+    val hasCloudLayers = forecast.cloudCoverHigh(hour) != null || forecast.cloudCoverMid(hour) != null || forecast.cloudCoverLow(hour) != null
+
     DetailCard(title = stringResource(R.string.weather_section)) {
         DetailRow(
             icon = Icons.Outlined.Cloud,
             label = stringResource(R.string.cloud_cover),
-            value = forecast.cloudCoverTotal(hour)?.let { "$it%" } ?: "—"
+            value = forecast.cloudCoverTotal(hour)?.let { "$it%" } ?: "—",
+            onClick = if (hasCloudLayers) ({ showCloudBreakdown = !showCloudBreakdown }) else null
         )
+        if (showCloudBreakdown && hasCloudLayers) {
+            forecast.cloudCoverHigh(hour)?.let { high ->
+                DetailRow(
+                    icon = Icons.Outlined.Cloud,
+                    label = "  " + stringResource(R.string.cloud_high),
+                    value = "$high%"
+                )
+            }
+            forecast.cloudCoverMid(hour)?.let { mid ->
+                DetailRow(
+                    icon = Icons.Outlined.Cloud,
+                    label = "  " + stringResource(R.string.cloud_mid),
+                    value = "$mid%"
+                )
+            }
+            forecast.cloudCoverLow(hour)?.let { low ->
+                DetailRow(
+                    icon = Icons.Outlined.Cloud,
+                    label = "  " + stringResource(R.string.cloud_low),
+                    value = "$low%"
+                )
+            }
+        }
         DetailRow(
             icon = Icons.Outlined.WaterDrop,
             label = stringResource(R.string.humidity),
@@ -470,7 +779,12 @@ fun WeatherDetailsSection(
         UnitDetailRow(
             icon = Icons.Outlined.Compress,
             label = stringResource(R.string.pressure),
-            value = forecast.seaLevelPressure(hour)?.let { "${AtmosphericPressure(it).value(pressureUnit).toInt()} ${pressureUnit.label}" } ?: "—", options = PressureUnit.entries, unitLabel = { it.label }, onSelect = onSelectPressureUnit, selected = pressureUnit)
+            value = forecast.seaLevelPressure(hour)?.let { "${AtmosphericPressure(it).value(pressureUnit).toInt()} ${pressureUnit.label}" } ?: "—",
+            options = PressureUnit.entries,
+            unitLabel = { it.label },
+            onSelect = onSelectPressureUnit,
+            selected = pressureUnit
+        )
         val precip = forecast.precipitation(hour) ?: forecast.precipitation1(hour)
         val precipVal = precip?.let { Precipitation(it).value(precipUnit) }
         val precipText = precipVal?.let { if (it < 1 && it > 0) String.format(Locale.getDefault(), "%.1f", it) else it.toInt().toString() }
@@ -478,18 +792,33 @@ fun WeatherDetailsSection(
         UnitDetailRow(
             icon = Icons.Outlined.BeachAccess,
             label = stringResource(R.string.precipitation),
-            value = precipText?.let { "$it ${precipUnit.label}" } ?: "—", options = PrecipitationUnit.entries, unitLabel = { it.label }, onSelect = onSelectPrecipUnit, selected = precipUnit)
+            value = precipText?.let { "$it ${precipUnit.label}" } ?: "—",
+            options = PrecipitationUnit.entries,
+            unitLabel = { it.label },
+            onSelect = onSelectPrecipUnit,
+            selected = precipUnit
+        )
         UnitDetailRow(
             icon = Icons.Outlined.Landscape,
             label = stringResource(R.string.freezing_level),
-            value = forecast.freezingLevelHeightInMeters(hour)?.let { "${FreezingLevel(it).value(freezingLevelUnit).toInt()} ${freezingLevelUnit.label}" } ?: "—", options = FreezingLevelUnit.entries, unitLabel = { it.label }, onSelect = onSelectFreezingLevelUnit, selected = freezingLevelUnit)
+            value = forecast.freezingLevelHeightInMeters(hour)?.let { "${FreezingLevel(it).value(freezingLevelUnit).toInt()} ${freezingLevelUnit.label}" } ?: "—",
+            options = FreezingLevelUnit.entries,
+            unitLabel = { it.label },
+            onSelect = onSelectFreezingLevelUnit,
+            selected = freezingLevelUnit
+        )
         
         if (hasWaveData) {
             val waveH = forecast.waveHeight(hour) ?: 0.0
             UnitDetailRow(
                 icon = Icons.Outlined.Water,
                 label = stringResource(R.string.wave_height),
-                value = "${String.format(Locale.getDefault(), "%.1f", WaveHeight(waveH).value(waveUnit))} ${waveUnit.label}", options = WaveHeightUnit.entries, unitLabel = { it.label }, onSelect = onSelectWaveUnit, selected = waveUnit)
+                value = "${String.format(Locale.getDefault(), "%.1f", WaveHeight(waveH).value(waveUnit))} ${waveUnit.label}",
+                options = WaveHeightUnit.entries,
+                unitLabel = { it.label },
+                onSelect = onSelectWaveUnit,
+                selected = waveUnit
+            )
             DetailRow(
                 icon = Icons.Outlined.Timer,
                 label = stringResource(R.string.wave_period),
@@ -511,7 +840,9 @@ fun WeatherDetailsSection(
 @Composable
 fun DetailCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 12.dp)
             .semantics { contentDescription = title },
         verticalArrangement = Arrangement.spacedBy(2.dp),
         content = content
@@ -519,33 +850,66 @@ fun DetailCard(title: String, content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-internal fun <T> UnitMenu(options: List<T>, unitLabel: (T) -> String, onSelect: (T) -> Unit, selected: T? = null, content: @Composable (() -> Unit) -> Unit) {
+internal fun <T> UnitMenu(
+    options: List<T>,
+    unitLabel: (T) -> String,
+    onSelect: (T) -> Unit,
+    selected: T? = null,
+    content: @Composable (() -> Unit) -> Unit
+) {
     var expanded by remember { mutableStateOf(false) }
+    val onClickAction: () -> Unit = {
+        if (options.size == 2 && selected != null) {
+            val alternate = options.firstOrNull { it != selected } ?: options.first()
+            onSelect(alternate)
+        } else {
+            expanded = true
+        }
+    }
+
     Box {
-        content { expanded = true }
+        content(onClickAction)
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { option ->
                 val isSelected = option == selected
-                DropdownMenuItem(modifier = Modifier.semantics { this.selected = isSelected }, text = { Text(unitLabel(option)) }, trailingIcon = if (isSelected) {
-                    { Icon(Icons.Outlined.Check, contentDescription = null) }
-                } else null, onClick = {
-                    expanded = false
-                    onSelect(option)
-                })
+                DropdownMenuItem(
+                    modifier = Modifier.semantics { this.selected = isSelected },
+                    text = { Text(unitLabel(option)) },
+                    trailingIcon = if (isSelected) {
+                        { Icon(Icons.Outlined.Check, contentDescription = null) }
+                    } else null,
+                    onClick = {
+                        expanded = false
+                        onSelect(option)
+                    }
+                )
             }
         }
     }
 }
 
 @Composable
-private fun <T> UnitDetailRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, value: String, options: List<T>, unitLabel: (T) -> String, onSelect: (T) -> Unit, selected: T) {
+private fun <T> UnitDetailRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    value: String,
+    options: List<T>,
+    unitLabel: (T) -> String,
+    onSelect: (T) -> Unit,
+    selected: T
+) {
     UnitMenu(options, unitLabel, onSelect, selected = selected) { open ->
         DetailRow(icon = icon, label = label, value = value, onClick = open)
     }
 }
 
 @Composable
-fun DetailRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, value: String, onClick: (() -> Unit)? = null) {
+fun DetailRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    value: String,
+    onClick: (() -> Unit)? = null
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -565,7 +929,11 @@ fun DetailRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: Stri
                 tint = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
             )
             Spacer(modifier = Modifier.width(12.dp))
-            Text(text = label, style = MaterialTheme.typography.bodyLarge, color = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+            )
         }
         Text(
             text = value, 

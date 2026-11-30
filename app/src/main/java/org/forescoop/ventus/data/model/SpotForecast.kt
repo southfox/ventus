@@ -60,6 +60,11 @@ class SpotForecast(
         )
     }
 
+    fun locationDisplayName(coordinateLocationName: String? = null): String {
+        if (!coordinateLocationName.isNullOrEmpty()) return coordinateLocationName
+        return spot?.takeIf { it.isNotBlank() } ?: displayName
+    }
+
     val currentForecastHour: String?
         get() {
             val hours = availableForecastHours.mapNotNull { hour ->

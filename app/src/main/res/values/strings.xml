@@ -151,4 +151,19 @@
         <item quantity="one">Every %1$d hour</item>
         <item quantity="other">Every %1$d hours</item>
     </plurals>
+    <string name="cant_reach_windguru">Can’t reach Windguru</string>
+    <string name="check_connection_try_again">Check your Wi-Fi or mobile data, then try again.</string>
+    <string name="try_again">Try Again</string>
+    <string name="loading_forecast">Loading forecast…</string>
+    <string name="updating_forecast">Updating forecast…</string>
+    <string name="about_models">About Windguru forecast models</string>
+    <string name="overview">Overview</string>
+    <string name="stop">Stop</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="cloud_high">High clouds</string>
+    <string name="cloud_mid">Mid clouds</string>
+    <string name="cloud_low">Low clouds</string>
+    <string name="forecast_date_and_hour">Forecast date and hour</string>
+    <string name="choose_location">Choose location</string>
+    <string name="forecast_model">Forecast model</string>
 </resources>

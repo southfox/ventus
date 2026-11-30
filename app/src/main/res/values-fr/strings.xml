@@ -147,4 +147,19 @@
         <item quantity="other">Toutes les %1$d heures</item>
         <item quantity="many">Toutes les %1$d heures</item>
     </plurals>
+    <string name="cant_reach_windguru">Impossible de joindre Windguru</string>
+    <string name="check_connection_try_again">Vérifiez votre Wi-Fi ou vos données mobiles, puis réessayez.</string>
+    <string name="try_again">Réessayer</string>
+    <string name="loading_forecast">Chargement des prévisions…</string>
+    <string name="updating_forecast">Mise à jour des prévisions…</string>
+    <string name="about_models">À propos des modèles de prévision Windguru</string>
+    <string name="overview">Aperçu</string>
+    <string name="stop">Arrêter</string>
+    <string name="dismiss">Fermer</string>
+    <string name="cloud_high">Nuages élevés</string>
+    <string name="cloud_mid">Nuages moyens</string>
+    <string name="cloud_low">Nuages bas</string>
+    <string name="forecast_date_and_hour">Date et heure des prévisions</string>
+    <string name="choose_location">Choisir un lieu</string>
+    <string name="forecast_model">Modèle de prévision</string>
 </resources>
