@@ -64,10 +64,10 @@ public struct VentusHelpView: View {
                         HStack(alignment: .top, spacing: 14) {
                             HelpPlatformPreview(name: "iPhone".localized, systemImage: "iphone", layout: .phone)
                             HelpPlatformPreview(name: "iPad".localized, systemImage: "ipad", layout: .split)
-//                            HelpPlatformPreview(name: "Mac".localized, systemImage: "laptopcomputer", layout: .split)
-//                            HelpPlatformPreview(name: "Vision".localized, systemImage: "visionpro", layout: .spatial)
-//                            HelpPlatformPreview(name: "Watch".localized, systemImage: "applewatch", layout: .watch)
-//                            HelpPlatformPreview(name: "Apple TV".localized, systemImage: "appletv", layout: .television)
+                            HelpPlatformPreview(name: "Mac".localized, systemImage: "laptopcomputer", layout: .split)
+                            HelpPlatformPreview(name: "Vision".localized, systemImage: "visionpro", layout: .spatial)
+                            HelpPlatformPreview(name: "Watch".localized, systemImage: "applewatch", layout: .watch)
+                            HelpPlatformPreview(name: "Apple TV".localized, systemImage: "appletv", layout: .television)
                         }
                         .padding(.vertical, 2)
                     }
