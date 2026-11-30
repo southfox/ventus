@@ -105,49 +105,95 @@ jobs:
     permissions:
       actions: read
       checks: read
+      contents: read
+      issues: write
+      pull-requests: write
     steps:
-      - name: Report failed jobs as warnings
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.version.outputs.sha || github.sha }}
+          sparse-checkout: |
+            .github/scripts
+            App
+
+      - name: Report results
+        id: report
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
           TESTS_PASSED: ${{ needs.test.outputs.passed }}
           BUILD: ${{ needs.version.outputs.build-number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          jobs="$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.name != "Summary") | [.id, .name, (.conclusion // .status)] | @tsv')"
-          {
-            echo "### TestFlight"
-            echo
-            if [[ "$TESTS_PASSED" != "true" ]]; then
-              echo "Tests did not pass or did not run, so nothing was uploaded."
-              echo
-            elif [[ -n "$BUILD" ]]; then
-              echo "Build number: **$BUILD**"
-              echo
-            fi
-            echo "| Job | Result | Details |"
-            echo "| --- | --- | --- |"
-          } >> "$GITHUB_STEP_SUMMARY"
+          VERSION="$(python3 -c "import plistlib; print(plistlib.load(open('App/Ventus_App-Info.plist', 'rb'))['CFBundleShortVersionString'])")"
+          jobs="$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.name != "Summary") | [.id, .name, (.conclusion // .status)] | @tsv')"
+          uploaded=0
           problems=0
+          rows=""
           while IFS=$'\t' read -r id name result; do
             [[ -z "$id" ]] && continue
-            detail=""
-            if [[ "$result" == "failure" || "$result" == "cancelled" || "$result" == "timed_out" ]]; then
-              problems=$((problems + 1))
-              notes="$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '[.[] | select(.annotation_level == "failure") | .message] | join(" ")' 2>/dev/null || true)"
-              if [[ "$notes" == *"not acquired by Runner"* ]]; then
-                detail="No GitHub macOS runner was available (capacity). Re-run this job later."
-              else
-                detail="${notes:-See the job log.}"
+            label="$name"
+            if [[ "$name" == *"Archive and upload"* ]]; then
+              if [[ "$name" =~ Archive\ and\ upload\ ([a-z]+) ]]; then
+                case "${BASH_REMATCH[1]}" in
+                  ios) label="iOS (with watchOS, App Clip and widgets)" ;;
+                  macos) label="macOS" ;;
+                  tvos) label="tvOS" ;;
+                  visionos) label="visionOS" ;;
+                esac
               fi
-              detail="$(echo "$detail" | tr '\n|' '  ' | cut -c1-300)"
-              echo "::warning title=TestFlight: $name::$detail"
+              [[ "$result" == "success" ]] && uploaded=$((uploaded + 1))
             fi
-            echo "| $name | $result | $detail |" >> "$GITHUB_STEP_SUMMARY"
+            icon="✅"
+            detail=""
+            case "$result" in
+              success) [[ "$name" == *"Archive and upload"* ]] && detail="Uploaded to TestFlight" ;;
+              skipped) icon="⏭️" ;;
+              *)
+                problems=$((problems + 1))
+                notes="$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '[.[] | select(.annotation_level == "failure") | .message] | join(" ")' 2>/dev/null || true)"
+                if [[ "$notes" == *"not acquired by Runner"* ]]; then
+                  icon="⚠️"
+                  detail="No GitHub macOS runner was available (capacity). Re-run this job later."
+                else
+                  icon="❌"
+                  detail="$(echo "${notes:-See the job log.}" | tr '\n|' '  ' | cut -c1-300)"
+                fi
+                echo "::warning title=TestFlight: $label::$detail"
+                ;;
+            esac
+            rows+="| $icon $label | $result | $detail |"$'\n'
           done <<< "$jobs"
-          if (( problems == 0 )); then
-            echo "All TestFlight jobs succeeded."
+
+          if [[ "$TESTS_PASSED" != "true" ]]; then
+            title="⚠️ TestFlight: nothing uploaded (tests did not pass or did not run)"
+          elif (( uploaded > 0 )); then
+            title="✈️ TestFlight $VERSION ($BUILD): $uploaded platform(s) uploaded"
           else
-            echo "$problems TestFlight job(s) did not succeed; reported as warnings."
+            title="⚠️ TestFlight $VERSION ($BUILD): no platform uploaded"
           fi
+          {
+            echo "### $title"
+            echo
+            echo "| Job | Result | Details |"
+            echo "| --- | --- | --- |"
+            printf "%s" "$rows"
+            echo
+            if (( uploaded > 0 )); then
+              echo "Uploaded builds reach TestFlight testers once Apple finishes processing, usually within 5–30 minutes."
+              echo
+            fi
+            echo "[Workflow run]($RUN_URL)"
+          } > comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          echo "marker=testflight-${BUILD:-run-$RUN_ID}" >> "$GITHUB_OUTPUT"
+          echo "$problems TestFlight job(s) did not succeed; reported as warnings."
+
+      - name: Comment on merged PR and linked issues
+        if: always() && steps.report.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/post-comments.py --repo "${{ github.repository }}" --sha "${{ needs.version.outputs.sha || github.sha }}" --marker "${{ steps.report.outputs.marker }}" --body-file comment.md

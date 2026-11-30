@@ -38,8 +38,14 @@ jobs:
     if: always() && github.event.label.name == 'testflight' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
+      contents: read
+      issues: write
       pull-requests: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
       - name: Remove testflight label
         env:
           GH_TOKEN: ${{ github.token }}
@@ -72,3 +78,8 @@ jobs:
         with:
           header: testflight
           path: comment.md
+
+      - name: Comment on linked issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/post-comments.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --skip-pr --marker "testflight-pr-${{ github.event.pull_request.number }}" --body-file comment.md
