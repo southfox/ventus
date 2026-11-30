@@ -530,6 +530,8 @@ func archiveAndExport(_ platform: UploadPlatform) -> String {
             <string>manual</string>
             <key>signingCertificate</key>
             <string>Apple Distribution</string>
+            <key>installerSigningCertificate</key>
+            <string>3rd Party Mac Developer Installer</string>
             <key>provisioningProfiles</key>
             <dict>
                 <key>org.forescoop.iOSnowatch</key>
