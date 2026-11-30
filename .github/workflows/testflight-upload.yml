@@ -15,6 +15,9 @@ on:
       build-number-suffix:
         type: string
         default: ""
+      continue-on-error:
+        type: boolean
+        default: false
     outputs:
       build-number:
         value: ${{ jobs.upload.outputs.build-number }}
@@ -26,6 +29,7 @@ jobs:
     name: Archive and upload ${{ inputs.platform }}
     runs-on: macos-26
     timeout-minutes: 90
+    continue-on-error: ${{ inputs.continue-on-error }}
     outputs:
       build-number: ${{ steps.result.outputs.build-number }}
       version: ${{ steps.result.outputs.version }}

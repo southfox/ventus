@@ -20,12 +20,15 @@ jobs:
   test:
     name: Tests
     uses: ./.github/workflows/swift-tests.yml
+    with:
+      continue-on-error: true
     permissions:
       contents: read
 
   version:
     name: Build number
     needs: test
+    if: needs.test.outputs.passed == 'true'
     runs-on: ubuntu-latest
     outputs:
       build-number: ${{ steps.next.outputs.build-number }}
@@ -56,6 +59,7 @@ jobs:
       ref: ${{ needs.version.outputs.sha }}
       platform: ${{ matrix.platform }}
       build-number: ${{ needs.version.outputs.build-number }}
+      continue-on-error: true
     secrets: inherit
     permissions:
       contents: read
@@ -92,3 +96,58 @@ jobs:
           git commit -m "Bump build number to $BUILD [skip ci]"
           git pull --rebase origin dev
           git push origin HEAD:dev
+
+  summary:
+    name: Summary
+    needs: [test, version, upload, commit]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      checks: read
+    steps:
+      - name: Report failed jobs as warnings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          TESTS_PASSED: ${{ needs.test.outputs.passed }}
+          BUILD: ${{ needs.version.outputs.build-number }}
+        run: |
+          set -euo pipefail
+          jobs="$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.name != "Summary") | [.id, .name, (.conclusion // .status)] | @tsv')"
+          {
+            echo "### TestFlight"
+            echo
+            if [[ "$TESTS_PASSED" != "true" ]]; then
+              echo "Tests did not pass or did not run, so nothing was uploaded."
+              echo
+            elif [[ -n "$BUILD" ]]; then
+              echo "Build number: **$BUILD**"
+              echo
+            fi
+            echo "| Job | Result | Details |"
+            echo "| --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          problems=0
+          while IFS=$'\t' read -r id name result; do
+            [[ -z "$id" ]] && continue
+            detail=""
+            if [[ "$result" == "failure" || "$result" == "cancelled" || "$result" == "timed_out" ]]; then
+              problems=$((problems + 1))
+              notes="$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '[.[] | select(.annotation_level == "failure") | .message] | join(" ")' 2>/dev/null || true)"
+              if [[ "$notes" == *"not acquired by Runner"* ]]; then
+                detail="No GitHub macOS runner was available (capacity). Re-run this job later."
+              else
+                detail="${notes:-See the job log.}"
+              fi
+              detail="$(echo "$detail" | tr '\n|' '  ' | cut -c1-300)"
+              echo "::warning title=TestFlight: $name::$detail"
+            fi
+            echo "| $name | $result | $detail |" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$jobs"
+          if (( problems == 0 )); then
+            echo "All TestFlight jobs succeeded."
+          else
+            echo "$problems TestFlight job(s) did not succeed; reported as warnings."
+          fi
