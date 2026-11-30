@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.input.pointer.pointerInput
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -135,6 +136,32 @@ fun DashboardScreen(
                         
                         ForecastDaylightSummary(forecast = state.spotForecast, selectedHour = state.selectedHour)
                         
+                        val wideLayout = LocalConfiguration.current.screenWidthDp >= 700
+                        if (wideLayout) {
+                            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    DashboardContent(
+                                        spotForecast = state.spotForecast,
+                                        selectedHour = state.selectedHour,
+                                        windUnit = state.windUnit,
+                                        tempUnit = state.tempUnit,
+                                        onNavigateToSearch = onNavigateToSearch,
+                                        onNextHour = { viewModel.nextHour() },
+                                        onPreviousHour = { viewModel.previousHour() },
+                                        onToggleTempUnit = { viewModel.toggleTempUnit() },
+                                        onToggleWindUnit = { viewModel.toggleWindUnit() }
+                                    )
+                                }
+                                Column(modifier = Modifier.weight(1f)) {
+                                    WindDetailsSection(state.spotForecast, state.selectedHour, state.windUnit, state.tempUnit,
+                                        { viewModel.toggleWindUnit() }, { viewModel.toggleTempUnit() })
+                                    WeatherDetailsSection(state.spotForecast, state.selectedHour, state.precipitationUnit,
+                                        state.pressureUnit, state.freezingLevelUnit, state.waveHeightUnit,
+                                        { viewModel.togglePrecipUnit() }, { viewModel.togglePressureUnit() },
+                                        { viewModel.toggleFreezingLevelUnit() }, { viewModel.toggleWaveUnit() })
+                                }
+                            }
+                        } else {
                         DashboardContent(
                             spotForecast = state.spotForecast, 
                             selectedHour = state.selectedHour,
@@ -169,6 +196,7 @@ fun DashboardScreen(
                             onToggleWaveUnit = { viewModel.toggleWaveUnit() }
                         )
 
+                        }
                         SummarySection(state.summary)
                     }
                 }
@@ -226,6 +254,9 @@ fun DashboardContent(
                 color = contentColor.copy(alpha = 0.8f)
             )
         }
+        forecast?.modelName?.let { model ->
+            Text(text = model, style = MaterialTheme.typography.bodyMedium, color = contentColor.copy(alpha = 0.8f))
+        }
         Spacer(modifier = Modifier.height(16.dp))
 
         // Basic current weather info
@@ -260,7 +291,7 @@ fun DashboardContent(
             )
             Spacer(modifier = Modifier.width(16.dp))
             
-            val rawTemp = forecast?.temperatureReal(hour) ?: forecast?.temperature(hour)
+            val rawTemp = forecast?.temperature(hour) ?: forecast?.temperatureReal(hour)
             val displayTemp = rawTemp?.let { Temperature(it).value(tempUnit).toInt() }
             
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -299,6 +330,21 @@ fun DashboardContent(
         }
 
         Spacer(modifier = Modifier.height(24.dp))
+
+        spotForecast.dailyTemperatureRange(hour)?.let { (low, high) ->
+            Text(
+                text = "↓ ${Temperature(low).value(tempUnit).toInt()}°  ↑ ${Temperature(high).value(tempUnit).toInt()}°",
+                style = MaterialTheme.typography.bodyMedium,
+                color = contentColor.copy(alpha = 0.8f)
+            )
+        }
+        forecast?.temperatureReal(hour)?.let { real ->
+            Text(
+                text = "${stringResource(R.string.real_temperature)}: ${Temperature(real).value(tempUnit).toInt()}${tempUnit.label}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = contentColor
+            )
+        }
 
         // Wind info
         val windSpeed = forecast?.windSpeed(hour)
@@ -394,13 +440,13 @@ fun WindDetailsSection(
         DetailRow(
             icon = Icons.Outlined.Air,
             label = stringResource(R.string.wind_speed),
-            value = "${Knots(forecast.windSpeed(hour) ?: 0.0).value(windUnit).toInt()} ${windUnit.label}",
+            value = forecast.windSpeed(hour)?.let { "${Knots(it).value(windUnit).toInt()} ${windUnit.label}" } ?: "—",
             onClick = onToggleWindUnit
         )
         DetailRow(
             icon = Icons.Outlined.WindPower,
             label = stringResource(R.string.wind_gusts),
-            value = "${Knots(forecast.windGustsKnots(hour) ?: 0.0).value(windUnit).toInt()} ${windUnit.label}",
+            value = forecast.windGustsKnots(hour)?.let { "${Knots(it).value(windUnit).toInt()} ${windUnit.label}" } ?: "—",
             onClick = onToggleWindUnit
         )
         DetailRow(
@@ -440,33 +486,33 @@ fun WeatherDetailsSection(
         DetailRow(
             icon = Icons.Outlined.Cloud,
             label = stringResource(R.string.cloud_cover),
-            value = "${forecast.cloudCoverTotal(hour) ?: 0}%"
+            value = forecast.cloudCoverTotal(hour)?.let { "$it%" } ?: "—"
         )
         DetailRow(
             icon = Icons.Outlined.WaterDrop,
             label = stringResource(R.string.humidity),
-            value = "${forecast.relativeHumidity(hour) ?: 0}%"
+            value = forecast.relativeHumidity(hour)?.let { "$it%" } ?: "—"
         )
         DetailRow(
             icon = Icons.Outlined.Compress,
             label = stringResource(R.string.pressure),
-            value = "${AtmosphericPressure(forecast.seaLevelPressure(hour) ?: 0.0).value(pressureUnit).toInt()} ${pressureUnit.label}",
+            value = forecast.seaLevelPressure(hour)?.let { "${AtmosphericPressure(it).value(pressureUnit).toInt()} ${pressureUnit.label}" } ?: "—",
             onClick = onTogglePressureUnit
         )
-        val precip = forecast.precipitation(hour) ?: forecast.precipitation1(hour) ?: 0.0
-        val precipVal = Precipitation(precip).value(precipUnit)
-        val precipText = if (precipVal < 1 && precipVal > 0) String.format(Locale.getDefault(), "%.1f", precipVal) else precipVal.toInt().toString()
+        val precip = forecast.precipitation(hour) ?: forecast.precipitation1(hour)
+        val precipVal = precip?.let { Precipitation(it).value(precipUnit) }
+        val precipText = precipVal?.let { if (it < 1 && it > 0) String.format(Locale.getDefault(), "%.1f", it) else it.toInt().toString() }
         
         DetailRow(
             icon = Icons.Outlined.BeachAccess,
             label = stringResource(R.string.precipitation),
-            value = "$precipText ${precipUnit.label}",
+            value = precipText?.let { "$it ${precipUnit.label}" } ?: "—",
             onClick = onTogglePrecipUnit
         )
         DetailRow(
             icon = Icons.Outlined.Landscape,
             label = stringResource(R.string.freezing_level),
-            value = "${FreezingLevel(forecast.freezingLevelHeightInMeters(hour) ?: 0.0).value(freezingLevelUnit).toInt()} ${freezingLevelUnit.label}",
+            value = forecast.freezingLevelHeightInMeters(hour)?.let { "${FreezingLevel(it).value(freezingLevelUnit).toInt()} ${freezingLevelUnit.label}" } ?: "—",
             onClick = onToggleFreezingLevelUnit
         )
         

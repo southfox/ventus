@@ -59,6 +59,8 @@ class DashboardViewModel(
     private val _selectedHour = MutableStateFlow<String?>(null)
     private val _error = MutableStateFlow<String?>(null)
     private val _loading = MutableStateFlow(true)
+    private var retryCurrentLocation = false
+    private var retrySpotId: String? = null
 
     val windUnit = preferenceStore.getString(PreferenceStore.KEY_WIND_UNIT)
         .map { WindSpeedUnit.fromWindguruPreference(it) ?: WindSpeedUnit.KNOTS }
@@ -157,6 +159,8 @@ class DashboardViewModel(
     }
 
     fun loadForecast(spotId: String) {
+        retrySpotId = spotId
+        retryCurrentLocation = false
         viewModelScope.launch {
             _loading.value = true
             _error.value = null
@@ -195,6 +199,7 @@ class DashboardViewModel(
     }
 
     fun loadForecastForCurrentLocation() {
+        retryCurrentLocation = true
         viewModelScope.launch {
             _loading.value = true
             _error.value = null
@@ -233,6 +238,14 @@ class DashboardViewModel(
             } finally {
                 _loading.value = false
             }
+        }
+    }
+
+    fun retry() {
+        if (retryCurrentLocation) {
+            loadForecastForCurrentLocation()
+        } else {
+            retrySpotId?.let(::loadForecast)
         }
     }
 
