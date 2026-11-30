@@ -1273,9 +1273,9 @@ public struct ForecastDashboardView: View {
         environment: .preview
     )
 }
-#endif
 
 public extension Notification.Name {
     static let ventusShowHelp = Notification.Name("org.forescoop.ventus.showHelp")
     static let ventusShowAbout = Notification.Name("org.forescoop.ventus.showAbout")
 }
+#endif
