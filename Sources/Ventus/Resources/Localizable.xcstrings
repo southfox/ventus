@@ -1396,6 +1396,62 @@
         }
       }
     },
+    "Add Ventus Widget" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus-Widget hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agregar widget de Ventus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un widget Ventus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar widget do Ventus"
+          }
+        }
+      }
+    },
+    "Add Ventus Widget…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus-Widget hinzufügen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agregar widget de Ventus…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un widget Ventus…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar widget do Ventus…"
+          }
+        }
+      }
+    },
     "Adds forecasts for an exact map coordinate or your current location, plus additional forecast model sources where Windguru makes them available." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9138,6 +9194,34 @@
         }
       }
     },
+    "Right-click an empty area of the desktop and choose Edit Widgets, or click the date and time in the menu bar and choose Edit Widgets at the bottom. Search for “Ventus”, choose a size and drag it to the desktop or Notification Center." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke mit der rechten Maustaste auf eine freie Stelle des Schreibtischs und wähle „Widgets bearbeiten“, oder klicke in der Menüleiste auf Datum und Uhrzeit und dann unten auf „Widgets bearbeiten“. Suche nach „Ventus“, wähle eine Größe und ziehe das Widget auf den Schreibtisch oder in die Mitteilungszentrale."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacé clic derecho en un espacio libre del escritorio y elegí «Editar widgets», o hacé clic en la fecha y hora de la barra de menús y elegí «Editar widgets» al final. Buscá «Ventus», elegí un tamaño y arrastralo al escritorio o al Centro de notificaciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites un clic droit sur une zone libre du bureau et choisissez « Modifier les widgets », ou cliquez sur la date et l’heure dans la barre des menus, puis sur « Modifier les widgets » en bas. Recherchez « Ventus », choisissez une taille et faites-le glisser sur le bureau ou dans le centre de notifications."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique com o botão direito em uma área vazia da mesa e escolha “Editar Widgets”, ou clique na data e hora na barra de menus e escolha “Editar Widgets” no final. Busque “Ventus”, escolha um tamanho e arraste-o para a mesa ou para a Central de Notificações."
+          }
+        }
+      }
+    },
     "Save" : {
       "localizations" : {
         "de" : {
@@ -13069,6 +13153,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Widget"
+          }
+        }
+      }
+    },
+    "Widgets" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
           }
         }
       }

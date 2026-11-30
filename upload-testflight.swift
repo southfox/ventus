@@ -44,8 +44,8 @@ let tvOSExportDir = "\(buildDir)/export/tvos"
 let macOSExportDir = "\(buildDir)/export/macos"
 let exportOptionsPlist = "\(buildDir)/ExportOptions.plist"
 let keychainItemName = ProcessInfo.processInfo.environment["ALTOOL_KEYCHAIN_ITEM"] ?? "Forescoop-AppStoreConnect"
-let macAppStoreProfileName = ProcessInfo.processInfo.environment["MAC_APP_STORE_PROFILE"]
-let macWidgetAppStoreProfileName = ProcessInfo.processInfo.environment["MAC_WIDGET_APP_STORE_PROFILE"]
+let macAppStoreProfileName: String? = ProcessInfo.processInfo.environment["MAC_APP_STORE_PROFILE"] ?? "Ventus Mac App Store"
+let macWidgetAppStoreProfileName: String? = ProcessInfo.processInfo.environment["MAC_WIDGET_APP_STORE_PROFILE"] ?? "Ventus Mac Widgets App Store"
 
 let bundleVersionPlists = [
     appInfoPlist,
@@ -536,6 +536,18 @@ func archiveAndExport(_ platform: UploadPlatform) -> String {
                 <string>\(macAppStoreProfileName)</string>
                 <key>org.forescoop.iOSnowatch.ForescoopMacWidgets</key>
                 <string>\(macWidgetAppStoreProfileName)</string>
+            </dict>
+        """
+    case "tvOS":
+        exportSigningOptions = """
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>signingCertificate</key>
+            <string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict>
+                <key>org.forescoop.iOSnowatch</key>
+                <string>Ventus tvOS App Store</string>
             </dict>
         """
     default:

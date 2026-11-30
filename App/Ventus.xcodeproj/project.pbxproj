@@ -157,6 +157,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0E192B1C041FF1B7F5E83CE0 /* VentusMacWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = VentusMacWidgets.entitlements; sourceTree = "<group>"; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		607FACDC1AFB9204008FA782 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
@@ -383,6 +384,7 @@
 				D00100000000000000000002 /* VentusWidgetBundle.swift */,
 				D00100000000000000000007 /* Info.plist */,
 				D00100000000000000000008 /* VentusWidgets.entitlements */,
+				0E192B1C041FF1B7F5E83CE0 /* VentusMacWidgets.entitlements */,
 			);
 			path = ../VentusWidgets;
 			sourceTree = "<group>";
@@ -625,6 +627,18 @@
 								enabled = 1;
 							};
 							com.apple.OnDemandInstallCapable = {
+								enabled = 1;
+							};
+						};
+					};
+					F10100000000000000000005 = {
+						CreatedOnToolsVersion = 2700;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.Mac = {
+								enabled = 1;
+							};
+							com.apple.Sandbox = {
 								enabled = 1;
 							};
 						};
@@ -1087,7 +1101,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.forescoop.tvos;
+				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.iOSnowatch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -1118,7 +1132,7 @@
 					"@executable_path/Frameworks",
 				);
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.forescoop.tvos;
+				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.iOSnowatch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				SWIFT_VERSION = 5.0;
@@ -1282,7 +1296,7 @@
 					"@executable_path/Frameworks",
 				);
 				MODULE_NAME = VentusApp;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ForescoopVisionOS;
+				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.iOSnowatch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = xros;
 				SUPPORTED_PLATFORMS = "xros xrsimulator";
@@ -1307,7 +1321,7 @@
 					"@executable_path/Frameworks",
 				);
 				MODULE_NAME = VentusApp;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ForescoopVisionOS;
+				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.iOSnowatch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = xros;
 				SUPPORTED_PLATFORMS = "xros xrsimulator";
@@ -1416,9 +1430,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = VentusWidgets/VentusWidgets.entitlements;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = VentusWidgets/VentusMacWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
 				DEVELOPMENT_TEAM = 27XTSJS68A;
+				ENABLE_DEBUG_DYLIB = NO;
 				INFOPLIST_FILE = VentusWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1427,6 +1443,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.iOSnowatch.ForescoopMacWidgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "Ventus Mac Widgets Development";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = macosx;
@@ -1438,10 +1455,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = VentusWidgets/VentusWidgets.entitlements;
+				CODE_SIGN_ENTITLEMENTS = VentusWidgets/VentusMacWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 27XTSJS68A;
+				ENABLE_DEBUG_DYLIB = NO;
 				INFOPLIST_FILE = VentusWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
