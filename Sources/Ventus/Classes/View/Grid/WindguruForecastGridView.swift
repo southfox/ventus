@@ -36,8 +36,8 @@ public struct WindguruForecastGridView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.ventusTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
-    @State private var horizontalGridOffset: CGFloat = 0
-    @State private var scrolledHour: String?
+    @State private var scrollState = ForecastGridScrollState()
+    @State private var displayedHoursCache = ForecastGridHoursCache()
 #if os(iOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 #endif
@@ -173,6 +173,16 @@ public struct WindguruForecastGridView: View {
     }
 
     private var displayedHours: [String] {
+        let key = "\(ObjectIdentifier(forecast).hashValue)|\(gridHourStep)|\(forecast.currentForecastHour ?? "")"
+        if displayedHoursCache.key == key { return displayedHoursCache.hours }
+        let computed = computeDisplayedHours()
+        displayedHoursCache.key = key
+        displayedHoursCache.hours = computed
+        return computed
+    }
+
+    private func computeDisplayedHours() -> [String] {
+        let hours = self.hours
         guard hours.count > 1 else { return hours }
 
         var result = [String]()
@@ -294,7 +304,7 @@ public struct WindguruForecastGridView: View {
                 .scrollTargetLayout()
                 .padding(.top, includesHeader ? 0 : gridHeaderHeight)
             }
-            .scrollPosition(id: $scrolledHour, anchor: .center)
+            .scrollPosition(id: Bindable(scrollState).hour, anchor: .center)
             .contentMargins(.zero, for: .scrollContent)
             .frame(maxWidth: .infinity, alignment: .leading)
 #if canImport(UIKit)
@@ -303,7 +313,7 @@ public struct WindguruForecastGridView: View {
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.contentOffset.x
             } action: { _, offset in
-                horizontalGridOffset = offset
+                scrollState.offset = offset
             }
         }
         .onAppear { scrollToSelectedHour(animated: false) }
@@ -315,10 +325,10 @@ public struct WindguruForecastGridView: View {
 
     private func scrollToSelectedHour(animated: Bool) {
         guard let hour = viewModel.selectedHour ?? forecast.currentForecastHour,
-              displayedHours.contains(hour), scrolledHour != hour else { return }
+              displayedHours.contains(hour), scrollState.hour != hour else { return }
         DispatchQueue.main.async {
             withAnimation(animated ? .easeInOut(duration: 0.2) : nil) {
-                scrolledHour = hour
+                scrollState.hour = hour
             }
         }
     }
@@ -446,7 +456,7 @@ public struct WindguruForecastGridView: View {
                 Color.clear.frame(width: rowLabelWidth, height: gridHeaderHeight)
 
                 timeHeader
-                    .offset(x: -horizontalGridOffset)
+                    .modifier(ForecastGridScrollOffset(state: scrollState))
                     .frame(
                         width: max(0, geometry.size.width - rowLabelWidth - cellSpacing),
                         height: gridHeaderHeight,
@@ -1274,6 +1284,25 @@ public struct WindguruForecastGridView: View {
 
         static let empty = GridCell(value: nil, text: "—", colorValue: nil)
         static let blank = GridCell(value: nil, text: "", colorValue: nil)
+    }
+}
+
+@Observable
+private final class ForecastGridScrollState {
+    var offset: CGFloat = 0
+    var hour: String?
+}
+
+private final class ForecastGridHoursCache {
+    var key: String?
+    var hours: [String] = []
+}
+
+private struct ForecastGridScrollOffset: ViewModifier {
+    let state: ForecastGridScrollState
+
+    func body(content: Content) -> some View {
+        content.offset(x: -state.offset)
     }
 }
 
