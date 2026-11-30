@@ -19,6 +19,8 @@ jobs:
   test:
     name: Tests
     uses: ./.github/workflows/swift-tests.yml
+    with:
+      continue-on-error: true
     permissions:
       contents: read
       pull-requests: write
@@ -26,8 +28,10 @@ jobs:
   build:
     name: Build ${{ matrix.platform }}
     needs: test
+    if: needs.test.outputs.passed == 'true'
     runs-on: macos-26
     timeout-minutes: 45
+    continue-on-error: true
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -76,3 +80,51 @@ jobs:
             -skipPackagePluginValidation \
             -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO
+
+  result:
+    name: Result
+    needs: [test, build]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      checks: read
+    steps:
+      - name: Fail on real failures, warn on runner capacity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          jobs="$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.name != "Result") | [.id, .name, (.conclusion // .status)] | @tsv')"
+          {
+            echo "### PR checks"
+            echo
+            echo "| Job | Result | Details |"
+            echo "| --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          capacity=0
+          failures=0
+          while IFS=$'\t' read -r id name result; do
+            [[ -z "$id" ]] && continue
+            detail=""
+            if [[ "$result" == "failure" || "$result" == "cancelled" || "$result" == "timed_out" ]]; then
+              notes="$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '[.[] | select(.annotation_level == "failure") | .message] | join(" ")' 2>/dev/null || true)"
+              if [[ "$notes" == *"not acquired by Runner"* ]]; then
+                capacity=$((capacity + 1))
+                detail="No GitHub macOS runner was available (capacity). Re-run this job later."
+                echo "::warning title=$name::$detail"
+              else
+                failures=$((failures + 1))
+                detail="$(echo "${notes:-See the job log.}" | tr '\n|' '  ' | cut -c1-300)"
+                echo "::error title=$name::$detail"
+              fi
+            fi
+            echo "| $name | $result | $detail |" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$jobs"
+          echo "Real failures: $failures. Skipped for runner capacity: $capacity."
+          if (( failures > 0 )); then
+            exit 1
+          fi
