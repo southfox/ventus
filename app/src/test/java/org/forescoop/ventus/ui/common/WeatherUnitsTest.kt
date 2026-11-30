@@ -3,8 +3,24 @@ package org.forescoop.ventus.ui.common
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.util.Locale
 
 class WeatherUnitsTest {
+    @Test
+    fun windDirectionShowsTravelDirectionOrSourceDegrees() {
+        assertEquals("↓", formatWindDirection(0.0, false))
+        assertEquals("←", formatWindDirection(90.0, false))
+        assertEquals("↙", formatWindDirection(45.0, false))
+        assertEquals("91°", formatWindDirection(90.6, true))
+        assertEquals("—", formatWindDirection(null, false))
+    }
+    @Test
+    fun dashboardWindKeepsPrecisionAndDistinguishesMissingValues() {
+        assertEquals("0.5 m/s", formatDashboardWindSpeed(1.0, WindSpeedUnit.METERS_PER_SECOND, Locale.US))
+        assertEquals("0,5 m/s", formatDashboardWindSpeed(1.0, WindSpeedUnit.METERS_PER_SECOND, Locale.GERMANY))
+        assertEquals("1 Bft", formatDashboardWindSpeed(1.0, WindSpeedUnit.BEAUFORT, Locale.US))
+        assertEquals("—", formatDashboardWindSpeed(null, WindSpeedUnit.KNOTS, Locale.US))
+    }
     @Test
     fun windSpeedConversionsAndBeaufortBoundaries() {
         assertEquals(18.52, Knots(10.0).kmh, 0.0001)

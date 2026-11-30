@@ -41,11 +41,24 @@ class SpotForecast(
     val availableForecastHours: List<String>
         get() = forecast?.availableHours ?: emptyList()
 
+    fun dashboardHours(step: Int): List<String> =
+        steppedDashboardHours(availableForecastHours, currentForecastHour, step)
+
     val forecastModel: ForecastModel?
         get() = forecasts.find { it.model == currentModel } ?: forecasts.firstOrNull()
 
     val forecast: Forecast?
         get() = forecastModel?.info
+
+    fun selectingModel(model: String): SpotForecast? {
+        if (forecasts.none { it.model == model && it.info != null }) return null
+        return SpotForecast(
+            idSpot = idSpot, spotName = spotName, country = country, nickname = nickname,
+            idCountry = idCountry, latitude = latitude, longitude = longitude, altitude = altitude,
+            gmtHourOffset = gmtHourOffset, sunrise = sunrise, sunset = sunset, models = models,
+            tides = tides, tz = tz, currentModel = model, forecasts = forecasts
+        )
+    }
 
     val currentForecastHour: String?
         get() {
@@ -264,6 +277,14 @@ class SpotForecast(
         return super.toString() + "\nSpotForecast: \n$currentModel\n" +
                 forecasts.joinToString("\n") { it.toString() }
     }
+}
+
+internal fun steppedDashboardHours(hours: List<String>, anchor: String?, step: Int): List<String> {
+    val anchorOffset = anchor?.toIntOrNull()
+    val future = if (anchorOffset == null) hours else hours.filter { (it.toIntOrNull() ?: 0) >= anchorOffset }
+    val index = future.indexOf(anchor)
+    if (step <= 1 || index < 0) return future
+    return future.filterIndexed { position, _ -> (position - index) % step == 0 }
 }
 
 class SpotForecastDeserializer : JsonDeserializer<SpotForecast> {

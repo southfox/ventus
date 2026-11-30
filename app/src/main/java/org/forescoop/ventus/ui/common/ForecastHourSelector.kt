@@ -20,13 +20,12 @@ import org.forescoop.ventus.data.model.SpotForecast
 fun ForecastHourSelector(
     forecast: SpotForecast,
     selectedHour: String?,
+    step: Int,
     onHourSelected: (String) -> Unit
 ) {
     val context = LocalContext.current
-    val allHours = forecast.availableForecastHours
     val current = forecast.currentForecastHour
-    val currentIndex = allHours.indexOf(current).coerceAtLeast(0)
-    val hours = allHours.drop(currentIndex)
+    val hours = forecast.dashboardHours(step)
     val selection = selectedHour?.takeIf { it in hours } ?: current?.takeIf { it in hours } ?: hours.firstOrNull()
     val index = hours.indexOf(selection)
     var expanded by remember { mutableStateOf(false) }

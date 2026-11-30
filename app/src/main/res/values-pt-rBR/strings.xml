@@ -138,4 +138,13 @@
     <string name="accessibility_wind_label">vento %1$d nós</string>
     <string name="accessibility_rain_label">chuva %1$.1f milímetros</string>
     <string name="accessibility_detail_row_template">%1$s: %2$s</string>
+    <string name="forecast_unavailable">Previsão indisponível</string>
+    <string name="refresh_forecast">Atualizar previsão</string>
+    <string name="forecast_updated_at">Atualizado às %1$s</string>
+    <string name="forecast_hourly">A cada hora</string>
+    <plurals name="forecast_every_hours">
+        <item quantity="one">A cada %1$d hora</item>
+        <item quantity="other">A cada %1$d horas</item>
+        <item quantity="many">A cada %1$d horas</item>
+    </plurals>
 </resources>

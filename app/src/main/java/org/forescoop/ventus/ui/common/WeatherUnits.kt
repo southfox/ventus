@@ -7,6 +7,9 @@
 //
 package org.forescoop.ventus.ui.common
 
+import java.util.Locale
+import kotlin.math.roundToInt
+
 enum class WindSpeedUnit(val label: String) {
     KNOTS("knots"),
     METERS_PER_SECOND("m/s"),
@@ -31,6 +34,20 @@ enum class WindSpeedUnit(val label: String) {
             }
         }
     }
+}
+
+fun formatDashboardWindSpeed(knots: Double?, unit: WindSpeedUnit, locale: Locale = Locale.getDefault()): String {
+    if (knots == null) return "—"
+    val precision = if (unit == WindSpeedUnit.BEAUFORT) 0 else 1
+    return "${String.format(locale, "%.${precision}f", Knots(knots).value(unit))} ${unit.label}"
+}
+
+fun formatWindDirection(degrees: Double?, showDegrees: Boolean): String {
+    if (degrees == null || !degrees.isFinite()) return "—"
+    if (showDegrees) return "${degrees.roundToInt()}°"
+    val toward = ((degrees + 180.0) % 360.0 + 360.0) % 360.0
+    val arrows = listOf("↑", "↗", "→", "↘", "↓", "↙", "←", "↖")
+    return arrows[((toward + 22.5) / 45.0).toInt() % arrows.size]
 }
 
 enum class TemperatureUnit(val label: String) {

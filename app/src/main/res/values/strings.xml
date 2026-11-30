@@ -143,4 +143,12 @@
     <string name="accessibility_wind_label">wind %1$d knots</string>
     <string name="accessibility_rain_label">rain %1$.1f millimeters</string>
     <string name="accessibility_detail_row_template">%1$s: %2$s</string>
+    <string name="forecast_unavailable">Forecast unavailable</string>
+    <string name="refresh_forecast">Refresh forecast</string>
+    <string name="forecast_updated_at">Updated at %1$s</string>
+    <string name="forecast_hourly">Hourly</string>
+    <plurals name="forecast_every_hours">
+        <item quantity="one">Every %1$d hour</item>
+        <item quantity="other">Every %1$d hours</item>
+    </plurals>
 </resources>
