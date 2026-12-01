@@ -1,10 +1,3 @@
-//
-//  ForecastViewMode.swift
-//  VentusPackage
-//
-//  Created by Javier on 19/08/2026.
-//  
-
 import Foundation
 import SwiftData
 #if os(iOS)
@@ -46,7 +39,7 @@ public enum ForecastViewMode: String, CaseIterable, Identifiable, Sendable {
 #if os(watchOS)
             return false
 #elseif os(iOS)
-            return UIDevice.current.userInterfaceIdiom != .phone
+            return !DeviceIdiom.isPhone
 #else
             return true
 #endif
@@ -91,7 +84,7 @@ public final class ForecastViewModeStore: ForecastViewModeStoring {
 
     private static var defaultMode: ForecastViewMode {
 #if os(iOS)
-        UIDevice.current.userInterfaceIdiom == .pad ? .workspace : .dashboard
+        DeviceIdiom.isPad ? .workspace : .dashboard
 #else
         .dashboard
 #endif

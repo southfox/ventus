@@ -1,11 +1,3 @@
-//
-//  ForecastIntelligenceText.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/01/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 import Foundation
 #if os(iOS)
 import UIKit
@@ -28,7 +20,7 @@ public enum ForecastInsightDetail: Sendable {
 #if os(watchOS)
         .brief
 #elseif os(iOS)
-        UIDevice.current.userInterfaceIdiom == .phone ? .compact : .extended
+        DeviceIdiom.isPhone ? .compact : .extended
 #else
         .extended
 #endif

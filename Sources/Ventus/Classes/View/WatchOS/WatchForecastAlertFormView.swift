@@ -1,7 +1,4 @@
 //
-//  WatchForecastAlertFormView.swift
-//  Ventus package
-//
 //  Add/edit screen for a single ForecastAlert, sized for the watch. Unlike
 //  the iOS form, this keeps exactly one condition (no add/remove rows) to
 //  stay usable on a small screen.
@@ -11,7 +8,7 @@
 import SwiftUI
 
 struct WatchForecastAlertFormView: View {
-    nonisolated(unsafe) let forecastService: ForecastWindguruProtocol
+    let forecastService: ForecastWindguruProtocol
     let existingAlert: ForecastAlert?
 
     @Environment(\.dismiss) private var dismiss

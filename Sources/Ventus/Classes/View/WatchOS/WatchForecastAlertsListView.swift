@@ -1,7 +1,4 @@
 //
-//  WatchForecastAlertsListView.swift
-//  Ventus package
-//
 //  A compact, watch-native list of the user's ForecastAlert definitions.
 //  Alerts created here are evaluated both in-app and by
 //  ForecastAlertWatchBackgroundRefresh, exactly like alerts created on the
@@ -13,7 +10,7 @@
 import SwiftUI
 
 struct WatchForecastAlertsListView: View {
-    nonisolated(unsafe) let forecastService: ForecastWindguruProtocol
+    let forecastService: ForecastWindguruProtocol
     private let environment: AppEnvironment
 
     @State private var alerts: [ForecastAlert]

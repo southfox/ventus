@@ -1,11 +1,8 @@
-//
-//  ForecastAlertWatchBackgroundRefresh.swift
-//  Ventus
-
 #if os(watchOS)
 import Foundation
 import WatchKit
 
+@MainActor
 public enum ForecastAlertWatchBackgroundRefresh {
     private static let refreshInterval: TimeInterval = 30 * 60
 
