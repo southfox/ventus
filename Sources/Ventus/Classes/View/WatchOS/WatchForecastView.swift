@@ -1,16 +1,8 @@
-//
-//  WatchForecastView.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/02/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if os(watchOS)
 import SwiftUI
 
 public struct WatchForecastView: View {
-    nonisolated(unsafe) private let forecastService: ForecastWindguruProtocol
+    private let forecastService: ForecastWindguruProtocol
     private let environment: AppEnvironment
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("watchSelectedWindguruSpotID") private var selectedSpotID = SavedMapLocationStore.primarySpotID

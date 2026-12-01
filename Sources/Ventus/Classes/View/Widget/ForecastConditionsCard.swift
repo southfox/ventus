@@ -1,11 +1,3 @@
-//
-//  ForecastConditionsCard.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/22/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if canImport(WidgetKit)
 import SwiftUI
 import WidgetKit
@@ -25,7 +17,7 @@ extension ForecastConditionsCard {
 
     func expandedMetricLabel(_ title: LocalizedStringKey, symbol: String) -> some View {
         Label {
-            Text(title) + Text(":")
+            Text("\(Text(title)):")
         } icon: {
             expandedMetricIcon(symbol)
         }

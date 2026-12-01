@@ -32,7 +32,6 @@
 		AC1C00000000000000000003 /* VentusClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = AC1C00000000000000000010 /* VentusClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AC1C00000000000000000015 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = AC1C00000000000000000016 /* Ventus */; };
 		B00100000000000000000007 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
-		B00100000000000000000009 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDE1AFB9204008FA782 /* LaunchScreen.xib */; };
 		B0010000000000000000000A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
 		B0010000000000000000000B /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = B0010000000000000000000C /* Ventus */; };
 		C0DE00000000000000000014 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE00000000000000000004 /* Ventus */; };
@@ -752,7 +751,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B00100000000000000000009 /* LaunchScreen.xib in Resources */,
 				B0010000000000000000000A /* Images.xcassets in Resources */,
 				C0DE00000000000000000105 /* Localizable.xcstrings in Resources */,
 				F279442E52A9C4D2E7456EC8 /* Assets.xcassets in Resources */,

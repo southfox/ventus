@@ -1,11 +1,3 @@
-//
-//  WatchLocationPicker.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/02/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if os(watchOS)
 import SwiftUI
 
@@ -45,7 +37,7 @@ final class WatchLocationStore: WatchLocationStoring, @unchecked Sendable {
 struct WatchLocationPicker: View {
     let locations: [WatchLocation]
     let selectedSpotID: String
-    nonisolated(unsafe) let forecastService: ForecastWindguruProtocol
+    let forecastService: ForecastWindguruProtocol
     let select: (WatchLocation) -> Void
     let add: (WatchLocation) -> Void
 
@@ -82,7 +74,7 @@ struct WatchLocationPicker: View {
 
 private struct WatchSpotSearchView: View {
     @Environment(\.dismiss) private var dismiss
-    nonisolated(unsafe) let forecastService: ForecastWindguruProtocol
+    let forecastService: ForecastWindguruProtocol
     @State private var query = ""
     @State private var spotID = ""
     @State private var results = [SpotOwner]()
