@@ -1,11 +1,3 @@
-//
-//  WatchForecastView.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/02/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if os(watchOS)
 import SwiftUI
 
@@ -232,11 +224,18 @@ public struct WatchForecastView: View {
     @MainActor private func loadForecast(forceRefresh: Bool = false) async {
         let key = RecentForecastCache<SpotForecast>.spotKey(selectedSpotID)
         if !forceRefresh, let entry = recentForecasts.fresh(for: key) {
-            errorMessage = nil
-            forecast = entry.value
-            selectedHour = entry.value.currentForecastHour
-            selectedModelID = entry.value.model
+            show(entry.value)
             return
+        }
+        if !forceRefresh, let stored = environment.forecastCacheStore.loadRecent(for: key) {
+            let age = Date.now.timeIntervalSince(stored.fetchedAt)
+            if age >= 0, age < ForecastFreshness.storedMaxAge {
+                show(stored.forecast)
+                if age < ForecastFreshness.maxAge {
+                    recentForecasts.store(stored.forecast, for: key, fetchedAt: stored.fetchedAt)
+                    return
+                }
+            }
         }
         do {
             errorMessage = nil
@@ -245,12 +244,32 @@ public struct WatchForecastView: View {
             selectedModelID = forecast?.model
             if let forecast {
                 recentForecasts.store(forecast, for: key)
+                environment.forecastCacheStore.saveRecent(StoredRecentForecast(
+                    forecast: forecast,
+                    modelForecasts: [forecast],
+                    availableModelIDs: forecast.forecasts.compactMap(\.model),
+                    selectedModelIDs: forecast.model.map { [$0] } ?? [],
+                    coordinateLocationName: nil,
+                    fetchedAt: .now
+                ), for: key)
+                environment.forecastCacheStore.pruneRecent(
+                    keeping: ForecastFreshness.watchStoredLimit,
+                    maxAge: ForecastFreshness.storedMaxAge,
+                    now: .now
+                )
                 _ = environment.severeWeatherNotifier.evaluate(forecast)
                 environment.severeWeatherNotifier.evaluateCustomAlerts(forecast)
             }
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    private func show(_ cached: SpotForecast) {
+        errorMessage = nil
+        forecast = cached
+        selectedHour = cached.currentForecastHour
+        selectedModelID = cached.model
     }
 
     private var selectedLocation: WatchLocation? { locations.first { $0.spotID == selectedSpotID } }

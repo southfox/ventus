@@ -2,6 +2,9 @@ import Foundation
 
 enum ForecastFreshness {
     static let maxAge: TimeInterval = 30 * 60
+    static let storedMaxAge: TimeInterval = 24 * 60 * 60
+    static let storedLimit = 20
+    static let watchStoredLimit = 5
 }
 
 struct RecentForecastCache<Value> {

@@ -23,6 +23,8 @@ class RecentForecastCache<T>(private val maxAgeMillis: Long = MAX_AGE_MILLIS) {
 
     companion object {
         const val MAX_AGE_MILLIS = 30 * 60 * 1000L
+        const val STORED_MAX_AGE_MILLIS = 24 * 60 * 60 * 1000L
+        const val STORED_LIMIT = 20
 
         fun spotKey(spotId: String) = "spot:$spotId"
 
