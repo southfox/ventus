@@ -502,7 +502,17 @@ fun DashboardContent(
 
         // Weather Icon
         val icon = conditionImageVector(spotForecast.weatherSymbolName(hour))
-        Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(42.dp), tint = contentColor)
+        Box(contentAlignment = Alignment.BottomEnd) {
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(42.dp), tint = contentColor)
+            if (spotForecast.weatherSymbolNames(hour).drop(1).contains("wind")) {
+                Icon(
+                    imageVector = Icons.Outlined.Air,
+                    contentDescription = stringResource(R.string.condition_windy),
+                    modifier = Modifier.size(18.dp).offset(x = 8.dp, y = 4.dp),
+                    tint = contentColor
+                )
+            }
+        }
 
         // Precipitation Agreement
         spotForecast.forecasts.precipitationAgreement(hour)?.let { agreement ->

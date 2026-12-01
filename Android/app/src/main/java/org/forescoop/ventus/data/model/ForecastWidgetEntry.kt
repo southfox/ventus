@@ -55,5 +55,6 @@ data class ForecastWidgetDay(
     val low: String,
     val high: String,
     val lowValue: Double,
-    val highValue: Double
+    val highValue: Double,
+    val showsWindBadge: Boolean = false
 )

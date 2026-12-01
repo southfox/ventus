@@ -162,4 +162,5 @@
     <string name="forecast_date_and_hour">Date et heure des prévisions</string>
     <string name="choose_location">Choisir un lieu</string>
     <string name="forecast_model">Modèle de prévision</string>
+    <string name="condition_windy">Venteux</string>
 </resources>

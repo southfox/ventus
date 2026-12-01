@@ -166,4 +166,5 @@
     <string name="forecast_date_and_hour">Forecast date and hour</string>
     <string name="choose_location">Choose location</string>
     <string name="forecast_model">Forecast model</string>
+    <string name="condition_windy">Windy</string>
 </resources>

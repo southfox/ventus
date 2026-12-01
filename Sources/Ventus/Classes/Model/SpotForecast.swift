@@ -245,7 +245,12 @@ public extension SpotForecast {
     /// day. This keeps a later rain or snow period from being hidden by the
     /// representative temperature hour.
     func widgetWeatherSymbolName(hours: [String]) -> String {
-        Self.widgetDisplaySymbol(conditionIcon(hours: hours).symbolName)
+        widgetConditionIcon(hours: hours).symbolName
+    }
+
+    internal func widgetConditionIcon(hours: [String]) -> ForecastConditionIcon {
+        let icon = conditionIcon(hours: hours)
+        return ForecastConditionIcon(symbolName: Self.widgetDisplaySymbol(icon.symbolName), showsWindBadge: icon.showsWindBadge)
     }
 
     private func skyObscuringCloudCover(hh hour: String?) -> Int {

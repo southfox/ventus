@@ -77,9 +77,11 @@ object ForecastWidgetEntryBuilder {
             if (forecast.availableForecastHours.contains(targetHour)) {
                 val t = weather?.temperatureReal(targetHour) ?: weather?.temperature(targetHour) ?: 0.0
                 val date = forecast.forecastDate(targetHour) ?: java.util.Date()
+                val dayIcon = forecast.conditionIcon(forecast.availableForecastHours.filter { dayKey(it) == dayKey(targetHour) })
                 daily.add(ForecastWidgetDay(
                     label = SimpleDateFormat("EEE", locale).format(date),
-                    symbolName = forecast.conditionIcon(forecast.availableForecastHours.filter { dayKey(it) == dayKey(targetHour) }).symbolName,
+                    symbolName = dayIcon.symbolName,
+                    showsWindBadge = dayIcon.showsWindBadge,
                     low = "--", // Simplified for now
                     high = String.format(locale, "%.0f°", Temperature(t).value(prefs.temperatureUnit)),
                     lowValue = 0.0,

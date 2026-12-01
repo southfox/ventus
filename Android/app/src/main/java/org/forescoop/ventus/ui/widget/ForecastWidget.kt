@@ -3,6 +3,7 @@ package org.forescoop.ventus.ui.widget
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import androidx.glance.LocalContext
 import androidx.compose.ui.unit.sp
 import androidx.glance.*
 import androidx.glance.action.clickable
@@ -285,6 +286,13 @@ private fun DailyRow(day: ForecastWidgetDay) {
             contentDescription = null,
             modifier = GlanceModifier.size(20.dp)
         )
+        if (day.showsWindBadge) {
+            Image(
+                provider = ImageProvider(org.forescoop.ventus.R.drawable.ic_wind),
+                contentDescription = LocalContext.current.getString(org.forescoop.ventus.R.string.condition_windy),
+                modifier = GlanceModifier.size(12.dp)
+            )
+        }
         Spacer(modifier = GlanceModifier.defaultWeight())
         Text(text = day.high, style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = ColorProvider(org.forescoop.ventus.R.color.widget_text)))
     }

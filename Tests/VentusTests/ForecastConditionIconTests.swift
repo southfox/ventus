@@ -78,6 +78,14 @@ final class ForecastConditionIconTests: XCTestCase {
         XCTAssertEqual(symbol(hours), "sun.max.fill")
     }
 
+    func testSnapshotDaysSavedBeforeTheBadgeStillDecode() throws {
+        let json = #"{"label":"Mon","symbolName":"sun.max.fill","low":"6°","high":"18°","lowValue":6,"highValue":18}"#
+        let day = try JSONDecoder().decode(SharedForecastSnapshot.Day.self, from: Data(json.utf8))
+        XCTAssertNil(day.showsWindBadge)
+        let encoded = try JSONEncoder().encode(SharedForecastSnapshot.Day(label: "Tue", symbolName: "cloud.sun.fill", low: "5°", high: "16°", lowValue: 5, highValue: 16, showsWindBadge: true))
+        XCTAssertEqual(try JSONDecoder().decode(SharedForecastSnapshot.Day.self, from: encoded).showsWindBadge, true)
+    }
+
     func testSingleHourBehaviour() {
         XCTAssertEqual(symbol([ForecastHourCondition(precipitation: 1.5, oktas: 7)]), "cloud.drizzle.fill")
         XCTAssertEqual(symbol([ForecastHourCondition(beaufort: 8)]), "wind")

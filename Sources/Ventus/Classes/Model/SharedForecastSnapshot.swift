@@ -34,8 +34,10 @@ public struct SharedForecastSnapshot: Codable, Sendable {
         public let wind: String?
         public let gust: String?
         public let windDirectionDegrees: Double?
+        public let showsWindBadge: Bool?
 
-        public init(label: String, symbolName: String, low: String, high: String, lowValue: Double, highValue: Double, wind: String? = nil, gust: String? = nil, windDirectionDegrees: Double? = nil) {
+        public init(label: String, symbolName: String, low: String, high: String, lowValue: Double, highValue: Double, wind: String? = nil, gust: String? = nil, windDirectionDegrees: Double? = nil, showsWindBadge: Bool? = nil) {
+            self.showsWindBadge = showsWindBadge
             self.label = label
             self.symbolName = symbolName
             self.low = low
@@ -251,16 +253,18 @@ public extension SharedForecastSnapshot {
             let label = calendar.isDateInToday(date)
                 ? "\("today".localized) \(calendar.component(.day, from: date))"
                 : date.forecastShortWeekdayAndDay()
+            let icon = forecast.widgetConditionIcon(hours: hours)
             return Day(
                 label: label,
-                symbolName: forecast.widgetWeatherSymbolName(hours: hours),
+                symbolName: icon.symbolName,
                 low: temperatureText(low, unit: temperatureUnit, converted: true),
                 high: temperatureText(high, unit: temperatureUnit, converted: true),
                 lowValue: low,
                 highValue: high,
                 wind: windText(forecast.forecast?.windSpeed(hh: representativeHour) ?? 0, unit: windSpeedUnit),
                 gust: windText(forecast.forecast?.windGustsKnots(hh: representativeHour) ?? 0, unit: windSpeedUnit),
-                windDirectionDegrees: forecast.forecast?.windDirection(hh: representativeHour)
+                windDirectionDegrees: forecast.forecast?.windDirection(hh: representativeHour),
+                showsWindBadge: icon.showsWindBadge
             )
         }
     }
