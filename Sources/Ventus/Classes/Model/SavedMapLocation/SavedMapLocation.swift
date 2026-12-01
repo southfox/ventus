@@ -1,10 +1,3 @@
-//
-//  SavedMapLocation 2.swift
-//  VentusPackage
-//
-//  Created by Javier on 19/08/2026.
-//  
-
 import CoreLocation
 import Foundation
 #if os(iOS)
@@ -39,6 +32,15 @@ public struct SavedMapLocation: Codable, Identifiable, Sendable {
     public var displayName: String {
         guard let spotID, spotID != "0" else { return name }
         return "\(name) #\(spotID)"
+    }
+    public var shortName: String {
+        let first = name.split(separator: ",").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? name
+        let base = first.isEmpty ? name : first
+        return base.count > 18 ? String(base.prefix(17)).trimmingCharacters(in: .whitespaces) + "…" : base
+    }
+    public var mapLabel: String {
+        guard let spotID, spotID != "0" else { return shortName }
+        return "#\(spotID)"
     }
     public var detailText: String {
         guard let spotID, spotID != "0" else { return coordinateText }

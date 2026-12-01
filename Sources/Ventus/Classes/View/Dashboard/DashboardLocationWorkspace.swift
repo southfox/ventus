@@ -1,11 +1,3 @@
-//
-//  DashboardLocationWorkspace.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/01/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if !os(watchOS)
 @preconcurrency import MapKit
 import SwiftUI
@@ -18,6 +10,7 @@ struct DashboardLocationWorkspace: View {
     @Binding var selectedLocationID: SavedMapLocation.ID?
     let selectedHour: String?
     let forecast: SpotForecast?
+    var temperatureUnit: TemperatureUnit = DeviceForecastPreferences.temperatureUnit
     let onManageLocations: () -> Void
     let onSelectLocation: (SavedMapLocation) -> Void
     @State private var visibleSpan: MKCoordinateSpan?
@@ -43,7 +36,10 @@ struct DashboardLocationWorkspace: View {
                     savedLocations: savedLocations,
                     favoriteLocations: favoriteLocations,
                     forecast: forecast,
-                    selectedHour: selectedHour
+                    selectedHour: selectedHour,
+                    temperatureUnit: temperatureUnit,
+                    highlightedLocationID: selectedLocationID,
+                    showsAllLabels: (visibleSpan?.latitudeDelta ?? 0) <= Self.allLabelsSpan
                 )
             }
             .frame(height: 280)
@@ -97,22 +93,37 @@ struct DashboardLocationWorkspace: View {
     }
 
     static let minimumSpan: CLLocationDegrees = 0.05
+    static let allLabelsSpan: CLLocationDegrees = 3
 
     static func region(fitting coordinates: [CLLocationCoordinate2D]) -> MKCoordinateRegion? {
         let latitudes = coordinates.map(\.latitude)
         let longitudes = coordinates.map(\.longitude)
         guard let minLatitude = latitudes.min(), let maxLatitude = latitudes.max(),
               let minLongitude = longitudes.min(), let maxLongitude = longitudes.max() else { return nil }
+        let (south, north) = padded(minLatitude, maxLatitude, limit: maximumLatitude)
+        let (west, east) = padded(minLongitude, maxLongitude, limit: 180)
         return MKCoordinateRegion(
-            center: CLLocationCoordinate2D(
-                latitude: (minLatitude + maxLatitude) / 2,
-                longitude: (minLongitude + maxLongitude) / 2
-            ),
-            span: MKCoordinateSpan(
-                latitudeDelta: min(180, max(minimumSpan, (maxLatitude - minLatitude) * 1.4)),
-                longitudeDelta: min(360, max(minimumSpan, (maxLongitude - minLongitude) * 1.4))
-            )
+            center: CLLocationCoordinate2D(latitude: (south + north) / 2, longitude: (west + east) / 2),
+            span: MKCoordinateSpan(latitudeDelta: north - south, longitudeDelta: east - west)
         )
+    }
+
+    static let maximumLatitude: CLLocationDegrees = 85
+
+    private static func padded(_ low: Double, _ high: Double, limit: Double) -> (Double, Double) {
+        let padding = max(minimumSpan, (high - low) * 1.4) / 2
+        let center = (low + high) / 2
+        var lower = center - padding
+        var upper = center + padding
+        if lower < -limit {
+            upper = min(limit, upper + (-limit - lower))
+            lower = -limit
+        }
+        if upper > limit {
+            lower = max(-limit, lower - (upper - limit))
+            upper = limit
+        }
+        return (lower, upper)
     }
 }
 

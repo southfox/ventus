@@ -1,11 +1,3 @@
-//
-//  ForecastLocationAnnotations.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/01/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if !os(watchOS)
 import CoreLocation
 @preconcurrency import MapKit
@@ -17,6 +9,9 @@ struct ForecastLocationAnnotations: MapContent {
     let favoriteLocations: [SavedMapLocation]
     let forecast: SpotForecast?
     let selectedHour: String?
+    var temperatureUnit: TemperatureUnit = DeviceForecastPreferences.temperatureUnit
+    var highlightedLocationID: SavedMapLocation.ID?
+    var showsAllLabels = true
 
     @MapContentBuilder
     var body: some MapContent {
@@ -31,14 +26,19 @@ struct ForecastLocationAnnotations: MapContent {
     ) -> some MapContent {
         ForEach(locations) { location in
 #if !os(tvOS)
+            let matching = matchingForecast(for: location)
             Annotation(location.displayName, coordinate: location.coordinate, anchor: .bottom) {
                 SavedMapLocationAnnotation(
                     location: location,
-                    forecast: matchingForecast(for: location),
+                    forecast: matching,
                     hour: selectedHour,
-                    isFavorite: isFavorite
+                    isFavorite: isFavorite,
+                    temperatureUnit: temperatureUnit,
+                    isHighlighted: location.id == highlightedLocationID || (highlightedLocationID == nil && matching != nil),
+                    showsLabel: showsAllLabels
                 )
             }
+            .annotationTitles(.hidden)
             .tag(location.id)
 #else
             Marker(location.name, coordinate: location.coordinate)
