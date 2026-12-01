@@ -6,6 +6,7 @@ from collections import defaultdict
 
 results_dir = sys.argv[1]
 exit_code = sys.argv[2] if len(sys.argv) > 2 else ""
+title = sys.argv[3] if len(sys.argv) > 3 else "Swift tests"
 sha = os.environ.get("HEAD_SHA", "")[:7]
 run_url = os.environ.get("RUN_URL", "")
 
@@ -52,7 +53,7 @@ summary = f"{len(passed)} passed, {len(failed)} failed"
 if skipped:
     summary += f", {len(skipped)} skipped"
 
-lines = [f"### {icon} Swift tests: {summary}", ""]
+lines = [f"### {icon} {title}: {summary}", ""]
 details = []
 if sha:
     details.append(f"Commit `{sha}`")

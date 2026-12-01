@@ -1,0 +1,137 @@
+import argparse
+import importlib.util
+import re
+import sys
+import time
+import urllib.error
+from pathlib import Path
+
+MERGER_JOBS = {"Result", "Auto-merge"}
+IGNORED_CHECKS = re.compile(r"^(CodeQL|Analyze \(.*\)|github-advanced-security|Code scanning.*)$")
+PASSING = {"success", "skipped", "neutral"}
+OPT_OUT_LABEL = "no-automerge"
+
+
+def helpers():
+    path = Path(__file__).with_name("post-comments.py")
+    spec = importlib.util.spec_from_file_location("post_comments", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def blocking_checks(check_runs):
+    pending, failed = [], []
+    for run in check_runs:
+        name = run.get("name", "")
+        if name in MERGER_JOBS or IGNORED_CHECKS.match(name):
+            continue
+        if run.get("status") != "completed":
+            pending.append(name)
+        elif run.get("conclusion") not in PASSING:
+            failed.append(name)
+    return sorted(set(pending)), sorted(set(failed))
+
+
+def decide(pull, check_runs, own_ok, bases):
+    if not own_ok:
+        return "skip", "this workflow did not pass"
+    if pull.get("merged"):
+        return "skip", "already merged"
+    if pull.get("state") != "open":
+        return "skip", "pull request is not open"
+    if pull.get("draft"):
+        return "skip", "pull request is a draft"
+    if pull["base"]["ref"] not in bases:
+        return "skip", f"base branch {pull['base']['ref']} is not auto-merged"
+    if pull["head"]["repo"] is None or pull["head"]["repo"]["full_name"] != pull["base"]["repo"]["full_name"]:
+        return "skip", "pull request comes from a fork"
+    if any(label.get("name") == OPT_OUT_LABEL for label in pull.get("labels", [])):
+        return "skip", f"labelled {OPT_OUT_LABEL}"
+    pending, failed = blocking_checks(check_runs)
+    if failed:
+        return "blocked", "checks did not pass: " + ", ".join(failed)
+    if pending:
+        return "wait", "waiting for: " + ", ".join(pending)
+    if pull.get("mergeable") is False or pull.get("mergeable_state") == "dirty":
+        return "blocked", "merge conflicts with " + pull["base"]["ref"]
+    if pull.get("mergeable") is None:
+        return "wait", "GitHub has not computed mergeability yet"
+    return "merge", "all checks passed and there are no conflicts"
+
+
+def check_runs_for(api, repo, sha):
+    runs, page = [], 1
+    while True:
+        payload = api.request("GET", f"/repos/{repo}/commits/{sha}/check-runs?per_page=100&page={page}")
+        batch = payload.get("check_runs", [])
+        runs += batch
+        if len(batch) < 100:
+            return runs
+        page += 1
+
+
+def load_pull(api, repo, number, attempts=6, delay=5):
+    pull = api.request("GET", f"/repos/{repo}/pulls/{number}")
+    for _ in range(attempts):
+        if pull.get("mergeable") is not None or pull.get("state") != "open":
+            break
+        time.sleep(delay)
+        pull = api.request("GET", f"/repos/{repo}/pulls/{number}")
+    return pull
+
+
+def report(api, repo, pull, title, lines):
+    body = "\n".join([f"### {title}", ""] + lines) + "\n"
+    try:
+        api.upsert_comment(repo, pull["number"], "auto-merge", lambda previous: body)
+    except urllib.error.HTTPError as error:
+        print(f"Could not comment on #{pull['number']} ({error.code})")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", required=True)
+    parser.add_argument("--pr", type=int, required=True)
+    parser.add_argument("--own-result", required=True, choices=["success", "failure"])
+    parser.add_argument("--base", action="append", default=[])
+    parser.add_argument("--method", default="merge", choices=["merge", "squash", "rebase"])
+    args = parser.parse_args()
+    bases = set(args.base or ["dev"])
+
+    api = helpers()
+    pull = load_pull(api, args.repo, args.pr)
+    runs = check_runs_for(api, args.repo, pull["head"]["sha"])
+    action, reason = decide(pull, runs, args.own_result == "success", bases)
+    print(f"#{args.pr}: {action} ({reason})")
+
+    if action == "blocked":
+        report(api, args.repo, pull, "⛔ Not merged automatically", [f"Reason: {reason}."])
+        return
+    if action != "merge":
+        return
+
+    try:
+        api.request("PUT", f"/repos/{args.repo}/pulls/{args.pr}/merge", {
+            "merge_method": args.method,
+            "sha": pull["head"]["sha"],
+        })
+    except urllib.error.HTTPError as error:
+        message = error.read().decode(errors="replace")[:300]
+        latest = api.request("GET", f"/repos/{args.repo}/pulls/{args.pr}")
+        if latest.get("merged"):
+            print(f"#{args.pr}: already merged by another workflow")
+            return
+        report(api, args.repo, pull, "⛔ Not merged automatically", [f"GitHub refused the merge ({error.code}): {message}"])
+        sys.exit(1)
+
+    linked = api.linked_issues(args.repo, pull)
+    lines = [f"Merged into `{pull['base']['ref']}`: {reason}."]
+    if linked:
+        lines.append("GitHub closes " + ", ".join(f"#{number}" for number in linked) + " with this merge.")
+    report(api, args.repo, pull, "✅ Merged automatically", lines)
+    print(f"#{args.pr}: merged; linked issues {linked}")
+
+
+if __name__ == "__main__":
+    main()

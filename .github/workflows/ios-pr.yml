@@ -5,7 +5,6 @@ on:
     branches: [dev, master]
     paths-ignore:
       - "Website/**"
-      - "Android/**"
       - "**.md"
   workflow_dispatch:
 
@@ -17,8 +16,36 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      apple: ${{ steps.areas.outputs.apple }}
+      android: ${{ steps.areas.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Classify changed files
+        id: areas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [[ -n "$PR" ]]; then
+            python3 .github/scripts/changed-areas.py --repo "${{ github.repository }}" --pr "$PR"
+          else
+            python3 .github/scripts/changed-areas.py --all
+          fi
+
   test:
     name: Tests
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
     uses: ./.github/workflows/swift-tests.yml
     with:
       continue-on-error: true
@@ -26,10 +53,30 @@ jobs:
       contents: read
       pull-requests: write
 
+  scripts:
+    name: Script tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Run script tests
+        run: python3 -m unittest discover -s .github/scripts/tests -v
+
+  android:
+    name: Android
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    uses: ./.github/workflows/android-ci.yml
+    permissions:
+      contents: read
+      pull-requests: write
+
   build:
     name: Build ${{ matrix.platform }}
-    needs: test
-    if: needs.test.outputs.passed == 'true'
+    needs: [changes, test]
+    if: needs.changes.outputs.apple == 'true' && needs.test.outputs.passed == 'true'
     runs-on: macos-26
     timeout-minutes: 45
     continue-on-error: true
@@ -84,9 +131,11 @@ jobs:
 
   result:
     name: Result
-    needs: [test, build]
+    needs: [changes, test, scripts, build, android]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    outputs:
+      merge-ready: ${{ steps.evaluate.outputs.merge-ready }}
     permissions:
       actions: read
       checks: read
@@ -105,20 +154,23 @@ jobs:
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           ATTEMPT: ${{ github.run_attempt }}
+          TESTS_PASSED: ${{ needs.test.outputs.passed }}
+          APPLE: ${{ needs.changes.outputs.apple }}
+          ANDROID: ${{ needs.changes.outputs.android }}
+          CHANGES_RESULT: ${{ needs.changes.result }}
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          jobs="$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.name != "Result") | [.id, .name, (.conclusion // .status)] | @tsv')"
+          jobs="$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.name != "Result" and .name != "Detect changes") | [.id, .name, (.conclusion // .status)] | @tsv')"
           capacity=0
           failures=0
           rows=""
           while IFS=$'\t' read -r id name result; do
-            [[ -z "$id" ]] && continue
+            [[ -z "$id" || "$result" == "skipped" ]] && continue
             icon="✅"
             detail=""
             case "$result" in
-              skipped) icon="⏭️" ;;
               failure|cancelled|timed_out)
                 notes="$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '[.[] | select(.annotation_level == "failure") | .message] | join(" ")' 2>/dev/null || true)"
                 if [[ "$notes" == *"not acquired by Runner"* ]]; then
@@ -137,6 +189,27 @@ jobs:
             rows+="| $icon $name | $result | $detail |"$'\n'
           done <<< "$jobs"
 
+          if [[ "$CHANGES_RESULT" != "success" ]]; then
+            failures=$((failures + 1))
+            rows+="| ❌ Detect changes | $CHANGES_RESULT | Could not tell which platforms changed, so no checks ran. |"$'\n'
+            echo "::error title=Detect changes::Could not classify the changed files."
+          fi
+
+          if [[ "$APPLE" == "true" && "$TESTS_PASSED" != "true" ]]; then
+            failures=$((failures + 1))
+            rows+="| ❌ Package tests | failed | Builds were skipped because the tests did not pass. |"$'\n'
+            echo "::error title=Tests::The package tests did not pass."
+          fi
+
+          areas=()
+          [[ "$APPLE" == "true" ]] && areas+=("Apple")
+          [[ "$ANDROID" == "true" ]] && areas+=("Android")
+          if (( ${#areas[@]} )); then
+            scope="Checked: $(IFS=,; echo "${areas[*]}" | sed 's/,/, /g'). Platforms without changes were skipped."
+          else
+            scope="No Apple or Android code changed; platform checks were skipped."
+          fi
+
           if (( failures > 0 )); then
             title="❌ PR checks failed"
           elif (( capacity > 0 )); then
@@ -147,6 +220,8 @@ jobs:
           {
             echo "### $title"
             echo
+            echo "$scope"
+            echo
             echo "| Job | Result | Details |"
             echo "| --- | --- | --- |"
             printf "%s" "$rows"
@@ -155,6 +230,11 @@ jobs:
           } > comment.md
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
           echo "failures=$failures" >> "$GITHUB_OUTPUT"
+          if (( failures == 0 && capacity == 0 )); then
+            echo "merge-ready=success" >> "$GITHUB_OUTPUT"
+          else
+            echo "merge-ready=failure" >> "$GITHUB_OUTPUT"
+          fi
           echo "Real failures: $failures. Skipped for runner capacity: $capacity."
 
       - name: Comment on PR and linked issues
@@ -166,3 +246,29 @@ jobs:
       - name: Fail on real failures
         if: steps.evaluate.outputs.failures != '0'
         run: exit 1
+
+  auto-merge:
+    name: Auto-merge
+    needs: result
+    if: ${{ !cancelled() && needs.result.outputs.merge-ready == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      checks: read
+      contents: write
+      issues: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: .github/scripts
+      - name: Merge when everything passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! -f .github/scripts/auto-merge.py ]]; then
+            echo "::notice title=Auto-merge::Auto-merge is not on ${{ github.event.pull_request.base.ref }} yet; merge this pull request manually."
+            exit 0
+          fi
+          python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --own-result success --base dev
