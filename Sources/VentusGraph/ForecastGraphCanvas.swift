@@ -57,23 +57,15 @@ public struct ForecastGraphCanvas: View {
     private var hasWaveData: Bool {
         points.contains { $0.wave != nil } || comparisonSeries.contains { $0.points.contains { $0.wave != nil } }
     }
-    private var minimumHeight: CGFloat { hasWaveData ? 560 : 460 }
+    private var minimumHeight: CGFloat { hasWaveData ? 340 : 260 }
 
     private func x(for date: Date) -> CGFloat {
         Self.horizontalInset + CGFloat(date.timeIntervalSince(startDate) / 3_600) * Self.hourWidth
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
             legend
-            if !comparisonSeries.isEmpty {
-                HStack(spacing: 10) {
-                    ForEach(Array(comparisonSeries.enumerated()), id: \.element.id) { index, series in
-                        ForecastGraphLegendItem(label: Text(series.name), color: comparisonColor(for: index), style: .line)
-                    }
-                }
-                .font(.caption2)
-            }
             ScrollView(.horizontal) {
                 Canvas(opaque: false, colorMode: .linear, rendersAsynchronously: true) { context, size in
                     draw(in: &context, size: size)
@@ -89,6 +81,7 @@ public struct ForecastGraphCanvas: View {
             }
             .scrollPosition($scrollPosition)
             .scrollIndicators(.hidden)
+            .frame(maxHeight: .infinity)
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.containerSize.width
             } action: { _, viewportWidth in
@@ -101,23 +94,25 @@ public struct ForecastGraphCanvas: View {
     }
 
     private var legend: some View {
-        LazyVGrid(
-            columns: [GridItem(.adaptive(minimum: 122), alignment: .leading)],
-            alignment: .leading,
-            spacing: 7
-        ) {
-            ForecastGraphLegendItem(label: Text("Wind"), color: .primary, style: .line)
-            ForecastGraphLegendItem(label: Text("Gusts · low → strong"), style: .gradient(ForecastGraphScale.gradientStops(for: windColorStops, from: 0, to: 35)))
-            ForecastGraphLegendItem(label: Text("Cloud cover"), color: .gray.opacity(0.55), style: .area)
-            ForecastGraphLegendItem(label: Text("Humidity"), color: .green, style: .line)
-            ForecastGraphLegendItem(label: Text("Pressure"), color: .blue, style: .line)
-            ForecastGraphLegendItem(label: Text("Temperature (\(temperatureUnitLabel))"), style: .gradientDot(ForecastGraphScale.gradientStops(for: temperatureColorStops, from: 5, to: 30)))
-            ForecastGraphLegendItem(label: Text("Rain"), color: .blue.opacity(0.6), style: .bar)
-            ForecastGraphLegendItem(label: Text("Wind direction"), color: .primary, style: .arrow)
-            if hasWaveData {
-                ForecastGraphLegendItem(label: Text("Wave"), color: .indigo, style: .area)
+        ScrollView(.horizontal) {
+            HStack(spacing: 12) {
+                ForecastGraphLegendItem(label: Text("Wind (\(windUnitLabel))"), color: .primary, style: .line)
+                ForecastGraphLegendItem(label: Text("Gusts"), style: .gradient(ForecastGraphScale.gradientStops(for: windColorStops, from: 0, to: 35)))
+                ForecastGraphLegendItem(label: Text("Cloud cover"), color: .gray.opacity(0.55), style: .area)
+                ForecastGraphLegendItem(label: Text("Humidity"), color: .green, style: .line)
+                ForecastGraphLegendItem(label: Text("Pressure"), color: .blue, style: .line)
+                ForecastGraphLegendItem(label: Text("Temperature (\(temperatureUnitLabel))"), style: .gradientDot(ForecastGraphScale.gradientStops(for: temperatureColorStops, from: 5, to: 30)))
+                ForecastGraphLegendItem(label: Text("Rain"), color: .blue.opacity(0.6), style: .bar)
+                ForecastGraphLegendItem(label: Text("Wind direction"), color: .primary, style: .arrow)
+                if hasWaveData {
+                    ForecastGraphLegendItem(label: Text("Wave"), color: .indigo, style: .area)
+                }
+                ForEach(Array(comparisonSeries.enumerated()), id: \.element.id) { index, series in
+                    ForecastGraphLegendItem(label: Text(series.name), color: comparisonColor(for: index), style: .line)
+                }
             }
         }
+        .scrollIndicators(.hidden)
         .font(.caption2)
         .foregroundStyle(.secondary)
     }
@@ -150,10 +145,11 @@ public struct ForecastGraphCanvas: View {
     private func layout(for size: CGSize) -> Layout {
         let axis = CGRect(x: 0, y: 0, width: size.width, height: 36)
         let waveHeight: CGFloat = hasWaveData ? 90 : 0
-        let available = max(size.height - axis.maxY - waveHeight - (hasWaveData ? 24 : 0) - 8, 300)
-        let windHeight = (available - 30) * 0.5
-        let wind = CGRect(x: 0, y: axis.maxY + 6, width: size.width, height: windHeight)
-        let weather = CGRect(x: 0, y: wind.maxY + 30, width: size.width, height: available - 30 - windHeight)
+        let available = max(size.height - axis.maxY - waveHeight - (hasWaveData ? 24 : 0) - 8, 180)
+        let gap: CGFloat = 26
+        let windHeight = (available - gap) * 0.5
+        let wind = CGRect(x: 0, y: axis.maxY + 4, width: size.width, height: windHeight)
+        let weather = CGRect(x: 0, y: wind.maxY + gap, width: size.width, height: available - gap - windHeight)
         let wave = hasWaveData ? CGRect(x: 0, y: weather.maxY + 24, width: size.width, height: waveHeight) : nil
         return Layout(axis: axis, wind: wind, weather: weather, wave: wave)
     }
@@ -279,7 +275,8 @@ public struct ForecastGraphCanvas: View {
             for: windColorStops,
             from: 0,
             to: maximum * windToKnots,
-            opacity: colorScheme == .dark ? 0.72 : 0.85
+            opacity: colorScheme == .dark ? 0.72 : 0.85,
+            dimsBrightColors: colorScheme == .dark
         )
         context.fill(gustArea, with: .linearGradient(
             Gradient(stops: stops),
@@ -325,12 +322,6 @@ public struct ForecastGraphCanvas: View {
                 arrow.draw(Text(Image(systemName: "arrow.down")).font(.caption2.weight(.bold)), at: .zero)
             }
         }
-
-        context.draw(
-            Text(windUnitLabel).font(.caption2).foregroundStyle(.secondary),
-            at: CGPoint(x: Self.horizontalInset, y: plotTop - 6),
-            anchor: .leading
-        )
     }
 
     private func drawWeatherPanel(in context: inout GraphicsContext, layout: Layout) {

@@ -185,7 +185,7 @@ public struct ForecastGraphView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 10) {
                 ForecastLocationHeader(
                     locationName: locationName,
                     onSelectLocation: onSelectLocation,
@@ -205,14 +205,17 @@ public struct ForecastGraphView: View {
                         temperatureUnitLabel: temperatureUnit.label,
                         temperatureToCelsius: temperatureToCelsius
                     )
-                    .containerRelativeFrame(.vertical, alignment: .top) { length, _ in
-                        max(length - 110, 0)
-                    }
+                    .frame(maxHeight: .infinity)
                 }
             }
-            .frame(maxWidth: 1_300, alignment: .leading)
-            .padding()
+            .frame(maxWidth: 1_300, maxHeight: .infinity, alignment: .topLeading)
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .containerRelativeFrame(.vertical, alignment: .top) { length, _ in
+                max(length, 360)
+            }
         }
+        .scrollBounceBehavior(.basedOnSize)
         .forecastAccessibilityContainer(
             "Forecast graph for \(locationName)",
             hint: "Explore forecast metrics and select a point to change the active forecast hour.",

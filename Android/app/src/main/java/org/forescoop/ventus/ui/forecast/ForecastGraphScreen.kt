@@ -190,7 +190,7 @@ fun ForecastGraphContent(
                 modifier = Modifier
                     .width(graphWidth)
                     .fillMaxHeight()
-                    .heightIn(min = if (hasWave) 560.dp else 460.dp)
+                    .heightIn(min = if (hasWave) 340.dp else 260.dp)
             ) {
                 drawForecastGraph(samples, events, textMeasurer, colors)
             }
@@ -217,12 +217,13 @@ fun ForecastGraphLegend(hasWave: Boolean = false, colors: ForecastGraphColors? =
     val windStops = colors?.windStops ?: ForecastGraphScale.windKnots
     val temperatureStops = colors?.temperatureStops ?: ForecastGraphScale.temperatureCelsius
     val temperatureLabel = "Temperature (${(colors?.tempUnit ?: TemperatureUnit.CELSIUS).label})"
-    FlowRow(
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+    Row(
+        modifier = Modifier
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        LegendItem("Wind", SolidColor(MaterialTheme.colorScheme.onSurface))
+        LegendItem("Wind (kt)", SolidColor(MaterialTheme.colorScheme.onSurface))
         LegendItem("Gusts", Brush.horizontalGradient(*ForecastGraphScale.gradientStops(windStops, 0.0, 35.0)))
         LegendItem("Cloud cover", SolidColor(Color.Gray.copy(alpha = 0.55f)))
         LegendItem("Humidity", SolidColor(Color(0xFF4CAF50)))
@@ -260,8 +261,8 @@ private fun DrawScope.drawForecastGraph(
 
     val axisHeight = 36.dp.toPx()
     val waveHeight = if (hasWave) 90.dp.toPx() else 0f
-    val available = (size.height - axisHeight - waveHeight - (if (hasWave) 24.dp.toPx() else 0f) - 8.dp.toPx()).coerceAtLeast(300.dp.toPx())
-    val gap = 30.dp.toPx()
+    val available = (size.height - axisHeight - waveHeight - (if (hasWave) 24.dp.toPx() else 0f) - 8.dp.toPx()).coerceAtLeast(180.dp.toPx())
+    val gap = 26.dp.toPx()
     val windHeight = (available - gap) * 0.5f
     val windTop = axisHeight + 6.dp.toPx()
     val windBottom = windTop + windHeight
@@ -393,7 +394,7 @@ private fun DrawScope.drawForecastGraph(
     drawPath(
         gustArea,
         brush = Brush.verticalGradient(
-            *ForecastGraphScale.gradientStops(colors.windStops, 0.0, maxGust, if (colors.isDark) 0.72f else 0.85f),
+            *ForecastGraphScale.gradientStops(colors.windStops, 0.0, maxGust, if (colors.isDark) 0.72f else 0.85f, dimsBrightColors = colors.isDark),
             startY = windBottom,
             endY = plotTop
         )
@@ -421,7 +422,6 @@ private fun DrawScope.drawForecastGraph(
             }
         }
     }
-    drawText(textMeasurer.measure("kt", TextStyle(fontSize = 10.sp, color = colors.secondaryText)), topLeft = Offset(inset, plotTop - 14.dp.toPx()))
 
     val weatherHeight = weatherBottom - weatherTop
     val layerHeight = weatherHeight * 0.32f

@@ -60,14 +60,19 @@ object ForecastGraphScale {
         stops: List<ForecastGraphColorStop>,
         from: Double,
         to: Double,
-        alpha: Float = 1f
+        alpha: Float = 1f,
+        dimsBrightColors: Boolean = false
     ): Array<Pair<Float, Color>> {
         val span = (to - from).coerceAtLeast(1e-6)
-        val result = mutableListOf(0f to color(from, stops).copy(alpha = alpha))
-        stops.filter { it.value > from && it.value < to }.forEach {
-            result.add(((it.value - from) / span).toFloat() to it.color.copy(alpha = alpha))
+        fun adjusted(color: Color): Color {
+            val luminance = 0.2126f * color.red + 0.7152f * color.green + 0.0722f * color.blue
+            return color.copy(alpha = if (dimsBrightColors && luminance > 0.8f) minOf(alpha, 0.3f) else alpha)
         }
-        result.add(1f to color(to, stops).copy(alpha = alpha))
+        val result = mutableListOf(0f to adjusted(color(from, stops)))
+        stops.filter { it.value > from && it.value < to }.forEach {
+            result.add(((it.value - from) / span).toFloat() to adjusted(it.color))
+        }
+        result.add(1f to adjusted(color(to, stops)))
         return result.toTypedArray()
     }
 }
