@@ -324,8 +324,9 @@ public struct WindguruForecastGridView: View {
                 .scrollTargetLayout()
                 .padding(.top, includesHeader ? 0 : gridHeaderHeight)
             }
-            .scrollPosition(id: Bindable(scrollState).hour, anchor: .center)
+            .scrollPosition(Bindable(scrollState).position)
             .contentMargins(.zero, for: .scrollContent)
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
 #if canImport(UIKit)
             .background(ScrollViewBounceDisabler())
@@ -334,6 +335,12 @@ public struct WindguruForecastGridView: View {
                 geometry.contentOffset.x
             } action: { _, offset in
                 scrollState.offset = offset
+            }
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.containerSize.width
+            } action: { _, width in
+                scrollState.viewportWidth = width
+                scrollToSelectedHour(animated: false)
             }
         }
         .onAppear { scrollToSelectedHour(animated: false) }
@@ -345,10 +352,17 @@ public struct WindguruForecastGridView: View {
 
     private func scrollToSelectedHour(animated: Bool) {
         guard let hour = viewModel.selectedHour ?? forecast.currentForecastHour,
-              displayedHours.contains(hour), scrollState.hour != hour else { return }
+              let index = displayedHours.firstIndex(of: hour),
+              scrollState.hour != hour,
+              scrollState.viewportWidth > 0 else { return }
+        let viewportWidth = scrollState.viewportWidth
+        let contentWidth = CGFloat(displayedHours.count) * columnWidth
+        let centered = CGFloat(index) * columnWidth + columnWidth / 2 - viewportWidth / 2
+        let x = min(max(centered, 0), max(contentWidth - viewportWidth, 0))
+        scrollState.hour = hour
         DispatchQueue.main.async {
             withAnimation(animated ? .easeInOut(duration: 0.2) : nil) {
-                scrollState.hour = hour
+                scrollState.position.scrollTo(x: x)
             }
         }
     }
@@ -1312,7 +1326,9 @@ public struct WindguruForecastGridView: View {
 @Observable
 private final class ForecastGridScrollState {
     var offset: CGFloat = 0
+    var viewportWidth: CGFloat = 0
     var hour: String?
+    var position = ScrollPosition()
 }
 
 private final class ForecastGridHoursCache {
