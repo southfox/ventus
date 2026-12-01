@@ -1,10 +1,3 @@
-//
-//  DashboardScreen.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
 package org.forescoop.ventus.ui.dashboard
 
 import androidx.compose.foundation.BorderStroke
@@ -508,15 +501,7 @@ fun DashboardContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         // Weather Icon
-        val icon = when (spotForecast.weatherSymbolName(hour)) {
-            "wb_sunny" -> Icons.Outlined.WbSunny
-            "wb_cloudy", "cloud" -> Icons.Outlined.Cloud
-            "nightlight" -> Icons.Outlined.Nightlight
-            "ac_unit" -> Icons.Outlined.AcUnit
-            "umbrella" -> Icons.Outlined.BeachAccess
-            "water_drop" -> Icons.Outlined.WaterDrop
-            else -> Icons.Outlined.WbSunny
-        }
+        val icon = conditionImageVector(spotForecast.weatherSymbolName(hour))
         Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(42.dp), tint = contentColor)
 
         // Precipitation Agreement

@@ -1,15 +1,8 @@
-//
-//  ForecastWidgetEntryBuilder.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 package org.forescoop.ventus.ui.widget
 
 import android.content.Context
 import org.forescoop.ventus.data.model.ForecastWidgetDay
+import org.forescoop.ventus.data.model.conditionIcon
 import org.forescoop.ventus.data.model.ForecastWidgetEntry
 import org.forescoop.ventus.data.model.ForecastWidgetHour
 import org.forescoop.ventus.data.model.SpotForecast
@@ -74,6 +67,10 @@ object ForecastWidgetEntryBuilder {
         // Daily (simulated from available hours since Windguru response is hourly)
         // We'll take same hour in next days
         val daily = mutableListOf<ForecastWidgetDay>()
+        val dayCalendar = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(forecast.tz ?: "UTC"))
+        val dayKey = { h: String ->
+            forecast.forecastDate(h)?.let { dayCalendar.time = it; dayCalendar.get(java.util.Calendar.YEAR) * 1000 + dayCalendar.get(java.util.Calendar.DAY_OF_YEAR) }
+        }
         val baseHour = currentOffset % 24
         for (day in 1..4) {
             val targetHour = (day * 24 + baseHour).toString()
@@ -82,7 +79,7 @@ object ForecastWidgetEntryBuilder {
                 val date = forecast.forecastDate(targetHour) ?: java.util.Date()
                 daily.add(ForecastWidgetDay(
                     label = SimpleDateFormat("EEE", locale).format(date),
-                    symbolName = forecast.weatherSymbolName(targetHour),
+                    symbolName = forecast.conditionIcon(forecast.availableForecastHours.filter { dayKey(it) == dayKey(targetHour) }).symbolName,
                     low = "--", // Simplified for now
                     high = String.format(locale, "%.0f°", Temperature(t).value(prefs.temperatureUnit)),
                     lowValue = 0.0,

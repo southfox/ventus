@@ -1,11 +1,3 @@
-//
-//  WeatherBackgroundCondition.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 package org.forescoop.ventus.ui.common
 
 import org.forescoop.ventus.data.model.SpotForecast
@@ -37,7 +29,7 @@ data class WeatherBackgroundCondition(
     )
 
     val isSunny: Boolean get() = symbolNames.any { it.contains("sun") || it.contains("wb_sunny") }
-    val isNight: Boolean get() = symbolNames.any { it.contains("moon") || it.contains("nightlight") }
+    val isNight: Boolean get() = symbolNames.any { it.contains("moon") || it == "sparkles" || it.contains("nightlight") }
     val isCloudy: Boolean get() = symbolNames.any { it.contains("cloud") }
     val isWindy: Boolean get() = symbolNames.any { it == "wind" || it.contains("tornado") }
     val isRainy: Boolean get() = symbolNames.any { it.contains("rain") || it.contains("drizzle") }

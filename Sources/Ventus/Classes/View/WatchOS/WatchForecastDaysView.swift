@@ -1,11 +1,3 @@
-//
-//  WatchForecastDaysView.swift
-//  Ventus
-//
-//  Created by Javier Fuchs on 8/23/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if os(watchOS)
 import SwiftUI
 
@@ -74,7 +66,7 @@ struct WatchForecastDaysView: View {
                 return WatchForecastDay(
                     label: label,
                     hour: hour,
-                    symbolName: forecast.weatherSymbolName(hour: hour),
+                    symbolName: forecast.widgetWeatherSymbolName(hours: hours),
                     condition: conditionText(for: forecast, hour: hour),
                     low: low,
                     high: high
