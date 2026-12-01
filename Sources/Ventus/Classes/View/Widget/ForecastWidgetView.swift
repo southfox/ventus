@@ -268,8 +268,6 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Divider()
-            insightCard
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
@@ -294,24 +292,9 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
 
                 expandedConditions(compact: true, rowSpacing: 4, valueSpacing: 4)
             }
-
-            Divider()
-            insightCard
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var insightCard: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Label("Forecast insight".localized, systemImage: "sparkles")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(theme.accentColor(for: colorScheme))
-            Text(entry.insight)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(3)
-        }
     }
 
     private var weatherHeader: some View {
