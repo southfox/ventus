@@ -10,6 +10,7 @@ MERGER_JOBS = {"Result", "Auto-merge"}
 IGNORED_CHECKS = re.compile(r"^(CodeQL|Analyze \(.*\)|github-advanced-security|Code scanning.*)$")
 PASSING = {"success", "skipped", "neutral"}
 OPT_OUT_LABEL = "no-automerge"
+PROTECTED_BRANCHES = {"dev", "master", "main"}
 
 
 def helpers():
@@ -58,6 +59,30 @@ def decide(pull, check_runs, own_ok, bases):
     if pull.get("mergeable") is None:
         return "wait", "GitHub has not computed mergeability yet"
     return "merge", "all checks passed and there are no conflicts"
+
+
+def branch_to_delete(pull):
+    head = pull.get("head") or {}
+    ref = head.get("ref")
+    if not ref or ref in PROTECTED_BRANCHES:
+        return None
+    if head.get("repo") is None or head["repo"].get("full_name") != pull["base"]["repo"]["full_name"]:
+        return None
+    return ref
+
+
+def delete_branch(api, repo, pull):
+    ref = branch_to_delete(pull)
+    if not ref:
+        return None
+    try:
+        api.request("DELETE", f"/repos/{repo}/git/refs/heads/{ref}")
+        return ref
+    except urllib.error.HTTPError as error:
+        if error.code in (404, 422):
+            return ref
+        print(f"Could not delete branch {ref} ({error.code})")
+        return None
 
 
 def check_runs_for(api, repo, sha):
@@ -126,7 +151,10 @@ def main():
         sys.exit(1)
 
     linked = api.linked_issues(args.repo, pull)
+    deleted = delete_branch(api, args.repo, pull)
     lines = [f"Merged into `{pull['base']['ref']}`: {reason}."]
+    if deleted:
+        lines.append(f"Branch `{deleted}` deleted.")
     if linked:
         lines.append("GitHub closes " + ", ".join(f"#{number}" for number in linked) + " with this merge.")
     report(api, args.repo, pull, "✅ Merged automatically", lines)
