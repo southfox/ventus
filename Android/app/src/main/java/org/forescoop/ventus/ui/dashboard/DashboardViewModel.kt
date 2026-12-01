@@ -10,6 +10,7 @@ package org.forescoop.ventus.ui.dashboard
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -66,6 +67,7 @@ class DashboardViewModel(
     val lastUpdatedAt: StateFlow<Long?> = _lastUpdatedAt
     private var retryCurrentLocation = false
     private val recentForecasts = RecentForecastCache<SpotForecast>()
+    private var loadGeneration = 0
     private var retrySpotId: String? = null
 
     val windUnit = preferenceStore.getString(PreferenceStore.KEY_WIND_UNIT)
@@ -186,6 +188,7 @@ class DashboardViewModel(
         retrySpotId = spotId
         retryCurrentLocation = false
         loadJob?.cancel()
+        val generation = ++loadGeneration
         val recentKey = RecentForecastCache.spotKey(spotId)
         if (!forceRefresh) {
             recentForecasts.fresh(recentKey)?.let { entry ->
@@ -211,6 +214,8 @@ class DashboardViewModel(
                         } else {
                             repository.getForecast(spotId)
                         }
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         repository.getForecast(spotId)
                     }
@@ -223,12 +228,16 @@ class DashboardViewModel(
                 recentForecasts.store(recentKey, forecast)
                 preferenceStore.saveString("last_spot_id", spotId)
                 analytics.log(AnalyticsEvent.ForecastLoadSucceeded(spotId))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message ?: "Unknown error"
                 analytics.log(AnalyticsEvent.ForecastLoadFailed(spotId, e.message ?: e.toString()))
                 analytics.recordException(e)
             } finally {
-                _loading.value = false
+                if (generation == loadGeneration) {
+                    _loading.value = false
+                }
             }
         }
     }
@@ -236,6 +245,7 @@ class DashboardViewModel(
     fun loadForecastForCurrentLocation(forceRefresh: Boolean = false) {
         retryCurrentLocation = true
         loadJob?.cancel()
+        val generation = ++loadGeneration
         loadJob = viewModelScope.launch {
             _loading.value = true
             _error.value = null
@@ -277,12 +287,16 @@ class DashboardViewModel(
                 recentForecasts.store(recentKey, forecast)
                 // We don't save "last_spot_id" for current location as it's dynamic
                 analytics.log(AnalyticsEvent.ForecastLoadSucceeded("current_location"))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message ?: "Unknown error"
                 analytics.log(AnalyticsEvent.ForecastLoadFailed("current_location", e.message ?: e.toString()))
                 analytics.recordException(e)
             } finally {
-                _loading.value = false
+                if (generation == loadGeneration) {
+                    _loading.value = false
+                }
             }
         }
     }
