@@ -89,7 +89,7 @@ jobs:
     permissions:
       checks: read
       contents: write
-      issues: write
+      issues: read
       pull-requests: write
     defaults:
       run:
@@ -97,9 +97,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           sparse-checkout: .github/scripts
       - name: Merge when everything passed
         env:
           GH_TOKEN: ${{ github.token }}
           OWN_RESULT: ${{ needs.checks.result == 'success' && needs.build.result == 'success' && 'success' || 'failure' }}
-        run: python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --own-result "$OWN_RESULT" --base dev
+        run: |
+          if [[ ! -f .github/scripts/auto-merge.py ]]; then
+            echo "::notice title=Auto-merge::Auto-merge is not on ${{ github.event.pull_request.base.ref }} yet; merge this pull request manually."
+            exit 0
+          fi
+          python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --own-result "$OWN_RESULT" --base dev

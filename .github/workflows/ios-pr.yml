@@ -98,10 +98,12 @@ jobs:
     needs: [test, scripts, build]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    outputs:
+      merge-ready: ${{ steps.evaluate.outputs.merge-ready }}
     permissions:
       actions: read
       checks: read
-      contents: write
+      contents: read
       issues: write
       pull-requests: write
     steps:
@@ -186,12 +188,32 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/post-comments.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --marker pr-checks --body-file comment.md
 
-      - name: Merge when everything passed
-        if: always() && steps.evaluate.outcome == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --own-result "${{ steps.evaluate.outputs.merge-ready }}" --base dev
-
       - name: Fail on real failures
         if: steps.evaluate.outputs.failures != '0'
         run: exit 1
+
+  auto-merge:
+    name: Auto-merge
+    needs: result
+    if: ${{ !cancelled() && needs.result.outputs.merge-ready == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      checks: read
+      contents: write
+      issues: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: .github/scripts
+      - name: Merge when everything passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! -f .github/scripts/auto-merge.py ]]; then
+            echo "::notice title=Auto-merge::Auto-merge is not on ${{ github.event.pull_request.base.ref }} yet; merge this pull request manually."
+            exit 0
+          fi
+          python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --own-result success --base dev
