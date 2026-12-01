@@ -905,15 +905,7 @@ public struct ForecastDashboardView: View {
         favoriteMapLocations = locations
     }
 
-    private func centerMap(on coordinate: CLLocationCoordinate2D) {
-        iPadMapPosition = .region(MKCoordinateRegion(
-            center: coordinate,
-            span: MKCoordinateSpan(latitudeDelta: 3, longitudeDelta: 3)
-        ))
-    }
-
     private func selectMapLocation(_ location: SavedMapLocation) {
-        centerMap(on: location.coordinate)
         if selectedMapLocationID == location.id {
             Task { await loadSavedLocation(location) }
         } else {
