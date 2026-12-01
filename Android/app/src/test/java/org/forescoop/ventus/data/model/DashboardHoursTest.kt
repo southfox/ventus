@@ -55,4 +55,13 @@ class DashboardHoursTest {
         assertEquals("Unknown location", coordSpot.locationDisplayName())
         assertEquals("Point X", coordSpot.locationDisplayName("Point X"))
     }
+
+    @Test
+    fun graphHoursKeepPastHoursOnTheSameStep() {
+        val hours = (0..9).map { it.toString() }
+        assertEquals(listOf("1", "4", "7"), steppedHours(hours, "4", 3))
+        assertEquals(listOf("0", "2", "4", "6", "8"), steppedHours(hours, "4", 2))
+        assertEquals(hours, steppedHours(hours, "4", 1))
+        assertEquals(hours, steppedHours(hours, null, 3))
+    }
 }

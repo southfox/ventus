@@ -87,6 +87,10 @@ class DashboardViewModel(
         .map { it != null }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val userColors = accountManager.currentUser
+        .map { it?.customColors.orEmpty() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
     val precipitationUnit = preferenceStore.getString(PreferenceStore.KEY_PRECIP_UNIT)
         .map { if (it == "in") PrecipitationUnit.INCHES else PrecipitationUnit.MILLIMETERS }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PrecipitationUnit.MILLIMETERS)

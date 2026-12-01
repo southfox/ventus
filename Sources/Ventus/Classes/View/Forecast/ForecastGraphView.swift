@@ -13,6 +13,10 @@ public struct ForecastGraphView: View {
     private let coordinateLocationName: String?
     @Binding private var windSpeedUnit: WindSpeedUnit
     @Binding private var waveHeightUnit: WaveHeightUnit
+    @Binding private var temperatureUnit: TemperatureUnit
+    private let windColors: [CustomColor]
+    private let hourStep: Int
+    private let temperatureColors: [CustomColor]
     private let modelForecasts: [SpotForecast]
     private let modelNamesByID: [String: String]
     @Binding private var isModelComparisonEnabled: Bool
@@ -25,6 +29,10 @@ public struct ForecastGraphView: View {
         coordinateLocationName: String? = nil,
         windSpeedUnit: Binding<WindSpeedUnit>,
         waveHeightUnit: Binding<WaveHeightUnit> = .constant(.meters),
+        temperatureUnit: Binding<TemperatureUnit> = .constant(.celsius),
+        windColors: [CustomColor] = [],
+        temperatureColors: [CustomColor] = [],
+        hourStep: Int = 1,
         modelForecasts: [SpotForecast] = [],
         modelNamesByID: [String: String] = [:],
         isModelComparisonEnabled: Binding<Bool> = .constant(false),
@@ -36,6 +44,10 @@ public struct ForecastGraphView: View {
         self.coordinateLocationName = coordinateLocationName
         _windSpeedUnit = windSpeedUnit
         _waveHeightUnit = waveHeightUnit
+        _temperatureUnit = temperatureUnit
+        self.windColors = windColors
+        self.temperatureColors = temperatureColors
+        self.hourStep = hourStep
         self.modelForecasts = modelForecasts
         self.modelNamesByID = modelNamesByID
         _isModelComparisonEnabled = isModelComparisonEnabled
@@ -52,7 +64,7 @@ public struct ForecastGraphView: View {
     }
 
     private func points(for source: SpotForecast) -> [ForecastGraphPoint] {
-        let realPoints = source.availableForecastHours.compactMap { hour -> ForecastGraphPoint? in
+        let realPoints = source.steppedForecastHours(anchorHour: source.currentForecastHour, step: hourStep).compactMap { hour -> ForecastGraphPoint? in
             guard let offset = Int(hour) else { return nil }
                 let date = source.forecastDate(hour: hour)
                     ?? Calendar.current.date(byAdding: .hour, value: offset, to: Calendar.current.startOfDay(for: .now))
@@ -70,9 +82,13 @@ public struct ForecastGraphView: View {
                     cloudCover: Double(source.forecast?.cloudCoverTotal(hh: hour) ?? 0),
                     humidity: Double(source.forecast?.relativeHumidity(hh: hour) ?? 0),
                     pressure: source.forecast?.seaLevelPressure(hh: hour) ?? 0,
-                    temperature: source.forecast?.temperatureReal(hh: hour) ?? source.forecast?.temperature(hh: hour) ?? 0,
+                    temperature: Temperature(celsius: source.forecast?.temperatureReal(hh: hour) ?? source.forecast?.temperature(hh: hour) ?? 0).value(in: temperatureUnit),
                     precipitation: source.forecast?.precipitation1(hh: hour) ?? source.forecast?.precipitation(hh: hour) ?? 0,
-                    wave: wave
+                    wave: wave,
+                    cloudCoverLow: source.forecast?.cloudCoverLow(hh: hour).map(Double.init),
+                    cloudCoverMid: source.forecast?.cloudCoverMid(hh: hour).map(Double.init),
+                    cloudCoverHigh: source.forecast?.cloudCoverHigh(hh: hour).map(Double.init),
+                    isNight: !source.isDaylight(at: date)
                 )
             }
         let daylightPoints = source.insertingDaylightEvents(
@@ -118,6 +134,32 @@ public struct ForecastGraphView: View {
         return (daylightPoints + moonPoints).sorted { $0.date < $1.date }
     }
 
+    private var windToKnots: Double {
+        guard let converted = Knots(10).value(in: windSpeedUnit), converted > 0 else { return 1 }
+        return 10 / converted
+    }
+
+    private var temperatureToCelsius: @Sendable (Double) -> Double {
+        switch temperatureUnit {
+        case .celsius: { $0 }
+        case .fahrenheit: { ($0 - 32) * 5 / 9 }
+        }
+    }
+
+    static func colorStops(from colors: [CustomColor], thresholdScale: Double) -> [ForecastGraphColorStop] {
+        colors
+            .compactMap { color -> ForecastGraphColorStop? in
+                guard let threshold = Double(color.info ?? "") else { return nil }
+                return ForecastGraphColorStop(
+                    threshold * thresholdScale,
+                    Double(color.red) / 255,
+                    Double(color.green) / 255,
+                    Double(color.blue) / 255
+                )
+            }
+            .sorted { $0.value < $1.value }
+    }
+
     private func average(_ a: Double, _ b: Double) -> Double { (a + b) / 2 }
 
     private func averageOptional(_ a: Double?, _ b: Double?) -> Double? {
@@ -156,8 +198,16 @@ public struct ForecastGraphView: View {
                         points: points,
                         comparisonSeries: comparisonSeries,
                         selectedID: $selectedHour,
-                        windUnitLabel: windSpeedUnit.label
+                        windUnitLabel: windSpeedUnit.label,
+                        windToKnots: windToKnots,
+                        windColorStops: Self.colorStops(from: windColors, thresholdScale: 1 / 1.852),
+                        temperatureColorStops: Self.colorStops(from: temperatureColors, thresholdScale: 1),
+                        temperatureUnitLabel: temperatureUnit.label,
+                        temperatureToCelsius: temperatureToCelsius
                     )
+                    .containerRelativeFrame(.vertical, alignment: .top) { length, _ in
+                        max(length - 110, 0)
+                    }
                 }
             }
             .frame(maxWidth: 1_300, alignment: .leading)

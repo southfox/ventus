@@ -37,6 +37,9 @@ class SpotForecast(
     fun dashboardHours(step: Int): List<String> =
         steppedDashboardHours(availableForecastHours, currentForecastHour, step)
 
+    fun graphHours(step: Int): List<String> =
+        steppedHours(availableForecastHours, currentForecastHour, step)
+
     val forecastModel: ForecastModel?
         get() = forecasts.find { it.model == currentModel } ?: forecasts.firstOrNull()
 
@@ -254,6 +257,12 @@ class SpotForecast(
         return super.toString() + "\nSpotForecast: \n$currentModel\n" +
                 forecasts.joinToString("\n") { it.toString() }
     }
+}
+
+internal fun steppedHours(hours: List<String>, anchor: String?, step: Int): List<String> {
+    val index = hours.indexOf(anchor)
+    if (step <= 1 || index < 0) return hours
+    return hours.filterIndexed { position, _ -> (position - index) % step == 0 }
 }
 
 internal fun steppedDashboardHours(hours: List<String>, anchor: String?, step: Int): List<String> {
