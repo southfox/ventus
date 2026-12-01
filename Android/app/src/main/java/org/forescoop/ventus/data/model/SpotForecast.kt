@@ -1,10 +1,3 @@
-//
-//  SpotForecast.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
 package org.forescoop.ventus.data.model
 
 import com.google.gson.JsonDeserializationContext
@@ -102,33 +95,12 @@ class SpotForecast(
     }
 
     fun weatherSymbolName(hour: String?): String {
-        return weatherSymbolNames(hour).firstOrNull() ?: "wb_sunny"
+        return weatherSymbolNames(hour).firstOrNull() ?: "sun.max.fill"
     }
 
     fun weatherSymbolNames(hour: String?): List<String> {
-        val precipitation = forecast?.precipitation(hour) ?: forecast?.precipitation1(hour) ?: 0.0
-        val phaseTemperature = forecast?.temperatureReal(hour) ?: forecast?.temperature(hour) ?: 0.0
-        val cloudCover = forecast?.cloudCoverTotal(hour) ?: 0
-        val humidity = forecast?.relativeHumidity(hour) ?: 0
-        val isNight = !isDaylight(forecastDate(hour) ?: Date())
-        val symbols = mutableListOf<String>()
-
-        val oktas = (cloudCover.toDouble() / 100.0 * 8.0).toInt()
-        val isSnow = precipitation > 0 && phaseTemperature <= 0
-
-        if (isSnow) {
-            symbols.add("ac_unit") // snowflake
-        } else if (humidity >= 95 && cloudCover >= 80) {
-            symbols.add("foggy") // cloud.fog
-        } else if (oktas <= 2) {
-            symbols.add(if (isNight) "nightlight" else "wb_sunny")
-        } else if (oktas <= 4) {
-            symbols.add(if (isNight) "nightlight" else "wb_cloudy")
-        } else {
-            symbols.add("cloud")
-        }
-        
-        return symbols
+        val icon = conditionIcon(listOf(hour ?: return listOf("sun.max.fill")))
+        return if (icon.showsWindBadge) listOf(icon.symbolName, "wind") else listOf(icon.symbolName)
     }
 
     fun forecastDate(hour: String?, referenceDate: Date = Date()): Date? {

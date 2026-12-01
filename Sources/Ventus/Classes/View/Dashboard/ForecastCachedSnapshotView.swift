@@ -247,7 +247,7 @@ struct ForecastCachedSnapshotView: View {
                 HStack(spacing: 12) {
                     Text(day.label)
                         .frame(width: 46, alignment: .leading)
-                    Image(systemName: day.symbolName)
+                    ConditionSymbolView(symbolName: day.symbolName, showsWindBadge: day.showsWindBadge ?? false)
                         .foregroundStyle(theme.accentColor(for: colorScheme))
                         .frame(width: 20)
                     Spacer()

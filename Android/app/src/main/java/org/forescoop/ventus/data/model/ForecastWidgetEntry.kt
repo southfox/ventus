@@ -1,11 +1,3 @@
-//
-//  ForecastWidgetEntry.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 package org.forescoop.ventus.data.model
 
 data class ForecastWidgetEntry(
@@ -42,7 +34,7 @@ data class ForecastWidgetEntry(
             humidity = "58%",
             cloudCover = "35%",
             pressure = "1015 hPa",
-            symbolName = "wb_cloudy",
+            symbolName = "cloud.sun.fill",
             condition = "Partly cloudy",
             high = "14°",
             low = "6°",
@@ -63,5 +55,6 @@ data class ForecastWidgetDay(
     val low: String,
     val high: String,
     val lowValue: Double,
-    val highValue: Double
+    val highValue: Double,
+    val showsWindBadge: Boolean = false
 )

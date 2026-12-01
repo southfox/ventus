@@ -161,4 +161,5 @@
     <string name="forecast_date_and_hour">Datum und Uhrzeit der Vorhersage</string>
     <string name="choose_location">Ort auswählen</string>
     <string name="forecast_model">Vorhersagemodell</string>
+    <string name="condition_windy">Windig</string>
 </resources>

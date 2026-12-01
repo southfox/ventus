@@ -189,6 +189,7 @@ public struct ForecastWidgetDay: Identifiable, Sendable {
     public let wind: String?
     public let gust: String?
     public let windDirectionDegrees: Double?
+    public let showsWindBadge: Bool
 
     public init(
         label: String,
@@ -199,8 +200,10 @@ public struct ForecastWidgetDay: Identifiable, Sendable {
         highValue: Double,
         wind: String? = nil,
         gust: String? = nil,
-        windDirectionDegrees: Double? = nil
+        windDirectionDegrees: Double? = nil,
+        showsWindBadge: Bool = false
     ) {
+        self.showsWindBadge = showsWindBadge
         self.label = label
         self.symbolName = symbolName
         self.low = low

@@ -1,10 +1,3 @@
-//
-//  ForecastGridScreen.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
 package org.forescoop.ventus.ui.forecast
 
 import androidx.compose.foundation.background
@@ -595,16 +588,7 @@ fun GridHeaderCell(
                             )
                         }
                         else -> {
-                            val icon = when (symbol) {
-                                "wb_sunny" -> Icons.Outlined.WbSunny
-                                "wb_cloudy" -> Icons.Outlined.Cloud
-                                "nightlight" -> Icons.Outlined.Nightlight
-                                "cloud" -> Icons.Outlined.Cloud
-                                "ac_unit" -> Icons.Outlined.AcUnit
-                                "umbrella" -> Icons.Outlined.BeachAccess
-                                "water_drop" -> Icons.Outlined.WaterDrop
-                                else -> Icons.Outlined.WbSunny
-                            }
+                            val icon = conditionImageVector(symbol)
                             Icon(
                                 imageVector = icon,
                                 contentDescription = null,

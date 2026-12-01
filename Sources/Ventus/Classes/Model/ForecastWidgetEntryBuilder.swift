@@ -125,7 +125,8 @@ public enum ForecastWidgetEntryBuilder {
                     highValue: $0.highValue,
                     wind: $0.wind,
                     gust: $0.gust,
-                    windDirectionDegrees: $0.windDirectionDegrees
+                    windDirectionDegrees: $0.windDirectionDegrees,
+                    showsWindBadge: $0.showsWindBadge ?? false
                 )
             },
             errorMessage: nil
@@ -267,16 +268,18 @@ public enum ForecastWidgetEntryBuilder {
             let label = calendar.isDateInToday(date)
                 ? "\("today".localized) \(calendar.component(.day, from: date))"
                 : date.forecastShortWeekdayAndDay()
+            let icon = forecast.widgetConditionIcon(hours: hours)
             return ForecastWidgetDay(
                 label: label,
-                symbolName: forecast.widgetWeatherSymbolName(hours: hours),
+                symbolName: icon.symbolName,
                 low: temperatureText(low, unit: temperatureUnit, converted: true),
                 high: temperatureText(high, unit: temperatureUnit, converted: true),
                 lowValue: low,
                 highValue: high,
                 wind: windText(forecast.forecast?.windSpeed(hh: representativeHour) ?? 0, unit: windSpeedUnit),
                 gust: windText(forecast.forecast?.windGustsKnots(hh: representativeHour) ?? 0, unit: windSpeedUnit),
-                windDirectionDegrees: forecast.forecast?.windDirection(hh: representativeHour)
+                windDirectionDegrees: forecast.forecast?.windDirection(hh: representativeHour),
+                showsWindBadge: icon.showsWindBadge
             )
         }
     }

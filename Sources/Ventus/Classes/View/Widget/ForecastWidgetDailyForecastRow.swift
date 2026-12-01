@@ -64,7 +64,7 @@ struct ForecastWidgetDailyForecastRow: View {
                     .frame(width: labelWidth, alignment: .leading)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
-                Image(systemName: day.symbolName)
+                ConditionSymbolView(symbolName: day.symbolName, showsWindBadge: day.showsWindBadge)
                     .font(dailyFont(compact ? .caption : .body, baseSize: compact ? 12 : 17))
                     .widgetAccentable()
                     .frame(width: 20, alignment: .leading)

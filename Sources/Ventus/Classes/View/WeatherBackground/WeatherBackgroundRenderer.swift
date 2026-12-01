@@ -1,11 +1,3 @@
-//
-//  WeatherBackgroundRenderer.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 07/31/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 import SwiftUI
 
 public protocol WeatherBackground: View {
@@ -22,6 +14,7 @@ struct WeatherBackgroundCondition: Equatable {
     let humidityPercent: Int
     let temperatureCelsius: Double
     let forecastDate: Date
+    let isNightTime: Bool
 
     init(forecast: SpotForecast, hour: String?) {
         let selectedHour = hour ?? forecast.currentForecastHour
@@ -35,10 +28,11 @@ struct WeatherBackgroundCondition: Equatable {
         humidityPercent = weather?.relativeHumidity(hh: selectedHour) ?? 0
         temperatureCelsius = weather?.temperatureReal(hh: selectedHour) ?? weather?.temperature(hh: selectedHour) ?? 0
         forecastDate = forecast.forecastDate(hour: selectedHour) ?? Date()
+        isNightTime = !forecast.isDaylight(at: forecastDate)
     }
 
     var isSunny: Bool { symbolNames.contains { $0.contains("sun") } }
-    var isNight: Bool { symbolNames.contains { $0.contains("moon") } }
+    var isNight: Bool { isNightTime || symbolNames.contains { $0.contains("moon") || $0 == "sparkles" } }
     var isCloudy: Bool { symbolNames.contains { $0.contains("cloud") } }
     var isWindy: Bool { symbolNames.contains { $0 == "wind" || $0.contains("tornado") } }
     var isRainy: Bool { symbolNames.contains { $0.contains("rain") || $0.contains("drizzle") } }

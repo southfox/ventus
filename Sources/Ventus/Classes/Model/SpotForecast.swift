@@ -1,11 +1,3 @@
-//
-//  SpotForecast.swift
-//  Xoshem-watch
-//
-//  Created by Javier Fuchs on 10/7/15.
-//  Copyright © 2023 Fuchs. All rights reserved.
-//
-
 import Foundation
 
 /*
@@ -253,31 +245,12 @@ public extension SpotForecast {
     /// day. This keeps a later rain or snow period from being hidden by the
     /// representative temperature hour.
     func widgetWeatherSymbolName(hours: [String]) -> String {
-        let sortedHours = hours.sorted { (Int($0) ?? 0) < (Int($1) ?? 0) }
-        let symbols = sortedHours.flatMap { weatherSymbolNames(hour: $0) }
+        widgetConditionIcon(hours: hours).symbolName
+    }
 
-        if let snowSymbol = symbols.first(where: { $0.contains("snow") || $0.contains("sleet") }) {
-            return Self.widgetDisplaySymbol(snowSymbol)
-        }
-        if let rainSymbol = symbols.first(where: {
-            $0.contains("rain") || $0.contains("drizzle") || $0.contains("heavyrain")
-        }) {
-            return Self.widgetDisplaySymbol(rainSymbol)
-        }
-
-        if let peakWindHour = sortedHours.max(by: { widgetWindBeaufort(hour: $0) < widgetWindBeaufort(hour: $1) }),
-           widgetWindBeaufort(hour: peakWindHour) >= SpotForecast.widgetWindOverrideBeaufortThreshold,
-           let windSymbol = weatherSymbolNames(hour: peakWindHour).first(where: Self.isWindSymbol) {
-            return Self.widgetDisplaySymbol(windSymbol)
-        }
-
-        let skySymbols = symbols.filter { !Self.isWindSymbol($0) }
-        if let partlyCloudySymbol = skySymbols.first(where: {
-            $0.hasPrefix("cloud.sun") || $0.hasPrefix("cloud.moon")
-        }) {
-            return Self.widgetDisplaySymbol(partlyCloudySymbol)
-        }
-        return Self.widgetDisplaySymbol(skySymbols.first ?? symbols.first ?? "sun.max.fill")
+    internal func widgetConditionIcon(hours: [String]) -> ForecastConditionIcon {
+        let icon = conditionIcon(hours: hours)
+        return ForecastConditionIcon(symbolName: Self.widgetDisplaySymbol(icon.symbolName), showsWindBadge: icon.showsWindBadge)
     }
 
     private func skyObscuringCloudCover(hh hour: String?) -> Int {
@@ -300,7 +273,9 @@ public extension SpotForecast {
         let humidity = forecast?.relativeHumidity(hh: hour) ?? 0
         let windSpeed = forecast?.windSpeed(hh: hour) ?? 0
         let windGusts = forecast?.windGustsKnots(hh: hour) ?? 0
-        let isNight = !isDaylight(at: forecastDate(hour: hour) ?? Date())
+        let hourDate = forecastDate(hour: hour) ?? Date()
+        let isNight = !isDaylight(at: hourDate)
+        let isMoonUp = isNight && isMoonVisible(at: hourDate)
         var symbols: [String] = []
 
         let oktas = Int((Double(cloudCover) / 100 * 8).rounded())
@@ -316,15 +291,15 @@ public extension SpotForecast {
         } else if isHeavyRain {
             symbols.append("cloud.heavyrain")
         } else if isLightRain, oktas <= 2 {
-            symbols.append(isNight ? "cloud.moon.rain.fill" : "cloud.sun.rain.fill")
+            symbols.append(isNight ? (isMoonUp ? "cloud.moon.rain.fill" : "cloud.rain.fill") : "cloud.sun.rain.fill")
         } else if isLightRain {
             symbols.append(precipitation < 2 ? "cloud.drizzle" : "cloud.rain.fill")
         } else if humidity >= 95 && cloudCover >= 80 {
             symbols.append("cloud.fog")
         } else if oktas <= 2 {
-            symbols.append(isNight ? "moon.stars.fill" : modelTemperature >= 30 ? "sun.haze" : "sun.max.fill")
+            symbols.append(isNight ? (isMoonUp ? "moon.stars.fill" : "sparkles") : modelTemperature >= 30 ? "sun.haze" : "sun.max.fill")
         } else if oktas <= 4 {
-            symbols.append(isNight ? "cloud.moon.fill" : "cloud.sun.fill")
+            symbols.append(isNight ? (isMoonUp ? "cloud.moon.fill" : "cloud") : "cloud.sun.fill")
         } else if oktas <= 7 {
             symbols.append("cloud")
         } else {
@@ -359,7 +334,7 @@ public extension SpotForecast {
             "cloud.sun.rain.fill"
         case "cloud.moon.fill":
             "cloud.sun.fill"
-        case "moon.stars.fill":
+        case "moon.stars.fill", "sparkles":
             "sun.max.fill"
         default:
             symbol

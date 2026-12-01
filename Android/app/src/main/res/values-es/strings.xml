@@ -163,4 +163,5 @@
     <string name="forecast_date_and_hour">Fecha y hora del pronóstico</string>
     <string name="choose_location">Elegir ubicación</string>
     <string name="forecast_model">Modelo de pronóstico</string>
+    <string name="condition_windy">Ventoso</string>
 </resources>

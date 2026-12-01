@@ -1,11 +1,3 @@
-//
-//  WatchForecastDaysView.swift
-//  Ventus
-//
-//  Created by Javier Fuchs on 8/23/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if os(watchOS)
 import SwiftUI
 
@@ -27,7 +19,7 @@ struct WatchForecastDaysView: View {
                             Text(day.label)
                                 .font(.caption.weight(.medium))
                                 .frame(width: 42, alignment: .leading)
-                            Image(systemName: day.symbolName)
+                            ConditionSymbolView(symbolName: day.symbolName, showsWindBadge: day.showsWindBadge)
                                 .frame(width: 18)
                             Spacer(minLength: 0)
                             Text(temperature(day.low))
@@ -71,10 +63,12 @@ struct WatchForecastDaysView: View {
                 let label = calendar.isDateInToday(date)
                     ? "\("today".localized) \(calendar.component(.day, from: date))"
                     : date.forecastShortWeekdayAndDay()
+                let icon = forecast.widgetConditionIcon(hours: hours)
                 return WatchForecastDay(
                     label: label,
                     hour: hour,
-                    symbolName: forecast.weatherSymbolName(hour: hour),
+                    symbolName: icon.symbolName,
+                    showsWindBadge: icon.showsWindBadge,
                     condition: conditionText(for: forecast, hour: hour),
                     low: low,
                     high: high
@@ -112,6 +106,7 @@ private struct WatchForecastDay: Identifiable {
     let label: String
     let hour: String
     let symbolName: String
+    let showsWindBadge: Bool
     let condition: String
     let low: Double
     let high: Double

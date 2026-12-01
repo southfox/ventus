@@ -1,16 +1,9 @@
-//
-//  ForecastWidget.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 package org.forescoop.ventus.ui.widget
 
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import androidx.glance.LocalContext
 import androidx.compose.ui.unit.sp
 import androidx.glance.*
 import androidx.glance.action.clickable
@@ -293,6 +286,13 @@ private fun DailyRow(day: ForecastWidgetDay) {
             contentDescription = null,
             modifier = GlanceModifier.size(20.dp)
         )
+        if (day.showsWindBadge) {
+            Image(
+                provider = ImageProvider(org.forescoop.ventus.R.drawable.ic_wind),
+                contentDescription = LocalContext.current.getString(org.forescoop.ventus.R.string.condition_windy),
+                modifier = GlanceModifier.size(12.dp)
+            )
+        }
         Spacer(modifier = GlanceModifier.defaultWeight())
         Text(text = day.high, style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = ColorProvider(org.forescoop.ventus.R.color.widget_text)))
     }
@@ -300,13 +300,9 @@ private fun DailyRow(day: ForecastWidgetDay) {
 
 private fun getWeatherIconRes(symbolName: String): Int {
     return when (symbolName) {
-        "wb_sunny" -> org.forescoop.ventus.R.drawable.ic_sunrise
-        "wb_cloudy" -> org.forescoop.ventus.R.drawable.ic_weather_generic
-        "nightlight" -> org.forescoop.ventus.R.drawable.ic_sunset
-        "cloud" -> org.forescoop.ventus.R.drawable.ic_weather_generic
-        "ac_unit" -> org.forescoop.ventus.R.drawable.ic_weather_generic
-        "umbrella" -> org.forescoop.ventus.R.drawable.ic_weather_generic
-        "water_drop" -> org.forescoop.ventus.R.drawable.ic_weather_generic
+        "sun.max.fill", "sun.haze.fill" -> org.forescoop.ventus.R.drawable.ic_sunrise
+        "moon.stars.fill", "cloud.moon.fill", "cloud.moon.rain.fill" -> org.forescoop.ventus.R.drawable.ic_moon_full
+        "sparkles" -> org.forescoop.ventus.R.drawable.ic_moon_new
         "moonphase.new.moon" -> org.forescoop.ventus.R.drawable.ic_moon_new
         "moonphase.waxing.crescent" -> org.forescoop.ventus.R.drawable.ic_moon_waxing_crescent
         "moonphase.first.quarter" -> org.forescoop.ventus.R.drawable.ic_moon_first_quarter
