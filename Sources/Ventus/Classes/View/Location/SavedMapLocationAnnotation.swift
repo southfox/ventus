@@ -10,6 +10,7 @@ struct SavedMapLocationAnnotation: View {
     var temperatureUnit: TemperatureUnit = .celsius
     var isHighlighted = false
     var showsLabel = true
+    var isLoading = false
     @State private var isHovering = false
 
     private var weatherSymbol: String? {
@@ -32,7 +33,7 @@ struct SavedMapLocationAnnotation: View {
 
     var body: some View {
         VStack(spacing: 3) {
-            if showsLabel || isExpanded {
+            if showsLabel || isExpanded || isLoading {
                 label
                     .padding(.horizontal, 8)
                     .padding(.vertical, 5)
@@ -73,7 +74,10 @@ struct SavedMapLocationAnnotation: View {
     }
 
     @ViewBuilder private var conditions: some View {
-        if weatherSymbol != nil || temperatureText != nil {
+        if isLoading {
+            ProgressView()
+                .controlSize(.mini)
+        } else if weatherSymbol != nil || temperatureText != nil {
             HStack(spacing: 3) {
                 if let weatherSymbol {
                     Image(systemName: weatherSymbol)

@@ -72,6 +72,7 @@ public final class ForecastDashboardViewModel: ObservableObject {
     private let sharedForecastSnapshotStore: SharedForecastSnapshotStoring
     private let forecastCacheStore: ForecastCacheStoring
     private var recentForecasts = RecentForecastCache<RecentForecast>()
+    private var loadGeneration = 0
 
     struct RecentForecast {
         let forecast: SpotForecast
@@ -377,9 +378,15 @@ public final class ForecastDashboardViewModel: ObservableObject {
             return true
         }
         coordinateLocationName = savedMapLocations.first(where: { $0.spotID == spotID })?.name
+        loadGeneration += 1
+        let generation = loadGeneration
         isLoading = true
         errorMessage = nil
-        defer { isLoading = false }
+        defer {
+            if generation == loadGeneration {
+                isLoading = false
+            }
+        }
 
         do {
             if isChangingSpot, persistSelection {
@@ -537,11 +544,17 @@ public final class ForecastDashboardViewModel: ObservableObject {
             return
         }
 
+        loadGeneration += 1
+        let generation = loadGeneration
         isLoading = true
         errorMessage = nil
         coordinateLocationName = locationName
         displayedForecastSpotID = nil
-        defer { isLoading = false }
+        defer {
+            if generation == loadGeneration {
+                isLoading = false
+            }
+        }
 
         do {
             let discoveredModelIDs = try await loadModelIDs(latitude: coordinate.latitude, longitude: coordinate.longitude)
