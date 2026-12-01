@@ -24,12 +24,42 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         window.title = "Ventus"
         window.setContentSize(NSSize(width: 1_180, height: 820))
         window.minSize = NSSize(width: 900, height: 650)
+        window.isReleasedWhenClosed = false
         window.center()
         window.makeKeyAndOrderFront(nil)
         self.window = window
         addWidgetMenu()
         connectAppMenus()
         ForecastAlertMacBackgroundRefresh.start()
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag {
+            showMainWindow()
+        }
+        return true
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        showMainWindow()
+    }
+
+    func application(
+        _ application: NSApplication,
+        continue userActivity: NSUserActivity,
+        restorationHandler: @escaping ([any NSUserActivityRestoring]) -> Void
+    ) -> Bool {
+        showMainWindow()
+        return true
+    }
+
+    private func showMainWindow() {
+        guard let window else { return }
+        if window.isMiniaturized {
+            window.deminiaturize(nil)
+        }
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate()
     }
 
     private func addWidgetMenu() {
@@ -73,8 +103,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func present(_ notification: Notification.Name) {
-        window?.makeKeyAndOrderFront(nil)
-        NSApp.activate()
+        showMainWindow()
         NotificationCenter.default.post(name: notification, object: nil)
     }
 
