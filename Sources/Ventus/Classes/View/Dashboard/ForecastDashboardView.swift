@@ -1,11 +1,3 @@
-//
-//  ForecastDashboardView.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 07/22/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if !os(watchOS)
 import CoreLocation
 @preconcurrency import MapKit
@@ -720,6 +712,7 @@ public struct ForecastDashboardView: View {
                             selectedLocationID: $selectedMapLocationID,
                             selectedHour: selectedHour,
                             forecast: forecast,
+                            temperatureUnit: viewModel.temperatureUnit,
                             onManageLocations: { activeSheet = .spotPicker },
                             onSelectLocation: selectMapLocation
                         )
