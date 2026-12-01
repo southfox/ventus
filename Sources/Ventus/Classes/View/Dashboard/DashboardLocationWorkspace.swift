@@ -20,6 +20,7 @@ struct DashboardLocationWorkspace: View {
     let forecast: SpotForecast?
     let onManageLocations: () -> Void
     let onSelectLocation: (SavedMapLocation) -> Void
+    @State private var visibleSpan: MKCoordinateSpan?
 
     private var locations: [SavedMapLocation] {
         LocationList<EmptyView>.merged(
@@ -47,9 +48,14 @@ struct DashboardLocationWorkspace: View {
             }
             .frame(height: 280)
             .clipShape(.rect(cornerRadius: 16))
+            .onMapCameraChange(frequency: .onEnd) { context in
+                visibleSpan = context.region.span
+            }
+            .onAppear(perform: fitLocations)
+            .onChange(of: locations.map(\.id)) { fitLocations() }
             .onChange(of: selectedLocationID) { _, locationID in
                 guard let locationID, let location = locations.first(where: { $0.id == locationID }) else { return }
-                onSelectLocation(location)
+                select(location)
             }
 
             if locations.isEmpty {
@@ -64,7 +70,7 @@ struct DashboardLocationWorkspace: View {
                         SavedLocationRow(
                             location: location,
                             isFavorite: isFavorite,
-                            onSelect: { onSelectLocation(location) }
+                            onSelect: { select(location) }
                         )
                         .padding(12)
                         .background(.thinMaterial, in: .rect(cornerRadius: 12))
@@ -73,6 +79,40 @@ struct DashboardLocationWorkspace: View {
             }
         }
         .padding(.top, 8)
+    }
+
+    private func select(_ location: SavedMapLocation) {
+        mapPosition = .region(MKCoordinateRegion(
+            center: location.coordinate,
+            span: visibleSpan ?? MKCoordinateSpan(latitudeDelta: Self.minimumSpan, longitudeDelta: Self.minimumSpan)
+        ))
+        onSelectLocation(location)
+    }
+
+    private func fitLocations() {
+        guard selectedLocationID == nil,
+              !mapPosition.positionedByUser,
+              let region = Self.region(fitting: locations.map(\.coordinate)) else { return }
+        mapPosition = .region(region)
+    }
+
+    static let minimumSpan: CLLocationDegrees = 0.05
+
+    static func region(fitting coordinates: [CLLocationCoordinate2D]) -> MKCoordinateRegion? {
+        let latitudes = coordinates.map(\.latitude)
+        let longitudes = coordinates.map(\.longitude)
+        guard let minLatitude = latitudes.min(), let maxLatitude = latitudes.max(),
+              let minLongitude = longitudes.min(), let maxLongitude = longitudes.max() else { return nil }
+        return MKCoordinateRegion(
+            center: CLLocationCoordinate2D(
+                latitude: (minLatitude + maxLatitude) / 2,
+                longitude: (minLongitude + maxLongitude) / 2
+            ),
+            span: MKCoordinateSpan(
+                latitudeDelta: min(180, max(minimumSpan, (maxLatitude - minLatitude) * 1.4)),
+                longitudeDelta: min(360, max(minimumSpan, (maxLongitude - minLongitude) * 1.4))
+            )
+        )
     }
 }
 
