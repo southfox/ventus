@@ -1014,7 +1014,7 @@ public struct ForecastDashboardView: View {
     }
 
     @MainActor
-    private func loadCurrentLocationForecast() async {
+    private func loadCurrentLocationForecast(forceRefresh: Bool = false) async {
         do {
             let location = try await CurrentLocationProvider().location()
             guard !account.username.isEmpty, account.password != nil else {
@@ -1022,7 +1022,7 @@ public struct ForecastDashboardView: View {
                 return
             }
             let placeName = try? await resolvePlaceDescription(for: location)
-            await loadForecast(coordinate: location.coordinate, locationName: placeName)
+            await loadForecast(coordinate: location.coordinate, locationName: placeName, forceRefresh: forceRefresh)
         } catch {
             await loadDefaultForecast()
         }
@@ -1032,7 +1032,8 @@ public struct ForecastDashboardView: View {
     private func loadForecast(
         spotId: String? = nil,
         modelIDs: [String]? = nil,
-        persistSelection: Bool = true
+        persistSelection: Bool = true,
+        forceRefresh: Bool = false
     ) async {
         let requestedSpotID = spotId ?? selectedSpotID
         let isChangingSpot = requestedSpotID != selectedSpotID
@@ -1041,6 +1042,7 @@ public struct ForecastDashboardView: View {
             modelIDs: modelIDs,
             isChangingSpot: isChangingSpot,
             persistSelection: persistSelection,
+            forceRefresh: forceRefresh,
             account: account
         )
         if didLoad, persistSelection {
@@ -1067,14 +1069,15 @@ public struct ForecastDashboardView: View {
     @MainActor
     private func refreshForecast() async {
         if environment.selectedSpotStore.usesCurrentLocation {
-            await loadCurrentLocationForecast()
+            await loadCurrentLocationForecast(forceRefresh: true)
         } else if let coordinate = selectedCoordinate {
             await loadForecast(
                 coordinate: CLLocationCoordinate2D(latitude: coordinate.latitude, longitude: coordinate.longitude),
-                locationName: coordinate.locationName
+                locationName: coordinate.locationName,
+                forceRefresh: true
             )
         } else {
-            await loadForecast()
+            await loadForecast(forceRefresh: true)
         }
     }
 
@@ -1207,7 +1210,8 @@ public struct ForecastDashboardView: View {
     private func loadForecast(
         coordinate: CLLocationCoordinate2D,
         locationName: String? = nil,
-        modelIDs: [String]? = nil
+        modelIDs: [String]? = nil,
+        forceRefresh: Bool = false
     ) async {
         let savedCoordinate = SelectedForecastCoordinate(
             latitude: coordinate.latitude,
@@ -1220,6 +1224,7 @@ public struct ForecastDashboardView: View {
             coordinate: coordinate,
             locationName: locationName,
             modelIDs: modelIDs,
+            forceRefresh: forceRefresh,
             account: account
         )
         if let forecast {

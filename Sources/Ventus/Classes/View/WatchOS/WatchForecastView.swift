@@ -22,6 +22,7 @@ public struct WatchForecastView: View {
     @AppStorage("watchFreezingLevelUnit") private var freezingLevelUnitRaw = DeviceForecastPreferences.freezingLevelUnit.rawValue
     @State private var locations: [WatchLocation]
     @State private var forecast: SpotForecast?
+    @State private var recentForecasts = RecentForecastCache<SpotForecast>()
     @State private var errorMessage: String?
     @State private var selectedHour: String?
     @State private var selectedModelID: String?
@@ -113,7 +114,7 @@ public struct WatchForecastView: View {
                 HStack(spacing: 8) {
                 NavigationLink(value: WatchDestination.locations) { Image(systemName: "mappin.circle.fill") }.accessibilityLabel("Choose location")
                 NavigationLink(value: WatchDestination.settings) { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
-                Button { Task { await loadForecast() } } label: { Image(systemName: "arrow.clockwise") }
+                Button { Task { await loadForecast(forceRefresh: true) } } label: { Image(systemName: "arrow.clockwise") }
                     .accessibilityLabel("Refresh forecast")
                     .handGestureShortcut(.primaryAction)
                 }
@@ -228,13 +229,22 @@ public struct WatchForecastView: View {
         )
     }
 
-    @MainActor private func loadForecast() async {
+    @MainActor private func loadForecast(forceRefresh: Bool = false) async {
+        let key = RecentForecastCache<SpotForecast>.spotKey(selectedSpotID)
+        if !forceRefresh, let entry = recentForecasts.fresh(for: key) {
+            errorMessage = nil
+            forecast = entry.value
+            selectedHour = entry.value.currentForecastHour
+            selectedModelID = entry.value.model
+            return
+        }
         do {
             errorMessage = nil
             forecast = try await forecastService.bestForecast(bySpotId: selectedSpotID, model: nil)
             selectedHour = forecast?.currentForecastHour
             selectedModelID = forecast?.model
             if let forecast {
+                recentForecasts.store(forecast, for: key)
                 _ = environment.severeWeatherNotifier.evaluate(forecast)
                 environment.severeWeatherNotifier.evaluateCustomAlerts(forecast)
             }
