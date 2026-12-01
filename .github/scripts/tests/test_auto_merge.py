@@ -102,6 +102,21 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(self.decide(pull(base={"ref": "master", "repo": REPO}), bases=("dev", "master"))[0], "merge")
 
 
+class BranchCleanupTests(unittest.TestCase):
+    def test_deletes_feature_branch_from_same_repo(self):
+        self.assertEqual(auto_merge.branch_to_delete(pull(head={"sha": "abc123", "ref": "map-labels", "repo": REPO})), "map-labels")
+
+    def test_never_deletes_protected_or_fork_branches(self):
+        for case in (
+            pull(head={"sha": "abc123", "ref": "dev", "repo": REPO}),
+            pull(head={"sha": "abc123", "ref": "master", "repo": REPO}),
+            pull(head={"sha": "abc123", "ref": "fix", "repo": {"full_name": "someone/ventus"}}),
+            pull(head={"sha": "abc123", "ref": "fix", "repo": None}),
+            pull(head={"sha": "abc123", "repo": REPO}),
+        ):
+            self.assertIsNone(auto_merge.branch_to_delete(case), case)
+
+
 class IssueReferenceTests(unittest.TestCase):
     def test_closing_keywords(self):
         body = "Fixes #54\nCloses #53, resolves: #51\nfixed #7\nRefs #99\nsee #12"

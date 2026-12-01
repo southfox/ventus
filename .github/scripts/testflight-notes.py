@@ -6,7 +6,13 @@ import subprocess
 from pathlib import Path
 
 MAX_LENGTH = 4000
+DETAILS_BUDGET = 3000
 PR_MERGE = re.compile(r"^Merge pull request #(\d+) from (\S+)")
+HTML_IMAGE = re.compile(r"<img\b[^>]*?src=[\"']([^\"']+)[\"'][^>]*>", re.IGNORECASE)
+MARKDOWN_IMAGE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)[^)]*\)")
+MARKDOWN_LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+HTML_TAG = re.compile(r"<[^>]+>")
+BARE_REFERENCE = re.compile(r"(?<![\w/])#(\d+)\b")
 
 
 def git(*arguments):
@@ -29,6 +35,59 @@ def shorten(text, limit=160):
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
+def ticket_text(markdown):
+    images = HTML_IMAGE.findall(markdown or "") + MARKDOWN_IMAGE.findall(markdown or "")
+    text = HTML_IMAGE.sub("", markdown or "")
+    text = MARKDOWN_IMAGE.sub("", text)
+    text = MARKDOWN_LINK.sub(r"\1", text)
+    text = HTML_TAG.sub("", text)
+    lines = []
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        stripped = line.strip()
+        if stripped.startswith("<!--") or stripped == "---":
+            continue
+        heading = re.match(r"^#{1,6}\s+(.*)$", stripped)
+        if heading:
+            line = heading.group(1).strip() + ":"
+        line = re.sub(r"^(\s*)[-*]\s+\[[ xX]\]\s*", r"\1- ", line)
+        line = re.sub(r"(\*\*|__|`)", "", line)
+        if not line.strip() and (not lines or not lines[-1].strip()):
+            continue
+        lines.append(line)
+    return "\n".join(lines).strip(), list(dict.fromkeys(images))
+
+
+def detail_lines(markdown, budget):
+    text, images = ticket_text(markdown)
+    lines = []
+    if text:
+        if len(text) > budget:
+            text = text[: max(0, budget - 1)].rstrip() + "…"
+        lines += [text]
+    if images:
+        lines.append("Images:")
+        lines += [f"- {url}" for url in images]
+    return lines
+
+
+def issue_lines(helpers, repo, numbers, budget):
+    lines = []
+    share = budget // max(1, len(numbers))
+    for number in numbers:
+        try:
+            issue = helpers.request("GET", f"/repos/{repo}/issues/{number}")
+        except Exception:
+            lines += [f"Fixes #{number}", ""]
+            continue
+        if "pull_request" in issue:
+            continue
+        lines.append(f"Fixes #{number}: {shorten(issue['title'])}")
+        lines += detail_lines(issue.get("body"), share)
+        lines.append("")
+    return lines
+
+
 def pull_request_lines(repo, sha, subject, body):
     helpers = github_helpers()
     if helpers:
@@ -37,14 +96,16 @@ def pull_request_lines(repo, sha, subject, body):
         except Exception:
             pull = None
         if pull:
-            lines = [f"PR #{pull['number']}: {shorten(pull['title'])}"]
-            for number in helpers.linked_issues(repo, pull):
-                try:
-                    issue = helpers.request("GET", f"/repos/{repo}/issues/{number}")
-                    lines.append(f"Fixes #{number}: {shorten(issue['title'])}")
-                except Exception:
-                    lines.append(f"Fixes #{number}")
-            return lines
+            lines = [f"PR #{pull['number']}: {shorten(pull['title'])}", ""]
+            numbers = list(dict.fromkeys(
+                helpers.linked_issues(repo, pull)
+                + [int(number) for number in BARE_REFERENCE.findall(pull.get("title") or "") if int(number) != pull["number"]]
+            ))
+            if numbers:
+                lines += issue_lines(helpers, repo, numbers, DETAILS_BUDGET)
+            else:
+                lines += detail_lines(pull.get("body"), DETAILS_BUDGET) + [""]
+            return [line for line in lines]
     match = PR_MERGE.match(subject)
     if match:
         title = body.splitlines()[0].strip() if body.strip() else match.group(2)
@@ -52,9 +113,14 @@ def pull_request_lines(repo, sha, subject, body):
     return []
 
 
-def commit_lines(sha, subject, body):
+def commit_lines(repo, sha, subject, body):
     parents = git("rev-list", "--parents", "-n", "1", sha).split()[1:]
     lines = [f"Commit {sha[:7]}: {shorten(subject)}"]
+    helpers = github_helpers()
+    if helpers:
+        numbers = sorted({int(number) for number in BARE_REFERENCE.findall(f"{subject}\n{body}")})
+        if numbers:
+            return lines + [""] + issue_lines(helpers, repo, numbers, DETAILS_BUDGET)
     if len(parents) > 1:
         merged = git("log", "--format=%h %s", "--no-merges", "-n", "6", f"{parents[0]}..{parents[1]}")
         entries = [line for line in merged.splitlines() if line.strip()]
@@ -88,7 +154,10 @@ def main():
         lines += pull_lines
         lines.append(f"Merge commit {args.sha[:7]}")
     else:
-        lines += commit_lines(args.sha, subject, body)
+        lines += commit_lines(args.repo, args.sha, subject, body)
+
+    while len(lines) > 1 and not lines[-1].strip():
+        lines.pop()
 
     text = "\n".join(lines).strip() + "\n"
     if len(text) > MAX_LENGTH:

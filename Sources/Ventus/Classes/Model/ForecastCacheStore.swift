@@ -1,8 +1,3 @@
-//
-//  ForecastCacheStore.swift
-//  VentusPackage
-//
-
 import Foundation
 import SwiftData
 
@@ -29,9 +24,22 @@ struct CachedForecast: Sendable {
     let savedAt: Date
 }
 
+struct StoredRecentForecast: Sendable {
+    let forecast: SpotForecast
+    let modelForecasts: [SpotForecast]
+    let availableModelIDs: [String]
+    let selectedModelIDs: [String]
+    let coordinateLocationName: String?
+    let fetchedAt: Date
+}
+
 protocol ForecastCacheStoring: Sendable {
     func save(_ forecast: SpotForecast, coordinateLocationName: String?)
     func load() -> CachedForecast?
+    func saveRecent(_ recent: StoredRecentForecast, for key: String)
+    func loadRecent(for key: String) -> StoredRecentForecast?
+    func pruneRecent(keeping limit: Int, maxAge: TimeInterval, now: Date)
+    func clearRecent()
 }
 
 final class ForecastCacheStore: ForecastCacheStoring, @unchecked Sendable {
@@ -67,6 +75,78 @@ final class ForecastCacheStore: ForecastCacheStoring, @unchecked Sendable {
             coordinateLocationName: record.coordinateLocationName,
             savedAt: record.savedAt
         )
+    }
+}
+
+extension ForecastCacheStore {
+    private static let recentPrefix = "recent:"
+
+    private struct RecentPayload: Codable {
+        let forecast: Data
+        let models: [Data]
+        let available: [String]
+        let selected: [String]
+    }
+
+    func saveRecent(_ recent: StoredRecentForecast, for key: String) {
+        guard let forecast = ForecastCacheCodec.encode(recent.forecast) else { return }
+        let payload = RecentPayload(
+            forecast: forecast,
+            models: recent.modelForecasts.compactMap(ForecastCacheCodec.encode),
+            available: recent.availableModelIDs,
+            selected: recent.selectedModelIDs
+        )
+        guard let data = try? JSONEncoder().encode(payload) else { return }
+        let recordKey = Self.recentPrefix + key
+        let context = ModelContext(container)
+        if let record = recentRecords(in: context).first(where: { $0.key == recordKey }) {
+            record.payload = data
+            record.coordinateLocationName = recent.coordinateLocationName
+            record.savedAt = recent.fetchedAt
+        } else {
+            let record = ForecastCacheRecord(key: recordKey, payload: data, coordinateLocationName: recent.coordinateLocationName)
+            record.savedAt = recent.fetchedAt
+            context.insert(record)
+        }
+        try? context.save()
+    }
+
+    func loadRecent(for key: String) -> StoredRecentForecast? {
+        let recordKey = Self.recentPrefix + key
+        let context = ModelContext(container)
+        guard let record = recentRecords(in: context).first(where: { $0.key == recordKey }),
+              let payload = try? JSONDecoder().decode(RecentPayload.self, from: record.payload),
+              let forecast = ForecastCacheCodec.decode(payload.forecast) else {
+            return nil
+        }
+        let models = payload.models.compactMap(ForecastCacheCodec.decode)
+        return StoredRecentForecast(
+            forecast: forecast,
+            modelForecasts: models.isEmpty ? [forecast] : models,
+            availableModelIDs: payload.available,
+            selectedModelIDs: payload.selected,
+            coordinateLocationName: record.coordinateLocationName,
+            fetchedAt: record.savedAt
+        )
+    }
+
+    func pruneRecent(keeping limit: Int, maxAge: TimeInterval, now: Date = .now) {
+        let context = ModelContext(container)
+        let records = recentRecords(in: context).sorted { $0.savedAt > $1.savedAt }
+        for (index, record) in records.enumerated() where index >= limit || now.timeIntervalSince(record.savedAt) >= maxAge {
+            context.delete(record)
+        }
+        try? context.save()
+    }
+
+    func clearRecent() {
+        let context = ModelContext(container)
+        recentRecords(in: context).forEach { context.delete($0) }
+        try? context.save()
+    }
+
+    private func recentRecords(in context: ModelContext) -> [ForecastCacheRecord] {
+        ((try? context.fetch(FetchDescriptor<ForecastCacheRecord>())) ?? []).filter { $0.key.hasPrefix(Self.recentPrefix) }
     }
 }
 

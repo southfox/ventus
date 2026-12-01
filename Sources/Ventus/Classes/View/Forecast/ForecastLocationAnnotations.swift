@@ -11,6 +11,7 @@ struct ForecastLocationAnnotations: MapContent {
     let selectedHour: String?
     var temperatureUnit: TemperatureUnit = DeviceForecastPreferences.temperatureUnit
     var highlightedLocationID: SavedMapLocation.ID?
+    var loadingLocationID: SavedMapLocation.ID?
     var showsAllLabels = true
 
     @MapContentBuilder
@@ -35,7 +36,8 @@ struct ForecastLocationAnnotations: MapContent {
                     isFavorite: isFavorite,
                     temperatureUnit: temperatureUnit,
                     isHighlighted: location.id == highlightedLocationID || (highlightedLocationID == nil && matching != nil),
-                    showsLabel: showsAllLabels
+                    showsLabel: showsAllLabels,
+                    isLoading: location.id == loadingLocationID
                 )
             }
             .annotationTitles(.hidden)

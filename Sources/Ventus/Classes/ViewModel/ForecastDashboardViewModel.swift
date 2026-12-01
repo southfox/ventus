@@ -1,11 +1,3 @@
-//
-//  ForecastDashboardViewModel.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 07/30/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if !os(watchOS)
 import Combine
 import CoreLocation
@@ -71,6 +63,16 @@ public final class ForecastDashboardViewModel: ObservableObject {
     private let ventusForecastUnitStore: VentusForecastUnitStoring
     private let sharedForecastSnapshotStore: SharedForecastSnapshotStoring
     private let forecastCacheStore: ForecastCacheStoring
+    private var recentForecasts = RecentForecastCache<RecentForecast>()
+    private var loadGeneration = 0
+
+    struct RecentForecast {
+        let forecast: SpotForecast
+        let modelForecasts: [SpotForecast]
+        let availableModelIDs: [String]
+        let selectedModelIDs: [String]
+        let coordinateLocationName: String?
+    }
     private let gridHourStepStore: GridHourStepStoring
     private let severeWeatherNotifier: ForecastSevereWeatherNotifier
     private let profileLoader: @MainActor (String, String) async throws -> User?
@@ -241,6 +243,18 @@ public final class ForecastDashboardViewModel: ObservableObject {
             selectedModelIDsBySpot[spotID] = modelIDs
         }
         selectedHour = closestHour(to: Date(), in: cached.forecast)
+        let recent = RecentForecast(
+            forecast: cached.forecast,
+            modelForecasts: [cached.forecast],
+            availableModelIDs: modelIDs,
+            selectedModelIDs: modelIDs,
+            coordinateLocationName: cached.coordinateLocationName
+        )
+        if let spotID = cached.forecast.identifier {
+            recentForecasts.store(recent, for: RecentForecastCache<RecentForecast>.spotKey(spotID), fetchedAt: cached.savedAt)
+        } else if let coordinate = cached.forecast.location?.coordinate {
+            recentForecasts.store(recent, for: RecentForecastCache<RecentForecast>.coordinateKey(latitude: coordinate.latitude, longitude: coordinate.longitude), fetchedAt: cached.savedAt)
+        }
         return true
     }
 
@@ -284,6 +298,71 @@ public final class ForecastDashboardViewModel: ObservableObject {
         coordinateLocationName = nil
         errorMessage = nil
         severeWeatherAlert = nil
+        recentForecasts.removeAll()
+        forecastCacheStore.clearRecent()
+    }
+
+    private enum RecentLookup {
+        case fresh
+        case stale
+        case missing
+    }
+
+    private func showRecentForecast(for key: String, spotID: String?, now: Date = .now) -> RecentLookup {
+        if let entry = recentForecasts.fresh(for: key, now: now) {
+            applyRecentForecast(entry, spotID: spotID)
+            return .fresh
+        }
+        guard let stored = forecastCacheStore.loadRecent(for: key) else { return .missing }
+        let age = now.timeIntervalSince(stored.fetchedAt)
+        guard age >= 0, age < ForecastFreshness.storedMaxAge else { return .missing }
+        let recent = RecentForecast(
+            forecast: stored.forecast,
+            modelForecasts: stored.modelForecasts,
+            availableModelIDs: stored.availableModelIDs,
+            selectedModelIDs: stored.selectedModelIDs,
+            coordinateLocationName: stored.coordinateLocationName
+        )
+        applyRecentForecast(.init(value: recent, fetchedAt: stored.fetchedAt), spotID: spotID)
+        guard age < ForecastFreshness.maxAge else { return .stale }
+        recentForecasts.store(recent, for: key, fetchedAt: stored.fetchedAt)
+        return .fresh
+    }
+
+    private func rememberRecentForecast(_ recent: RecentForecast, for key: String, fetchedAt: Date = .now) {
+        recentForecasts.store(recent, for: key, fetchedAt: fetchedAt)
+        forecastCacheStore.saveRecent(StoredRecentForecast(
+            forecast: recent.forecast,
+            modelForecasts: recent.modelForecasts,
+            availableModelIDs: recent.availableModelIDs,
+            selectedModelIDs: recent.selectedModelIDs,
+            coordinateLocationName: recent.coordinateLocationName,
+            fetchedAt: fetchedAt
+        ), for: key)
+        forecastCacheStore.pruneRecent(
+            keeping: ForecastFreshness.storedLimit,
+            maxAge: ForecastFreshness.storedMaxAge,
+            now: fetchedAt
+        )
+    }
+
+    private func applyRecentForecast(_ entry: RecentForecastCache<RecentForecast>.Entry, spotID: String?) {
+        let recent = entry.value
+        forecast = recent.forecast
+        displayedModelForecasts = recent.modelForecasts
+        coordinateLocationName = recent.coordinateLocationName
+        displayedForecastSpotID = spotID
+        if let spotID {
+            modelIDsBySpot[spotID] = recent.availableModelIDs
+            selectedModelIDsBySpot[spotID] = recent.selectedModelIDs
+        }
+        usableModelIDs = recent.availableModelIDs
+        selectedModelIDs = recent.selectedModelIDs
+        selectedHour = closestHour(to: Date(), in: recent.forecast)
+        severeWeatherAlert = severeWeatherNotifier.evaluate(recent.forecast)
+        errorMessage = nil
+        lastUpdatedAt = entry.fetchedAt
+        persistWidgetSnapshot()
     }
 
     func clearPersistedSessionData() {
@@ -326,12 +405,24 @@ public final class ForecastDashboardViewModel: ObservableObject {
         modelIDs: [String]? = nil,
         isChangingSpot: Bool,
         persistSelection: Bool,
+        forceRefresh: Bool = false,
         account: WindguruAccount
     ) async -> Bool {
+        let recentKey = RecentForecastCache<RecentForecast>.spotKey(spotID)
+        if !forceRefresh, persistSelection, modelIDs?.isEmpty != false,
+           showRecentForecast(for: recentKey, spotID: spotID) == .fresh {
+            return true
+        }
         coordinateLocationName = savedMapLocations.first(where: { $0.spotID == spotID })?.name
+        loadGeneration += 1
+        let generation = loadGeneration
         isLoading = true
         errorMessage = nil
-        defer { isLoading = false }
+        defer {
+            if generation == loadGeneration {
+                isLoading = false
+            }
+        }
 
         do {
             if isChangingSpot, persistSelection {
@@ -448,6 +539,15 @@ public final class ForecastDashboardViewModel: ObservableObject {
             severeWeatherAlert = severeWeatherNotifier.evaluate(forecast)
             severeWeatherNotifier.evaluateCustomAlerts(forecast)
             persistWidgetSnapshot(savingForecastCache: true)
+            if persistSelection {
+                rememberRecentForecast(RecentForecast(
+                    forecast: forecast,
+                    modelForecasts: displayedModelForecasts,
+                    availableModelIDs: availableSpotModelIDs,
+                    selectedModelIDs: currentSpotModelIDs,
+                    coordinateLocationName: coordinateLocationName
+                ), for: recentKey)
+            }
             analytics.log(.forecastLoadSucceeded(spotID: spotID, modelCount: displayedModelForecasts.count))
             return true
         } catch {
@@ -463,8 +563,14 @@ public final class ForecastDashboardViewModel: ObservableObject {
         coordinate: CLLocationCoordinate2D,
         locationName: String? = nil,
         modelIDs: [String]? = nil,
+        forceRefresh: Bool = false,
         account: WindguruAccount
     ) async {
+        let recentKey = RecentForecastCache<RecentForecast>.coordinateKey(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        if !forceRefresh, modelIDs?.isEmpty != false,
+           showRecentForecast(for: recentKey, spotID: nil) == .fresh {
+            return
+        }
         guard account.isProUser,
               account.isAuthenticated,
               let password = account.password,
@@ -473,11 +579,17 @@ public final class ForecastDashboardViewModel: ObservableObject {
             return
         }
 
+        loadGeneration += 1
+        let generation = loadGeneration
         isLoading = true
         errorMessage = nil
         coordinateLocationName = locationName
         displayedForecastSpotID = nil
-        defer { isLoading = false }
+        defer {
+            if generation == loadGeneration {
+                isLoading = false
+            }
+        }
 
         do {
             let discoveredModelIDs = try await loadModelIDs(latitude: coordinate.latitude, longitude: coordinate.longitude)
@@ -513,6 +625,15 @@ public final class ForecastDashboardViewModel: ObservableObject {
             // Keep all models reported for this coordinate available in the
             // picker; only selectedModelIDs controls which boxes are on.
             usableModelIDs = availableCoordinateModelIDs
+            if let forecast {
+                rememberRecentForecast(RecentForecast(
+                    forecast: forecast,
+                    modelForecasts: coordinateForecasts,
+                    availableModelIDs: availableCoordinateModelIDs,
+                    selectedModelIDs: selectedModelIDs,
+                    coordinateLocationName: locationName
+                ), for: recentKey)
+            }
             selectedHour = forecast.flatMap { closestHour(to: Date(), in: $0) }
             severeWeatherAlert = forecast.flatMap(severeWeatherNotifier.evaluate)
             if let forecast {

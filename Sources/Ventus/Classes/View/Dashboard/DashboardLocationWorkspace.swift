@@ -11,6 +11,7 @@ struct DashboardLocationWorkspace: View {
     let selectedHour: String?
     let forecast: SpotForecast?
     var temperatureUnit: TemperatureUnit = DeviceForecastPreferences.temperatureUnit
+    var loadingLocationID: SavedMapLocation.ID?
     let onManageLocations: () -> Void
     let onSelectLocation: (SavedMapLocation) -> Void
     @State private var visibleSpan: MKCoordinateSpan?
@@ -39,6 +40,7 @@ struct DashboardLocationWorkspace: View {
                     selectedHour: selectedHour,
                     temperatureUnit: temperatureUnit,
                     highlightedLocationID: selectedLocationID,
+                    loadingLocationID: loadingLocationID,
                     showsAllLabels: (visibleSpan?.latitudeDelta ?? 0) <= Self.allLabelsSpan
                 )
             }
@@ -47,8 +49,18 @@ struct DashboardLocationWorkspace: View {
             .onMapCameraChange(frequency: .onEnd) { context in
                 visibleSpan = context.region.span
             }
-            .onAppear(perform: fitLocations)
-            .onChange(of: locations.map(\.id)) { fitLocations() }
+            .onAppear {
+                guard !mapPosition.positionedByUser else { return }
+                centerOnCurrentSpot()
+            }
+            .onChange(of: forecast?.identifier) {
+                guard selectedLocationID == nil else { return }
+                centerOnCurrentSpot()
+            }
+            .onChange(of: locations.map(\.id)) {
+                guard forecast == nil, selectedLocationID == nil, !mapPosition.positionedByUser else { return }
+                centerOnCurrentSpot()
+            }
             .onChange(of: selectedLocationID) { _, locationID in
                 guard let locationID, let location = locations.first(where: { $0.id == locationID }) else { return }
                 select(location)
@@ -68,6 +80,13 @@ struct DashboardLocationWorkspace: View {
                             isFavorite: isFavorite,
                             onSelect: { select(location) }
                         )
+                        .overlay(alignment: .trailing) {
+                            if location.id == loadingLocationID {
+                                ProgressView()
+                                    .controlSize(.small)
+                                    .accessibilityLabel(Text("Loading forecast…"))
+                            }
+                        }
                         .padding(12)
                         .background(.thinMaterial, in: .rect(cornerRadius: 12))
                     }
@@ -85,13 +104,19 @@ struct DashboardLocationWorkspace: View {
         onSelectLocation(location)
     }
 
-    private func fitLocations() {
-        guard selectedLocationID == nil,
-              !mapPosition.positionedByUser,
-              let region = Self.region(fitting: locations.map(\.coordinate)) else { return }
-        mapPosition = .region(region)
+    private var currentSpotCoordinate: CLLocationCoordinate2D? {
+        forecast?.location?.coordinate ?? locations.first?.coordinate
     }
 
+    private func centerOnCurrentSpot() {
+        guard let coordinate = currentSpotCoordinate else { return }
+        mapPosition = .region(MKCoordinateRegion(
+            center: coordinate,
+            span: visibleSpan ?? MKCoordinateSpan(latitudeDelta: Self.startSpan, longitudeDelta: Self.startSpan)
+        ))
+    }
+
+    static let startSpan: CLLocationDegrees = 0.5
     static let minimumSpan: CLLocationDegrees = 0.05
     static let allLabelsSpan: CLLocationDegrees = 3
 

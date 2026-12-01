@@ -14,6 +14,7 @@ public struct WatchForecastView: View {
     @AppStorage("watchFreezingLevelUnit") private var freezingLevelUnitRaw = DeviceForecastPreferences.freezingLevelUnit.rawValue
     @State private var locations: [WatchLocation]
     @State private var forecast: SpotForecast?
+    @State private var recentForecasts = RecentForecastCache<SpotForecast>()
     @State private var errorMessage: String?
     @State private var selectedHour: String?
     @State private var selectedModelID: String?
@@ -105,7 +106,7 @@ public struct WatchForecastView: View {
                 HStack(spacing: 8) {
                 NavigationLink(value: WatchDestination.locations) { Image(systemName: "mappin.circle.fill") }.accessibilityLabel("Choose location")
                 NavigationLink(value: WatchDestination.settings) { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
-                Button { Task { await loadForecast() } } label: { Image(systemName: "arrow.clockwise") }
+                Button { Task { await loadForecast(forceRefresh: true) } } label: { Image(systemName: "arrow.clockwise") }
                     .accessibilityLabel("Refresh forecast")
                     .handGestureShortcut(.primaryAction)
                 }
@@ -220,19 +221,55 @@ public struct WatchForecastView: View {
         )
     }
 
-    @MainActor private func loadForecast() async {
+    @MainActor private func loadForecast(forceRefresh: Bool = false) async {
+        let key = RecentForecastCache<SpotForecast>.spotKey(selectedSpotID)
+        if !forceRefresh, let entry = recentForecasts.fresh(for: key) {
+            show(entry.value)
+            return
+        }
+        if !forceRefresh, let stored = environment.forecastCacheStore.loadRecent(for: key) {
+            let age = Date.now.timeIntervalSince(stored.fetchedAt)
+            if age >= 0, age < ForecastFreshness.storedMaxAge {
+                show(stored.forecast)
+                if age < ForecastFreshness.maxAge {
+                    recentForecasts.store(stored.forecast, for: key, fetchedAt: stored.fetchedAt)
+                    return
+                }
+            }
+        }
         do {
             errorMessage = nil
             forecast = try await forecastService.bestForecast(bySpotId: selectedSpotID, model: nil)
             selectedHour = forecast?.currentForecastHour
             selectedModelID = forecast?.model
             if let forecast {
+                recentForecasts.store(forecast, for: key)
+                environment.forecastCacheStore.saveRecent(StoredRecentForecast(
+                    forecast: forecast,
+                    modelForecasts: [forecast],
+                    availableModelIDs: forecast.forecasts.compactMap(\.model),
+                    selectedModelIDs: forecast.model.map { [$0] } ?? [],
+                    coordinateLocationName: nil,
+                    fetchedAt: .now
+                ), for: key)
+                environment.forecastCacheStore.pruneRecent(
+                    keeping: ForecastFreshness.watchStoredLimit,
+                    maxAge: ForecastFreshness.storedMaxAge,
+                    now: .now
+                )
                 _ = environment.severeWeatherNotifier.evaluate(forecast)
                 environment.severeWeatherNotifier.evaluateCustomAlerts(forecast)
             }
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    private func show(_ cached: SpotForecast) {
+        errorMessage = nil
+        forecast = cached
+        selectedHour = cached.currentForecastHour
+        selectedModelID = cached.model
     }
 
     private var selectedLocation: WatchLocation? { locations.first { $0.spotID == selectedSpotID } }

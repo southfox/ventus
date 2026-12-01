@@ -1,15 +1,13 @@
-//
-//  DashboardViewModel.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
 package org.forescoop.ventus.ui.dashboard
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import org.forescoop.ventus.data.local.RecentForecastStore
+import java.io.File
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -21,6 +19,7 @@ import kotlinx.coroutines.launch
 import org.forescoop.ventus.VentusApplication
 import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.model.SpotForecast
+import org.forescoop.ventus.data.model.RecentForecastCache
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.*
 import org.forescoop.ventus.analytics.AnalyticsEvent
@@ -64,6 +63,10 @@ class DashboardViewModel(
     private val _lastUpdatedAt = MutableStateFlow<Long?>(null)
     val lastUpdatedAt: StateFlow<Long?> = _lastUpdatedAt
     private var retryCurrentLocation = false
+    private val recentForecasts = RecentForecastCache<SpotForecast>()
+    private var loadGeneration = 0
+    private val recentForecastStore = RecentForecastStore(File(application.filesDir, "recent_forecasts"))
+    private var hasLoadedInitialUser = false
     private var retrySpotId: String? = null
 
     val windUnit = preferenceStore.getString(PreferenceStore.KEY_WIND_UNIT)
@@ -173,20 +176,40 @@ class DashboardViewModel(
             
             // Reload forecast whenever auth state changes to ensure we use the right endpoint (PRO vs Public)
             accountManager.currentUser.collect { user ->
+                val isAccountChange = hasLoadedInitialUser
+                hasLoadedInitialUser = true
+                if (isAccountChange) {
+                    recentForecasts.clear()
+                    withContext(Dispatchers.IO) { recentForecastStore.clear() }
+                }
                 val lastId = preferenceStore.getString("last_spot_id").first()
-                loadForecast(lastId ?: "64141")
+                loadForecast(lastId ?: "64141", forceRefresh = isAccountChange)
             }
         }
     }
 
-    fun loadForecast(spotId: String) {
+    fun loadForecast(spotId: String, forceRefresh: Boolean = false) {
         retrySpotId = spotId
         retryCurrentLocation = false
         loadJob?.cancel()
+        val generation = ++loadGeneration
+        val recentKey = RecentForecastCache.spotKey(spotId)
+        if (!forceRefresh) {
+            recentForecasts.fresh(recentKey)?.let { entry ->
+                showRecentForecast(entry)
+                viewModelScope.launch { preferenceStore.saveString("last_spot_id", spotId) }
+                return
+            }
+        }
         loadJob = viewModelScope.launch {
             _loading.value = true
             _error.value = null
             _selectedHour.value = null // Reset selected hour for new spot
+            if (!forceRefresh && showStoredForecast(recentKey)) {
+                preferenceStore.saveString("last_spot_id", spotId)
+                if (generation == loadGeneration) _loading.value = false
+                return@launch
+            }
             try {
                 val username = accountManager.getUsername()
                 val password = accountManager.getPassword()()
@@ -200,6 +223,8 @@ class DashboardViewModel(
                         } else {
                             repository.getForecast(spotId)
                         }
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         repository.getForecast(spotId)
                     }
@@ -209,21 +234,27 @@ class DashboardViewModel(
                 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
+                rememberForecast(recentKey, forecast)
                 preferenceStore.saveString("last_spot_id", spotId)
                 analytics.log(AnalyticsEvent.ForecastLoadSucceeded(spotId))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message ?: "Unknown error"
                 analytics.log(AnalyticsEvent.ForecastLoadFailed(spotId, e.message ?: e.toString()))
                 analytics.recordException(e)
             } finally {
-                _loading.value = false
+                if (generation == loadGeneration) {
+                    _loading.value = false
+                }
             }
         }
     }
 
-    fun loadForecastForCurrentLocation() {
+    fun loadForecastForCurrentLocation(forceRefresh: Boolean = false) {
         retryCurrentLocation = true
         loadJob?.cancel()
+        val generation = ++loadGeneration
         loadJob = viewModelScope.launch {
             _loading.value = true
             _error.value = null
@@ -245,6 +276,18 @@ class DashboardViewModel(
                     return@launch
                 }
 
+                val recentKey = RecentForecastCache.coordinateKey(location.latitude, location.longitude)
+                if (!forceRefresh) {
+                    recentForecasts.fresh(recentKey)?.let { entry ->
+                        showRecentForecast(entry)
+                        return@launch
+                    }
+                    if (showStoredForecast(recentKey)) {
+                        if (generation == loadGeneration) _loading.value = false
+                        return@launch
+                    }
+                }
+
                 val forecast = repository.getWForecastLatLon(
                     latitude = location.latitude,
                     longitude = location.longitude,
@@ -254,24 +297,58 @@ class DashboardViewModel(
 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
+                rememberForecast(recentKey, forecast)
                 // We don't save "last_spot_id" for current location as it's dynamic
                 analytics.log(AnalyticsEvent.ForecastLoadSucceeded("current_location"))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _error.value = e.message ?: "Unknown error"
                 analytics.log(AnalyticsEvent.ForecastLoadFailed("current_location", e.message ?: e.toString()))
                 analytics.recordException(e)
             } finally {
-                _loading.value = false
+                if (generation == loadGeneration) {
+                    _loading.value = false
+                }
             }
         }
     }
 
     fun retry() {
         if (retryCurrentLocation) {
-            loadForecastForCurrentLocation()
+            loadForecastForCurrentLocation(forceRefresh = true)
         } else {
-            retrySpotId?.let(::loadForecast)
+            retrySpotId?.let { loadForecast(it, forceRefresh = true) }
         }
+    }
+
+    private suspend fun showStoredForecast(key: String): Boolean {
+        val stored = withContext(Dispatchers.IO) { recentForecastStore.load(key) } ?: return false
+        val age = System.currentTimeMillis() - stored.fetchedAtMillis
+        if (age < 0 || age >= RecentForecastCache.STORED_MAX_AGE_MILLIS) return false
+        _spotForecast.value = stored.value
+        _lastUpdatedAt.value = stored.fetchedAtMillis
+        _error.value = null
+        if (age >= RecentForecastCache.MAX_AGE_MILLIS) return false
+        recentForecasts.store(key, stored.value, stored.fetchedAtMillis)
+        return true
+    }
+
+    private suspend fun rememberForecast(key: String, forecast: SpotForecast) {
+        val now = System.currentTimeMillis()
+        recentForecasts.store(key, forecast, now)
+        withContext(Dispatchers.IO) {
+            recentForecastStore.save(key, forecast, now)
+            recentForecastStore.prune(RecentForecastCache.STORED_LIMIT, RecentForecastCache.STORED_MAX_AGE_MILLIS, now)
+        }
+    }
+
+    private fun showRecentForecast(entry: RecentForecastCache.Entry<SpotForecast>) {
+        _error.value = null
+        _selectedHour.value = null
+        _spotForecast.value = entry.value
+        _lastUpdatedAt.value = entry.fetchedAtMillis
+        _loading.value = false
     }
 
     fun toggleFavorite() {
