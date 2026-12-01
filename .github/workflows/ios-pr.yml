@@ -26,6 +26,17 @@ jobs:
       contents: read
       pull-requests: write
 
+  scripts:
+    name: Script tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Run script tests
+        run: python3 -m unittest discover -s .github/scripts/tests -v
+
   build:
     name: Build ${{ matrix.platform }}
     needs: test
@@ -84,13 +95,13 @@ jobs:
 
   result:
     name: Result
-    needs: [test, build]
+    needs: [test, scripts, build]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
       checks: read
-      contents: read
+      contents: write
       issues: write
       pull-requests: write
     steps:
@@ -105,6 +116,7 @@ jobs:
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           ATTEMPT: ${{ github.run_attempt }}
+          TESTS_PASSED: ${{ needs.test.outputs.passed }}
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -137,6 +149,12 @@ jobs:
             rows+="| $icon $name | $result | $detail |"$'\n'
           done <<< "$jobs"
 
+          if [[ "$TESTS_PASSED" != "true" ]]; then
+            failures=$((failures + 1))
+            rows+="| ❌ Package tests | failed | Builds were skipped because the tests did not pass. |"$'\n'
+            echo "::error title=Tests::The package tests did not pass."
+          fi
+
           if (( failures > 0 )); then
             title="❌ PR checks failed"
           elif (( capacity > 0 )); then
@@ -155,6 +173,11 @@ jobs:
           } > comment.md
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
           echo "failures=$failures" >> "$GITHUB_OUTPUT"
+          if (( failures == 0 && capacity == 0 )); then
+            echo "merge-ready=success" >> "$GITHUB_OUTPUT"
+          else
+            echo "merge-ready=failure" >> "$GITHUB_OUTPUT"
+          fi
           echo "Real failures: $failures. Skipped for runner capacity: $capacity."
 
       - name: Comment on PR and linked issues
@@ -162,6 +185,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/post-comments.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --marker pr-checks --body-file comment.md
+
+      - name: Merge when everything passed
+        if: always() && steps.evaluate.outcome == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --own-result "${{ steps.evaluate.outputs.merge-ready }}" --base dev
 
       - name: Fail on real failures
         if: steps.evaluate.outputs.failures != '0'

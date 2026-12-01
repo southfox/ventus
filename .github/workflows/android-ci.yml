@@ -79,3 +79,27 @@ jobs:
           path: Android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+  auto-merge:
+    name: Auto-merge
+    needs: [checks, build]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      checks: read
+      contents: write
+      issues: write
+      pull-requests: write
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Merge when everything passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWN_RESULT: ${{ needs.checks.result == 'success' && needs.build.result == 'success' && 'success' || 'failure' }}
+        run: python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --own-result "$OWN_RESULT" --base dev
