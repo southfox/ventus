@@ -42,6 +42,7 @@ def snapshot(mix, spot, fetched_at):
                 "run": item.get("run"),
                 "resolution_km": item.get("resolution_km"),
                 "weight": item.get("weight"),
+                "weights": item.get("weights"),
             }
             for item in mix.get("mix_models", [])
         ],
@@ -59,7 +60,7 @@ def collect(arguments):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%MZ")
     for spot in arguments.spots or SPOTS:
         try:
-            mix = get(f"/forecast/spot/{spot}/mix?hours=24&vars=WINDSPD", key)
+            mix = get(f"/forecast/spot/{spot}/mix?weights=1&hours=48&vars=WINDSPD", key)
         except urllib.error.HTTPError as error:
             print(f"{spot}: {error.code}")
             continue
@@ -76,11 +77,21 @@ def observations(snapshots):
         if len(models) < 2:
             continue
         newest = max(parse_time(m["run"]) for m in models)
-        group = []
-        for item in models:
-            age = (newest - parse_time(item["run"])).total_seconds() / 3600
-            group.append((item["model"], round(age), float(item["weight"] or 0), float(item["resolution_km"])))
-        rows.append(group)
+        ages = {m["model"]: round((newest - parse_time(m["run"])).total_seconds() / 3600) for m in models}
+        hourly = [m.get("weights") for m in models]
+        if all(isinstance(series, list) and series for series in hourly):
+            columns = {tuple(series[index] for series in hourly) for index in range(min(len(series) for series in hourly))}
+        else:
+            columns = {tuple(m.get("weight") or 0 for m in models)}
+        for column in columns:
+            group = [
+                (m["model"], ages[m["model"]], float(weight), float(m["resolution_km"]))
+                for m, weight in zip(models, column)
+                if weight and weight > 0
+            ]
+            if len(group) >= 2:
+                total = sum(weight for _, _, weight, _ in group)
+                rows.append([(n, a, w / total, r) for n, a, w, r in group])
     return rows
 
 
@@ -120,8 +131,7 @@ def error_of(rows, preference, scale, cutoff):
 
 
 def fit(rows, fixed_scale=None):
-    zero_ages = [a for group in rows for n, a, w, r in group if w == 0 and a > 0]
-    cutoff = min(zero_ages) if zero_ages else DEFAULT_CUTOFF
+    cutoff = DEFAULT_CUTOFF
     best = None
     for tenth in ([int(fixed_scale * 10)] if fixed_scale else range(40, 400)):
         scale = tenth / 10
