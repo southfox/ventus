@@ -48,5 +48,39 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(changed_areas.classify([]), {"apple": False, "android": False})
 
 
+class PlatformTests(unittest.TestCase):
+    def platforms(self, *paths):
+        return changed_areas.apple_platforms(list(paths))
+
+    def test_shared_code_builds_everything(self):
+        self.assertEqual(self.platforms("Sources/Ventus/Classes/Model/Forecast.swift"), changed_areas.ALL)
+        self.assertEqual(self.platforms("App/Ventus.xcodeproj/project.pbxproj"), changed_areas.ALL)
+        self.assertEqual(self.platforms("Package.resolved"), changed_areas.ALL)
+
+    def test_platform_folders_build_only_their_platform(self):
+        self.assertEqual(self.platforms("Sources/Ventus/Classes/View/TVOS/TVHome.swift"), {"tvOS"})
+        self.assertEqual(self.platforms("Sources/Ventus/Classes/View/VisionOS/Window.swift"), {"visionOS"})
+        self.assertEqual(self.platforms("Sources/Ventus/Classes/View/WatchOS/Days.swift"), {"watchOS"})
+        self.assertEqual(self.platforms("App/VentusMacOS/Info.plist"), {"macOS"})
+        self.assertEqual(self.platforms("App/VentusTVOS/Info.plist"), {"tvOS"})
+        self.assertEqual(self.platforms("App/VentusVisionOS.entitlements"), {"visionOS"})
+        self.assertEqual(self.platforms("App/VentusWatchOnly/Info.plist"), {"watchOS"})
+        self.assertEqual(self.platforms("App/Ventus/VisionVentusApp.swift"), {"visionOS"})
+        self.assertEqual(self.platforms("App/Ventus/AppDelegate.swift"), {"iOS", "macOS", "tvOS"})
+
+    def test_widgets_build_their_hosts(self):
+        self.assertEqual(self.platforms("Sources/Ventus/Classes/View/Widget/Row.swift"), {"iOS", "macOS", "watchOS"})
+        self.assertEqual(self.platforms("App/VentusWidgets/VentusMacWidgets.entitlements"), {"macOS"})
+
+    def test_non_app_files_build_nothing(self):
+        self.assertEqual(self.platforms("README.md", "Android/app/build.gradle", "Website/public/index.html", ".github/x.yml", "Tests/VentusTests/A.swift"), set())
+
+    def test_matrix_keeps_a_stable_order(self):
+        matrix = changed_areas.build_matrix({"watchOS", "iOS"})
+        self.assertEqual([entry["platform"] for entry in matrix], ["iOS", "watchOS"])
+        self.assertEqual(matrix[0]["scheme"], "VentusIOS")
+        self.assertEqual(changed_areas.build_matrix(set()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

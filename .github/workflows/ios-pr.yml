@@ -26,6 +26,8 @@ jobs:
     outputs:
       apple: ${{ steps.areas.outputs.apple }}
       android: ${{ steps.areas.outputs.android }}
+      builds: ${{ steps.areas.outputs.builds }}
+      has-builds: ${{ steps.areas.outputs.has-builds }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,7 +78,7 @@ jobs:
   build:
     name: Build ${{ matrix.platform }}
     needs: [changes, test]
-    if: needs.changes.outputs.apple == 'true' && needs.test.outputs.passed == 'true'
+    if: needs.changes.outputs.has-builds == 'true' && needs.test.outputs.passed == 'true'
     runs-on: macos-26
     timeout-minutes: 45
     continue-on-error: true
@@ -84,22 +86,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        include:
-          - platform: iOS
-            scheme: VentusIOS
-            destination: generic/platform=iOS Simulator
-          - platform: macOS
-            scheme: VentusMacOS
-            destination: generic/platform=macOS
-          - platform: tvOS
-            scheme: VentusTVOS
-            destination: generic/platform=tvOS Simulator
-          - platform: visionOS
-            scheme: VentusVisionOS
-            destination: generic/platform=visionOS Simulator
-          - platform: watchOS
-            scheme: VentusWatchOnly
-            destination: generic/platform=watchOS Simulator
+        include: ${{ fromJSON(needs.changes.outputs.builds) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -157,6 +144,7 @@ jobs:
           TESTS_PASSED: ${{ needs.test.outputs.passed }}
           APPLE: ${{ needs.changes.outputs.apple }}
           ANDROID: ${{ needs.changes.outputs.android }}
+          BUILDS: ${{ needs.changes.outputs.builds }}
           CHANGES_RESULT: ${{ needs.changes.result }}
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -202,7 +190,10 @@ jobs:
           fi
 
           areas=()
-          [[ "$APPLE" == "true" ]] && areas+=("Apple")
+          if [[ "$APPLE" == "true" ]]; then
+            built="$(echo "${BUILDS:-[]}" | jq -r 'map(.platform) | join(" · ")' 2>/dev/null || true)"
+            areas+=("Apple (${built:-tests only})")
+          fi
           [[ "$ANDROID" == "true" ]] && areas+=("Android")
           if (( ${#areas[@]} )); then
             scope="Checked: $(IFS=,; echo "${areas[*]}" | sed 's/,/, /g'). Platforms without changes were skipped."
