@@ -431,7 +431,10 @@ fun DashboardContent(
         // Model Summary
         val availableModels = spotForecast.forecasts.filter { it.model != null && it.info != null }
         var modelMenuExpanded by remember { mutableStateOf(false) }
-        val modelTitle = forecast?.modelName ?: spotForecast.forecastModel?.model ?: stringResource(R.string.forecast_model)
+        val mixCount = spotForecast.forecasts.count { it.model != MIX_MODEL_ID && it.info != null }
+        val mixTitle = stringResource(R.string.ventus_mix, mixCount)
+        val modelTitle = if (spotForecast.forecastModel?.model == MIX_MODEL_ID) mixTitle
+            else forecast?.modelName ?: spotForecast.forecastModel?.model ?: stringResource(R.string.forecast_model)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
@@ -467,7 +470,7 @@ fun DashboardContent(
                 DropdownMenu(expanded = modelMenuExpanded, onDismissRequest = { modelMenuExpanded = false }) {
                     availableModels.forEach { source ->
                         DropdownMenuItem(
-                            text = { Text(source.info?.modelName ?: source.model.orEmpty()) },
+                            text = { Text(if (source.model == MIX_MODEL_ID) mixTitle else source.info?.modelName ?: source.model.orEmpty()) },
                             onClick = {
                                 modelMenuExpanded = false
                                 source.model?.let(onSelectModel)

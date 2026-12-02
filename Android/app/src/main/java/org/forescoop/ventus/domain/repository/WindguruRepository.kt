@@ -1,12 +1,9 @@
-//
-//  WindguruRepository.kt
-//  Ventus
-//
-//  Created by Javier Fuchs on 2026-08-20.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
 package org.forescoop.ventus.domain.repository
 
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.CancellationException
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.SpotInfo
 import org.forescoop.ventus.data.model.SpotResult
@@ -15,8 +12,37 @@ import org.forescoop.ventus.data.remote.WindguruService
 
 class WindguruRepository(private val service: WindguruService) {
 
+    companion object {
+        const val WG_MODEL_ID = "100"
+    }
+
     suspend fun getForecast(spotId: String, modelId: String? = "3"): SpotForecast {
         return service.getForecast(spotId = spotId, modelId = modelId)
+    }
+
+    suspend fun getForecastAllModels(spotId: String): SpotForecast = coroutineScope {
+        val first = getForecast(spotId)
+        val loaded = first.forecasts.mapNotNull { it.model }.toSet()
+        val missing = first.models.map { it.toString() }.filter { it !in loaded && it != WG_MODEL_ID }
+        if (missing.isEmpty()) return@coroutineScope first
+        val others = missing.map { modelId ->
+            async {
+                try {
+                    getForecast(spotId, modelId).forecasts
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    emptyList()
+                }
+            }
+        }.awaitAll().flatten().filter { it.model !in loaded }
+        SpotForecast(
+            idSpot = first.idSpot, spotName = first.spotName, country = first.country, nickname = first.nickname,
+            idCountry = first.idCountry, latitude = first.latitude, longitude = first.longitude, altitude = first.altitude,
+            gmtHourOffset = first.gmtHourOffset, sunrise = first.sunrise, sunset = first.sunset, models = first.models,
+            tides = first.tides, tz = first.tz, currentModel = first.currentModel,
+            forecasts = first.forecasts + others.distinctBy { it.model }
+        )
     }
 
     suspend fun getSpotInfo(spotId: String): SpotInfo {

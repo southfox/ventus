@@ -30,7 +30,7 @@ public final class VentusPersistenceController: Sendable {
     init(inMemory: Bool, directory: URL?) {
         var errors = [Error]()
         mapLocationsContainer = Self.makeContainer(
-            schema: Schema([SavedMapLocationRecord.self, VentusPreferenceRecord.self, ForecastCacheRecord.self]),
+            schema: Schema([SavedMapLocationRecord.self, VentusPreferenceRecord.self, ForecastCacheRecord.self, WindguruFineTuneRecord.self, WindguruModelRecord.self]),
             fileName: "SavedMapLocations.store",
             directory: directory,
             inMemory: inMemory,

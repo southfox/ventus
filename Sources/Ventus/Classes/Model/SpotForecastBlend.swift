@@ -1,15 +1,7 @@
-//
-//  SpotForecastBlend.swift
-//  Ventus
-//
-//  Created by Javier Fuchs on 07/22/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 import Foundation
 
 public extension SpotForecast {
-    static func blended(_ forecasts: [SpotForecast]) throws -> SpotForecast? {
+    static func blended(_ forecasts: [SpotForecast], fineTune: WindguruFineTune = .current) throws -> SpotForecast? {
         guard let base = forecasts.first,
               forecasts.count > 1,
               forecasts.allSatisfy({ $0.forecast != nil }) else {
@@ -17,7 +9,7 @@ public extension SpotForecast {
         }
 
         let sources = forecasts.compactMap(\.forecast)
-        let weights = sources.map(fineTuneWeight(for:))
+        let weights = fineTuneWeights(for: forecasts, fineTune: fineTune)
 
         guard let baseInitStamp = base.forecast?.initStamp, baseInitStamp > 0 else {
             return forecasts.first
@@ -43,19 +35,21 @@ public extension SpotForecast {
             var ceilingByHour = [String: Any]()
             for hour in availableHours {
                 var values = [Double]()
+                var valueWeights = [Double]()
                 var weightedSum = 0.0
                 var weightTotal = 0.0
                 for (index, source) in sources.enumerated() {
                     guard let nativeHour = sourceHourMaps[index][hour],
                           let value = numericValue(source.weathers?[key]?.info[nativeHour], for: key) else { continue }
                     values.append(value)
+                    valueWeights.append(weights[index])
                     weightedSum += value * weights[index]
                     weightTotal += weights[index]
                 }
                 guard !values.isEmpty else { continue }
                 let average: Double
                 if circularDirectionWeatherKeys.contains(key) {
-                    average = circularMean(values)
+                    average = circularMean(values, weights: valueWeights)
                 } else if precipitationWeatherKeys.contains(key) {
                     average = median(values)
                     ceilingByHour[hour] = values.max() ?? average
@@ -144,27 +138,18 @@ private func median(_ values: [Double]) -> Double {
     return sorted.count.isMultiple(of: 2) ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid]
 }
 
-private let fineTuneWeightsByModelName: [(matches: [String], weight: Double)] = [
-    (["zephyr-hd", "zephyr_hd", "zephyrhd", "zephyr"], 0.397),
-    (["ifs-hres", "ifs_hres", "ifshres", "ifs"], 0.126),
-    (["gfs"], 0.213),
-    (["wrf"], 0.094),
-    (["icon"], 0.091),
-    (["gdps"], 0.079)
-]
-
-private let fineTuneFallbackWeight = fineTuneWeightsByModelName.map(\.weight).reduce(0, +) / Double(fineTuneWeightsByModelName.count)
-
-private func fineTuneWeight(for forecast: Forecast) -> Double {
-    guard let name = forecast.modelName?.lowercased() else { return fineTuneFallbackWeight }
-    for entry in fineTuneWeightsByModelName where entry.matches.contains(where: name.contains) {
-        return entry.weight
+func fineTuneWeights(for forecasts: [SpotForecast], fineTune: WindguruFineTune) -> [Double] {
+    let stamps = forecasts.map { $0.forecast?.initStamp ?? 0 }
+    let newest = stamps.max() ?? 0
+    let weights = zip(forecasts, stamps).map { forecast, stamp in
+        let age = stamp > 0 && newest > 0 ? Double(newest - stamp) / 3_600 : 0
+        return fineTune.weight(id: forecast.model, name: forecast.forecast?.modelName, ageHours: age)
     }
-    return fineTuneFallbackWeight
+    return weights.contains(where: { $0 > 0 }) ? weights : Array(repeating: 1, count: forecasts.count)
 }
 
-private func circularMean(_ degrees: [Double]) -> Double {
-    let radians = degrees.map { $0 * .pi / 180 }
-    let angle = atan2(radians.map(sin).reduce(0, +), radians.map(cos).reduce(0, +)) * 180 / .pi
+private func circularMean(_ degrees: [Double], weights: [Double]) -> Double {
+    let pairs = zip(degrees.map { $0 * .pi / 180 }, weights)
+    let angle = atan2(pairs.map { sin($0) * $1 }.reduce(0, +), pairs.map { cos($0) * $1 }.reduce(0, +)) * 180 / .pi
     return angle >= 0 ? angle : angle + 360
 }

@@ -17,10 +17,11 @@ data class ForecastPrecipitationAgreement(
 }
 
 fun List<ForecastModel>.precipitationAgreement(hour: String?): ForecastPrecipitationAgreement? {
-    if (isEmpty()) return null
-    val rainy = count { model ->
+    val sources = filter { it.model != MIX_MODEL_ID }
+    if (sources.isEmpty()) return null
+    val rainy = sources.count { model ->
         val precip = model.info?.precipitation(hour) ?: model.info?.precipitation1(hour) ?: 0.0
         precip > 0
     }
-    return ForecastPrecipitationAgreement(rainy, size)
+    return ForecastPrecipitationAgreement(rainy, sources.size)
 }

@@ -46,6 +46,7 @@ public final class AppEnvironment: Sendable {
         let selectedSpotStore = SelectedWindguruSpotStore(container: persistence.mapLocationsContainer)
         let forecastAlertStore = ForecastAlertStore(container: persistence.alertsContainer)
         let forecastSevereWeatherNotificationsStore = ForecastSevereWeatherNotificationsStore(preferenceStore: preferenceStore)
+        WindguruFineTuneStore(container: persistence.mapLocationsContainer).activate()
 
         self.analytics = analytics
         self.selectedSpotStore = selectedSpotStore

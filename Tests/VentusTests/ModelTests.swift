@@ -324,7 +324,7 @@ class ModelTests: XCTestCase {
         }
         XCTAssertEqual(blendedForecast?.forecast?.modelName, "Ventus Mix (2 models)")
         let blendHour = forecast?.availableHours.first
-        XCTAssertEqual(blendedForecast?.forecast?.windSpeed(hh: blendHour), forecast?.windSpeed(hh: blendHour))
+        XCTAssertEqual(blendedForecast?.forecast?.windSpeed(hh: blendHour) ?? 0, forecast?.windSpeed(hh: blendHour) ?? -1, accuracy: 0.000001)
         XCTAssertEqual(blendedForecast?.forecast?.cloudCoverTotal(hh: blendHour), forecast?.cloudCoverTotal(hh: blendHour))
         XCTAssertEqual(blendedForecast?.forecast?.relativeHumidity(hh: blendHour), forecast?.relativeHumidity(hh: blendHour))
 
