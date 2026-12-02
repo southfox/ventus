@@ -11466,31 +11466,31 @@
         }
       }
     },
-    "These interface previews show how the same forecast workflow adapts to each Ventus app (for the moment only iPhone and iPad)." : {
+    "These interface previews show how the same forecast workflow adapts to iPhone, iPad, Mac and Apple Watch." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Vorschauen der Oberfläche zeigen, wie sich derselbe Vorhersage-Ablauf an jede Ventus-App anpasst (derzeit nur iPhone und iPad)."
+            "value" : "Diese Vorschauen der Oberfläche zeigen, wie sich derselbe Vorhersage-Ablauf an iPhone, iPad, Mac und Apple Watch anpasst."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas vistas previas de la interfaz muestran cómo el mismo flujo de pronóstico se adapta a cada app de Ventus (por ahora solo iPhone y iPad)."
+            "value" : "Estas vistas previas de la interfaz muestran cómo el mismo flujo de pronóstico se adapta a iPhone, iPad, Mac y Apple Watch."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ces aperçus de l’interface montrent comment le même parcours de prévision s’adapte à chaque app Ventus (pour l’instant uniquement iPhone et iPad)."
+            "value" : "Ces aperçus de l’interface montrent comment le même parcours de prévision s’adapte à l’iPhone, l’iPad, le Mac et l’Apple Watch."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estas prévias da interface mostram como o mesmo fluxo de previsão se adapta a cada app Ventus (por enquanto, apenas iPhone e iPad)."
+            "value" : "Estas prévias da interface mostram como o mesmo fluxo de previsão se adapta ao iPhone, iPad, Mac e Apple Watch."
           }
         }
       }

@@ -41,8 +41,6 @@ public struct AboutView: View {
                 supportedDevice("iOS", symbol: "iphone")
                 supportedDevice("iPadOS", symbol: "ipad")
                 supportedDevice("watchOS", symbol: "applewatch")
-                supportedDevice("visionOS", symbol: "visionpro")
-                supportedDevice("tvOS", symbol: "appletv")
             }
 
             Section("External libraries") {
