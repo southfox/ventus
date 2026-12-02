@@ -256,7 +256,7 @@ jobs:
     permissions:
       checks: read
       contents: write
-      issues: read
+      issues: write
       pull-requests: write
     steps:
       - uses: actions/checkout@v4

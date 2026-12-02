@@ -117,6 +117,43 @@ class BranchCleanupTests(unittest.TestCase):
             self.assertIsNone(auto_merge.branch_to_delete(case), case)
 
 
+class FakeAPI:
+    def __init__(self, issues, failing=()):
+        self.issues = issues
+        self.failing = set(failing)
+        self.calls = []
+
+    def request(self, method, path, body=None):
+        self.calls.append((method, path, body))
+        number = int(path.split("/issues/")[1].split("/")[0])
+        if method == "GET":
+            if number not in self.issues:
+                raise auto_merge.urllib.error.HTTPError(path, 404, "Not Found", None, None)
+            return self.issues[number]
+        if method == "PATCH" and number in self.failing:
+            raise auto_merge.urllib.error.HTTPError(path, 403, "Forbidden", None, None)
+        return {}
+
+
+class CloseIssuesTests(unittest.TestCase):
+    def test_closes_open_linked_issues_with_a_comment(self):
+        api = FakeAPI({190: {"state": "open"}})
+        closed, failed = auto_merge.close_issues(api, "southfox/ventus", [190], pull(number=191))
+        self.assertEqual((closed, failed), ([190], []))
+        self.assertIn(("PATCH", "/repos/southfox/ventus/issues/190", {"state": "closed", "state_reason": "completed"}), api.calls)
+        comment = next(body for method, path, body in api.calls if method == "POST")
+        self.assertIn("#191", comment["body"])
+
+    def test_skips_closed_missing_and_pull_request_numbers(self):
+        api = FakeAPI({34: {"state": "closed"}, 187: {"state": "open", "pull_request": {}}})
+        self.assertEqual(auto_merge.close_issues(api, "southfox/ventus", [34, 187, 999], pull()), ([], []))
+        self.assertFalse([call for call in api.calls if call[0] != "GET"])
+
+    def test_reports_issues_that_could_not_be_closed(self):
+        api = FakeAPI({50: {"state": "open"}, 192: {"state": "open"}}, failing=[50])
+        self.assertEqual(auto_merge.close_issues(api, "southfox/ventus", [50, 192], pull()), ([192], [50]))
+
+
 class IssueReferenceTests(unittest.TestCase):
     def test_closing_keywords(self):
         body = "Fixes #54\nCloses #53, resolves: #51\nfixed #7\nRefs #99\nsee #12"
