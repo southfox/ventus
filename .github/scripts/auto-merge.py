@@ -85,6 +85,27 @@ def delete_branch(api, repo, pull):
         return None
 
 
+def close_issues(api, repo, numbers, pull):
+    closed, failed = [], []
+    for number in numbers:
+        try:
+            issue = api.request("GET", f"/repos/{repo}/issues/{number}")
+        except urllib.error.HTTPError:
+            continue
+        if "pull_request" in issue or issue.get("state") != "open":
+            continue
+        try:
+            api.request("POST", f"/repos/{repo}/issues/{number}/comments", {
+                "body": f"Fixed in #{pull['number']}, merged into `{pull['base']['ref']}` by auto-merge.",
+            })
+            api.request("PATCH", f"/repos/{repo}/issues/{number}", {"state": "closed", "state_reason": "completed"})
+            closed.append(number)
+        except urllib.error.HTTPError as error:
+            print(f"Could not close #{number} ({error.code})")
+            failed.append(number)
+    return closed, failed
+
+
 def check_runs_for(api, repo, sha):
     runs, page = [], 1
     while True:
@@ -151,14 +172,17 @@ def main():
         sys.exit(1)
 
     linked = api.linked_issues(args.repo, pull)
+    closed, failed = close_issues(api, args.repo, linked, pull)
     deleted = delete_branch(api, args.repo, pull)
     lines = [f"Merged into `{pull['base']['ref']}`: {reason}."]
     if deleted:
         lines.append(f"Branch `{deleted}` deleted.")
-    if linked:
-        lines.append("GitHub closes " + ", ".join(f"#{number}" for number in linked) + " with this merge.")
+    if closed:
+        lines.append("Closed " + ", ".join(f"#{number}" for number in closed) + ".")
+    if failed:
+        lines.append("Could not close " + ", ".join(f"#{number}" for number in failed) + "; close them by hand.")
     report(api, args.repo, pull, "✅ Merged automatically", lines)
-    print(f"#{args.pr}: merged; linked issues {linked}")
+    print(f"#{args.pr}: merged; closed issues {closed}")
 
 
 if __name__ == "__main__":
