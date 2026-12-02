@@ -3,6 +3,7 @@ import importlib.util
 import os
 import re
 import subprocess
+import unicodedata
 from pathlib import Path
 
 MAX_LENGTH = 4000
@@ -57,6 +58,19 @@ def ticket_text(markdown):
             continue
         lines.append(line)
     return "\n".join(lines).strip(), list(dict.fromkeys(images))
+
+
+def plain_characters(text):
+    kept = []
+    for character in text:
+        code = ord(character)
+        if code > 0xFFFF or 0xFE00 <= code <= 0xFE0F or code in (0x200D, 0x20E3):
+            continue
+        if unicodedata.category(character) in ("So", "Cs", "Co", "Cn"):
+            continue
+        kept.append(character)
+    lines = [re.sub(r"[ \t]{2,}", " ", line).rstrip() for line in "".join(kept).splitlines()]
+    return "\n".join(lines)
 
 
 def pr_sections(markdown, names=NOTE_SECTIONS):
@@ -175,7 +189,7 @@ def main():
     while len(lines) > 1 and not lines[-1].strip():
         lines.pop()
 
-    text = "\n".join(lines).strip() + "\n"
+    text = plain_characters("\n".join(lines)).strip() + "\n"
     if len(text) > MAX_LENGTH:
         text = text[: MAX_LENGTH - 2].rstrip() + "…\n"
     output = Path(args.output)
