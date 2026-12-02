@@ -11,6 +11,7 @@ IGNORED_CHECKS = re.compile(r"^(CodeQL|Analyze \(.*\)|github-advanced-security|C
 PASSING = {"success", "skipped", "neutral"}
 OPT_OUT_LABEL = "no-automerge"
 PROTECTED_BRANCHES = {"dev", "master", "main"}
+WORKFLOW_PATH = ".github/workflows/"
 
 
 def helpers():
@@ -32,6 +33,23 @@ def blocking_checks(check_runs):
         elif run.get("conclusion") not in PASSING:
             failed.append(name)
     return sorted(set(pending)), sorted(set(failed))
+
+
+def changes_workflows(paths):
+    return any(path.startswith(WORKFLOW_PATH) for path in paths)
+
+
+def changed_paths(api, repo, number):
+    paths, page = [], 1
+    while True:
+        batch = api.request("GET", f"/repos/{repo}/pulls/{number}/files?per_page=100&page={page}") or []
+        for item in batch:
+            paths.append(item["filename"])
+            if item.get("previous_filename"):
+                paths.append(item["previous_filename"])
+        if len(batch) < 100:
+            return paths
+        page += 1
 
 
 def decide(pull, check_runs, own_ok, bases):
@@ -134,6 +152,13 @@ def main():
         report(api, args.repo, pull, "⛔ Not merged automatically", [f"Reason: {reason}."])
         return
     if action != "merge":
+        return
+    if changes_workflows(changed_paths(api, args.repo, args.pr)):
+        print(f"#{args.pr}: changes CI workflows, left for a manual merge")
+        report(api, args.repo, pull, "✋ Ready, merge by hand", [
+            "All checks passed, but this pull request changes `.github/workflows/`.",
+            "GitHub doesn't let the workflow token merge workflow changes, so merge it by hand.",
+        ])
         return
 
     try:

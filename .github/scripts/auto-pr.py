@@ -193,7 +193,6 @@ def render(template, number, issue, messages, files):
     paths = [item["filename"] for item in files]
     labels = [label["name"] for label in (issue or {}).get("labels", [])]
     issue_type = ((issue or {}).get("type") or {}).get("name")
-    checks = checklist_for(files)
     body = template
     body = re.sub(r"^Fixes #[ \t]*$", lambda _: block("summary", summary_for(number, issue, messages, paths)), body, count=1, flags=re.MULTILINE)
     body = body.replace(boxes(TYPES, set()), block("type", boxes(TYPES, types_for(paths, issue_type))), 1)
@@ -206,7 +205,14 @@ def render(template, number, issue, messages, files):
         body,
         count=1,
     )
-    checklist = "\n".join(
+    body = re.sub(r"(## Checklist\n)((?:- \[ \] .*\n?)+)", lambda match: match.group(1) + block("checklist", checklist_block(files)) + "\n", body, count=1)
+    body = re.sub(r"(## Release notes\n)\s*$", lambda match: match.group(1) + "\n" + block("release-notes", release_notes(issue, messages)) + "\n", body, count=1)
+    return body
+
+
+def checklist_block(files):
+    checks = checklist_for(files)
+    return "\n".join(
         f"- [{'x' if checks.get(item, False) else ' '}] {item}"
         for item in [
             "SwiftData model changes include a migration (or none)",
@@ -215,9 +221,6 @@ def render(template, number, issue, messages, files):
             "New strings localized (none added)",
         ]
     )
-    body = re.sub(r"(## Checklist\n)((?:- \[ \] .*\n?)+)", lambda match: match.group(1) + block("checklist", checklist) + "\n", body, count=1)
-    body = re.sub(r"(## Release notes\n)\s*$", lambda match: match.group(1) + "\n" + block("release-notes", release_notes(issue, messages)) + "\n", body, count=1)
-    return body
 
 
 def refresh(body, number, issue, messages, files):
@@ -227,6 +230,9 @@ def refresh(body, number, issue, messages, files):
     body = replace_block(body, "summary", summary_for(number, issue, messages, paths))
     body = replace_block(body, "type", boxes(TYPES, types_for(paths, issue_type)))
     body = replace_block(body, "platforms", boxes(PLATFORMS, platforms_for(paths, labels)))
+    body = replace_block(body, "testing", testing_block())
+    body = replace_block(body, "checklist", checklist_block(files))
+    body = replace_block(body, "release-notes", release_notes(issue, messages))
     return body
 
 

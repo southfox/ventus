@@ -86,6 +86,19 @@ class RenderTests(unittest.TestCase):
         self.assertIn("- Also fix the Dock click", refreshed)
         self.assertEqual(refreshed.count("<!-- ventus:auto-pr:summary -->"), 1)
 
+    def test_refresh_updates_every_generated_section(self):
+        tested = auto_pr.replace_block(self.body, "testing", auto_pr.testing_block({"Script tests": "success"}))
+        files = FILES + [{"filename": "Sources/Ventus/Resources/Localizable.xcstrings", "patch": "+x"}]
+        issue = dict(ISSUE, body="Short.\n\n## Release notes\nNew notes.", type={"name": "Task"})
+        refreshed = auto_pr.refresh(tested, 190, issue, MESSAGES, files)
+        self.assertIn("CI results appear here", refreshed)
+        self.assertNotIn("CI script tests pass", refreshed)
+        self.assertIn("- [ ] New strings localized (none added)", refreshed)
+        self.assertIn("New notes.", refreshed)
+        self.assertNotIn("The widget reopens Ventus on Mac.", refreshed)
+        self.assertIn("- [x] Feature", refreshed)
+        self.assertIn("- [x] Widgets", auto_pr.refresh(tested, 190, issue, MESSAGES, files + [{"filename": "Sources/Ventus/Classes/View/Widget/Row.swift"}]))
+
     def test_refresh_without_markers_changes_nothing(self):
         self.assertEqual(auto_pr.refresh("Hand written", 190, ISSUE, MESSAGES, FILES), "Hand written")
 
