@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct ForecastGraphLegendItem: View {
-    enum Style { case line, area, dot, bar, arrow, gustGradient }
+    enum Style { case line, area, dot, bar, arrow, gradient([Gradient.Stop]), gradientDot([Gradient.Stop]) }
 
     let label: Text
     var color: Color = .clear
@@ -35,9 +35,13 @@ struct ForecastGraphLegendItem: View {
             RoundedRectangle(cornerRadius: 1).fill(color).frame(width: 5)
         case .arrow:
             Image(systemName: "arrow.down").foregroundStyle(color)
-        case .gustGradient:
+        case .gradient(let stops):
             RoundedRectangle(cornerRadius: 2)
-                .fill(LinearGradient(colors: [.cyan, .mint, .yellow, .orange, .pink], startPoint: .leading, endPoint: .trailing))
+                .fill(LinearGradient(stops: stops, startPoint: .leading, endPoint: .trailing))
+        case .gradientDot(let stops):
+            Circle()
+                .fill(LinearGradient(stops: stops, startPoint: .leading, endPoint: .trailing))
+                .frame(width: 12)
         }
     }
 }

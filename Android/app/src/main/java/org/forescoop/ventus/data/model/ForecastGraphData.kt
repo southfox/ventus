@@ -21,8 +21,15 @@ data class ForecastGraphPoint(
     val pressure: Double,
     val temperature: Double,
     val precipitation: Double,
-    val wave: Double? = null
-)
+    val wave: Double? = null,
+    val cloudCoverLow: Double? = null,
+    val cloudCoverMid: Double? = null,
+    val cloudCoverHigh: Double? = null,
+    val isNight: Boolean = false
+) {
+    val isAstronomyEvent: Boolean
+        get() = id.startsWith("sun:") || id.startsWith("moon:")
+}
 
 data class ForecastGraphSeries(
     val id: String,

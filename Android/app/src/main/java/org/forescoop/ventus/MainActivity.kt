@@ -171,8 +171,14 @@ class MainActivity : AppCompatActivity() {
                         val state by dashboardViewModel.uiState.collectAsState()
                         if (state is DashboardUiState.Success) {
                             val success = state as DashboardUiState.Success
+                            val graphColors by dashboardViewModel.userColors.collectAsState()
+                            val graphHourStep by dashboardViewModel.gridHourStep.collectAsState()
                             ForecastGraphScreen(
                                 spotForecast = success.spotForecast,
+                                tempUnit = success.tempUnit,
+                                windColors = graphColors["wind"].orEmpty(),
+                                temperatureColors = graphColors["temp"].orEmpty(),
+                                hourStep = graphHourStep,
                                 onNavigateToDashboard = {
                                     navController.navigate("dashboard") {
                                         popUpTo("dashboard") { inclusive = true }

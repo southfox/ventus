@@ -20,8 +20,12 @@ public struct ForecastGraphPoint: Identifiable, Sendable {
     public let temperature: Double
     public let precipitation: Double
     public let wave: Double?
+    public let cloudCoverLow: Double?
+    public let cloudCoverMid: Double?
+    public let cloudCoverHigh: Double?
+    public let isNight: Bool
 
-    public init(id: String, date: Date, wind: Double, gust: Double, direction: Double?, cloudCover: Double, humidity: Double, pressure: Double, temperature: Double, precipitation: Double, wave: Double? = nil) {
+    public init(id: String, date: Date, wind: Double, gust: Double, direction: Double?, cloudCover: Double, humidity: Double, pressure: Double, temperature: Double, precipitation: Double, wave: Double? = nil, cloudCoverLow: Double? = nil, cloudCoverMid: Double? = nil, cloudCoverHigh: Double? = nil, isNight: Bool = false) {
         self.id = id
         self.date = date
         self.wind = wind
@@ -33,6 +37,14 @@ public struct ForecastGraphPoint: Identifiable, Sendable {
         self.temperature = temperature
         self.precipitation = precipitation
         self.wave = wave
+        self.cloudCoverLow = cloudCoverLow
+        self.cloudCoverMid = cloudCoverMid
+        self.cloudCoverHigh = cloudCoverHigh
+        self.isNight = isNight
+    }
+
+    public var isAstronomyEvent: Bool {
+        id.hasPrefix("sun:") || id.hasPrefix("moon:")
     }
 }
 
