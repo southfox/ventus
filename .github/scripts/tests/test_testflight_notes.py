@@ -63,6 +63,13 @@ class TicketTextTests(unittest.TestCase):
         found = notes.BARE_REFERENCE.findall("Fix warnings. #139 and #140, not owner/repo#5 or abc#7")
         self.assertEqual(found, ["139", "140"])
 
+    def test_plain_characters_drop_emoji(self):
+        text = "Checks end with ⚠️ and ✅, then ❌ 🚀 done.\nArrow → dash – dots … ≥ ñ é"
+        self.assertEqual(
+            notes.plain_characters(text),
+            "Checks end with and , then done.\nArrow → dash – dots … ≥ ñ é",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
