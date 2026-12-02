@@ -1,0 +1,47 @@
+name: Auto PR
+
+on:
+  push:
+    branches-ignore: [dev, master, main]
+
+concurrency:
+  group: auto-pr-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  open:
+    name: Open or update the pull request
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/scripts
+            .github/pull_request_template.md
+
+      - name: App token
+        id: app-token
+        if: vars.AUTO_PR_APP_ID != ''
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.AUTO_PR_APP_ID }}
+          private-key: ${{ secrets.AUTO_PR_APP_PRIVATE_KEY }}
+
+      - name: Open or update
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.AUTO_PR_TOKEN || github.token }}
+          FALLBACK: ${{ steps.app-token.outputs.token == '' && secrets.AUTO_PR_TOKEN == '' }}
+          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          flags=()
+          [[ "$FALLBACK" == "true" ]] && flags+=(--fallback-token)
+          python3 .github/scripts/auto-pr.py open --repo "${{ github.repository }}" --branch "${{ github.ref_name }}" --base dev "${flags[@]}"

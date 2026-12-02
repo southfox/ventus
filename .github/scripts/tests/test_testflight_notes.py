@@ -45,6 +45,16 @@ class TicketTextTests(unittest.TestCase):
         self.assertIn("Images:", lines)
         self.assertIn("- https://github.com/user-attachments/assets/abc123", lines)
 
+    def test_pr_sections_keep_only_summary_and_release_notes(self):
+        body = "## Summary\n\nFixes #50\n\n### Changes\n- Grid fix\n\n## Type of change\n- [x] Bug fix\n\n## Testing\n- [x] swift test\n\n## Release notes\n\nGrid rows line up again.\n"
+        sections = notes.pr_sections(body)
+        self.assertIn("Fixes #50", sections)
+        self.assertIn("- Grid fix", sections)
+        self.assertIn("Grid rows line up again.", sections)
+        self.assertNotIn("Type of change", sections)
+        self.assertNotIn("swift test", sections)
+        self.assertEqual(notes.pr_sections("No headings here"), "")
+
     def test_empty_body(self):
         self.assertEqual(notes.ticket_text(None), ("", []))
         self.assertEqual(notes.detail_lines("", 100), [])
