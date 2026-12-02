@@ -1,6 +1,7 @@
 package org.forescoop.ventus.data.local
 
 import com.google.gson.Gson
+import org.forescoop.ventus.data.model.MIX_MODEL_ID
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -77,6 +78,7 @@ class RecentForecastStore(private val directory: File) {
         add("forecast", JsonObject().apply {
             forecast.forecasts.forEach { model ->
                 val id = model.model ?: return@forEach
+                if (id == MIX_MODEL_ID) return@forEach
                 val info = model.info ?: return@forEach
                 add(id, JsonObject().apply {
                     addProperty("initstamp", info.initStamp)

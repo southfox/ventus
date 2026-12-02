@@ -19,6 +19,8 @@ import kotlinx.coroutines.launch
 import org.forescoop.ventus.VentusApplication
 import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.model.SpotForecast
+import org.forescoop.ventus.data.model.WindguruFineTune
+import org.forescoop.ventus.data.model.withMix
 import org.forescoop.ventus.data.model.RecentForecastCache
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.*
@@ -57,6 +59,7 @@ class DashboardViewModel(
     private val accountManager = (application as VentusApplication).accountManager
     private val preferenceStore = PreferenceStore(application)
     private val _spotForecast = MutableStateFlow<SpotForecast?>(null)
+    private val fineTune = WindguruFineTune.load(application)
     private val _selectedHour = MutableStateFlow<String?>(null)
     private val _error = MutableStateFlow<String?>(null)
     private val _loading = MutableStateFlow(true)
@@ -218,23 +221,24 @@ class DashboardViewModel(
                 val username = accountManager.getUsername()
                 val password = accountManager.getPassword()()
                 
-                val forecast = if (!username.isNullOrEmpty() && password != null) {
+                val loaded = if (!username.isNullOrEmpty() && password != null) {
                     try {
                         val result = repository.getWForecast(spotId, username = username, password = password)
                         // Verify if we actually got forecast data, otherwise fallback
                         if (result.forecasts.isNotEmpty()) {
                             result
                         } else {
-                            repository.getForecast(spotId)
+                            repository.getForecastAllModels(spotId)
                         }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        repository.getForecast(spotId)
+                        repository.getForecastAllModels(spotId)
                     }
                 } else {
-                    repository.getForecast(spotId)
+                    repository.getForecastAllModels(spotId)
                 }
+                val forecast = loaded.withMix(fineTune)
                 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
@@ -297,7 +301,7 @@ class DashboardViewModel(
                     longitude = location.longitude,
                     username = username,
                     password = password
-                )
+                ).withMix(fineTune)
 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
@@ -330,11 +334,12 @@ class DashboardViewModel(
         val stored = withContext(Dispatchers.IO) { recentForecastStore.load(key) } ?: return false
         val age = System.currentTimeMillis() - stored.fetchedAtMillis
         if (age < 0 || age >= RecentForecastCache.STORED_MAX_AGE_MILLIS) return false
-        _spotForecast.value = stored.value
+        val forecast = stored.value.withMix(fineTune)
+        _spotForecast.value = forecast
         _lastUpdatedAt.value = stored.fetchedAtMillis
         _error.value = null
         if (age >= RecentForecastCache.MAX_AGE_MILLIS) return false
-        recentForecasts.store(key, stored.value, stored.fetchedAtMillis)
+        recentForecasts.store(key, forecast, stored.fetchedAtMillis)
         return true
     }
 
