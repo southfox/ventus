@@ -8,7 +8,7 @@ cd "$CI_PRIMARY_REPOSITORY_PATH"
 REPOSITORY="${GITHUB_REPOSITORY:-southfox/ventus}"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' App/Ventus_App-Info.plist)"
 case "${CI_PRODUCT_PLATFORM:-}" in
-    iOS) PLATFORM="iOS (with watchOS, App Clip and widgets)" ;;
+    iOS) PLATFORM="iOS (with watchOS and widgets)" ;;
     xrOS|visionOS) PLATFORM="visionOS" ;;
     *) PLATFORM="${CI_PRODUCT_PLATFORM:-unknown}" ;;
 esac

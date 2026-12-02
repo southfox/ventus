@@ -2,6 +2,15 @@
 
 Static Firebase Hosting site for the public Ventus landing page and App Clip domain association.
 
+## Automatic deployment
+
+GitHub Actions (`.github/workflows/website.yml`) deploys this site:
+
+- **Live** when changes under `Website/` are merged into `dev` (or when the workflow is run by hand).
+- **Preview** for each pull request that changes `Website/`: a temporary URL (7 days) is posted on the pull request.
+
+It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B` (a Firebase Hosting service-account key). The easiest way to create it is `firebase init hosting:github` from this folder, which creates the service account and stores the secret in GitHub. Without the secret the workflow skips the deploy with a warning.
+
 ## First deployment
 
 1. Authenticate the Firebase CLI from this directory:
