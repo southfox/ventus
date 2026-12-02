@@ -52,6 +52,8 @@ The editable source for this diagram is [docs/architecture.puml](docs/architectu
 
 Ventus is a single universal purchase (`org.forescoop.iOSnowatch`): buying it once covers every platform as each one is released. Every merge to `dev` is built by Xcode Cloud, which uploads the iOS, macOS, tvOS and visionOS builds to TestFlight with the same version and build number. Pull requests are tested and built on GitHub Actions.
 
+Pushing a feature branch opens a pull request to `dev` automatically, with the template filled from the issue in the branch name (`190-…`), the commits and the changed files; later pushes refresh only the generated parts, and the Testing section is filled when the checks finish. Add `[no-pr]` to the commit message to skip it. The TestFlight notes of each build use only the pull request's Summary and Release notes.
+
 ## Compatibility
 
 The package requires Swift tools 6.2 and Apple platform version 26.0 or later.

@@ -13,6 +13,7 @@ MARKDOWN_IMAGE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)[^)]*\)")
 MARKDOWN_LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 HTML_TAG = re.compile(r"<[^>]+>")
 BARE_REFERENCE = re.compile(r"(?<![\w/])#(\d+)\b")
+NOTE_SECTIONS = ("Summary", "Release notes")
 
 
 def git(*arguments):
@@ -58,6 +59,18 @@ def ticket_text(markdown):
     return "\n".join(lines).strip(), list(dict.fromkeys(images))
 
 
+def pr_sections(markdown, names=NOTE_SECTIONS):
+    wanted = {name.lower() for name in names}
+    kept, keep = [], False
+    for line in (markdown or "").splitlines():
+        heading = re.match(r"^##\s+(.+?)\s*$", line)
+        if heading:
+            keep = heading.group(1).strip().lower() in wanted
+        if keep:
+            kept.append(line)
+    return "\n".join(kept).strip()
+
+
 def detail_lines(markdown, budget):
     text, images = ticket_text(markdown)
     lines = []
@@ -97,6 +110,9 @@ def pull_request_lines(repo, sha, subject, body):
             pull = None
         if pull:
             lines = [f"PR #{pull['number']}: {shorten(pull['title'])}", ""]
+            sections = pr_sections(pull.get("body"))
+            if sections:
+                return lines + detail_lines(sections, DETAILS_BUDGET) + [""]
             numbers = list(dict.fromkeys(
                 helpers.linked_issues(repo, pull)
                 + [int(number) for number in BARE_REFERENCE.findall(pull.get("title") or "") if int(number) != pull["number"]]

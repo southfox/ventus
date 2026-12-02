@@ -243,6 +243,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/post-comments.py --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --marker pr-checks --body-file comment.md
 
+      - name: Fill the Testing section
+        if: always() && steps.evaluate.outcome == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -f .github/scripts/auto-pr.py ]]; then
+            python3 .github/scripts/auto-pr.py testing --repo "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --run-id "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" || echo "::warning title=Auto PR::Could not update the Testing section."
+          fi
+
       - name: Fail on real failures
         if: steps.evaluate.outputs.failures != '0'
         run: exit 1

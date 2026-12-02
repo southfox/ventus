@@ -161,5 +161,11 @@ class IssueReferenceTests(unittest.TestCase):
         self.assertEqual(found, [7, 51, 53, 54])
 
 
+class WorkflowChangeTests(unittest.TestCase):
+    def test_detects_workflow_changes(self):
+        self.assertTrue(auto_merge.changes_workflows([".github/workflows/ios-pr.yml", "README.md"]))
+        self.assertFalse(auto_merge.changes_workflows([".github/scripts/auto-merge.py", "Sources/A.swift"]))
+
+
 if __name__ == "__main__":
     unittest.main()
