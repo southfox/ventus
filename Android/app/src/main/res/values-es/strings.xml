@@ -165,4 +165,10 @@
     <string name="forecast_model">Modelo de pronóstico</string>
     <string name="ventus_mix">Ventus Mix (%1$d modelos)</string>
     <string name="condition_windy">Ventoso</string>
+    <string name="launch_intro_tagline">Pronósticos de viento y clima</string>
+    <string name="launch_intro_skip">Saltar la introducción</string>
+    <string name="about_launch_video">Video de inicio</string>
+    <string name="about_launch_video_title">Nubes de tormenta sobre Torres del Paine</string>
+    <string name="about_launch_video_author">Video de Marek Piwnicki en Pexels</string>
+    <string name="about_launch_video_thanks">Gracias a Marek Piwnicki por compartir este video gratuito de la Patagonia.</string>
 </resources>

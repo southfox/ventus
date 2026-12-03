@@ -168,4 +168,10 @@
     <string name="forecast_model">Forecast model</string>
     <string name="ventus_mix">Ventus Mix (%1$d models)</string>
     <string name="condition_windy">Windy</string>
+    <string name="launch_intro_tagline">Wind and weather forecasts</string>
+    <string name="launch_intro_skip">Skip the intro</string>
+    <string name="about_launch_video">Launch video</string>
+    <string name="about_launch_video_title">Storm clouds over Torres del Paine</string>
+    <string name="about_launch_video_author">Video by Marek Piwnicki on Pexels</string>
+    <string name="about_launch_video_thanks">Thank you to Marek Piwnicki for sharing this free video of Patagonia.</string>
 </resources>

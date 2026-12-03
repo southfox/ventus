@@ -109,6 +109,27 @@ public struct AboutView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+
+            Section("Launch video") {
+                Link(destination: URL(string: "https://www.pexels.com/video/dramatic-storm-clouds-over-torres-del-paine-37271731/")!) {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Storm clouds over Torres del Paine")
+                            Text("Video by Marek Piwnicki on Pexels")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "film")
+                    }
+                }
+                Link(destination: URL(string: "https://www.pexels.com/@marek-piwnicki-3907296/")!) {
+                    Label("Marek Piwnicki on Pexels", systemImage: "person.crop.circle")
+                }
+                Text("Thank you to Marek Piwnicki for sharing this free video of Patagonia.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
         .navigationTitle("About")
 #if os(macOS)

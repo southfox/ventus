@@ -577,10 +577,9 @@ public struct ForecastDashboardView: View {
                 aboutSheet
                     .preferredReadingSize(preferredReadingSize)
             }
-            .onAppear {
-                guard automaticallyShowsTutorial, !usesPreviewForecast else { return }
-                showsInitialTutorial = true
-            }
+#if os(watchOS)
+            .onAppear(perform: presentInitialTutorialIfNeeded)
+#endif
             .sheet(isPresented: $showsInitialTutorial) {
                 VentusTutorialView(
                     automaticallyShowsTutorial: $automaticallyShowsTutorial,
@@ -623,6 +622,14 @@ public struct ForecastDashboardView: View {
             hint: "Choose a location, forecast hour, view mode, or settings.",
             identifier: "forecast.dashboard"
         )
+#if !os(watchOS)
+        .launchIntro(onFinish: presentInitialTutorialIfNeeded)
+#endif
+    }
+
+    private func presentInitialTutorialIfNeeded() {
+        guard automaticallyShowsTutorial, !usesPreviewForecast else { return }
+        showsInitialTutorial = true
     }
 
     @ViewBuilder

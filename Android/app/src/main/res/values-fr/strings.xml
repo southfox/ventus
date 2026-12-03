@@ -164,4 +164,10 @@
     <string name="forecast_model">Modèle de prévision</string>
     <string name="ventus_mix">Ventus Mix (%1$d modèles)</string>
     <string name="condition_windy">Venteux</string>
+    <string name="launch_intro_tagline">Prévisions de vent et météo</string>
+    <string name="launch_intro_skip">Passer l’intro</string>
+    <string name="about_launch_video">Vidéo de lancement</string>
+    <string name="about_launch_video_title">Nuages d’orage sur Torres del Paine</string>
+    <string name="about_launch_video_author">Vidéo de Marek Piwnicki sur Pexels</string>
+    <string name="about_launch_video_thanks">Merci à Marek Piwnicki d’avoir partagé gratuitement cette vidéo de Patagonie.</string>
 </resources>

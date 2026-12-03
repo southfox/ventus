@@ -41,6 +41,10 @@ fun VentusTopBar(
     isAuthenticated: Boolean
 ) {
     var showMenu by remember { mutableStateOf(false) }
+    var showAbout by remember { mutableStateOf(false) }
+    if (showAbout) {
+        AboutDialog(onDismiss = { showAbout = false })
+    }
 
     Row(
         modifier = Modifier
@@ -96,7 +100,7 @@ fun VentusTopBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_about)) },
-                        onClick = { showMenu = false },
+                        onClick = { showMenu = false; showAbout = true },
                         leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) }
                     )
                     HorizontalDivider()
@@ -147,4 +151,30 @@ fun VentusTopBar(
             }
         }
     }
+}
+
+@Composable
+private fun AboutDialog(onDismiss: () -> Unit) {
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.app_name)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.launch_intro_tagline))
+                Text(stringResource(R.string.about_launch_video), style = MaterialTheme.typography.titleSmall)
+                TextButton(onClick = { uriHandler.openUri("https://www.pexels.com/video/dramatic-storm-clouds-over-torres-del-paine-37271731/") }) {
+                    Text(stringResource(R.string.about_launch_video_title))
+                }
+                TextButton(onClick = { uriHandler.openUri("https://www.pexels.com/@marek-piwnicki-3907296/") }) {
+                    Text(stringResource(R.string.about_launch_video_author))
+                }
+                Text(stringResource(R.string.about_launch_video_thanks), style = MaterialTheme.typography.bodySmall)
+                Text("© 2023–2026 southfox · MIT License", style = MaterialTheme.typography.bodySmall)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.ok)) }
+        }
+    )
 }

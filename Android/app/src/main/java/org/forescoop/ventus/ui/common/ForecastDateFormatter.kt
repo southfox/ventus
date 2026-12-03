@@ -45,6 +45,24 @@ object ForecastDateFormatter {
         return sdf.format(date)
     }
 
+    fun formatDayTitle(date: Date?, timeZone: String? = null, compact: Boolean = false): String {
+        if (date == null) return ""
+        val tz = if (timeZone != null) TimeZone.getTimeZone(timeZone) else TimeZone.getDefault()
+        val locale = Locale.getDefault()
+        val skeleton = if (compact) "EEEMMMd" else "EEEEMMMMd"
+        val sdf = SimpleDateFormat(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+        sdf.timeZone = tz
+        return sdf.format(date)
+    }
+
+    fun dayKey(date: Date?, timeZone: String? = null): String {
+        if (date == null) return ""
+        val tz = if (timeZone != null) TimeZone.getTimeZone(timeZone) else TimeZone.getDefault()
+        val sdf = SimpleDateFormat("yyyyMMdd", Locale.US)
+        sdf.timeZone = tz
+        return sdf.format(date)
+    }
+
     fun isToday(date: Date?, timeZone: String? = null): Boolean {
         if (date == null) return false
         val tz = if (timeZone != null) TimeZone.getTimeZone(timeZone) else TimeZone.getDefault()
