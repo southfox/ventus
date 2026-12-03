@@ -40,6 +40,7 @@ public struct ForecastDaylightSummary: View {
                     }
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.vertical, 12)
             .padding(.horizontal, 6)
             .frame(maxWidth: .infinity)
@@ -88,11 +89,17 @@ public struct ForecastDaylightSummary: View {
                 .font(.title3)
                 .foregroundStyle(theme.accentColor)
                 .frame(height: 26)
-            Text("\(moon.phaseName) · \(moon.illuminationText)")
-                .font(.caption)
+            Text(moon.phaseName)
+                .font(.caption.weight(.semibold))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.6)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(moon.illuminationText)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
         .layoutPriority(1)

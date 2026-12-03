@@ -50,6 +50,7 @@ public struct ForecastDashboardView: View {
     @State private var appAppearanceMode: AppAppearanceMode
     @State private var preferredReadingSize: PreferredReadingSize
     @State private var showsDashboardModelComparison = false
+    @State private var showsLocationTitle = false
     @State private var iPadMapPosition: MapCameraPosition = .automatic
     @State private var selectedMapLocationID: SavedMapLocation.ID?
     @State private var loadingMapLocationID: SavedMapLocation.ID?
@@ -356,10 +357,13 @@ public struct ForecastDashboardView: View {
                     }
                 }
             }
-            .navigationTitle("Ventus")
+            .navigationTitle(navigationTitleText)
 #if os(iOS)
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
 #endif
+            .onChange(of: content) { _, _ in
+                showsLocationTitle = false
+            }
             .toolbar {
 #if os(macOS)
                 ToolbarItem(placement: .navigation) {
@@ -683,6 +687,19 @@ public struct ForecastDashboardView: View {
 #endif
     }
 
+    private var navigationTitleText: String {
+#if os(iOS)
+        guard showsLocationTitle else { return "" }
+#endif
+        return forecast?.locationDisplayName(coordinateLocationName: coordinateLocationName) ?? ""
+    }
+
+    private func updateLocationTitle(_ isLocationVisible: Bool) {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            showsLocationTitle = !isLocationVisible
+        }
+    }
+
     private func forecastContent(
         for forecast: SpotForecast,
         includesLocationWorkspace: Bool = true,
@@ -704,7 +721,7 @@ public struct ForecastDashboardView: View {
                 if usesWideLayout {
                     HStack(alignment: .top, spacing: 56) {
                         VStack(alignment: .leading, spacing: 28) {
-                            ForecastOverview(forecast: forecast, selectedHour: selectedHour, temperatureUnit: $viewModel.temperatureUnit, coordinateLocationName: coordinateLocationName, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison, showsLocationHeader: showsLocationHeader, showsModelSummary: showsModelSummary, isCompact: isCompactOverview, onSelectLocation: { activeSheet = .spotPicker }, onSelectModel: { activeSheet = .modelPicker }, onShowMap: { activeSheet = .forecastMap })
+                            ForecastOverview(forecast: forecast, selectedHour: selectedHour, temperatureUnit: $viewModel.temperatureUnit, coordinateLocationName: coordinateLocationName, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison, showsLocationHeader: showsLocationHeader, showsModelSummary: showsModelSummary, isCompact: isCompactOverview, onSelectLocation: { activeSheet = .spotPicker }, onSelectModel: { activeSheet = .modelPicker }, onShowMap: { activeSheet = .forecastMap }, onLocationVisibilityChange: updateLocationTitle)
                         }
                         .frame(maxWidth: .infinity)
 
@@ -737,7 +754,7 @@ public struct ForecastDashboardView: View {
                     ForecastIntelligenceSummary(forecast: forecast, hour: selectedHour, coordinateLocationName: coordinateLocationName, temperatureUnit: viewModel.temperatureUnit, windSpeedUnit: viewModel.windSpeedUnit, precipitationUnit: viewModel.precipitationUnit, freezingLevelUnit: viewModel.freezingLevelUnit, pressureUnit: viewModel.pressureUnit, waveHeightUnit: viewModel.waveHeightUnit)
                 } else {
                     VStack(spacing: 24) {
-                        ForecastOverview(forecast: forecast, selectedHour: selectedHour, temperatureUnit: $viewModel.temperatureUnit, coordinateLocationName: coordinateLocationName, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison, showsLocationHeader: showsLocationHeader, showsModelSummary: showsModelSummary, isCompact: isCompactOverview, onSelectLocation: { activeSheet = .spotPicker }, onSelectModel: { activeSheet = .modelPicker }, onShowMap: { activeSheet = .forecastMap })
+                        ForecastOverview(forecast: forecast, selectedHour: selectedHour, temperatureUnit: $viewModel.temperatureUnit, coordinateLocationName: coordinateLocationName, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison, showsLocationHeader: showsLocationHeader, showsModelSummary: showsModelSummary, isCompact: isCompactOverview, onSelectLocation: { activeSheet = .spotPicker }, onSelectModel: { activeSheet = .modelPicker }, onShowMap: { activeSheet = .forecastMap }, onLocationVisibilityChange: updateLocationTitle)
                         ForecastDetailCard {
                             ForecastWindDetails(forecast: forecast, selectedHour: selectedHour, windSpeedUnit: $viewModel.windSpeedUnit, windDirectionDisplayMode: $windDirectionDisplayMode, temperatureUnit: $viewModel.temperatureUnit, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison)
                             ForecastWeatherDetails(forecast: forecast, selectedHour: selectedHour, waveHeightUnit: $viewModel.waveHeightUnit, precipitationUnit: $viewModel.precipitationUnit, freezingLevelUnit: $viewModel.freezingLevelUnit, pressureUnit: $viewModel.pressureUnit, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison)

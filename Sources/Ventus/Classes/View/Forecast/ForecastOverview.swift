@@ -24,6 +24,7 @@ public struct ForecastOverview: View {
     private let onSelectLocation: () -> Void
     private let onSelectModel: () -> Void
     private let onShowMap: () -> Void
+    private let onLocationVisibilityChange: ((Bool) -> Void)?
     private let modelInfoURL: URL
 
     public init(
@@ -40,7 +41,8 @@ public struct ForecastOverview: View {
         modelInfoURL: URL = URL(string: "https://www.windguru.cz/help.php?sec=models")!,
         onSelectLocation: @escaping () -> Void,
         onSelectModel: @escaping () -> Void,
-        onShowMap: @escaping () -> Void = {}
+        onShowMap: @escaping () -> Void = {},
+        onLocationVisibilityChange: ((Bool) -> Void)? = nil
     ) {
         self.forecast = forecast
         self.selectedHour = selectedHour
@@ -56,6 +58,7 @@ public struct ForecastOverview: View {
         self.onSelectLocation = onSelectLocation
         self.onSelectModel = onSelectModel
         self.onShowMap = onShowMap
+        self.onLocationVisibilityChange = onLocationVisibilityChange
     }
 
     public var body: some View {
@@ -75,6 +78,9 @@ public struct ForecastOverview: View {
                         onSelectLocation: onSelectLocation,
                         onShowMap: onShowMap
                     )
+                    .onScrollVisibilityChange(threshold: 0.2) { isVisible in
+                        onLocationVisibilityChange?(isVisible)
+                    }
                     if forecast.isCoordinateLocation {
                         Text(forecast.coordinateSummary)
                             .font(.subheadline)
@@ -102,7 +108,7 @@ public struct ForecastOverview: View {
 
             HStack(spacing: 14) {
                 Image(systemName: forecast.weatherSymbolName(hour: selectedHour))
-                    .font(.system(size: 48))
+                    .font(.system(size: 44))
                     .symbolRenderingMode(.hierarchical)
                 heroSeparator(height: 56)
                 ForecastUnitSelector(
@@ -117,12 +123,10 @@ public struct ForecastOverview: View {
                     .font(.system(size: 48, weight: .semibold))
                     .foregroundStyle(theme.accentColor)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    .fixedSize()
                 }
+                .layoutPriority(1)
                 .accessibilityLabel("Temperature")
-                if let range = dailyTemperatureRange {
-                    dailyTemperatureLabels(range)
-                }
                 if supportsModelComparison {
                     Button("Compare temperature", systemImage: showsTemperatureSources ? "rectangle.compress.vertical" : "rectangle.expand.vertical") {
                         showsTemperatureSources.toggle()
@@ -130,6 +134,11 @@ public struct ForecastOverview: View {
                     .labelStyle(.iconOnly)
                     .foregroundStyle(theme.accentColor)
                 }
+            }
+
+            if let range = dailyTemperatureRange {
+                dailyTemperatureLabels(range)
+                    .padding(.top, -8)
             }
 
             if precipitationAgreement != nil || realTemperature != nil {
@@ -323,7 +332,7 @@ public struct ForecastOverview: View {
 
     @ViewBuilder
     private func dailyTemperatureLabels(_ dayRange: (low: Double, high: Double)) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: isCompact ? 4 : 14) {
             Label(
                 Temperature(celsius: dayRange.low).value(in: temperatureUnit).forecastFormatted(precision: 0),
                 systemImage: "thermometer.low"
@@ -333,7 +342,7 @@ public struct ForecastOverview: View {
                 systemImage: "thermometer.high"
             )
         }
-        .font(isCompact ? .caption2 : .subheadline)
+        .font(isCompact ? .caption2 : .title3)
         .foregroundStyle(.secondary)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Daily low \(dayRange.low.forecastFormatted(precision: 0)), high \(dayRange.high.forecastFormatted(precision: 0)).")
