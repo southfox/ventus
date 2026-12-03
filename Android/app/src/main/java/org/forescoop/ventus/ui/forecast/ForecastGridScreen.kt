@@ -1,5 +1,7 @@
 package org.forescoop.ventus.ui.forecast
 
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -195,11 +197,19 @@ fun ForecastGridScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            val isTablet = LocalConfiguration.current.smallestScreenWidthDp >= 600
+            val labelColumnWidth by animateDpAsState(
+                targetValue = when {
+                    isLabelsExpanded -> 150.dp
+                    isTablet -> 72.dp
+                    else -> 44.dp
+                },
+                label = "labelColumnWidth"
+            )
             Row(modifier = Modifier.fillMaxSize()) {
-                // Row Labels (Fixed)
                 Column(
                     modifier = Modifier
-                        .width(if (isLabelsExpanded) 150.dp else 30.dp)
+                        .width(labelColumnWidth)
                         .verticalScroll(rememberScrollState())
                 ) {
                     GridLabel(
@@ -329,10 +339,11 @@ fun GridLabel(
                 )
             } else {
                 if (icon != null) {
+                    val collapsedIconSize = if (LocalConfiguration.current.smallestScreenWidthDp >= 600) 24.dp else 20.dp
                     Icon(
                         imageVector = icon,
-                        contentDescription = null,
-                        modifier = Modifier.size(14.dp),
+                        contentDescription = if (isExpanded) null else text,
+                        modifier = Modifier.size(if (isExpanded) 14.dp else collapsedIconSize),
                         tint = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                     )
                     if (isExpanded) {

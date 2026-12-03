@@ -21,6 +21,7 @@ struct ForecastGridModelSelector: View {
     let modelNamesByID: [String: String]
     var showsSelection = true
     var alwaysShowsOptions = false
+    var onToggleComparison: (() -> Void)? = nil
     var isUpdating = false
     var updateFailed = false
     var locationKey = ""
@@ -35,7 +36,11 @@ struct ForecastGridModelSelector: View {
     var body: some View {
         if !modelIDs.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                ForecastModelSummary(title: modelSummaryTitle, models: modelForecasts, modelNamesByID: modelNamesByID) {
+                ForecastModelSummary(title: modelSummaryTitle, isActive: onToggleComparison != nil && alwaysShowsOptions, models: modelForecasts, modelNamesByID: modelNamesByID) {
+                    if let onToggleComparison {
+                        onToggleComparison()
+                        return
+                    }
                     guard showsSelectionCard, !alwaysShowsOptions else { return }
                     toggleExpanded()
                 }

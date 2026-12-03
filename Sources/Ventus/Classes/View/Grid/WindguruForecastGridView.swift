@@ -46,6 +46,14 @@ public struct WindguruForecastGridView: View {
     @FocusState private var focusedGridHour: String?
 #endif
 
+    private var usesRoomyCollapsedColumn: Bool {
+#if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .pad
+#else
+        true
+#endif
+    }
+
     private var usesCompactLayout: Bool {
 #if os(iOS)
         horizontalSizeClass == .compact || isPhoneLandscape
@@ -132,6 +140,7 @@ public struct WindguruForecastGridView: View {
                 modelNamesByID: viewModel.modelNamesByID,
                 showsSelection: isModelComparisonEnabled || selectedModelIDs.count < 2,
                 alwaysShowsOptions: isModelComparisonEnabled,
+                onToggleComparison: showsComparisonButton ? toggleModelComparison : nil,
                 isUpdating: viewModel.isLoading,
                 updateFailed: viewModel.errorMessage != nil,
                 locationKey: forecast.identifier ?? forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),
@@ -364,6 +373,7 @@ public struct WindguruForecastGridView: View {
                 .padding(.top, includesHeader ? 0 : gridHeaderHeight)
             }
             .scrollPosition(Bindable(scrollState).position)
+            .scrollTargetBehavior(.viewAligned(limitBehavior: .never))
             .contentMargins(.zero, for: .scrollContent)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -453,6 +463,10 @@ public struct WindguruForecastGridView: View {
         .accessibilityLabel(modelComparisonMode.title)
     }
 
+    private var rowLabelAlignment: Alignment {
+        displaysRowTitles ? .leading : .center
+    }
+
     private var displaysRowTitles: Bool {
         showsRowTitles
     }
@@ -466,6 +480,18 @@ public struct WindguruForecastGridView: View {
             ids.formUnion(["waveHeight", "wavePeriod", "waveDirection"])
         }
         return ids
+    }
+
+    private func toggleModelComparison() {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            if isModelComparisonEnabled {
+                modelComparisonMode = .off
+            } else {
+                modelComparisonMode = .selective
+            }
+            expandedComparisonRows = []
+        }
+        onModelComparisonChanged(isModelComparisonEnabled)
     }
 
     private func advanceModelComparisonMode() {
@@ -730,7 +756,7 @@ public struct WindguruForecastGridView: View {
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, alignment: rowLabelAlignment)
                 }
                 .font(gridRowTitleFont)
                 .padding(.horizontal, 2)
@@ -805,20 +831,20 @@ public struct WindguruForecastGridView: View {
                             }
                         }
                         .foregroundStyle(gridAccentColor)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: rowLabelAlignment)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Cloud cover")
                     .accessibilityHint("Shows total cloud cover")
 #if os(tvOS)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: rowLabelAlignment)
                     .contentShape(Rectangle())
 #endif
                 }
                 .font(gridRowTitleFont)
                 .padding(.horizontal, 2)
-                .frame(width: rowLabelWidth, height: titleHeight, alignment: .leading)
+                .frame(width: rowLabelWidth, height: titleHeight, alignment: displaysRowTitles ? .leading : .center)
                 .background(gridLabelBackground)
 
                 if isComparisonExpanded {
@@ -954,7 +980,7 @@ public struct WindguruForecastGridView: View {
     ) -> some View where Unit: CaseIterable & Identifiable & Hashable, Unit.AllCases: RandomAccessCollection, Unit.AllCases.Element == Unit {
         ForecastUnitSelector(title, selection: selection, unitTitle: unitLabel) {
             rowLabel(title, icon: icon, isInteractive: true)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: rowLabelAlignment)
                 .contentShape(Rectangle())
         }
     }
@@ -964,12 +990,12 @@ public struct WindguruForecastGridView: View {
             windDirectionDisplayMode = windDirectionDisplayMode.next
         } label: {
             rowLabel("Wind direction (\(windDirectionDisplayMode.indicator))", icon: "location.north.line", isInteractive: true)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: rowLabelAlignment)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
 #if os(tvOS)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: rowLabelAlignment)
         .contentShape(Rectangle())
 #endif
     }
@@ -988,20 +1014,21 @@ public struct WindguruForecastGridView: View {
                     }
                 }
                 .foregroundStyle(gridAccentColor)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: rowLabelAlignment)
                 .contentShape(Rectangle())
             } else {
                 Text(title)
                     .foregroundStyle(gridAccentColor)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: rowLabelAlignment)
                     .contentShape(Rectangle())
             }
         }
         .buttonStyle(.plain)
 #if os(tvOS)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: rowLabelAlignment)
         .contentShape(Rectangle())
 #endif
+        .help("Cloud cover")
         .accessibilityLabel("Cloud cover")
         .accessibilityHint(showsCloudLayers ? "Shows total cloud cover" : "Shows high, mid, and low cloud cover")
     }
@@ -1024,6 +1051,7 @@ public struct WindguruForecastGridView: View {
             }
         }
         .foregroundStyle(isInteractive ? gridAccentColor : Color.primary)
+        .help(title)
     }
 
     @ViewBuilder private var cloudToggleIcon: some View {
@@ -1039,23 +1067,35 @@ public struct WindguruForecastGridView: View {
             VStack(spacing: 1) {
                 rowIcon("cloud.fill")
                 Image(systemName: arrow)
-                    .font(.system(size: 8, weight: .bold))
+                    .font(.system(size: usesRoomyCollapsedColumn ? 10 : 8, weight: .bold))
                     .foregroundStyle(gridAccentColor)
             }
         }
     }
 
-    private func rowIcon(_ name: String) -> some View {
-        Image(systemName: name)
-            .foregroundColor(.blue)
-            .frame(width: usesCompactLayout ? 14 : 16, alignment: .center)
+    @ViewBuilder private func rowIcon(_ name: String) -> some View {
+        if displaysRowTitles {
+            Image(systemName: name)
+                .foregroundColor(.blue)
+                .frame(width: usesCompactLayout ? 14 : 16, alignment: .center)
+        } else {
+            Image(systemName: name)
+                .font(.system(size: usesRoomyCollapsedColumn ? 19 : 16))
+                .foregroundColor(.blue)
+                .frame(width: usesRoomyCollapsedColumn ? 24 : 20, alignment: .center)
+        }
     }
 
     private var rowLabelWidth: CGFloat {
 #if os(tvOS)
         return displaysRowTitles ? 250 : 64
 #else
-        guard displaysRowTitles else { return isModelComparisonEnabled ? 44 : 24 }
+        guard displaysRowTitles else {
+            if usesRoomyCollapsedColumn {
+                return isModelComparisonEnabled ? 88 : 72
+            }
+            return isModelComparisonEnabled ? 60 : 44
+        }
         if usesCompactLayout {
             switch dynamicTypeSize {
             case .xSmall, .small, .medium, .large:
@@ -1153,10 +1193,17 @@ public struct WindguruForecastGridView: View {
     }
     private var gridAccentColor: Color { theme.accentColor(for: colorScheme) }
     @ViewBuilder private var gridLabelBackground: some View {
-        if theme.usesMaterial {
-            Rectangle().fill(.thinMaterial)
-        } else {
-            Color.primary.opacity(colorScheme == .dark ? 0.14 : 0.06)
+        Group {
+            if theme.usesMaterial {
+                Rectangle().fill(.thinMaterial)
+            } else {
+                Color.primary.opacity(colorScheme == .dark ? 0.14 : 0.06)
+            }
+        }
+        .overlay(alignment: .trailing) {
+            Rectangle()
+                .fill(Color.primary.opacity(colorScheme == .dark ? 0.18 : 0.10))
+                .frame(width: 1)
         }
     }
     @ViewBuilder private var pinnedGridHeaderBackground: some View {

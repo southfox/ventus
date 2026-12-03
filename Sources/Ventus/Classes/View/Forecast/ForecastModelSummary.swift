@@ -15,16 +15,19 @@ struct ForecastModelSummary: View {
     let modelInfoURL: URL
     let models: [SpotForecast]
     let modelNamesByID: [String: String]
+    let isActive: Bool
     @State private var showsInfo = false
 
     init(
         title: String,
+        isActive: Bool = false,
         modelInfoURL: URL = URL(string: "https://www.windguru.cz/help.php?sec=models")!,
         models: [SpotForecast] = [],
         modelNamesByID: [String: String] = [:],
         onSelect: @escaping () -> Void
     ) {
         self.title = title
+        self.isActive = isActive
         self.modelInfoURL = modelInfoURL
         self.models = models
         self.modelNamesByID = modelNamesByID
@@ -36,7 +39,7 @@ struct ForecastModelSummary: View {
             Button(action: onSelect) {
                 Label(title, systemImage: "cpu")
                     .font(.headline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(isActive ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             }
             .buttonStyle(.plain)
 
