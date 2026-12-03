@@ -478,7 +478,9 @@ public struct ForecastDashboardView: View {
             .sheet(isPresented: sheetBinding(.modelPicker)) {
                 let forecastSpotID = displayedForecastSpotID ?? selectedSpotID
                 let availableModelIDs = modelIDsBySpot[forecastSpotID] ?? []
-                let selectedForecastModelIDs = selectedModelIDsBySpot[forecastSpotID] ?? availableModelIDs
+                let shownModelIDs = displayedModelForecasts.compactMap(\.model).filter { $0 != SpotForecast.blendedModelID }
+                let storedModelIDs = selectedModelIDsBySpot[forecastSpotID] ?? []
+                let selectedForecastModelIDs = shownModelIDs.isEmpty ? (storedModelIDs.isEmpty ? availableModelIDs : storedModelIDs) : shownModelIDs
                 ForecastModelPicker(
                     forecastService: forecastService,
                     spotID: forecastSpotID,

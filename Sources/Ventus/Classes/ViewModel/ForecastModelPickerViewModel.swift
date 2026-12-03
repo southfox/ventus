@@ -16,11 +16,14 @@ final class ForecastModelPickerViewModel: ObservableObject {
     @Published private(set) var isLoading = true
     @Published private(set) var errorMessage: String?
     @Published var selectedIDs: Set<String>
+    @Published private(set) var defaultIDs = Set<String>()
+    private(set) var initialIDs: Set<String>
 
     private let modelLoader: @MainActor (String, Bool) async throws -> (SpotInfo?, Models?, [String])
 
     init(forecastService: ForecastWindguruProtocol, selectedModelIDs: Set<String>) {
         selectedIDs = selectedModelIDs
+        initialIDs = selectedModelIDs
         modelLoader = { spotID, isProUser in
             let spotInfo = try await forecastService.spotInfo(bySpotId: spotID)
             let modelInfo = try await forecastService.modelInfo(onlyModelId: nil)
@@ -37,6 +40,15 @@ final class ForecastModelPickerViewModel: ObservableObject {
         if selectedIDs.contains(identifier) { selectedIDs.remove(identifier) } else { selectedIDs.insert(identifier) }
     }
 
+    var availableIDs: Set<String> { Set(models.map(\.identifier)) }
+    var allSelected: Bool { !models.isEmpty && selectedIDs.isSuperset(of: availableIDs) }
+    var hasChanges: Bool { selectedIDs != initialIDs }
+    var isDefaultSelection: Bool { selectedIDs == defaultIDs }
+
+    func selectAll() { selectedIDs = availableIDs }
+    func deselectAll() { selectedIDs = [] }
+    func resetToDefaults() { selectedIDs = defaultIDs }
+
     func loadModels(spotID: String, selectedModelIDs: Set<String>, usableModelIDs: Set<String>, isProUser: Bool) async {
         isLoading = true
         errorMessage = nil
@@ -50,6 +62,12 @@ final class ForecastModelPickerViewModel: ObservableObject {
                 guard availableIDs.contains(identifier) else { return nil }
                 return ForecastModelOption(identifier: identifier, name: model.oficinalName ?? model.shortName ?? "Model \(identifier)")
             }
+            let available = Set(models.map(\.identifier))
+            let spotDefaults = Set(spotInfo?.currentModels.map(String.init) ?? []).intersection(available)
+            defaultIDs = spotDefaults.isEmpty ? available : spotDefaults
+            let validSelection = selectedIDs.intersection(available)
+            selectedIDs = validSelection.isEmpty ? defaultIDs : validSelection
+            initialIDs = selectedIDs
         } catch { errorMessage = error.localizedDescription }
     }
 }
