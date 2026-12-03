@@ -76,7 +76,7 @@ iOS • watchOS • macOS</string>
         </view>
     </objects>
     <resources>
-        <image name="LaunchBackground" width="461" height="1000"/>
+        <image name="LaunchBackground" width="1366" height="768"/>
         <image name="LaunchIcon" width="128" height="128"/>
     </resources>
 </document>

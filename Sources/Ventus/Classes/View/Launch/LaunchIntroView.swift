@@ -14,28 +14,46 @@ private enum LaunchIntroSession {
 
 struct LaunchIntroModifier: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isVisible = !LaunchIntroSession.hasPlayed
+    @State private var playID: UUID? = LaunchIntroSession.hasPlayed ? nil : UUID()
+    @State private var hasNotifiedFinish = false
     let onFinish: () -> Void
 
     func body(content: Content) -> some View {
         content
             .overlay {
-                if isVisible, !reduceMotion, let url = LaunchIntroView.videoURL {
-                    LaunchIntroView(url: url) {
-                        withAnimation(.easeOut(duration: 0.6)) { isVisible = false }
-                        onFinish()
-                    }
-                    .transition(.opacity)
-                    .ignoresSafeArea()
+                if let playID, !reduceMotion, let url = LaunchIntroView.videoURL {
+                    LaunchIntroView(url: url, onFinish: finish)
+                        .id(playID)
+                        .transition(.opacity)
+                        .ignoresSafeArea()
                 }
             }
             .onAppear {
                 LaunchIntroSession.hasPlayed = true
-                if !isVisible || reduceMotion || LaunchIntroView.videoURL == nil {
-                    isVisible = false
-                    onFinish()
+                if playID == nil || reduceMotion || LaunchIntroView.videoURL == nil {
+                    playID = nil
+                    notifyFinish()
                 }
             }
+#if canImport(UIKit)
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+                guard !reduceMotion, LaunchIntroView.videoURL != nil else { return }
+                var transaction = Transaction()
+                transaction.disablesAnimations = true
+                withTransaction(transaction) { playID = UUID() }
+            }
+#endif
+    }
+
+    private func finish() {
+        withAnimation(.easeOut(duration: 0.6)) { playID = nil }
+        notifyFinish()
+    }
+
+    private func notifyFinish() {
+        guard !hasNotifiedFinish else { return }
+        hasNotifiedFinish = true
+        onFinish()
     }
 }
 
@@ -45,20 +63,70 @@ extension View {
     }
 }
 
+@MainActor
+@Observable
+private final class LaunchIntroPlayback {
+    let player: AVPlayer
+    private(set) var isPlaying = false
+    private(set) var hasEnded = false
+    private(set) var hasFailed = false
+    @ObservationIgnored private var observations: [NSKeyValueObservation] = []
+    @ObservationIgnored private var endObserver: NSObjectProtocol?
+
+    init(url: URL) {
+        let item = AVPlayerItem(url: url)
+        let player = AVPlayer(playerItem: item)
+        player.isMuted = true
+        player.automaticallyWaitsToMinimizeStalling = false
+        player.actionAtItemEnd = .pause
+#if !os(macOS)
+        player.preventsDisplaySleepDuringVideoPlayback = false
+#endif
+        self.player = player
+        observations.append(item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
+            let status = item.status
+            Task { @MainActor in
+                guard let self else { return }
+                switch status {
+                case .readyToPlay: self.player.play()
+                case .failed: self.hasFailed = true
+                default: break
+                }
+            }
+        })
+        observations.append(player.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
+            let playing = player.timeControlStatus == .playing
+            Task { @MainActor in self?.isPlaying = playing || (self?.isPlaying ?? false) }
+        })
+        endObserver = NotificationCenter.default.addObserver(
+            forName: AVPlayerItem.didPlayToEndTimeNotification,
+            object: item,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.hasEnded = true }
+        }
+    }
+
+    func stop() {
+        player.pause()
+        observations.forEach { $0.invalidate() }
+        observations.removeAll()
+        if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
+        endObserver = nil
+    }
+}
+
 struct LaunchIntroView: View {
     static var videoURL: URL? {
         Bundle.module.url(forResource: "LaunchIntro", withExtension: "mp4")
     }
 
     let onFinish: () -> Void
-    @State private var player: AVPlayer
+    @State private var playback: LaunchIntroPlayback
     @State private var hasFinished = false
 
     init(url: URL, onFinish: @escaping () -> Void) {
-        let player = AVPlayer(url: url)
-        player.isMuted = true
-        player.preventsDisplaySleepDuringVideoPlayback = false
-        _player = State(initialValue: player)
+        _playback = State(initialValue: LaunchIntroPlayback(url: url))
         self.onFinish = onFinish
     }
 
@@ -69,7 +137,7 @@ struct LaunchIntroView: View {
                 poster
                     .frame(width: geometry.size.width, height: geometry.size.height)
                     .clipped()
-                LaunchIntroPlayerView(player: player)
+                LaunchIntroPlayerView(player: playback.player)
                 Color.black.opacity(0.28)
                 VStack(spacing: 0) {
                     logo
@@ -99,17 +167,17 @@ struct LaunchIntroView: View {
         .accessibilityHint("Double-tap to skip the intro")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { finish() }
-        .onAppear {
-            player.play()
-        }
-        .onReceive(NotificationCenter.default.publisher(for: AVPlayerItem.didPlayToEndTimeNotification, object: player.currentItem)) { _ in
-            finish()
+        .onChange(of: playback.hasEnded) { _, ended in if ended { finish() } }
+        .onChange(of: playback.hasFailed) { _, failed in if failed { finish() } }
+        .task {
+            try? await Task.sleep(for: .seconds(4))
+            if !playback.isPlaying { finish() }
         }
         .task {
-            try? await Task.sleep(for: .seconds(6))
+            try? await Task.sleep(for: .seconds(10))
             finish()
         }
-        .onDisappear { player.pause() }
+        .onDisappear { playback.stop() }
     }
 
     @ViewBuilder private var poster: some View {
