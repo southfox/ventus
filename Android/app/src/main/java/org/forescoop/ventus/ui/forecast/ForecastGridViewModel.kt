@@ -53,7 +53,7 @@ class ForecastGridViewModel @JvmOverloads constructor(application: Application) 
         .map { if (it == "ft") WaveHeightUnit.FEET else WaveHeightUnit.METERS }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), WaveHeightUnit.METERS)
 
-    val isLabelsExpanded: StateFlow<Boolean> = preferenceStore.getBoolean(PreferenceStore.KEY_EXPAND_LABELS, true)
+    val isLabelsExpanded: StateFlow<Boolean> = preferenceStore.getBoolean(PreferenceStore.KEY_EXPAND_LABELS, false)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
     fun toggleWindUnit() {

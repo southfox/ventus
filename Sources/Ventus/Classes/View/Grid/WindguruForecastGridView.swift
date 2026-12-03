@@ -31,8 +31,8 @@ public struct WindguruForecastGridView: View {
     @State private var expandedComparisonRows = Set<String>()
     @AppStorage("grid.showsVentusMix") private var showsVentusMix = true
     @State private var modelComparisonMode: ModelComparisonMode = .off
-    @State private var showsCloudLayers = true
-    @State private var showsRowTitles = true
+    @AppStorage("grid.showsCloudLayers") private var showsCloudLayers = false
+    @AppStorage("grid.showsRowTitles") private var showsRowTitles = false
     @Environment(\.displayScale) private var displayScale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.ventusTheme) private var theme
@@ -571,7 +571,7 @@ public struct WindguruForecastGridView: View {
                 Color.clear.frame(width: rowLabelWidth, height: gridHeaderHeight)
 
                 VStack(spacing: 0) {
-                    dayBand
+                    dayBand(viewportWidth: max(0, geometry.size.width - rowLabelWidth - cellSpacing))
                     timeHeader
                         .modifier(ForecastGridScrollOffset(state: scrollState))
                         .frame(
@@ -592,9 +592,8 @@ public struct WindguruForecastGridView: View {
         .zIndex(1)
     }
 
-    private var dayBand: some View {
+    private func dayBand(viewportWidth viewport: CGFloat) -> some View {
         let offset = scrollState.offset
-        let viewport = scrollState.viewportWidth
         let visible = daySegments.filter {
             CGFloat($0.endIndex) * columnWidth > offset && CGFloat($0.startIndex) * columnWidth < offset + viewport
         }
@@ -805,7 +804,7 @@ public struct WindguruForecastGridView: View {
                         showsCloudLayers.toggle()
                     } label: {
                         HStack(spacing: 4) {
-                            rowIcon("cloud.fill")
+                            cloudToggleIcon
                             if displaysRowTitles {
                                 VStack(alignment: .leading, spacing: 0) {
                                     Text("Cloud cover (%)")
@@ -994,9 +993,17 @@ public struct WindguruForecastGridView: View {
             showsCloudLayers.toggle()
         } label: {
             if showsIcon {
-                rowLabel(title, icon: "cloud.fill", isInteractive: true)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
+                HStack(spacing: 4) {
+                    cloudToggleIcon
+                    if displaysRowTitles {
+                        Text(title)
+                            .lineLimit(usesCompactLayout ? 1 : 2)
+                            .minimumScaleFactor(usesCompactLayout ? 0.75 : 1)
+                    }
+                }
+                .foregroundStyle(gridAccentColor)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             } else {
                 Text(title)
                     .foregroundStyle(gridAccentColor)
@@ -1031,6 +1038,25 @@ public struct WindguruForecastGridView: View {
             }
         }
         .foregroundStyle(isInteractive ? gridAccentColor : Color.primary)
+    }
+
+    @ViewBuilder private var cloudToggleIcon: some View {
+        let arrow = showsCloudLayers ? "arrow.down.and.line.horizontal.and.arrow.up" : "arrow.up.and.down"
+        if displaysRowTitles {
+            HStack(spacing: 2) {
+                rowIcon("cloud.fill")
+                Image(systemName: arrow)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(gridAccentColor)
+            }
+        } else {
+            VStack(spacing: 1) {
+                rowIcon("cloud.fill")
+                Image(systemName: arrow)
+                    .font(.system(size: 8, weight: .bold))
+                    .foregroundStyle(gridAccentColor)
+            }
+        }
     }
 
     private func rowIcon(_ name: String) -> some View {
