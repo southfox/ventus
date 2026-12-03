@@ -265,11 +265,11 @@ struct ForecastTodayHourlyView: View {
     }
 
     private let labelWidth: CGFloat = 92
-    private let columnWidth: CGFloat = 76
-    private let timeHeight: CGFloat = 26
-    private let symbolHeight: CGFloat = 34
-    private let temperatureHeight: CGFloat = 38
-    private let rowHeight: CGFloat = 30
+    private let columnWidth: CGFloat = 64
+    private let timeHeight: CGFloat = 22
+    private let symbolHeight: CGFloat = 28
+    private let temperatureHeight: CGFloat = 28
+    private let rowHeight: CGFloat = 24
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -471,20 +471,20 @@ struct ForecastTodayHourlyView: View {
     private func column(_ hour: ForecastOverviewHour) -> some View {
         VStack(spacing: 0) {
             Text(hour.isNow ? String(localized: "Now") : hour.timeLabel)
-                .font(.subheadline.weight(.bold))
+                .font(.footnote.weight(hour.isNow ? .bold : .semibold))
                 .lineLimit(1)
                 .frame(height: timeHeight)
             Image(systemName: hour.symbolName)
-                .font(.title3)
+                .font(.body)
                 .symbolRenderingMode(.hierarchical)
                 .frame(height: symbolHeight)
             Text(hour.temperatureValue)
-                .font(.title2.weight(.bold))
+                .font(.headline)
                 .frame(height: temperatureHeight)
             value(hour.windValue)
             value(hour.gustValue)
             Text(WindDirectionDisplayMode.arrow.text(forWindFrom: hour.windDirectionDegrees))
-                .font(.title3)
+                .font(.subheadline)
                 .frame(height: rowHeight)
                 .accessibilityLabel("\(Int(hour.windDirectionDegrees.rounded()))°")
             value(hour.freezingLevelValue)
@@ -497,7 +497,7 @@ struct ForecastTodayHourlyView: View {
                     }
                     Text(hour.precipitationValue ?? "")
                 }
-                .font(.subheadline)
+                .font(.footnote.weight(.medium))
                 .monospacedDigit()
                 .frame(height: rowHeight)
             }
@@ -517,7 +517,7 @@ struct ForecastTodayHourlyView: View {
 
     private func value(_ text: String) -> some View {
         Text(text)
-            .font(.subheadline)
+            .font(.footnote.weight(.medium))
             .monospacedDigit()
             .frame(height: rowHeight)
     }
