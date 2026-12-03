@@ -19,7 +19,6 @@ struct ForecastGridModelSelector: View {
     let modelIDs: [String]
     let selectedModelIDs: [String]
     let modelNamesByID: [String: String]
-    var showsVentusMix: Binding<Bool>? = nil
     var showsSelection = true
     var isUpdating = false
     var updateFailed = false
@@ -36,11 +35,11 @@ struct ForecastGridModelSelector: View {
         if !modelIDs.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 ForecastModelSummary(title: modelSummaryTitle, models: modelForecasts, modelNamesByID: modelNamesByID) {
-                    guard showsSelection else { return }
+                    guard showsSelectionCard else { return }
                     toggleExpanded()
                 }
 
-                if showsSelection {
+                if showsSelectionCard {
                     selectionCard
                         .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }
@@ -67,6 +66,10 @@ struct ForecastGridModelSelector: View {
                 withAnimation { noDataMessage = nil }
             }
         }
+    }
+
+    private var showsSelectionCard: Bool {
+        showsSelection && modelIDs.count > 1
     }
 
     private func toggleExpanded() {
@@ -133,9 +136,6 @@ struct ForecastGridModelSelector: View {
     private var selectedSummary: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                if let showsVentusMix, showsVentusMix.wrappedValue {
-                    summaryChip("Ventus Mix")
-                }
                 ForEach(options.filter { isSelected($0.identifier) }) { option in
                     summaryChip(option.fullName)
                 }
@@ -213,19 +213,6 @@ struct ForecastGridModelSelector: View {
     private var modelCapsules: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                if let showsVentusMix {
-                    ForecastModelChip(
-                        title: "Ventus Mix",
-                        systemImage: "circle.hexagongrid",
-                        isSelected: showsVentusMix.wrappedValue,
-                        isLocked: false,
-                        accentColor: theme.accentColor
-                    ) {
-                        showsVentusMix.wrappedValue.toggle()
-                    }
-                    .accessibilityHint("Shows or hides the blended forecast row")
-                    Divider().frame(height: 22)
-                }
                 ForEach(options) { option in
                     ForecastModelChip(
                         title: option.shortName,
@@ -251,18 +238,6 @@ struct ForecastGridModelSelector: View {
 
     private var modelTiles: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 120, maximum: 220), spacing: 8)], spacing: 8) {
-            if let showsVentusMix {
-                ForecastModelTile(
-                    title: "Ventus Mix",
-                    subtitle: String(localized: "Blend"),
-                    isSelected: showsVentusMix.wrappedValue,
-                    isLocked: false,
-                    accentColor: theme.accentColor
-                ) {
-                    showsVentusMix.wrappedValue.toggle()
-                }
-                .accessibilityHint("Shows or hides the blended forecast row")
-            }
             ForEach(options) { option in
                 ForecastModelTile(
                     title: option.shortName,

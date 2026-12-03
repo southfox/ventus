@@ -2021,6 +2021,7 @@
       }
     },
     "Blend" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3537,6 +3538,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concluído"
+          }
+        }
+      }
+    },
+    "Double-tap to skip the intro" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppeltippen, um das Intro zu überspringen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca dos veces para saltar la introducción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez deux fois pour passer l’intro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque duas vezes para pular a introdução"
           }
         }
       }
@@ -6178,6 +6207,34 @@
         }
       }
     },
+    "Launch video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startvideo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video de inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidéo de lancement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vídeo de abertura"
+          }
+        }
+      }
+    },
     "Lavender" : {
       "localizations" : {
         "de" : {
@@ -6889,6 +6946,34 @@
         }
       }
     },
+    "Marek Piwnicki on Pexels" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marek Piwnicki auf Pexels"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marek Piwnicki en Pexels"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marek Piwnicki sur Pexels"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marek Piwnicki no Pexels"
+          }
+        }
+      }
+    },
     "Membership" : {
       "localizations" : {
         "de" : {
@@ -7208,8 +7293,68 @@
         }
       }
     },
-    "Moonrise %@" : {},
-    "Moonset %@" : {},
+    "Moonrise" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mondaufgang"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salida de la luna"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lever de la lune"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nascer da lua"
+          }
+        }
+      }
+    },
+    "Moonrise %@" : {
+
+    },
+    "Moonset" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monduntergang"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puesta de la luna"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coucher de la lune"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pôr da lua"
+          }
+        }
+      }
+    },
+    "Moonset %@" : {
+
+    },
     "More conditions" : {
       "localizations" : {
         "de" : {
@@ -10751,6 +10896,7 @@
       }
     },
     "Shows or hides the blended forecast row" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11313,6 +11459,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parar de carregar a previsão"
+          }
+        }
+      }
+    },
+    "Storm clouds over Torres del Paine" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sturmwolken über Torres del Paine"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nubes de tormenta sobre Torres del Paine"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuages d’orage sur Torres del Paine"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuvens de tempestade sobre Torres del Paine"
           }
         }
       }
@@ -11910,6 +12084,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obrigado a Asad Awan por compartilhar gratuitamente estas animações de clima Lottie."
+          }
+        }
+      }
+    },
+    "Thank you to Marek Piwnicki for sharing this free video of Patagonia." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke an Marek Piwnicki für dieses kostenlose Video aus Patagonien."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracias a Marek Piwnicki por compartir este video gratuito de la Patagonia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci à Marek Piwnicki d’avoir partagé gratuitement cette vidéo de Patagonie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obrigado a Marek Piwnicki por compartilhar este vídeo gratuito da Patagônia."
           }
         }
       }
@@ -13326,6 +13528,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "muito quente, chegando a %@ por volta de %@"
+          }
+        }
+      }
+    },
+    "Video by Marek Piwnicki on Pexels" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video von Marek Piwnicki auf Pexels"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video de Marek Piwnicki en Pexels"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidéo de Marek Piwnicki sur Pexels"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vídeo de Marek Piwnicki no Pexels"
           }
         }
       }
@@ -15034,230 +15264,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem conta"
-          }
-        }
-      }
-    },
-    "Moonrise" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mondaufgang"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salida de la luna"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lever de la lune"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nascer da lua"
-          }
-        }
-      }
-    },
-    "Moonset" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monduntergang"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puesta de la luna"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coucher de la lune"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pôr da lua"
-          }
-        }
-      }
-    },
-    "Launch video" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Startvideo"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video de inicio"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vidéo de lancement"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vídeo de abertura"
-          }
-        }
-      }
-    },
-    "Storm clouds over Torres del Paine" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sturmwolken über Torres del Paine"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nubes de tormenta sobre Torres del Paine"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuages d’orage sur Torres del Paine"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuvens de tempestade sobre Torres del Paine"
-          }
-        }
-      }
-    },
-    "Video by Marek Piwnicki on Pexels" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video von Marek Piwnicki auf Pexels"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video de Marek Piwnicki en Pexels"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vidéo de Marek Piwnicki sur Pexels"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vídeo de Marek Piwnicki no Pexels"
-          }
-        }
-      }
-    },
-    "Marek Piwnicki on Pexels" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marek Piwnicki auf Pexels"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marek Piwnicki en Pexels"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marek Piwnicki sur Pexels"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marek Piwnicki no Pexels"
-          }
-        }
-      }
-    },
-    "Thank you to Marek Piwnicki for sharing this free video of Patagonia." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danke an Marek Piwnicki für dieses kostenlose Video aus Patagonien."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gracias a Marek Piwnicki por compartir este video gratuito de la Patagonia."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Merci à Marek Piwnicki d’avoir partagé gratuitement cette vidéo de Patagonie."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obrigado a Marek Piwnicki por compartilhar este vídeo gratuito da Patagônia."
-          }
-        }
-      }
-    },
-    "Double-tap to skip the intro" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Doppeltippen, um das Intro zu überspringen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca dos veces para saltar la introducción"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touchez deux fois pour passer l’intro"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toque duas vezes para pular a introdução"
           }
         }
       }
