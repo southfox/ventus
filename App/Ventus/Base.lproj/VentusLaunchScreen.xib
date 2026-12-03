@@ -15,10 +15,6 @@
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="LaunchBackground" translatesAutoresizingMaskIntoConstraints="NO" id="Bg0-im-Lch" userLabel="Launch Background">
                     <rect key="frame" x="0.0" y="0.0" width="480" height="480"/>
                 </imageView>
-                <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tn0-sh-Lch" userLabel="Launch Tint">
-                    <rect key="frame" x="0.0" y="0.0" width="480" height="480"/>
-                    <color key="backgroundColor" white="0.0" alpha="0.28" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                </view>
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LaunchIcon" translatesAutoresizingMaskIntoConstraints="NO" id="VTs-qz-0Ae">
                     <rect key="frame" x="160" y="104" width="160" height="160"/>
                     <constraints>
@@ -54,10 +50,6 @@ iOS • watchOS • macOS</string>
                 <constraint firstItem="Bg0-im-Lch" firstAttribute="bottom" secondItem="iN0-l3-epB" secondAttribute="bottom" id="Bg2-bt-Lch"/>
                 <constraint firstItem="Bg0-im-Lch" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="Bg3-ld-Lch"/>
                 <constraint firstItem="Bg0-im-Lch" firstAttribute="trailing" secondItem="iN0-l3-epB" secondAttribute="trailing" id="Bg4-tr-Lch"/>
-                <constraint firstItem="Tn0-sh-Lch" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="Tn1-tp-Lch"/>
-                <constraint firstItem="Tn0-sh-Lch" firstAttribute="bottom" secondItem="iN0-l3-epB" secondAttribute="bottom" id="Tn2-bt-Lch"/>
-                <constraint firstItem="Tn0-sh-Lch" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="Tn3-ld-Lch"/>
-                <constraint firstItem="Tn0-sh-Lch" firstAttribute="trailing" secondItem="iN0-l3-epB" secondAttribute="trailing" id="Tn4-tr-Lch"/>
                 <constraint firstItem="VTs-qz-0Ae" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="1Pp-4w-7zi"/>
                 <constraint firstItem="VTs-qz-0Ae" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" constant="104" id="4Vt-I7-Fbu"/>
                 <constraint firstItem="kId-c2-rCX" firstAttribute="top" secondItem="VTs-qz-0Ae" secondAttribute="bottom" constant="20" id="5cJ-9S-tgC"/>

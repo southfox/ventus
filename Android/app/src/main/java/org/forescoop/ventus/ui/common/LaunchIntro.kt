@@ -4,9 +4,9 @@ import android.net.Uri
 import android.provider.Settings
 import android.widget.VideoView
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,6 +20,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -42,19 +48,56 @@ private object LaunchIntroSession {
 @Composable
 fun LaunchIntroOverlay() {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val animationsOff = remember {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     }
-    var visible by rememberSaveable { mutableStateOf(!LaunchIntroSession.hasPlayed && !animationsOff) }
+    var playId by rememberSaveable { mutableIntStateOf(if (!LaunchIntroSession.hasPlayed && !animationsOff) 1 else 0) }
+    var visible by remember { mutableStateOf(playId > 0) }
     LaunchedEffect(Unit) { LaunchIntroSession.hasPlayed = true }
-    LaunchedEffect(visible) {
-        if (visible) {
-            delay(6_000)
-            visible = false
+    DisposableEffect(lifecycleOwner) {
+        var wasStopped = false
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_STOP -> wasStopped = true
+                Lifecycle.Event.ON_START -> if (wasStopped && !animationsOff) {
+                    wasStopped = false
+                    playId += 1
+                    visible = true
+                }
+                else -> Unit
+            }
         }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    AnimatedVisibility(visible = visible, enter = fadeIn(tween(0)), exit = fadeOut(tween(600))) {
-        LaunchIntro(onFinish = { visible = false })
+    if (visible) {
+        key(playId) {
+            val alpha = remember { Animatable(1f) }
+            var finishing by remember { mutableStateOf(false) }
+            LaunchedEffect(finishing) {
+                if (finishing) {
+                    alpha.animateTo(0f, tween(600))
+                    visible = false
+                }
+            }
+            LaunchedEffect(Unit) {
+                delay(10_000)
+                finishing = true
+            }
+            Dialog(
+                onDismissRequest = { finishing = true },
+                properties = DialogProperties(
+                    usePlatformDefaultWidth = false,
+                    decorFitsSystemWindows = false,
+                    dismissOnClickOutside = false
+                )
+            ) {
+                Box(modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha.value }) {
+                    LaunchIntro(onFinish = { finishing = true })
+                }
+            }
+        }
     }
 }
 

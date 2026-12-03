@@ -12,41 +12,163 @@ private enum LaunchIntroSession {
     static var hasPlayed = false
 }
 
+#if canImport(UIKit)
 struct LaunchIntroModifier: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var playID: UUID? = LaunchIntroSession.hasPlayed ? nil : UUID()
+    @State private var presenter = LaunchIntroWindowPresenter()
+    @State private var hasNotifiedFinish = false
+    let onFinish: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .background(LaunchIntroSceneReader { presenter.scene = $0 })
+            .onAppear {
+                let shouldPlay = !LaunchIntroSession.hasPlayed && !reduceMotion && LaunchIntroView.videoURL != nil
+                LaunchIntroSession.hasPlayed = true
+                if shouldPlay {
+                    presenter.present(onFinish: notifyFinish)
+                } else {
+                    notifyFinish()
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIScene.didEnterBackgroundNotification)) { _ in
+                guard !reduceMotion else { return }
+                presenter.cover()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+                guard !reduceMotion else { return }
+                presenter.present(onFinish: {})
+            }
+    }
+
+    private func notifyFinish() {
+        guard !hasNotifiedFinish else { return }
+        hasNotifiedFinish = true
+        onFinish()
+    }
+}
+
+@MainActor
+private final class LaunchIntroWindowPresenter {
+    weak var scene: UIWindowScene? {
+        didSet {
+            guard scene != nil, let pendingFinish else { return }
+            self.pendingFinish = nil
+            present(onFinish: pendingFinish)
+        }
+    }
+    private var window: UIWindow?
+    private var pendingFinish: (() -> Void)?
+    private var activeFinish: (() -> Void)?
+
+    func present(onFinish: @escaping () -> Void) {
+        guard let url = LaunchIntroView.videoURL else {
+            onFinish()
+            return
+        }
+        guard let scene else {
+            pendingFinish = onFinish
+            return
+        }
+        show(in: scene) { window in
+            LaunchIntroView(url: url) { [weak self, weak window] in
+                self?.dismiss(window)
+            }
+        }
+        activeFinish = onFinish
+    }
+
+    func cover() {
+        guard let scene else { return }
+        show(in: scene) { _ in LaunchIntroView(url: nil, onFinish: {}) }
+    }
+
+    private func show(in scene: UIWindowScene, content: (UIWindow) -> LaunchIntroView) {
+        finishActive()
+        let previous = window
+        let window = UIWindow(windowScene: scene)
+        window.windowLevel = .alert + 1
+        window.backgroundColor = .clear
+        let host = UIHostingController(rootView: content(window).ignoresSafeArea())
+        host.view.backgroundColor = .clear
+        window.rootViewController = host
+        window.isHidden = false
+        window.layoutIfNeeded()
+        CATransaction.flush()
+        self.window = window
+        previous?.isHidden = true
+        previous?.rootViewController = nil
+    }
+
+    private func finishActive() {
+        let finish = activeFinish
+        activeFinish = nil
+        finish?()
+    }
+
+    private func dismiss(_ window: UIWindow?) {
+        guard let window, window === self.window else { return }
+        finishActive()
+        UIView.animate(withDuration: 0.6, animations: {
+            window.alpha = 0
+        }, completion: { [weak self] _ in
+            window.isHidden = true
+            window.rootViewController = nil
+            if self?.window === window { self?.window = nil }
+        })
+    }
+}
+
+private struct LaunchIntroSceneReader: UIViewRepresentable {
+    let onScene: (UIWindowScene?) -> Void
+
+    func makeUIView(context: Context) -> SceneReaderView {
+        let view = SceneReaderView()
+        view.isUserInteractionEnabled = false
+        view.onScene = onScene
+        return view
+    }
+
+    func updateUIView(_ view: SceneReaderView, context: Context) {
+        view.onScene = onScene
+    }
+
+    final class SceneReaderView: UIView {
+        var onScene: ((UIWindowScene?) -> Void)?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            onScene?(window?.windowScene)
+        }
+    }
+}
+#else
+struct LaunchIntroModifier: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isVisible = !LaunchIntroSession.hasPlayed
     @State private var hasNotifiedFinish = false
     let onFinish: () -> Void
 
     func body(content: Content) -> some View {
         content
             .overlay {
-                if let playID, !reduceMotion, let url = LaunchIntroView.videoURL {
+                if isVisible, !reduceMotion, let url = LaunchIntroView.videoURL {
                     LaunchIntroView(url: url, onFinish: finish)
-                        .id(playID)
                         .transition(.opacity)
                         .ignoresSafeArea()
                 }
             }
             .onAppear {
                 LaunchIntroSession.hasPlayed = true
-                if playID == nil || reduceMotion || LaunchIntroView.videoURL == nil {
-                    playID = nil
+                if !isVisible || reduceMotion || LaunchIntroView.videoURL == nil {
+                    isVisible = false
                     notifyFinish()
                 }
             }
-#if canImport(UIKit)
-            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
-                guard !reduceMotion, LaunchIntroView.videoURL != nil else { return }
-                var transaction = Transaction()
-                transaction.disablesAnimations = true
-                withTransaction(transaction) { playID = UUID() }
-            }
-#endif
     }
 
     private func finish() {
-        withAnimation(.easeOut(duration: 0.6)) { playID = nil }
+        withAnimation(.easeOut(duration: 0.6)) { isVisible = false }
         notifyFinish()
     }
 
@@ -56,6 +178,7 @@ struct LaunchIntroModifier: ViewModifier {
         onFinish()
     }
 }
+#endif
 
 extension View {
     func launchIntro(onFinish: @escaping () -> Void = {}) -> some View {
@@ -79,7 +202,7 @@ private final class LaunchIntroPlayback {
         player.isMuted = true
         player.automaticallyWaitsToMinimizeStalling = false
         player.actionAtItemEnd = .pause
-#if !os(macOS)
+#if os(iOS) || os(tvOS)
         player.preventsDisplaySleepDuringVideoPlayback = false
 #endif
         self.player = player
@@ -122,11 +245,11 @@ struct LaunchIntroView: View {
     }
 
     let onFinish: () -> Void
-    @State private var playback: LaunchIntroPlayback
+    @State private var playback: LaunchIntroPlayback?
     @State private var hasFinished = false
 
-    init(url: URL, onFinish: @escaping () -> Void) {
-        _playback = State(initialValue: LaunchIntroPlayback(url: url))
+    init(url: URL?, onFinish: @escaping () -> Void) {
+        _playback = State(initialValue: url.map { LaunchIntroPlayback(url: $0) })
         self.onFinish = onFinish
     }
 
@@ -137,7 +260,9 @@ struct LaunchIntroView: View {
                 poster
                     .frame(width: geometry.size.width, height: geometry.size.height)
                     .clipped()
-                LaunchIntroPlayerView(player: playback.player)
+                if let playback {
+                    LaunchIntroPlayerView(player: playback.player)
+                }
                 Color.black.opacity(0.28)
                 VStack(spacing: 0) {
                     logo
@@ -167,17 +292,19 @@ struct LaunchIntroView: View {
         .accessibilityHint("Double-tap to skip the intro")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { finish() }
-        .onChange(of: playback.hasEnded) { _, ended in if ended { finish() } }
-        .onChange(of: playback.hasFailed) { _, failed in if failed { finish() } }
+        .onChange(of: playback?.hasEnded ?? false) { _, ended in if ended { finish() } }
+        .onChange(of: playback?.hasFailed ?? false) { _, failed in if failed { finish() } }
         .task {
+            guard playback != nil else { return }
             try? await Task.sleep(for: .seconds(4))
-            if !playback.isPlaying { finish() }
+            if playback?.isPlaying != true { finish() }
         }
         .task {
+            guard playback != nil else { return }
             try? await Task.sleep(for: .seconds(10))
             finish()
         }
-        .onDisappear { playback.stop() }
+        .onDisappear { playback?.stop() }
     }
 
     @ViewBuilder private var poster: some View {
