@@ -16,6 +16,7 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
     var hourly: ForecastOverviewHourly?
     var temperatureUnit: Binding<TemperatureUnit> = .constant(.celsius)
     var showsInlineDailyTemperatureRange = false
+    var usesDailyTable = false
     var onSelectLocation: () -> Void = {}
     var onShowMap: () -> Void = {}
 
@@ -72,8 +73,12 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
             conditionsSection(columns: 2)
             Divider()
             insightCard
-            Divider()
-            dailySection(columns: 2)
+            if usesDailyTable {
+                dailyTable(compact: false)
+            } else {
+                Divider()
+                dailySection(columns: 2)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
@@ -87,11 +92,19 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
             conditionsSection(columns: 1)
             Divider()
             insightCard
-            Divider()
-            dailySection(columns: 1)
+            if usesDailyTable {
+                dailyTable(compact: true)
+            } else {
+                Divider()
+                dailySection(columns: 1)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func dailyTable(compact: Bool) -> some View {
+        ForecastDailyTableView(days: Array(entry.daily.dropFirst().prefix(10)), theme: theme, compact: compact)
     }
 
     private func dailySection(columns: Int) -> some View {

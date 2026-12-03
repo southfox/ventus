@@ -34,6 +34,14 @@ struct WidgetPreviewScreen: View {
         ForecastWidgetEntryBuilder.todayHourlyForecast(for: forecast, environment: environment)
     }
 
+    private var usesDailyTable: Bool {
+#if os(iOS)
+        true
+#else
+        false
+#endif
+    }
+
     var body: some View {
         ScrollView {
             ForecastOverviewWidgetView(
@@ -42,6 +50,7 @@ struct WidgetPreviewScreen: View {
                 hourly: hourly,
                 temperatureUnit: temperatureUnit,
                 showsInlineDailyTemperatureRange: true,
+                usesDailyTable: usesDailyTable,
                 onSelectLocation: onSelectLocation,
                 onShowMap: onShowMap
             )
