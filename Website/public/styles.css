@@ -24,7 +24,7 @@ body {
 main { width: min(100% - 2.5rem, 67rem); margin: auto; }
 nav { display: flex; align-items: center; justify-content: space-between; padding: 1.6rem 0; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: inherit; text-decoration: none; font-size: 1.3rem; font-weight: 800; }
-.brand-mark, .clip-icon { display: grid; place-items: center; border-radius: 50%; color: #06202a; background: var(--aqua); font-size: 1.7rem; font-weight: 900; }
+.brand-mark, .clip-icon { display: block; border-radius: 22.37%; object-fit: cover; }
 .brand-mark { width: 2.35rem; height: 2.35rem; }
 .quiet-link { color: var(--muted); text-underline-offset: .25em; }
 
