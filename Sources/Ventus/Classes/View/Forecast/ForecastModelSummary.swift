@@ -104,7 +104,7 @@ struct ForecastMixInfoView: View {
                         explanation("slider.horizontal.3", "Preference", "Windguru's own preference for each model, the same as its default WG Mix.")
                         explanation("location.north.line", "Directions and rain", "Wind and wave directions are averaged as vectors. Rain uses the median of the models, and the highest value is kept as the maximum.")
                     } header: {
-                        Text("How the Ventus Mix works")
+                        Text("How the Consensus works")
                     }
                 }
 
@@ -145,7 +145,7 @@ struct ForecastMixInfoView: View {
                     }
                 }
             }
-            .navigationTitle(models.count > 1 ? "Ventus Mix" : "Forecast model")
+            .navigationTitle(models.count > 1 ? "Consensus" : "Forecast model")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
 #endif
@@ -155,7 +155,7 @@ struct ForecastMixInfoView: View {
                 }
             }
         }
-        .frame(minWidth: 320, idealWidth: 420, minHeight: 420, idealHeight: 560)
+        .frame(minWidth: 320, idealWidth: 420, idealHeight: 560)
     }
 
     private func explanation(_ symbol: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
@@ -171,7 +171,7 @@ struct ForecastMixInfoView: View {
 }
 
 #Preview("Forecast model summary") {
-    ForecastModelSummary(title: "Ventus Mix (4 models)") {}
+    ForecastModelSummary(title: "Consensus (4 models)") {}
         .padding()
 }
 #endif
