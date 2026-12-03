@@ -203,7 +203,8 @@ public struct ForecastGraphView: View {
                         windColorStops: Self.colorStops(from: windColors, thresholdScale: 1 / 1.852),
                         temperatureColorStops: Self.colorStops(from: temperatureColors, thresholdScale: 1),
                         temperatureUnitLabel: temperatureUnit.label,
-                        temperatureToCelsius: temperatureToCelsius
+                        temperatureToCelsius: temperatureToCelsius,
+                        waveUnitLabel: waveHeightUnit.label
                     )
                     .frame(maxHeight: .infinity)
                 }
