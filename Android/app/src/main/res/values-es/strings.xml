@@ -114,9 +114,9 @@
     <string name="lavender">Lavanda</string>
     <string name="desert">Desierto</string>
 
-    <string name="menu_dashboard">Panel de Pronóstico</string>
+    <string name="menu_dashboard">Panel</string>
     <string name="menu_grid">Cuadrícula de Pronóstico</string>
-    <string name="menu_graph">Gráfico de Pronóstico</string>
+    <string name="menu_graph">Gráfico</string>
     <string name="menu_settings">Ajustes</string>
     <string name="menu_help">Ayuda</string>
     <string name="menu_about">Acerca de</string>

@@ -831,6 +831,14 @@ public struct ForecastDashboardView: View {
                 )
                 analytics.log(.modelToggled(modelID: modelID, isEnabled: isEnabling))
             },
+            onResetModels: {
+                resetGridModels(
+                    availableModelIDs,
+                    for: forecastSpotID,
+                    coordinate: isCoordinateForecast ? forecast.location?.coordinate : nil,
+                    locationName: coordinateLocationName
+                )
+            },
             onSelectHour: { hour in
                 selectedHour = hour
             },
@@ -889,6 +897,22 @@ public struct ForecastDashboardView: View {
                     modelIDs: selectedModelIDs,
                     persistSelection: spotID == selectedSpotID
                 )
+            }
+        }
+    }
+
+    private func resetGridModels(
+        _ modelIDs: [String],
+        for spotID: String,
+        coordinate: CLLocationCoordinate2D? = nil,
+        locationName: String? = nil
+    ) {
+        guard !modelIDs.isEmpty else { return }
+        startForecastLoad {
+            if let coordinate {
+                await loadForecast(coordinate: coordinate, locationName: locationName, modelIDs: modelIDs)
+            } else {
+                await loadForecast(spotId: spotID, modelIDs: modelIDs, persistSelection: spotID == selectedSpotID)
             }
         }
     }

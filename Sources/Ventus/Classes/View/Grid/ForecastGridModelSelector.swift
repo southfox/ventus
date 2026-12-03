@@ -26,6 +26,7 @@ struct ForecastGridModelSelector: View {
     var updateFailed = false
     var locationKey = ""
     var modelForecasts: [SpotForecast] = []
+    var onReset: (() -> Void)? = nil
     let onToggle: (String) -> Void
     @AppStorage("grid.showsModelOptions") private var showsModelOptions = false
     @State private var pendingSelection: [String]?
@@ -86,15 +87,26 @@ struct ForecastGridModelSelector: View {
 
     private var selectionCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if alwaysShowsOptions {
-                selectionHeader
-            } else {
-                Button(action: toggleExpanded) {
+            HStack(spacing: 12) {
+                if alwaysShowsOptions {
                     selectionHeader
-                        .contentShape(Rectangle())
+                } else {
+                    Button(action: toggleExpanded) {
+                        selectionHeader
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(showsModelOptions ? "Hides the model choices" : "Shows the model choices")
                 }
-                .buttonStyle(.plain)
-                .accessibilityHint(showsModelOptions ? "Hides the model choices" : "Shows the model choices")
+                if canReset {
+                    Button("Reset", systemImage: "arrow.counterclockwise", action: reset)
+                        .labelStyle(.titleAndIcon)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(theme.accentColor)
+                        .buttonStyle(.borderless)
+                        .disabled(isSelectionBusy)
+                        .accessibilityHint("Selects all available forecast models again")
+                }
             }
 
             if alwaysShowsOptions || showsModelOptions {
@@ -192,6 +204,18 @@ struct ForecastGridModelSelector: View {
 
     private var displayedSelection: [String] {
         pendingSelection ?? selectedModelIDs
+    }
+
+    private var canReset: Bool {
+        onReset != nil && Set(displayedSelection) != Set(modelIDs)
+    }
+
+    private func reset() {
+        pendingSelection = modelIDs
+        requestedModelID = nil
+        noDataMessage = nil
+        modelsWithoutData = []
+        onReset?()
     }
 
     private var isSelectionBusy: Bool {

@@ -33,7 +33,7 @@ struct DashboardAccountMenu: View {
     var body: some View {
         Menu {
             if isShowingGrid || isShowingWorkspace || isShowingGraph || isShowingOverview {
-                Button("Forecast Dashboard", systemImage: "rectangle.3.group", action: onShowDashboard)
+                Button("Dashboard", systemImage: "rectangle.3.group", action: onShowDashboard)
             }
             if !isShowingGrid {
                 Button("Forecast Grid", systemImage: "tablecells", action: onShowGrid)
@@ -42,7 +42,7 @@ struct DashboardAccountMenu: View {
                 Button("Grid and Dashboard", systemImage: "rectangle.split.2x1", action: onShowWorkspace)
             }
             if !isShowingGraph {
-                Button("Forecast Graph", systemImage: "chart.xyaxis.line", action: onShowGraph)
+                Button("Graph", systemImage: "chart.xyaxis.line", action: onShowGraph)
             }
             if showsOverviewOption, !isShowingOverview {
                 Button("Overview", systemImage: "square.grid.2x2", action: onShowOverview)

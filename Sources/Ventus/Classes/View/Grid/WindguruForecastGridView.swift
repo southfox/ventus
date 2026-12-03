@@ -25,6 +25,7 @@ public struct WindguruForecastGridView: View {
     private let onSelectLocation: () -> Void
     private let onShowMap: () -> Void
     private let onToggleModel: (String) -> Void
+    private let onResetModels: (() -> Void)?
     private let onSelectHour: (String) -> Void
     private let onModelComparisonChanged: (Bool) -> Void
 
@@ -106,6 +107,7 @@ public struct WindguruForecastGridView: View {
         gridHourStep: Binding<Int>,
         onSelectLocation: @escaping () -> Void,
         onToggleModel: @escaping (String) -> Void,
+        onResetModels: (() -> Void)? = nil,
         onSelectHour: @escaping (String) -> Void,
         onShowMap: @escaping () -> Void = {},
         onModelComparisonChanged: @escaping (Bool) -> Void = { _ in },
@@ -121,6 +123,7 @@ public struct WindguruForecastGridView: View {
         self.onSelectLocation = onSelectLocation
         self.onShowMap = onShowMap
         self.onToggleModel = onToggleModel
+        self.onResetModels = onResetModels
         self.onSelectHour = onSelectHour
         self.onModelComparisonChanged = onModelComparisonChanged
         _modelComparisonMode = State(initialValue: showsModelComparisonInitially ? .all : .off)
@@ -145,15 +148,12 @@ public struct WindguruForecastGridView: View {
                 updateFailed: viewModel.errorMessage != nil,
                 locationKey: forecast.identifier ?? forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),
                 modelForecasts: viewModel.displayedModelForecasts,
+                onReset: onResetModels,
                 onToggle: onToggleModel
             )
         }
         .padding(.horizontal, 2)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .navigationTitle("Ventus")
-#if os(iOS)
-        .navigationBarTitleDisplayMode(usesCompactLayout ? .inline : .large)
-#endif
         .onChange(of: viewModel.displayedModelForecasts.count) { _, count in
             guard count < 2 else { return }
             modelComparisonMode = .off
@@ -591,64 +591,38 @@ public struct WindguruForecastGridView: View {
     }
 
     private var stickyGridHeader: some View {
-        GeometryReader { geometry in
-            HStack(spacing: cellSpacing) {
-                Color.clear.frame(width: rowLabelWidth, height: gridHeaderHeight)
+        HStack(spacing: cellSpacing) {
+            Color.clear.frame(width: rowLabelWidth, height: gridHeaderHeight)
 
-                VStack(spacing: 0) {
-                    dayBand(viewportWidth: max(0, geometry.size.width - rowLabelWidth - cellSpacing))
-                    timeHeader
-                        .modifier(ForecastGridScrollOffset(state: scrollState))
-                        .frame(
-                            width: max(0, geometry.size.width - rowLabelWidth - cellSpacing),
-                            height: gridHeaderHeight - dayBandHeight,
-                            alignment: .leading
-                        )
-                        .clipped()
-                }
+            VStack(spacing: 0) {
+                ForecastGridDayBand(
+                    state: scrollState,
+                    segments: daySegments,
+                    columnWidth: columnWidth,
+                    height: dayBandHeight,
+                    font: dayBandFont,
+                    color: gridAccentColor,
+                    usesCompactTitles: usesCompactLayout,
+                    title: dayTitle(_:compact:)
+                )
+                .background(gridLabelBackground)
+                Color.clear
+                    .frame(maxWidth: .infinity)
+                    .frame(height: gridHeaderHeight - dayBandHeight)
+                    .overlay(alignment: .leading) {
+                        timeHeader
+                            .modifier(ForecastGridScrollOffset(state: scrollState))
+                    }
+                    .clipped()
             }
-            .overlay(alignment: .leading) {
-                labelHeader
-            }
+        }
+        .overlay(alignment: .leading) {
+            labelHeader
         }
         .frame(height: gridHeaderHeight)
         .background(pinnedGridHeaderBackground)
         .ventusGlassEffect(theme: theme, in: Rectangle())
         .zIndex(1)
-    }
-
-    private func dayBand(viewportWidth viewport: CGFloat) -> some View {
-        let offset = scrollState.offset
-        let visible = daySegments.filter {
-            CGFloat($0.endIndex) * columnWidth > offset && CGFloat($0.startIndex) * columnWidth < offset + viewport
-        }
-        return ZStack(alignment: .topLeading) {
-            ForEach(visible, id: \.startIndex) { segment in
-                let start = CGFloat(segment.startIndex) * columnWidth
-                let end = CGFloat(segment.endIndex) * columnWidth
-                let visibleStart = max(start, offset)
-                let visibleEnd = min(end, offset + viewport)
-                Text(dayTitle(segment.day, compact: usesCompactLayout || visibleEnd - visibleStart < 180))
-                    .font(dayBandFont)
-                    .foregroundStyle(gridAccentColor)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .padding(.horizontal, 4)
-                    .frame(width: max(0, visibleEnd - visibleStart), height: dayBandHeight)
-                    .overlay(alignment: .leading) {
-                        if start >= offset, segment.startIndex > 0 {
-                            Rectangle()
-                                .fill(gridAccentColor.opacity(0.45))
-                                .frame(width: 1)
-                        }
-                    }
-                    .offset(x: visibleStart - offset)
-            }
-        }
-        .frame(maxWidth: .infinity, minHeight: dayBandHeight, maxHeight: dayBandHeight, alignment: .topLeading)
-        .background(gridLabelBackground)
-        .clipped()
-        .accessibilityHidden(true)
     }
 
     private var dayBandHeight: CGFloat {
@@ -1555,6 +1529,51 @@ private struct ForecastGridDaySegment {
     let firstHour: String
     let startIndex: Int
     var endIndex: Int
+}
+
+private struct ForecastGridDayBand: View {
+    let state: ForecastGridScrollState
+    let segments: [ForecastGridDaySegment]
+    let columnWidth: CGFloat
+    let height: CGFloat
+    let font: Font
+    let color: Color
+    let usesCompactTitles: Bool
+    let title: (Date, Bool) -> String
+
+    var body: some View {
+        let offset = state.offset
+        let viewport = state.viewportWidth
+        let visible = segments.filter {
+            CGFloat($0.endIndex) * columnWidth > offset && CGFloat($0.startIndex) * columnWidth < offset + viewport
+        }
+        ZStack(alignment: .topLeading) {
+            ForEach(visible, id: \.startIndex) { segment in
+                let start = CGFloat(segment.startIndex) * columnWidth
+                let end = CGFloat(segment.endIndex) * columnWidth
+                let visibleStart = max(start, offset)
+                let visibleEnd = min(end, offset + viewport)
+                Text(title(segment.day, usesCompactTitles || visibleEnd - visibleStart < 180))
+                    .font(font)
+                    .foregroundStyle(color)
+                    .lineLimit(1)
+                    .padding(.horizontal, 4)
+                    .frame(width: max(0, visibleEnd - visibleStart), height: height)
+                    .clipped()
+                    .overlay(alignment: .leading) {
+                        if start >= offset, segment.startIndex > 0 {
+                            Rectangle()
+                                .fill(color.opacity(0.45))
+                                .frame(width: 1)
+                        }
+                    }
+                    .offset(x: visibleStart - offset)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: height, maxHeight: height, alignment: .topLeading)
+        .clipped()
+        .accessibilityHidden(true)
+    }
 }
 
 private struct ForecastGridScrollOffset: ViewModifier {
