@@ -72,7 +72,7 @@ public extension SpotForecast {
             }
         }
 
-        let mixName = "Ventus Mix (\(forecasts.count) models)"
+        let mixName = "Consensus (\(forecasts.count) models)"
         var model: [String: Any] = blendedWeather
         model["initdate"] = base.forecast?.initdate ?? ""
         model["initstamp"] = base.forecast?.initStamp ?? 0

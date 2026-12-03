@@ -35,7 +35,7 @@ The editable source for this diagram is [docs/architecture.puml](docs/architectu
 
 - Live Windguru public and PRO forecasts, spot search, favorites, model metadata, and authenticated exact-coordinate forecasts.
 - SwiftUI dashboards and a Windguru-inspired forecast grid for iPhone, iPad, Mac and Apple Watch.
-- Forecast-model multi-selection with a local equal-weight **Ventus Mix**, including circular wind-direction averaging and per-model source comparisons.
+- Forecast-model multi-selection with a local equal-weight **Consensus**, including circular wind-direction averaging and per-model source comparisons.
 - Explicit units for wind, temperature, precipitation, freezing level, and sea-level pressure.
 - A weather-aware native SwiftUI animated background shared by the dashboard and forecast grid, including wind, clouds, rain, snow, and atmospheric effects.
 - Saved map locations, public Windguru spots, and account favorites, with location-aware model availability.
@@ -100,7 +100,7 @@ The dashboard starts with Windguru's live public forecast service and defaults t
 
 Public users can load Windguru spots and use the device's current location to resolve a public spot. Windguru PRO enables exact latitude/longitude forecasts and additional models where Windguru makes them available. Model lists are scoped to the active spot or coordinate and are refreshed when the location or account session changes.
 
-The dashboard and grid can blend selected models into a local **Ventus Mix**. When more than one model is selected, the comparison controls reveal the original source values per metric. PRO response fields are normalized so integer and decimal values render consistently for wind speed, wind direction, and freezing level.
+The dashboard and grid can blend selected models into a local **Consensus**. When more than one model is selected, the comparison controls reveal the original source values per metric. PRO response fields are normalized so integer and decimal values render consistently for wind speed, wind direction, and freezing level.
 
 For offline previews and tests, inject `ForecastWindguruMockup`; it reads JSON fixtures from `Sources/Ventus/Resources` through `Bundle.module`.
 
@@ -123,7 +123,7 @@ The former standalone migration log is maintained here.
 - UIKit view controllers and the main storyboard were removed in favor of SwiftUI app lifecycles across the app targets.
 - The SwiftUI `ForecastDashboardView` provides the adaptive dashboard, while `WindguruForecastGridView` provides the dense horizontal forecast grid. Both share the animated weather background and selected-hour state.
 - Forecast display is based on the current local day, so an hour key of `27` means tomorrow at 03:00. The detail view includes wind speed, gusts, direction, cloud cover, humidity, precipitation, freezing level, waves, and pressure, with selectable units.
-- The available models are discovered for the active spot or coordinate. Multiple selected models form the local `Ventus Mix`; Windguru's metadata-only `WG` mix is not used.
+- The available models are discovered for the active spot or coordinate. Multiple selected models form the local `Consensus`; Windguru's metadata-only `WG` mix is not used.
 - The location flow supports public search, device/map selection, favorites, saved locations, and the Windguru PRO exact-coordinate path. Search-derived saved locations retain their resolved spot ID.
 - Forecast models are tied to the active spot or coordinate rather than global settings. Signing in or out clears session-scoped model and location state before reloading the forecast.
 - The forecast grid supports frozen row and hour labels, per-metric source comparison, and model selection in the grid. Dashboard comparison uses the same per-metric expansion behavior for the selected hour.

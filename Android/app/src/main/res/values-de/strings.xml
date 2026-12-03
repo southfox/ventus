@@ -161,7 +161,7 @@
     <string name="forecast_date_and_hour">Datum und Uhrzeit der Vorhersage</string>
     <string name="choose_location">Ort auswählen</string>
     <string name="forecast_model">Vorhersagemodell</string>
-    <string name="ventus_mix">Ventus Mix (%1$d Modelle)</string>
+    <string name="ventus_mix">Konsens (%1$d Modelle)</string>
     <string name="condition_windy">Windig</string>
     <string name="launch_intro_tagline">Wind- und Wettervorhersagen</string>
     <string name="launch_intro_skip">Intro überspringen</string>

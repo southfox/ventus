@@ -380,7 +380,7 @@ private struct ForecastModelTile: View {
 #if DEBUG
 #Preview("Forecast grid model selector") {
     ForecastGridModelSelector(
-        modelSummaryTitle: "Ventus Mix (2 models)",
+        modelSummaryTitle: "Consensus (2 models)",
         modelIDs: ["3", "4", "28"],
         selectedModelIDs: ["3", "28"],
         modelNamesByID: [

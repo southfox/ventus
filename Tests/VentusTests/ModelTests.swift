@@ -322,7 +322,7 @@ class ModelTests: XCTestCase {
         } catch {
             return XCTFail("Expected an equal-weight model blend")
         }
-        XCTAssertEqual(blendedForecast?.forecast?.modelName, "Ventus Mix (2 models)")
+        XCTAssertEqual(blendedForecast?.forecast?.modelName, "Consensus (2 models)")
         let blendHour = forecast?.availableHours.first
         XCTAssertEqual(blendedForecast?.forecast?.windSpeed(hh: blendHour) ?? 0, forecast?.windSpeed(hh: blendHour) ?? -1, accuracy: 0.000001)
         XCTAssertEqual(blendedForecast?.forecast?.cloudCoverTotal(hh: blendHour), forecast?.cloudCoverTotal(hh: blendHour))
@@ -336,7 +336,7 @@ class ModelTests: XCTestCase {
         nonOverlappingResponse?["forecast"] = nonOverlappingModels
         let nonOverlappingForecast = try? SpotForecast(map: nonOverlappingResponse)
         let expandedBlend = try? SpotForecast.blended([spotForecast!, nonOverlappingForecast!])
-        XCTAssertEqual(expandedBlend?.forecast?.modelName, "Ventus Mix (2 models)")
+        XCTAssertEqual(expandedBlend?.forecast?.modelName, "Consensus (2 models)")
         XCTAssertEqual(expandedBlend?.forecast?.windSpeed(hh: "999"), 4.0)
 
         var firstHourlyBlock = spotForecastDict
@@ -375,7 +375,8 @@ class ModelTests: XCTestCase {
                 "forecast": ["ventus-mix": ["initstamp": 1_700_000_000, "initdate": "2023-11-14 00:00:00", "model_name": name, "WINDSPD": ["0": 10.0]]]
             ])?.forecast
         }
-        let english = "Ventus Mix (%lld models)".localized(formatArguments: [6])
+        let english = "Consensus (%lld models)".localized(formatArguments: [6])
+        XCTAssertEqual(try forecast(named: "Consensus (6 models)")?.modelName, english)
         XCTAssertEqual(try forecast(named: "Ventus Mix (6 models)")?.modelName, english)
         XCTAssertEqual(try forecast(named: "Ventus Mix (6 Modelle)")?.modelName, english)
         XCTAssertEqual(try forecast(named: "GFS 13 km")?.modelName, "GFS 13 km")

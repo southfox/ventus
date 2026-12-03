@@ -35,7 +35,7 @@ Known differences requiring follow-up:
 
 - The model menu can switch among models returned in the currently loaded
   forecast; Android does not yet load the full iOS model catalog or provide
-  Ventus Mix and per-model comparison rows.
+  Consensus and per-model comparison rows.
 - The iOS map and saved-location workspace are not yet available on Android.
 - Android uses Material controls and the current Android weather backgrounds;
   iOS uses its own themes and weather renderers.
