@@ -365,6 +365,22 @@ class ModelTests: XCTestCase {
         XCTAssertEqual(forecast?.precipitation1(hh: "10"), 0.8)
     }
 
+    func testMixNameIsTranslatedWhenShownNotWhenStored() throws {
+        func forecast(named name: String) throws -> Forecast? {
+            try SpotForecast(map: [
+                "id_spot": "1",
+                "spotname": "Test Spot",
+                "country": "Testland",
+                "models": [3],
+                "forecast": ["ventus-mix": ["initstamp": 1_700_000_000, "initdate": "2023-11-14 00:00:00", "model_name": name, "WINDSPD": ["0": 10.0]]]
+            ])?.forecast
+        }
+        let english = "Ventus Mix (%lld models)".localized(formatArguments: [6])
+        XCTAssertEqual(try forecast(named: "Ventus Mix (6 models)")?.modelName, english)
+        XCTAssertEqual(try forecast(named: "Ventus Mix (6 Modelle)")?.modelName, english)
+        XCTAssertEqual(try forecast(named: "GFS 13 km")?.modelName, "GFS 13 km")
+    }
+
     func testBlendedPrecipitationUsesMedianNotWeightedMean() throws {
         func spotForecast(modelName: String, precipitation: Double) throws -> SpotForecast? {
             try SpotForecast(map: [

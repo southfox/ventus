@@ -261,7 +261,10 @@ public extension Forecast {
         DateTime(initdate, gmtHourOffset: gmtHourOffset)?.asDate
     }
     var modelName: String? {
-        model_name
+        guard let name = model_name,
+              let match = name.firstMatch(of: /^Ventus Mix \((\d+) [^)]+\)$/),
+              let count = Int(match.1) else { return model_name }
+        return "Ventus Mix (%lld models)".localized(formatArguments: [count])
     }
     var numberOfWeathers: Int {
         weathers?.count ?? 0
