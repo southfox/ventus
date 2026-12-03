@@ -29,7 +29,7 @@ public struct WindguruForecastGridView: View {
     private let onModelComparisonChanged: (Bool) -> Void
 
     @State private var expandedComparisonRows = Set<String>()
-    @State private var labelColumnHeight: CGFloat = 0
+    @AppStorage("grid.showsVentusMix") private var showsVentusMix = true
     @State private var modelComparisonMode: ModelComparisonMode = .off
     @State private var showsCloudLayers = true
     @State private var showsRowTitles = true
@@ -131,6 +131,11 @@ public struct WindguruForecastGridView: View {
                 modelIDs: availableModelIDs,
                 selectedModelIDs: selectedModelIDs,
                 modelNamesByID: viewModel.modelNamesByID,
+                showsVentusMix: viewModel.displayedModelForecasts.count > 1 ? $showsVentusMix : nil,
+                showsSelection: isModelComparisonEnabled || hidesMixRow || selectedModelIDs.count < 2,
+                isUpdating: viewModel.isLoading,
+                updateFailed: viewModel.errorMessage != nil,
+                locationKey: forecast.identifier ?? forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),
                 onToggle: onToggleModel
             )
         }
@@ -164,9 +169,9 @@ public struct WindguruForecastGridView: View {
                     locationHeader
                 }
             }
-            ToolbarItemGroup(placement: .primaryAction) {
-                if viewModel.displayedModelForecasts.count > 1 {
 #if os(tvOS)
+            ToolbarItemGroup(placement: .primaryAction) {
+                if showsComparisonButton {
                     Button {
                         advanceModelComparisonMode()
                     } label: {
@@ -175,17 +180,9 @@ public struct WindguruForecastGridView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(modelComparisonMode.title)
                     .opacity(isModelComparisonEnabled ? 1 : 0.6)
-#else
-                    Button(
-                        modelComparisonMode.title,
-                        systemImage: modelComparisonMode.symbolName
-                    ) {
-                        advanceModelComparisonMode()
-                    }
-                    .tint(isModelComparisonEnabled ? gridAccentColor : .secondary)
-#endif
                 }
             }
+#endif
         }
     }
 
@@ -312,11 +309,6 @@ public struct WindguruForecastGridView: View {
                 gridRows(in: .labels)
             }
             .frame(width: rowLabelWidth, alignment: .leading)
-            .onGeometryChange(for: CGFloat.self) { geometry in
-                geometry.size.height
-            } action: { height in
-                labelColumnHeight = height
-            }
 #if os(tvOS)
             .focusSection()
 #endif
@@ -332,8 +324,7 @@ public struct WindguruForecastGridView: View {
             }
             .scrollPosition(Bindable(scrollState).position)
             .contentMargins(.zero, for: .scrollContent)
-            .fixedSize(horizontal: false, vertical: labelColumnHeight == 0)
-            .frame(height: labelColumnHeight > 0 ? labelColumnHeight : nil, alignment: .top)
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
 #if canImport(UIKit)
             .background(ScrollViewBounceDisabler())
@@ -354,6 +345,10 @@ public struct WindguruForecastGridView: View {
         .onChange(of: viewModel.selectedHour) { _, _ in
             scrollToSelectedHour(animated: true)
         }
+        .onChange(of: showsCloudLayers) { _, _ in realignGridContent() }
+        .onChange(of: expandedComparisonRows) { _, _ in realignGridContent() }
+        .onChange(of: modelComparisonMode) { _, _ in realignGridContent() }
+        .onChange(of: showsVentusMix) { _, _ in realignGridContent() }
         .padding(.bottom)
     }
 
@@ -369,8 +364,14 @@ public struct WindguruForecastGridView: View {
         scrollState.hour = hour
         DispatchQueue.main.async {
             withAnimation(animated ? .easeInOut(duration: 0.2) : nil) {
-                scrollState.position.scrollTo(x: x)
+                scrollState.position.scrollTo(point: CGPoint(x: x, y: 0))
             }
+        }
+    }
+
+    private func realignGridContent() {
+        DispatchQueue.main.async {
+            scrollState.position.scrollTo(point: CGPoint(x: scrollState.offset, y: 0))
         }
     }
 
@@ -392,6 +393,28 @@ public struct WindguruForecastGridView: View {
 
     private var isModelComparisonEnabled: Bool {
         modelComparisonMode != .off
+    }
+
+    private var hidesMixRow: Bool {
+        !showsVentusMix && viewModel.displayedModelForecasts.count > 1
+    }
+
+    private var showsComparisonButton: Bool {
+        viewModel.displayedModelForecasts.count > 1 && !hidesMixRow
+    }
+
+    private var comparisonButton: some View {
+        Button {
+            advanceModelComparisonMode()
+        } label: {
+            Image(systemName: modelComparisonMode.symbolName)
+                .font(.caption.bold())
+                .padding(6)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(isModelComparisonEnabled ? gridAccentColor : .secondary)
+        .accessibilityLabel(modelComparisonMode.title)
     }
 
     private var displaysRowTitles: Bool {
@@ -457,6 +480,13 @@ public struct WindguruForecastGridView: View {
         .highPriorityGesture(
             TapGesture().onEnded { toggleRowTitles() }
         )
+#if !os(tvOS)
+        .overlay(alignment: displaysRowTitles ? .topTrailing : .bottom) {
+            if showsComparisonButton {
+                comparisonButton
+            }
+        }
+#endif
     }
 
     private func updatedTimestamp(_ date: Date) -> String {
@@ -591,12 +621,13 @@ public struct WindguruForecastGridView: View {
         background: @escaping (GridCell) -> Color = { _ in .clear },
         in column: GridColumn
     ) -> some View {
-        let isExpanded = expandedComparisonRows.contains(id)
+        let isExpanded = hidesMixRow || expandedComparisonRows.contains(id)
+        let titleHeight = hidesMixRow ? comparisonRowHeight : gridRowHeight
         switch column {
         case .labels:
             VStack(spacing: cellSpacing) {
                 HStack(alignment: .center, spacing: 4) {
-                    if showsComparisonControl, isModelComparisonEnabled, viewModel.displayedModelForecasts.count > 1 {
+                    if showsComparisonControl, !hidesMixRow, isModelComparisonEnabled, viewModel.displayedModelForecasts.count > 1 {
                         Button {
                             toggleComparisonRow(id)
                         } label: {
@@ -613,7 +644,7 @@ public struct WindguruForecastGridView: View {
                 }
                 .font(gridRowTitleFont)
                 .padding(.horizontal, 2)
-                .frame(width: rowLabelWidth, height: gridRowHeight, alignment: displaysRowTitles ? .leading : .center)
+                .frame(width: rowLabelWidth, height: titleHeight, alignment: displaysRowTitles ? .leading : .center)
                 .background(gridLabelBackground)
 
                 if isExpanded {
@@ -629,7 +660,11 @@ public struct WindguruForecastGridView: View {
             }
         case .value(let hour):
             VStack(spacing: cellSpacing) {
-                forecastValueCell(hour: hour, values: values, background: background)
+                if hidesMixRow {
+                    Color.clear.frame(width: columnWidth, height: titleHeight)
+                } else {
+                    forecastValueCell(hour: hour, values: values, background: background)
+                }
                 if isExpanded {
                     ForEach(Array(viewModel.displayedModelForecasts.enumerated()), id: \.offset) { _, source in
                         forecastValueCell(
@@ -653,12 +688,13 @@ public struct WindguruForecastGridView: View {
     }
 
     @ViewBuilder private func cloudLayerRows(in column: GridColumn) -> some View {
-        let isComparisonExpanded = expandedComparisonRows.contains("cloudCover")
+        let isComparisonExpanded = hidesMixRow || expandedComparisonRows.contains("cloudCover")
+        let titleHeight = hidesMixRow ? comparisonRowHeight : gridRowHeight * 3 + cellSpacing * 2
         switch column {
         case .labels:
             VStack(spacing: cellSpacing) {
                 HStack(spacing: 4) {
-                    if isModelComparisonEnabled, viewModel.displayedModelForecasts.count > 1 {
+                    if !hidesMixRow, isModelComparisonEnabled, viewModel.displayedModelForecasts.count > 1 {
                         Button {
                             toggleComparisonRow("cloudCover")
                         } label: {
@@ -696,7 +732,7 @@ public struct WindguruForecastGridView: View {
                 }
                 .font(gridRowTitleFont)
                 .padding(.horizontal, 2)
-                .frame(width: rowLabelWidth, height: gridRowHeight * 3 + cellSpacing * 2, alignment: .leading)
+                .frame(width: rowLabelWidth, height: titleHeight, alignment: .leading)
                 .background(gridLabelBackground)
 
                 if isComparisonExpanded {
@@ -715,7 +751,11 @@ public struct WindguruForecastGridView: View {
             }
         case .value(let hour):
             VStack(spacing: cellSpacing) {
-                cloudLayerValueRows(hour: hour)
+                if hidesMixRow {
+                    Color.clear.frame(width: columnWidth, height: titleHeight)
+                } else {
+                    cloudLayerValueRows(hour: hour)
+                }
 
                 if isComparisonExpanded {
                     ForEach(Array(viewModel.displayedModelForecasts.enumerated()), id: \.offset) { _, source in
