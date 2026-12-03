@@ -29,6 +29,7 @@ public struct WindguruForecastGridView: View {
     private let onModelComparisonChanged: (Bool) -> Void
 
     @State private var expandedComparisonRows = Set<String>()
+    @State private var labelColumnHeight: CGFloat = 0
     @State private var modelComparisonMode: ModelComparisonMode = .off
     @State private var showsCloudLayers = true
     @State private var showsRowTitles = true
@@ -311,6 +312,11 @@ public struct WindguruForecastGridView: View {
                 gridRows(in: .labels)
             }
             .frame(width: rowLabelWidth, alignment: .leading)
+            .onGeometryChange(for: CGFloat.self) { geometry in
+                geometry.size.height
+            } action: { height in
+                labelColumnHeight = height
+            }
 #if os(tvOS)
             .focusSection()
 #endif
@@ -326,7 +332,8 @@ public struct WindguruForecastGridView: View {
             }
             .scrollPosition(Bindable(scrollState).position)
             .contentMargins(.zero, for: .scrollContent)
-            .fixedSize(horizontal: false, vertical: true)
+            .fixedSize(horizontal: false, vertical: labelColumnHeight == 0)
+            .frame(height: labelColumnHeight > 0 ? labelColumnHeight : nil, alignment: .top)
             .frame(maxWidth: .infinity, alignment: .leading)
 #if canImport(UIKit)
             .background(ScrollViewBounceDisabler())
@@ -1099,8 +1106,9 @@ public struct WindguruForecastGridView: View {
 
     private func averagedRaw(_ hour: String, source: SpotForecast?, raw: (String) -> Double?) -> Double? {
         if let event = ForecastEventKey.decode(hour) {
-            guard let a = raw(hh(event.previousHour, source: source)), let b = raw(hh(event.nextHour, source: source)) else { return nil }
-            return (a + b) / 2
+            let values = [event.previousHour, event.nextHour].compactMap { raw(hh($0, source: source)) }
+            guard !values.isEmpty else { return nil }
+            return values.reduce(0, +) / Double(values.count)
         }
         return raw(hh(hour, source: source))
     }
@@ -1112,8 +1120,7 @@ public struct WindguruForecastGridView: View {
     }
 
     private func windGusts(_ hour: String, source: SpotForecast? = nil) -> GridCell {
-        let hour = hh(hour, source: source)
-        guard let value = weather(for: source)?.windGustsKnots(hh: hour), let converted = Knots(value).value(in: viewModel.windSpeedUnit) else { return .empty }
+        guard let value = averagedRaw(hour, source: source, raw: { weather(for: source)?.windGustsKnots(hh: $0) }), let converted = Knots(value).value(in: viewModel.windSpeedUnit) else { return .empty }
         return GridCell(value: converted, text: number(converted), colorValue: value * 1.852)
     }
 
