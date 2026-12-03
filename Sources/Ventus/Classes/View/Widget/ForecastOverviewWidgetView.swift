@@ -143,6 +143,7 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
             } icon: {
                 Image(systemName: symbol)
                     .foregroundStyle(theme.accentColor(for: colorScheme))
+                    .frame(width: 24, alignment: .center)
             }
             Spacer(minLength: 8)
             Text(value)
@@ -250,6 +251,18 @@ struct ForecastTodayHourlyView: View {
     let accentColor: Color
     @State private var scrollProgress: CGFloat = 0
     @State private var isScrollable = false
+#if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+#endif
+
+    private var isCompactPortrait: Bool {
+#if os(iOS)
+        horizontalSizeClass == .compact && verticalSizeClass == .regular
+#else
+        false
+#endif
+    }
 
     private let labelWidth: CGFloat = 92
     private let columnWidth: CGFloat = 76
@@ -293,49 +306,6 @@ struct ForecastTodayHourlyView: View {
                 }
             }
 
-            if hourly.sunrise != nil || hourly.sunset != nil || hourly.moon != nil {
-                Divider()
-                VStack(spacing: 10) {
-                    if hourly.sunrise != nil || hourly.sunset != nil {
-                        HStack {
-                            if let sunrise = hourly.sunrise {
-                                astronomyItem("Sunrise", symbol: "sunrise.fill", time: sunrise)
-                            }
-                            Spacer()
-                            if let sunset = hourly.sunset {
-                                astronomyItem("Sunset", symbol: "sunset.fill", time: sunset)
-                            }
-                        }
-                        .foregroundStyle(.orange)
-                    }
-                    if let moon = hourly.moon {
-                        HStack {
-                            Label {
-                                Text("\(moon.phaseName) · \(moon.illuminationText)")
-                            } icon: {
-                                Image(systemName: moon.symbolName)
-                            }
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                            Spacer()
-                            HStack(spacing: 10) {
-                                if let moonrise = hourly.moonrise {
-                                    Label(moonrise, systemImage: "moonrise.fill")
-                                        .accessibilityLabel("Moonrise \(moonrise)")
-                                }
-                                if let moonset = hourly.moonset {
-                                    Label(moonset, systemImage: "moonset.fill")
-                                        .accessibilityLabel("Moonset \(moonset)")
-                                }
-                            }
-                            .monospacedDigit()
-                        }
-                        .foregroundStyle(.indigo)
-                    }
-                }
-                .font(.subheadline.weight(.medium))
-            }
-
             if isScrollable {
                 VStack(spacing: 8) {
                     GeometryReader { geometry in
@@ -356,12 +326,117 @@ struct ForecastTodayHourlyView: View {
                 }
                 .accessibilityHidden(true)
             }
+
+            if hourly.sunrise != nil || hourly.sunset != nil || hourly.moon != nil {
+                Divider()
+                if isCompactPortrait {
+                    compactAstronomy
+                } else {
+                    regularAstronomy
+                }
+            }
+
         }
+    }
+
+    private var compactAstronomy: some View {
+        VStack(spacing: 12) {
+            HStack(alignment: .top) {
+                if let sunrise = hourly.sunrise {
+                    verticalItem("Sunrise", symbol: "sunrise.fill", time: sunrise, color: .orange)
+                }
+                if let sunset = hourly.sunset {
+                    verticalItem("Sunset", symbol: "sunset.fill", time: sunset, color: .orange)
+                }
+                if let moonrise = hourly.moonrise {
+                    verticalItem("Moonrise", symbol: "moonrise.fill", time: moonrise, color: .indigo)
+                }
+                if let moonset = hourly.moonset {
+                    verticalItem("Moonset", symbol: "moonset.fill", time: moonset, color: .indigo)
+                }
+            }
+            if let moon = hourly.moon {
+                HStack {
+                    moonPhase(moon)
+                    Spacer()
+                }
+                .foregroundStyle(.indigo)
+            }
+        }
+        .font(.subheadline.weight(.medium))
+    }
+
+    private func verticalItem(_ title: LocalizedStringKey, symbol: String, time: String, color: Color) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: symbol)
+                .font(.title3)
+            Text(time)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(color)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(time)
+    }
+
+    private var regularAstronomy: some View {
+        VStack(spacing: 10) {
+            if hourly.sunrise != nil || hourly.sunset != nil {
+                HStack {
+                    if let sunrise = hourly.sunrise {
+                        astronomyItem("Sunrise", symbol: "sunrise.fill", time: sunrise)
+                    }
+                    Spacer()
+                    if let sunset = hourly.sunset {
+                        astronomyItem("Sunset", symbol: "sunset.fill", time: sunset)
+                    }
+                }
+                .foregroundStyle(.orange)
+            }
+            if let moon = hourly.moon {
+                HStack {
+                    moonPhase(moon)
+                    Spacer()
+                    HStack(spacing: 10) {
+                        if let moonrise = hourly.moonrise {
+                            Label(moonrise, systemImage: "moonrise.fill")
+                                .accessibilityLabel("Moonrise \(moonrise)")
+                        }
+                        if let moonset = hourly.moonset {
+                            Label(moonset, systemImage: "moonset.fill")
+                                .accessibilityLabel("Moonset \(moonset)")
+                        }
+                    }
+                    .monospacedDigit()
+                }
+                .foregroundStyle(.indigo)
+            }
+        }
+        .font(.subheadline.weight(.medium))
+    }
+
+    private func moonPhase(_ moon: ForecastMoonInfo) -> some View {
+        Label {
+            Text("\(moon.phaseName) · \(moon.illuminationText)")
+        } icon: {
+            Image(systemName: moon.symbolName)
+                .frame(width: 24, alignment: .center)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
     }
 
     private func astronomyItem(_ title: LocalizedStringKey, symbol: String, time: String) -> some View {
         HStack(spacing: 6) {
-            Label(title, systemImage: symbol)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+                    .frame(width: 24, alignment: .center)
+            }
             Text(time)
                 .monospacedDigit()
         }

@@ -1194,6 +1194,7 @@ public struct ForecastDashboardView: View {
                 .foregroundStyle(.secondary)
                 .padding(.horizontal)
                 .padding(.vertical, 6)
+                .background(.thinMaterial)
             }
         }
     }
