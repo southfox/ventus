@@ -125,8 +125,9 @@ struct ForecastGridHourCell: View {
                     .font(timeFont)
                     .foregroundStyle(isSelected ? Color.white : eventTint)
                     .lineLimit(1)
-                    .minimumScaleFactor(isCompact ? 0.6 : 0.75)
-                    .padding(.horizontal, isCompact ? 5 : 8)
+                    .minimumScaleFactor(0.5)
+                    .allowsTightening(true)
+                    .padding(.horizontal, timeHorizontalPadding)
                     .padding(.vertical, isCompact ? 1 : 2)
                     .background {
                         if isSelected {
@@ -236,6 +237,13 @@ struct ForecastGridHourCell: View {
     }
 
     private var accentColor: Color { theme.accentColor(for: colorScheme) }
+
+    private var timeHorizontalPadding: CGFloat {
+        guard isSelected else { return 1 }
+        let isEvent = time(hour).contains(":")
+        if isCompact { return isEvent ? 3 : 5 }
+        return isEvent ? 4 : 8
+    }
 
     private var eventTint: Color {
         guard !showsSymbols, let symbol = daylightSymbol(hour) else { return accentColor }
