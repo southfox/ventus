@@ -4089,6 +4089,34 @@
         }
       }
     },
+    "Feels like" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gefühlt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ressenti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensação"
+          }
+        }
+      }
+    },
     "Finer models count more: a 3 km model weighs about four times a 13 km one." : {
       "localizations" : {
         "de" : {
@@ -9581,6 +9609,9 @@
           }
         }
       }
+    },
+    "Real temperature %@" : {
+
     },
     "Real vs. raw temperature" : {
       "localizations" : {
