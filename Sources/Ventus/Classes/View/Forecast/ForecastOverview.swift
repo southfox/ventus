@@ -79,6 +79,8 @@ public struct ForecastOverview: View {
                     ForecastModelSummary(
                         title: forecast.forecast?.modelName ?? "Forecast model",
                         modelInfoURL: modelInfoURL,
+                        models: modelForecasts,
+                        modelNamesByID: modelNamesByID,
                         onSelect: onSelectModel
                     )
                 }

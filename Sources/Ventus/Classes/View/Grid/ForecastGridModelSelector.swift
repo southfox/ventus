@@ -24,6 +24,7 @@ struct ForecastGridModelSelector: View {
     var isUpdating = false
     var updateFailed = false
     var locationKey = ""
+    var modelForecasts: [SpotForecast] = []
     let onToggle: (String) -> Void
     @AppStorage("grid.showsModelOptions") private var showsModelOptions = false
     @State private var pendingSelection: [String]?
@@ -34,7 +35,7 @@ struct ForecastGridModelSelector: View {
     var body: some View {
         if !modelIDs.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                ForecastModelSummary(title: modelSummaryTitle) {
+                ForecastModelSummary(title: modelSummaryTitle, models: modelForecasts, modelNamesByID: modelNamesByID) {
                     guard showsSelection else { return }
                     toggleExpanded()
                 }

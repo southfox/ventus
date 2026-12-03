@@ -24,6 +24,14 @@ public struct ForecastOverviewHour: Identifiable, Sendable {
     public let snow: String?
     public let daylightTime: String?
     public let daylightSymbolName: String?
+    public var date = Date.distantPast
+    public var isNow = false
+    public var temperatureValue = ""
+    public var windValue = ""
+    public var gustValue = ""
+    public var freezingLevelValue = ""
+    public var precipitationValue: String?
+    public var precipitationSymbolName: String?
 
     public init(
         dayLabel: String,
@@ -55,5 +63,22 @@ public struct ForecastOverviewHour: Identifiable, Sendable {
         self.snow = snow
         self.daylightTime = daylightTime
         self.daylightSymbolName = daylightSymbolName
+    }
+}
+
+public struct ForecastOverviewHourly: Sendable {
+    public let hours: [ForecastOverviewHour]
+    public let temperatureUnit: String
+    public let windUnit: String
+    public let freezingLevelUnit: String
+    public let precipitationUnit: String
+    public let sunrise: String?
+    public let sunset: String?
+    public var moon: ForecastMoonInfo?
+    public var moonrise: String?
+    public var moonset: String?
+
+    public var showsPrecipitation: Bool {
+        hours.contains { $0.precipitationValue != nil }
     }
 }

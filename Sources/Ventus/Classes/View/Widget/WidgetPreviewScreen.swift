@@ -30,8 +30,8 @@ struct WidgetPreviewScreen: View {
         )
     }
 
-    private var detailedHours: [ForecastOverviewHour] {
-        ForecastWidgetEntryBuilder.detailedHourlyForecast(for: forecast, environment: environment)
+    private var hourly: ForecastOverviewHourly {
+        ForecastWidgetEntryBuilder.todayHourlyForecast(for: forecast, environment: environment)
     }
 
     var body: some View {
@@ -39,7 +39,7 @@ struct WidgetPreviewScreen: View {
             ForecastOverviewWidgetView(
                 entry: entry,
                 theme: theme,
-                detailedHours: detailedHours,
+                hourly: hourly,
                 temperatureUnit: temperatureUnit,
                 showsInlineDailyTemperatureRange: true,
                 onSelectLocation: onSelectLocation,

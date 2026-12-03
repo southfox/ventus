@@ -133,11 +133,40 @@ public enum ForecastWidgetEntryBuilder {
         )
     }
 
-    public static func detailedHourlyForecast(for forecast: SpotForecast, environment: AppEnvironment) -> [ForecastOverviewHour] {
+    public static func todayHourlyForecast(for forecast: SpotForecast, environment: AppEnvironment, now: Date = Date()) -> ForecastOverviewHourly {
+        let units = environment.ventusForecastUnitStore.load(fallback: DeviceForecastPreferenceProvider().forecastUnitPreferences)
+        let all = detailedHourlyForecast(for: forecast, environment: environment, hourStep: 1)
+        let dates = all.map(\.date)
+        let calendar = Calendar.current
+        var hours = zip(all, dates).filter { calendar.isDate($0.1, inSameDayAs: now) }.map(\.0)
+        if hours.count < 2 {
+            let limit = now.addingTimeInterval(24 * 3_600)
+            hours = zip(all, dates).filter { $0.1 <= limit }.map(\.0)
+        }
+        let time: (Date?) -> String? = { date in
+            date?.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated)).minute())
+        }
+        let moon = ForecastMoonCalendar.info(for: forecast, on: now)
+        var hourly = ForecastOverviewHourly(
+            hours: hours,
+            temperatureUnit: units.temperatureUnit.label,
+            windUnit: units.windSpeedUnit.widgetLabel,
+            freezingLevelUnit: units.freezingLevelUnit.label,
+            precipitationUnit: units.precipitationUnit.label,
+            sunrise: time(forecast.sunriseDate(on: now)),
+            sunset: time(forecast.sunsetDate(on: now))
+        )
+        hourly.moon = moon
+        hourly.moonrise = time(moon?.moonrise)
+        hourly.moonset = time(moon?.moonset)
+        return hourly
+    }
+
+    public static func detailedHourlyForecast(for forecast: SpotForecast, environment: AppEnvironment, hourStep: Int? = nil) -> [ForecastOverviewHour] {
         let units = environment.ventusForecastUnitStore.load(fallback: DeviceForecastPreferenceProvider().forecastUnitPreferences)
         let currentHour = forecast.currentForecastHour
         let currentOffset = Int(currentHour ?? "") ?? 0
-        let hours = forecast.steppedForecastHours(anchorHour: currentHour, step: environment.gridHourStepStore.load())
+        let hours = forecast.steppedForecastHours(anchorHour: currentHour, step: hourStep ?? environment.gridHourStepStore.load())
             .compactMap { hour -> (hour: String, offset: Int)? in Int(hour).map { (hour, $0) } }
             .filter { $0.offset >= currentOffset }
             .sorted { $0.offset < $1.offset }
@@ -173,7 +202,7 @@ public enum ForecastWidgetEntryBuilder {
                 daylightSymbolName = "sunset.fill"
             }
 
-            return ForecastOverviewHour(
+            var item = ForecastOverviewHour(
                 dayLabel: calendar.isDateInToday(date) ? "" : date.forecastShortWeekdayAndDay(),
                 timeLabel: hour == currentHour ? "now".localized : hourLabel(for: date),
                 symbolName: forecast.widgetWeatherSymbolName(hour: hour),
@@ -189,7 +218,28 @@ public enum ForecastWidgetEntryBuilder {
                 daylightTime: daylightTime,
                 daylightSymbolName: daylightSymbolName
             )
+            item.date = date
+            item.isNow = hour == currentHour
+            item.temperatureValue = temperatureText(temperature, unit: units.temperatureUnit)
+            item.windValue = numberText(Knots(wind).value(in: units.windSpeedUnit))
+            item.gustValue = numberText(Knots(gust).value(in: units.windSpeedUnit))
+            item.freezingLevelValue = numberText(FreezingLevel(meters: freezingLevel).value(in: units.freezingLevelUnit))
+            if precipitation > 0 {
+                item.precipitationValue = Precipitation(millimeters: precipitation).value(in: units.precipitationUnit)
+                    .formatted(.number.precision(.fractionLength(0...1)))
+                item.precipitationSymbolName = switch phase {
+                case .rain: "drop.fill"
+                case .sleet: "cloud.sleet.fill"
+                case .snow: "snowflake"
+                }
+            }
+            return item
         }
+    }
+
+    private static func numberText(_ value: Double?) -> String {
+        guard let value else { return "—" }
+        return value.formatted(.number.precision(.fractionLength(0)))
     }
 
     private static func hourLabel(for date: Date) -> String {

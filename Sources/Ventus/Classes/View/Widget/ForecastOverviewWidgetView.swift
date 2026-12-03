@@ -13,7 +13,7 @@ import WidgetKit
 struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
     let entry: ForecastWidgetEntry
     let theme: VentusTheme
-    var detailedHours: [ForecastOverviewHour] = []
+    var hourly: ForecastOverviewHourly?
     var temperatureUnit: Binding<TemperatureUnit> = .constant(.celsius)
     var showsInlineDailyTemperatureRange = false
     var onSelectLocation: () -> Void = {}
@@ -65,35 +65,15 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
 
     private var columnContent: some View {
         VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .top, spacing: 24) {
-                VStack(alignment: .leading, spacing: 16) {
-                    weatherHeader
-                    Divider()
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        hourlyForecast
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                VStack(alignment: .leading, spacing: 12) {
-                    Label("10-Day Forecast".localized, systemImage: "calendar")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(theme.accentColor(for: colorScheme))
-                    dailyForecast(limit: 10, columns: 1)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
+            weatherHeader
             Divider()
-
-            VStack(alignment: .leading, spacing: 6) {
-                Label("Conditions", systemImage: "list.bullet.rectangle")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(theme.accentColor(for: colorScheme))
-
-                expandedConditions(compact: false, rowSpacing: 12, valueSpacing: 12)
-            }
+            hourlySection
+            Divider()
+            conditionsSection(columns: 2)
             Divider()
             insightCard
+            Divider()
+            dailySection(columns: 2)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
@@ -102,30 +82,76 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
         VStack(alignment: .leading, spacing: 16) {
             weatherHeader
             Divider()
-            ScrollView(.horizontal, showsIndicators: false) {
-                hourlyForecast
-            }
-
+            hourlySection
             Divider()
-            Label("10-Day Forecast".localized, systemImage: "calendar")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(theme.accentColor(for: colorScheme))
-            dailyForecast(limit: 10)
-
-            Divider()
-            VStack(alignment: .leading, spacing: 6) {
-                Label("Conditions", systemImage: "list.bullet.rectangle")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(theme.accentColor(for: colorScheme))
-
-                expandedConditions(compact: true, rowSpacing: 12, valueSpacing: 12)
-            }
-
+            conditionsSection(columns: 1)
             Divider()
             insightCard
+            Divider()
+            dailySection(columns: 1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func dailySection(columns: Int) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("10-Day Forecast".localized, systemImage: "calendar")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(theme.accentColor(for: colorScheme))
+            dailyForecast(limit: 10, columns: columns)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func conditionsSection(columns: Int) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Conditions", systemImage: "list.bullet.rectangle")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(theme.accentColor(for: colorScheme))
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible(), spacing: 24, alignment: .leading), count: columns),
+                alignment: .leading,
+                spacing: 10
+            ) {
+                conditionRow("Wind", symbol: "wind", value: entry.wind)
+                conditionRow("Gusts", symbol: "wind.circle", value: entry.gust)
+                conditionRow(
+                    "Direction",
+                    symbol: "location.north.line",
+                    value: "\(WindDirectionDisplayMode.arrow.text(forWindFrom: entry.windDirectionDegrees)) \(Int(entry.windDirectionDegrees.rounded()))°"
+                )
+                conditionRow("Rain", symbol: "drop.fill", value: entry.rain)
+                conditionRow("Humidity", symbol: "humidity", value: entry.humidity)
+                conditionRow("Clouds", symbol: "cloud.fill", value: entry.cloudCover)
+                conditionRow("Pressure", symbol: "gauge.medium", value: entry.pressure)
+                if let windChill = entry.windChill {
+                    conditionRow("Wind Chill", symbol: "thermometer.snowflake", value: windChill)
+                }
+                if let wave = entry.wave {
+                    conditionRow("Wave", symbol: "water.waves", value: wave)
+                }
+            }
+        }
+    }
+
+    private func conditionRow(_ title: LocalizedStringKey, symbol: String, value: String) -> some View {
+        HStack {
+            Label {
+                Text(title)
+                    .foregroundStyle(.secondary)
+            } icon: {
+                Image(systemName: symbol)
+                    .foregroundStyle(theme.accentColor(for: colorScheme))
+            }
+            Spacer(minLength: 8)
+            Text(value)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+        }
+        .font(.subheadline.weight(.medium))
+        .accessibilityElement(children: .combine)
     }
 
     private var insightCard: some View {
@@ -201,89 +227,236 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
         value.replacingOccurrences(of: "°", with: "")
     }
 
-    @ViewBuilder private var hourlyForecast: some View {
-        if detailedHours.isEmpty {
-            HStack(alignment: .top, spacing: 25) {
-                ForEach(entry.hourly) { hour in
-                    hourlyForecastHour(hour)
-                }
-            }
+    @ViewBuilder private var hourlySection: some View {
+        if let hourly, !hourly.hours.isEmpty {
+            ForecastTodayHourlyView(
+                hourly: hourly,
+                accentColor: theme.accentColor(for: colorScheme)
+            )
         } else {
-            HStack(alignment: .top, spacing: 18) {
-                ForEach(detailedHours) { hour in
-                    detailedHourColumn(hour)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 25) {
+                    ForEach(entry.hourly) { hour in
+                        hourlyForecastHour(hour)
+                    }
                 }
             }
         }
     }
+}
 
-    private func detailedHourColumn(_ hour: ForecastOverviewHour) -> some View {
-        VStack(spacing: 4) {
-            if !hour.dayLabel.isEmpty {
-                Text(hour.dayLabel)
-                    .font(.caption2.weight(.medium))
+struct ForecastTodayHourlyView: View {
+    let hourly: ForecastOverviewHourly
+    let accentColor: Color
+    @State private var scrollProgress: CGFloat = 0
+    @State private var isScrollable = false
+
+    private let labelWidth: CGFloat = 92
+    private let columnWidth: CGFloat = 76
+    private let timeHeight: CGFloat = 26
+    private let symbolHeight: CGFloat = 34
+    private let temperatureHeight: CGFloat = 38
+    private let rowHeight: CGFloat = 30
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Hourly forecast", systemImage: "clock")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(accentColor)
+                Spacer()
+                Text("\(hourly.hours.count) hours")
+                    .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
             }
-            Text(hour.timeLabel)
-                .font(.caption.bold())
-                .lineLimit(1)
-            if let daylightTime = hour.daylightTime, let daylightSymbolName = hour.daylightSymbolName {
-                HStack(spacing: 4) {
-                    Image(systemName: daylightSymbolName)
-                        .foregroundStyle(.orange)
-                    Text(daylightTime)
+
+            HStack(alignment: .top, spacing: 0) {
+                labelColumn
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .top, spacing: 0) {
+                        ForEach(Array(hourly.hours.enumerated()), id: \.element.id) { index, hour in
+                            column(hour)
+                                .overlay(alignment: .trailing) {
+                                    if index < hourly.hours.count - 1, !hour.isNow, !hourly.hours[index + 1].isNow {
+                                        separator
+                                    }
+                                }
+                        }
+                    }
                 }
-                .font(.caption2)
+                .onScrollGeometryChange(for: [CGFloat].self) { geometry in
+                    [geometry.contentOffset.x, geometry.contentSize.width, geometry.containerSize.width]
+                } action: { _, values in
+                    let range = values[1] - values[2]
+                    isScrollable = range > 1
+                    scrollProgress = range > 1 ? min(max(values[0] / range, 0), 1) : 1
+                }
             }
+
+            if hourly.sunrise != nil || hourly.sunset != nil || hourly.moon != nil {
+                Divider()
+                VStack(spacing: 10) {
+                    if hourly.sunrise != nil || hourly.sunset != nil {
+                        HStack {
+                            if let sunrise = hourly.sunrise {
+                                astronomyItem("Sunrise", symbol: "sunrise.fill", time: sunrise)
+                            }
+                            Spacer()
+                            if let sunset = hourly.sunset {
+                                astronomyItem("Sunset", symbol: "sunset.fill", time: sunset)
+                            }
+                        }
+                        .foregroundStyle(.orange)
+                    }
+                    if let moon = hourly.moon {
+                        HStack {
+                            Label {
+                                Text("\(moon.phaseName) · \(moon.illuminationText)")
+                            } icon: {
+                                Image(systemName: moon.symbolName)
+                            }
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            Spacer()
+                            HStack(spacing: 10) {
+                                if let moonrise = hourly.moonrise {
+                                    Label(moonrise, systemImage: "moonrise.fill")
+                                        .accessibilityLabel("Moonrise \(moonrise)")
+                                }
+                                if let moonset = hourly.moonset {
+                                    Label(moonset, systemImage: "moonset.fill")
+                                        .accessibilityLabel("Moonset \(moonset)")
+                                }
+                            }
+                            .monospacedDigit()
+                        }
+                        .foregroundStyle(.indigo)
+                    }
+                }
+                .font(.subheadline.weight(.medium))
+            }
+
+            if isScrollable {
+                VStack(spacing: 8) {
+                    GeometryReader { geometry in
+                        let visible = max(geometry.size.width * 0.3, 24)
+                        Capsule()
+                            .fill(accentColor.opacity(0.18))
+                            .overlay(alignment: .leading) {
+                                Capsule()
+                                    .fill(accentColor.opacity(0.7))
+                                    .frame(width: visible)
+                                    .offset(x: (geometry.size.width - visible) * scrollProgress)
+                            }
+                    }
+                    .frame(height: 4)
+                    Label("Swipe to explore hourly forecast", systemImage: "arrow.left.arrow.right")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityHidden(true)
+            }
+        }
+    }
+
+    private func astronomyItem(_ title: LocalizedStringKey, symbol: String, time: String) -> some View {
+        HStack(spacing: 6) {
+            Label(title, systemImage: symbol)
+            Text(time)
+                .monospacedDigit()
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var labelColumn: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Color.clear.frame(height: timeHeight + symbolHeight)
+            rowLabel("Temp. \(hourly.temperatureUnit)", height: temperatureHeight)
+            rowLabel("Wind (\(hourly.windUnit))", height: rowHeight)
+            rowLabel("Gusts (\(hourly.windUnit))", height: rowHeight)
+            rowLabel("Direction", height: rowHeight)
+            rowLabel("0° level (\(hourly.freezingLevelUnit))", height: rowHeight)
+            if hourly.showsPrecipitation {
+                rowLabel("Precip. (\(hourly.precipitationUnit))", height: rowHeight)
+            }
+        }
+        .padding(.vertical, 6)
+        .frame(width: labelWidth, alignment: .leading)
+    }
+
+    private func rowLabel(_ title: LocalizedStringKey, height: CGFloat) -> some View {
+        Text(title)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(height: height, alignment: .leading)
+    }
+
+    private func column(_ hour: ForecastOverviewHour) -> some View {
+        VStack(spacing: 0) {
+            Text(hour.isNow ? String(localized: "Now") : hour.timeLabel)
+                .font(.subheadline.weight(.bold))
+                .lineLimit(1)
+                .frame(height: timeHeight)
             Image(systemName: hour.symbolName)
                 .font(.title3)
-                .widgetAccentable()
-                .padding(.vertical, 2)
-            Text(hour.temperature)
-                .font(.subheadline.weight(.semibold))
-
-            VStack(alignment: .leading, spacing: 3) {
-                detailedHourRow("wind", hour.wind)
-                detailedHourRow("wind.circle", hour.gust)
-                HStack(spacing: 4) {
-                    Text(WindDirectionDisplayMode.arrow.text(forWindFrom: hour.windDirectionDegrees))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .frame(width: 18, alignment: .center)
-                    Text("\(Int(hour.windDirectionDegrees.rounded()))°")
-                        .font(.caption2)
-                        .lineLimit(1)
+                .symbolRenderingMode(.hierarchical)
+                .frame(height: symbolHeight)
+            Text(hour.temperatureValue)
+                .font(.title2.weight(.bold))
+                .frame(height: temperatureHeight)
+            value(hour.windValue)
+            value(hour.gustValue)
+            Text(WindDirectionDisplayMode.arrow.text(forWindFrom: hour.windDirectionDegrees))
+                .font(.title3)
+                .frame(height: rowHeight)
+                .accessibilityLabel("\(Int(hour.windDirectionDegrees.rounded()))°")
+            value(hour.freezingLevelValue)
+            if hourly.showsPrecipitation {
+                HStack(spacing: 3) {
+                    if let symbol = hour.precipitationSymbolName {
+                        Image(systemName: symbol)
+                            .font(.caption2)
+                            .foregroundStyle(.cyan)
+                    }
+                    Text(hour.precipitationValue ?? "")
                 }
-                if let windChill = hour.windChill {
-                    detailedHourRow("thermometer.snowflake", windChill)
-                }
-                detailedHourRow("snowflake", hour.freezingLevel)
-                if let rain = hour.rain {
-                    detailedHourRow("drop.fill", rain)
-                }
-                if let sleet = hour.sleet {
-                    detailedHourRow("cloud.sleet.fill", sleet)
-                }
-                if let snow = hour.snow {
-                    detailedHourRow("cloud.snow.fill", snow)
-                }
+                .font(.subheadline)
+                .monospacedDigit()
+                .frame(height: rowHeight)
             }
         }
-        .frame(width: 108, alignment: .top)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .frame(width: columnWidth)
+        .padding(.vertical, 6)
+        .background {
+            if hour.isNow {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(accentColor.opacity(0.12))
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
-    private func detailedHourRow(_ symbol: String, _ value: String) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: symbol)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .frame(width: 12, alignment: .center)
-            Text(value)
-                .font(.caption2)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
+    private func value(_ text: String) -> some View {
+        Text(text)
+            .font(.subheadline)
+            .monospacedDigit()
+            .frame(height: rowHeight)
+    }
+
+    private var separator: some View {
+        Rectangle()
+            .fill(.clear)
+            .frame(width: 1)
+            .overlay {
+                Rectangle()
+                    .stroke(style: StrokeStyle(lineWidth: 1, dash: [2, 4]))
+                    .foregroundStyle(.secondary.opacity(0.4))
+            }
+            .padding(.vertical, 10)
     }
 }
 

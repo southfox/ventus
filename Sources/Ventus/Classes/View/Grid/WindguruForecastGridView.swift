@@ -136,6 +136,7 @@ public struct WindguruForecastGridView: View {
                 isUpdating: viewModel.isLoading,
                 updateFailed: viewModel.errorMessage != nil,
                 locationKey: forecast.identifier ?? forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),
+                modelForecasts: viewModel.displayedModelForecasts,
                 onToggle: onToggleModel
             )
         }
