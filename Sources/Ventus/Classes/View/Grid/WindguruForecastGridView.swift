@@ -131,6 +131,7 @@ public struct WindguruForecastGridView: View {
                 selectedModelIDs: selectedModelIDs,
                 modelNamesByID: viewModel.modelNamesByID,
                 showsSelection: isModelComparisonEnabled || selectedModelIDs.count < 2,
+                alwaysShowsOptions: isModelComparisonEnabled,
                 isUpdating: viewModel.isLoading,
                 updateFailed: viewModel.errorMessage != nil,
                 locationKey: forecast.identifier ?? forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),

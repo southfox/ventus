@@ -432,7 +432,7 @@ fun DashboardContent(
         val availableModels = spotForecast.forecasts.filter { it.model != null && it.info != null }
         var modelMenuExpanded by remember { mutableStateOf(false) }
         val mixCount = spotForecast.forecasts.count { it.model != MIX_MODEL_ID && it.info != null }
-        val mixTitle = stringResource(R.string.ventus_mix, mixCount)
+        val mixTitle = stringResource(R.string.forecast_models_count, mixCount)
         val modelTitle = if (spotForecast.forecastModel?.model == MIX_MODEL_ID) mixTitle
             else forecast?.modelName ?: spotForecast.forecastModel?.model ?: stringResource(R.string.forecast_model)
         Row(

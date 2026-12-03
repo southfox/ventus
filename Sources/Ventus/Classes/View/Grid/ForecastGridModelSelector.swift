@@ -20,6 +20,7 @@ struct ForecastGridModelSelector: View {
     let selectedModelIDs: [String]
     let modelNamesByID: [String: String]
     var showsSelection = true
+    var alwaysShowsOptions = false
     var isUpdating = false
     var updateFailed = false
     var locationKey = ""
@@ -35,7 +36,7 @@ struct ForecastGridModelSelector: View {
         if !modelIDs.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 ForecastModelSummary(title: modelSummaryTitle, models: modelForecasts, modelNamesByID: modelNamesByID) {
-                    guard showsSelectionCard else { return }
+                    guard showsSelectionCard, !alwaysShowsOptions else { return }
                     toggleExpanded()
                 }
 
@@ -80,30 +81,18 @@ struct ForecastGridModelSelector: View {
 
     private var selectionCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Button(action: toggleExpanded) {
-                HStack(spacing: 8) {
-                    Label("Forecast models", systemImage: "square.3.layers.3d")
-                        .font(.headline)
-                        .foregroundStyle(.primary)
-                    Spacer(minLength: 8)
-                    if isSelectionBusy {
-                        ProgressView()
-                            .controlSize(.small)
-                    }
-                    Text("\(displayedSelection.count) selected")
-                        .font(.subheadline)
-                        .foregroundStyle(theme.accentColor)
-                    Image(systemName: "chevron.down")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(theme.accentColor)
-                        .rotationEffect(.degrees(showsModelOptions ? 180 : 0))
+            if alwaysShowsOptions {
+                selectionHeader
+            } else {
+                Button(action: toggleExpanded) {
+                    selectionHeader
+                        .contentShape(Rectangle())
                 }
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .accessibilityHint(showsModelOptions ? "Hides the model choices" : "Shows the model choices")
             }
-            .buttonStyle(.plain)
-            .accessibilityHint(showsModelOptions ? "Hides the model choices" : "Shows the model choices")
 
-            if showsModelOptions {
+            if alwaysShowsOptions || showsModelOptions {
 #if os(tvOS)
                 modelList
 #else
@@ -131,6 +120,28 @@ struct ForecastGridModelSelector: View {
                 .fill(theme.usesMaterial ? AnyShapeStyle(.thinMaterial) : AnyShapeStyle(Color.primary.opacity(colorScheme == .dark ? 0.12 : 0.05)))
         }
         .ventusGlassEffect(theme: theme, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private var selectionHeader: some View {
+        HStack(spacing: 8) {
+            Label("Forecast models", systemImage: "square.3.layers.3d")
+                .font(.headline)
+                .foregroundStyle(.primary)
+            Spacer(minLength: 8)
+            if isSelectionBusy {
+                ProgressView()
+                    .controlSize(.small)
+            }
+            Text("\(displayedSelection.count) selected")
+                .font(.subheadline)
+                .foregroundStyle(theme.accentColor)
+            if !alwaysShowsOptions {
+                Image(systemName: "chevron.down")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(theme.accentColor)
+                    .rotationEffect(.degrees(showsModelOptions ? 180 : 0))
+            }
+        }
     }
 
     private var selectedSummary: some View {
@@ -380,7 +391,7 @@ private struct ForecastModelTile: View {
 #if DEBUG
 #Preview("Forecast grid model selector") {
     ForecastGridModelSelector(
-        modelSummaryTitle: "Consensus (2 models)",
+        modelSummaryTitle: "Forecast models (2)",
         modelIDs: ["3", "4", "28"],
         selectedModelIDs: ["3", "28"],
         modelNamesByID: [

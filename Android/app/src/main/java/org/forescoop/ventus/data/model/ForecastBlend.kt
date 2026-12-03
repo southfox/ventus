@@ -70,7 +70,7 @@ fun blendForecasts(sources: List<ForecastModel>, fineTune: WindguruFineTune): Fo
     return Forecast(
         initStamp = base.initStamp,
         initDate = base.initDate,
-        modelName = "Consensus (${usable.size} models)",
+        modelName = "Forecast models (${usable.size})",
         weathers = weathers
     ).also { it.gmtHourOffset = base.gmtHourOffset }
 }

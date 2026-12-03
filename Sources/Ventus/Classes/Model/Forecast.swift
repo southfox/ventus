@@ -262,9 +262,9 @@ public extension Forecast {
     }
     var modelName: String? {
         guard let name = model_name,
-              let match = name.firstMatch(of: /^(?:Ventus Mix|Consensus) \((\d+) [^)]+\)$/),
+              let match = name.firstMatch(of: /^(?:Ventus Mix|Consensus|Forecast models) \((\d+)[^)]*\)$/),
               let count = Int(match.1) else { return model_name }
-        return "Consensus (%lld models)".localized(formatArguments: [count])
+        return "Forecast models (%lld)".localized(formatArguments: [count])
     }
     var numberOfWeathers: Int {
         weathers?.count ?? 0

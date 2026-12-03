@@ -98,13 +98,13 @@ struct ForecastMixInfoView: View {
             List {
                 if models.count > 1 {
                     Section {
-                        Text("Ventus combines the selected models into one forecast. Each hour is a weighted average of the models that have a value for that hour, using Windguru's default fine-tune.")
+                        Text("Ventus combines the selected models into one forecast with Windguru's default fine-tune. Each hour is a weighted average of the models that have a value for that hour. Ventus uses these weights as Windguru sets them and doesn't change them.")
                         explanation("square.grid.3x3", "Resolution", "Finer models count more: a 3 km model weighs about four times a 13 km one.")
                         explanation("clock.arrow.circlepath", "Freshness", "Older runs count less. A run 12 hours behind the newest weighs half; after \(Int(WindguruFineTune.current.cutoffHours)) hours it is left out.")
-                        explanation("slider.horizontal.3", "Preference", "Windguru's own preference for each model, the same as its default WG Mix.")
+                        explanation("slider.horizontal.3", "Preference", "Windguru's own preference for each model, as set in its default fine-tune.")
                         explanation("location.north.line", "Directions and rain", "Wind and wave directions are averaged as vectors. Rain uses the median of the models, and the highest value is kept as the maximum.")
                     } header: {
-                        Text("How the Consensus works")
+                        Text("Windguru's default fine-tune")
                     }
                 }
 
@@ -130,7 +130,7 @@ struct ForecastMixInfoView: View {
                         .accessibilityElement(children: .combine)
                     }
                 } header: {
-                    Text(models.count > 1 ? "Models in this mix" : "Forecast model")
+                    Text(models.count > 1 ? "Selected models" : "Forecast model")
                 } footer: {
                     if models.count > 1 {
                         Text("The share is each model's weight for the newest hours. Hours where a model has no value are shared among the others.")
@@ -145,7 +145,7 @@ struct ForecastMixInfoView: View {
                     }
                 }
             }
-            .navigationTitle(models.count > 1 ? "Consensus" : "Forecast model")
+            .navigationTitle(models.count > 1 ? "Forecast models" : "Forecast model")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
 #endif
@@ -171,7 +171,7 @@ struct ForecastMixInfoView: View {
 }
 
 #Preview("Forecast model summary") {
-    ForecastModelSummary(title: "Consensus (4 models)") {}
+    ForecastModelSummary(title: "Forecast models (4)") {}
         .padding()
 }
 #endif

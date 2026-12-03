@@ -5757,30 +5757,30 @@
         }
       }
     },
-    "How the Consensus works" : {
+    "Windguru's default fine-tune" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "So funktioniert der Konsens"
+            "value" : "Windgurus Standard-Feinabstimmung"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cómo funciona el consenso"
+            "value" : "Ajuste predeterminado de Windguru"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fonctionnement du consensus"
+            "value" : "Réglage par défaut de Windguru"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Como o consenso funciona"
+            "value" : "Ajuste padrão do Windguru"
           }
         }
       }
@@ -7172,30 +7172,30 @@
         }
       }
     },
-    "Models in this mix" : {
+    "Selected models" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelle in diesem Mix"
+            "value" : "Ausgewählte Modelle"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelos en esta mezcla"
+            "value" : "Modelos seleccionados"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modèles de ce mélange"
+            "value" : "Modèles sélectionnés"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelos neste mix"
+            "value" : "Modelos selecionados"
           }
         }
       }
@@ -11887,30 +11887,30 @@
         }
       }
     },
-    "Tap the Consensus model summary below the grid to expand the checkbox list. Keep at least one model selected, then use the consensus and comparison tools to judge agreement." : {
+    "Tap the Forecast models summary below the grid to expand the checkbox list. Keep at least one model selected, then use the comparison tools to judge agreement." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippe auf die Konsens-Modellübersicht unterhalb des Rasters, um die Checkbox-Liste zu erweitern. Behalte mindestens ein ausgewähltes Modell bei und nutze dann die Konsens- und Vergleichswerkzeuge, um die Übereinstimmung zu beurteilen."
+            "value" : "Tippe auf die Übersicht der Vorhersagemodelle unterhalb des Rasters, um die Checkbox-Liste zu erweitern. Behalte mindestens ein ausgewähltes Modell bei und nutze dann die Vergleichswerkzeuge, um die Übereinstimmung zu beurteilen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca el resumen del modelo Consenso debajo de la cuadrícula para expandir la lista de casillas. Mantén al menos un modelo seleccionado y luego usa las herramientas de consenso y comparación para evaluar la coincidencia."
+            "value" : "Toca el resumen de Modelos de pronóstico debajo de la cuadrícula para expandir la lista de casillas. Mantén al menos un modelo seleccionado y luego usa las herramientas de comparación para evaluar la coincidencia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez le résumé du modèle Consensus sous la grille pour développer la liste à cocher. Gardez au moins un modèle sélectionné, puis utilisez les outils de consensus et de comparaison pour évaluer la cohérence."
+            "value" : "Touchez le résumé Modèles de prévision sous la grille pour développer la liste à cocher. Gardez au moins un modèle sélectionné, puis utilisez les outils de comparaison pour évaluer la cohérence."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque no resumo do modelo Consenso abaixo da grade para expandir a lista de caixas de seleção. Mantenha pelo menos um modelo selecionado e, em seguida, use as ferramentas de consenso e comparação para avaliar a concordância."
+            "value" : "Toque no resumo de Modelos de previsão abaixo da grade para expandir a lista de caixas de seleção. Mantenha pelo menos um modelo selecionado e, em seguida, use as ferramentas de comparação para avaliar a concordância."
           }
         }
       }
@@ -13308,114 +13308,86 @@
         }
       }
     },
-    "Ventus combines selected models into a Consensus. Expand the model summary in the grid to change the selected sources." : {
+    "Ventus combines the selected models into one forecast. Expand the model summary in the grid to change the selected sources." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus kombiniert ausgewählte Modelle zu einem Konsens. Erweitere die Modellübersicht im Raster, um die ausgewählten Quellen zu ändern."
+            "value" : "Ventus kombiniert die ausgewählten Modelle zu einer Vorhersage. Erweitere die Modellübersicht im Raster, um die ausgewählten Quellen zu ändern."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus combina los modelos seleccionados en un consenso. Expande el resumen del modelo en la cuadrícula para cambiar las fuentes seleccionadas."
+            "value" : "Ventus combina los modelos seleccionados en un solo pronóstico. Expande el resumen del modelo en la cuadrícula para cambiar las fuentes seleccionadas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus combine les modèles sélectionnés en un consensus. Développez le résumé du modèle dans la grille pour modifier les sources sélectionnées."
+            "value" : "Ventus combine les modèles sélectionnés en une seule prévision. Développez le résumé du modèle dans la grille pour modifier les sources sélectionnées."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Ventus combina os modelos selecionados em um consenso. Expanda o resumo do modelo na grade para alterar as fontes selecionadas."
+            "value" : "O Ventus combina os modelos selecionados em uma única previsão. Expanda o resumo do modelo na grade para alterar as fontes selecionadas."
           }
         }
       }
     },
-    "Ventus combines the selected models into one forecast. Each hour is a weighted average of the models that have a value for that hour, using Windguru's default fine-tune." : {
+    "Ventus combines the selected models into one forecast with Windguru's default fine-tune. Each hour is a weighted average of the models that have a value for that hour. Ventus uses these weights as Windguru sets them and doesn't change them." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus kombiniert die ausgewählten Modelle zu einer Vorhersage. Jede Stunde ist ein gewichteter Mittelwert der Modelle, die für diese Stunde einen Wert haben, mit dem Standard-Fine-Tune von Windguru."
+            "value" : "Ventus kombiniert die ausgewählten Modelle mit Windgurus Standard-Feinabstimmung zu einer Vorhersage. Jede Stunde ist ein gewichteter Durchschnitt der Modelle, die für diese Stunde einen Wert haben. Ventus verwendet diese Gewichte so, wie Windguru sie festlegt, und ändert sie nicht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus combina los modelos seleccionados en un solo pronóstico. Cada hora es un promedio ponderado de los modelos que tienen un valor para esa hora, con el ajuste fino predeterminado de Windguru."
+            "value" : "Ventus combina los modelos seleccionados en un solo pronóstico con el ajuste predeterminado de Windguru. Cada hora es un promedio ponderado de los modelos que tienen un valor para esa hora. Ventus usa estos pesos tal como los define Windguru y no los modifica."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus combine les modèles sélectionnés en une seule prévision. Chaque heure est une moyenne pondérée des modèles qui ont une valeur pour cette heure, selon le réglage fin par défaut de Windguru."
+            "value" : "Ventus combine les modèles sélectionnés en une seule prévision avec le réglage par défaut de Windguru. Chaque heure est une moyenne pondérée des modèles qui ont une valeur pour cette heure. Ventus utilise ces poids tels que Windguru les définit et ne les modifie pas."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Ventus combina os modelos selecionados em uma única previsão. Cada hora é uma média ponderada dos modelos que têm valor para essa hora, usando o ajuste fino padrão do Windguru."
+            "value" : "O Ventus combina os modelos selecionados em uma única previsão com o ajuste padrão do Windguru. Cada hora é uma média ponderada dos modelos que têm um valor para essa hora. O Ventus usa esses pesos como o Windguru os define e não os altera."
           }
         }
       }
     },
-    "Consensus" : {
+    "Forecast models (%lld)" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konsens"
+            "value" : "Vorhersagemodelle (%lld)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenso"
+            "value" : "Modelos de pronóstico (%lld)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consensus"
+            "value" : "Modèles de prévision (%lld)"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenso"
-          }
-        }
-      }
-    },
-    "Consensus (%lld models)" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konsens (%lld Modelle)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenso (%lld modelos)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consensus (%lld modèles)"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenso (%lld modelos)"
+            "value" : "Modelos de previsão (%lld)"
           }
         }
       }
@@ -14240,30 +14212,30 @@
         }
       }
     },
-    "When multiple sources are selected, Ventus presents a Consensus: one continuous forecast assembled from the selected model data available for each hour." : {
+    "When multiple sources are selected, Ventus presents one continuous forecast assembled from the selected model data available for each hour." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn mehrere Quellen ausgewählt sind, zeigt Ventus einen Konsens: eine durchgehende Vorhersage, die aus den Daten der ausgewählten Modelle für jede Stunde zusammengestellt wird."
+            "value" : "Wenn mehrere Quellen ausgewählt sind, zeigt Ventus eine durchgehende Vorhersage, die aus den Daten der ausgewählten Modelle für jede Stunde zusammengestellt wird."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuando se seleccionan varias fuentes, Ventus presenta un consenso: un pronóstico continuo compuesto por los datos de los modelos seleccionados disponibles para cada hora."
+            "value" : "Cuando se seleccionan varias fuentes, Ventus presenta un pronóstico continuo compuesto por los datos de los modelos seleccionados disponibles para cada hora."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsque plusieurs sources sont sélectionnées, Ventus présente un consensus : une prévision continue composée des données des modèles sélectionnés disponibles pour chaque heure."
+            "value" : "Lorsque plusieurs sources sont sélectionnées, Ventus présente une prévision continue composée des données des modèles sélectionnés disponibles pour chaque heure."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando várias fontes são selecionadas, o Ventus apresenta um consenso: uma previsão contínua montada a partir dos dados dos modelos selecionados disponíveis para cada hora."
+            "value" : "Quando várias fontes são selecionadas, o Ventus apresenta uma previsão contínua montada a partir dos dados dos modelos selecionados disponíveis para cada hora."
           }
         }
       }
@@ -15154,30 +15126,30 @@
         }
       }
     },
-    "Windguru's own preference for each model, the same as its default WG Mix." : {
+    "Windguru's own preference for each model, as set in its default fine-tune." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die eigene Präferenz von Windguru für jedes Modell, wie im Standard-WG-Mix."
+            "value" : "Windgurus eigene Präferenz für jedes Modell, wie in seiner Standard-Feinabstimmung festgelegt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La preferencia de Windguru para cada modelo, la misma que en su WG Mix predeterminado."
+            "value" : "La preferencia de Windguru para cada modelo, tal como figura en su ajuste predeterminado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La préférence de Windguru pour chaque modèle, identique à son WG Mix par défaut."
+            "value" : "La préférence de Windguru pour chaque modèle, telle que définie dans son réglage par défaut."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A preferência do próprio Windguru para cada modelo, a mesma do seu WG Mix padrão."
+            "value" : "A preferência do próprio Windguru para cada modelo, conforme definida no seu ajuste padrão."
           }
         }
       }
