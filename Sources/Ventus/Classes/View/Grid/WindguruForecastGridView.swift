@@ -140,7 +140,7 @@ public struct WindguruForecastGridView: View {
                 modelNamesByID: viewModel.modelNamesByID,
                 showsSelection: isModelComparisonEnabled || selectedModelIDs.count < 2,
                 alwaysShowsOptions: isModelComparisonEnabled,
-                onToggleComparison: showsComparisonButton ? toggleModelComparison : nil,
+                onToggleComparison: comparisonToggleAction,
                 isUpdating: viewModel.isLoading,
                 updateFailed: viewModel.errorMessage != nil,
                 locationKey: forecast.identifier ?? forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),
@@ -480,6 +480,11 @@ public struct WindguruForecastGridView: View {
             ids.formUnion(["waveHeight", "wavePeriod", "waveDirection"])
         }
         return ids
+    }
+
+    private var comparisonToggleAction: (() -> Void)? {
+        guard showsComparisonButton else { return nil }
+        return { toggleModelComparison() }
     }
 
     private func toggleModelComparison() {
