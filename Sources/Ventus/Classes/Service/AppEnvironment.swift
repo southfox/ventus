@@ -22,7 +22,6 @@ public final class AppEnvironment: Sendable {
     public let sharedForecastSnapshotStore: SharedForecastSnapshotStoring
     let forecastCacheStore: ForecastCacheStoring
     public let windguruCredentialStore: WindguruCredentialStoring
-    let forecastWorkspaceSplitStore: ForecastWorkspaceSplitStoring
     let severeWeatherNotifier: ForecastSevereWeatherNotifier
 
     /// An inert environment for previews and tests uses in-memory SwiftData
@@ -56,7 +55,6 @@ public final class AppEnvironment: Sendable {
         self.forecastViewModeStore = ForecastViewModeStore(container: persistence.mapLocationsContainer)
         self.forecastAlertStore = forecastAlertStore
         self.forecastSevereWeatherNotificationsStore = forecastSevereWeatherNotificationsStore
-        self.forecastWorkspaceSplitStore = ForecastWorkspaceSplitStore(preferenceStore: preferenceStore)
         self.severeWeatherNotifier = ForecastSevereWeatherNotifier(
             notificationsStore: forecastSevereWeatherNotificationsStore,
             alertStore: forecastAlertStore
@@ -91,7 +89,6 @@ public final class AppEnvironment: Sendable {
         self.forecastViewModeStore = ForecastViewModeStore(container: persistence.mapLocationsContainer)
         self.forecastAlertStore = forecastAlertStore
         self.forecastSevereWeatherNotificationsStore = forecastSevereWeatherNotificationsStore
-        self.forecastWorkspaceSplitStore = ForecastWorkspaceSplitStore(preferenceStore: preferenceStore)
         self.severeWeatherNotifier = ForecastSevereWeatherNotifier(
             notificationsStore: forecastSevereWeatherNotificationsStore,
             alertStore: forecastAlertStore

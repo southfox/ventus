@@ -114,9 +114,9 @@
     <string name="lavender">Lavanda</string>
     <string name="desert">Desierto</string>
 
-    <string name="menu_dashboard">Panel de Pronóstico</string>
+    <string name="menu_dashboard">Panel</string>
     <string name="menu_grid">Cuadrícula de Pronóstico</string>
-    <string name="menu_graph">Gráfico de Pronóstico</string>
+    <string name="menu_graph">Gráfico</string>
     <string name="menu_settings">Ajustes</string>
     <string name="menu_help">Ayuda</string>
     <string name="menu_about">Acerca de</string>
@@ -163,6 +163,12 @@
     <string name="forecast_date_and_hour">Fecha y hora del pronóstico</string>
     <string name="choose_location">Elegir ubicación</string>
     <string name="forecast_model">Modelo de pronóstico</string>
-    <string name="ventus_mix">Ventus Mix (%1$d modelos)</string>
+    <string name="forecast_models_count">Modelos de pronóstico (%1$d)</string>
     <string name="condition_windy">Ventoso</string>
+    <string name="launch_intro_tagline">Pronósticos de viento y clima</string>
+    <string name="launch_intro_skip">Saltar la introducción</string>
+    <string name="about_launch_video">Video de inicio</string>
+    <string name="about_launch_video_title">Nubes de tormenta sobre Torres del Paine</string>
+    <string name="about_launch_video_author">Video de Marek Piwnicki en Pexels</string>
+    <string name="about_launch_video_thanks">Gracias a Marek Piwnicki por compartir este video gratuito de la Patagonia.</string>
 </resources>

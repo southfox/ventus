@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.fillMaxSize
 import org.forescoop.ventus.ui.dashboard.DashboardScreen
 import org.forescoop.ventus.ui.forecast.ForecastGridScreen
 import org.forescoop.ventus.ui.theme.VentusTheme
@@ -60,6 +61,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
 
+                androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
                 NavHost(navController = navController, startDestination = "dashboard") {
                     composable("dashboard") {
                         DashboardScreen(
@@ -215,6 +217,8 @@ class MainActivity : AppCompatActivity() {
                             )
                         }
                     }
+                }
+                org.forescoop.ventus.ui.common.LaunchIntroOverlay()
                 }
             }
         }

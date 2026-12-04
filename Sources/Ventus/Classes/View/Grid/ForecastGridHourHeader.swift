@@ -25,6 +25,7 @@ struct ForecastGridHourHeader: View {
     let onSelectHour: (String) -> Void
     var isCompact = false
     var showsSymbols = true
+    var firstHoursOfDay: Set<String> = []
 #if os(tvOS)
     @FocusState private var focusedHour: String?
 #endif
@@ -46,7 +47,8 @@ struct ForecastGridHourHeader: View {
                     daylightOverlay: daylightOverlay,
                     isSelected: selectedHour == hour,
                     onSelect: onSelectHour,
-                    focusedHour: $focusedHour
+                    focusedHour: $focusedHour,
+                    isFirstHourOfDay: firstHoursOfDay.contains(hour)
                 )
 #else
                 ForecastGridHourCell(
@@ -63,7 +65,8 @@ struct ForecastGridHourHeader: View {
                     isSelected: selectedHour == hour,
                     onSelect: onSelectHour,
                     isCompact: isCompact,
-                    showsSymbols: showsSymbols
+                    showsSymbols: showsSymbols,
+                    isFirstHourOfDay: firstHoursOfDay.contains(hour)
                 )
 #endif
             }
@@ -97,6 +100,15 @@ struct ForecastGridHourCell: View {
 #endif
     var isCompact = false
     var showsSymbols = true
+    var isFirstHourOfDay = false
+
+    private var timeRowHeight: CGFloat {
+#if os(tvOS)
+        34
+#else
+        isCompact ? 16 : 22
+#endif
+    }
 
     var body: some View {
         Button {
@@ -109,18 +121,20 @@ struct ForecastGridHourCell: View {
                 let spreadsWeatherSymbols = showsSymbols && !isMoonPhase &&
                     (agreement?.percentage ?? 0) == 0 &&
                     weatherSymbols(hour).count > 1
-                Text(day(hour))
-                    .font(dayFont)
-                    .lineLimit(isCompact ? 2 : 1)
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(isCompact ? 0.6 : 0.75)
-                    .frame(width: max(0, columnWidth - 2), height: isCompact ? 24 : 13)
                 Text(time(hour))
                     .font(timeFont)
-                    .foregroundStyle(eventTint)
+                    .foregroundStyle(isSelected ? Color.white : eventTint)
                     .lineLimit(1)
-                    .minimumScaleFactor(isCompact ? 0.6 : 0.75)
-                    .frame(width: max(0, columnWidth - 2), height: isCompact ? 12 : 15)
+                    .minimumScaleFactor(0.5)
+                    .allowsTightening(true)
+                    .padding(.horizontal, timeHorizontalPadding)
+                    .padding(.vertical, isCompact ? 1 : 2)
+                    .background {
+                        if isSelected {
+                            Capsule().fill(accentColor)
+                        }
+                    }
+                    .frame(width: max(0, columnWidth - 2), height: timeRowHeight)
                 if showsSymbols {
                     HStack(spacing: 2) {
                         if let daylightSymbol = daylightSymbol(hour) {
@@ -179,30 +193,37 @@ struct ForecastGridHourCell: View {
                         .foregroundStyle(.cyan.opacity(agreement.isLow ? 0.7 : 1))
                         .accessibilityLabel(agreement.accessibilityLabel)
                         .frame(height: isCompact ? 10 : 11)
+                } else if isSelected {
+                    Circle()
+                        .fill(accentColor)
+                        .frame(width: 5, height: 5)
+                        .frame(height: isCompact ? 10 : 11)
                 } else {
                     Color.clear.frame(height: isCompact ? 10 : 11)
                 }
             }
             .frame(width: columnWidth, height: height)
             .background {
-                if theme.usesMaterial && !isSelected {
+                if theme.usesMaterial {
                     Rectangle().fill(.thinMaterial)
                 } else {
-                    isSelected ? accentColor.opacity(0.22) : Color.secondary.opacity(colorScheme == .dark ? 0.20 : 0.12)
+                    Color.secondary.opacity(colorScheme == .dark ? 0.20 : 0.12)
                 }
             }
-            .ventusGlassEffect(theme: theme, in: RoundedRectangle(cornerRadius: 3))
+            .ventusGlassEffect(theme: theme, in: Rectangle())
             .overlay {
                 if daylightSymbol(hour) == nil {
                     Rectangle().fill(daylightOverlay(hour))
                 }
             }
-            .overlay {
-                if isSelected {
-                    ForecastGridHeaderSelectionBorder(cornerRadius: 3)
-                        .stroke(accentColor, lineWidth: 2)
+            .overlay(alignment: .leading) {
+                if isFirstHourOfDay {
+                    Rectangle()
+                        .fill(accentColor.opacity(0.45))
+                        .frame(width: 1)
                 }
             }
+            .animation(.snappy(duration: 0.2), value: isSelected)
         }
         .buttonStyle(.plain)
         .contentShape(Rectangle())
@@ -217,6 +238,13 @@ struct ForecastGridHourCell: View {
 
     private var accentColor: Color { theme.accentColor(for: colorScheme) }
 
+    private var timeHorizontalPadding: CGFloat {
+        guard isSelected else { return 1 }
+        let isEvent = time(hour).contains(":")
+        if isCompact { return isEvent ? 3 : 5 }
+        return isEvent ? 4 : 8
+    }
+
     private var eventTint: Color {
         guard !showsSymbols, let symbol = daylightSymbol(hour) else { return accentColor }
         return symbol.hasPrefix("moon") ? .indigo : .orange
@@ -227,12 +255,14 @@ struct ForecastGridHourCell: View {
         return count == 1 ? .title3 : .caption
     }
 
-    private var dayFont: Font {
-        .caption2
-    }
-
     private var timeFont: Font {
-        isCompact ? .caption2.bold() : .caption.bold()
+#if os(tvOS)
+        .headline
+#else
+        isSelected
+            ? (isCompact ? .caption.bold() : .subheadline.bold())
+            : (isCompact ? .caption.weight(.semibold) : .subheadline.weight(.semibold))
+#endif
     }
 
     private func hasPrecipitation(_ hour: String) -> Bool {
@@ -247,50 +277,6 @@ struct ForecastGridHourCell: View {
         case "moonset.fill": "moonset"
         default: symbolName.hasPrefix("moonphase.") ? "moon phase" : symbolName
         }
-    }
-}
-
-struct ForecastGridHeaderSelectionBorder: Shape {
-    let cornerRadius: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        let radius = min(cornerRadius, min(rect.width, rect.height) / 2)
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + radius))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.minX + radius, y: rect.minY),
-            control: CGPoint(x: rect.minX, y: rect.minY)
-        )
-        path.addLine(to: CGPoint(x: rect.maxX - radius, y: rect.minY))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.maxX, y: rect.minY + radius),
-            control: CGPoint(x: rect.maxX, y: rect.minY)
-        )
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        return path
-    }
-}
-
-struct ForecastGridDataSelectionBorder: Shape {
-    let cornerRadius: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        let radius = min(cornerRadius, min(rect.width, rect.height) / 2)
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY - radius))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.minX + radius, y: rect.maxY),
-            control: CGPoint(x: rect.minX, y: rect.maxY)
-        )
-        path.addLine(to: CGPoint(x: rect.maxX - radius, y: rect.maxY))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.maxX, y: rect.maxY - radius),
-            control: CGPoint(x: rect.maxX, y: rect.maxY)
-        )
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        return path
     }
 }
 

@@ -22,38 +22,88 @@ public struct ForecastDaylightSummary: View {
     public var body: some View {
         if let sunrise = forecast.sunrise,
            let sunset = forecast.sunset {
-            VStack(spacing: 5) {
-                HStack(spacing: 16) {
-                    Label("\(sunrise)", systemImage: "sunrise.fill")
-                    Spacer(minLength: 12)
-                    Label("\(sunset)", systemImage: "sunset.fill")
-                }
-                if let moon = ForecastMoonCalendar.info(
-                    for: forecast,
-                    on: forecast.forecastDate(hour: selectedHour) ?? .now
-                ) {
-                    HStack(spacing: 10) {
-                        Label("\(moon.phaseName) · \(moon.illuminationText)", systemImage: moon.symbolName)
-                        Spacer(minLength: 8)
-                        if let moonrise = moon.moonrise { Label(moonrise.formatted(date: .omitted, time: .shortened), systemImage: "moonrise.fill") }
-                        if let moonset = moon.moonset { Label(moonset.formatted(date: .omitted, time: .shortened), systemImage: "moonset.fill") }
+            let moon = ForecastMoonCalendar.info(for: forecast, on: forecast.forecastDate(hour: selectedHour) ?? .now)
+            HStack(alignment: .top, spacing: 0) {
+                item(symbol: "sunrise.fill", value: sunrise, caption: "Sunrise")
+                separator
+                item(symbol: "sunset.fill", value: sunset, caption: "Sunset")
+                if let moon {
+                    separator
+                    phaseItem(moon)
+                    if let moonrise = moon.moonrise {
+                        separator
+                        item(symbol: "moonrise.fill", value: moonrise.formatted(date: .omitted, time: .shortened), caption: "Moonrise")
                     }
-                    .font(.caption)
+                    if let moonset = moon.moonset {
+                        separator
+                        item(symbol: "moonset.fill", value: moonset.formatted(date: .omitted, time: .shortened), caption: "Moonset")
+                    }
                 }
             }
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(theme.accentColor)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 9)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.vertical, 12)
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity)
             .background {
-                RoundedRectangle(cornerRadius: 10)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(theme.usesMaterial ? AnyShapeStyle(.thinMaterial) : AnyShapeStyle(theme.accentColor.opacity(0.10)))
             }
-            .ventusGlassEffect(theme: theme, in: RoundedRectangle(cornerRadius: 10))
+            .ventusGlassEffect(theme: theme, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Sunrise at \(sunrise). Sunset at \(sunset).")
             .accessibilityIdentifier("forecast.daylight")
         }
+    }
+
+    private var separator: some View {
+        Rectangle()
+            .fill(theme.accentColor.opacity(0.25))
+            .frame(width: 1)
+            .padding(.vertical, 6)
+    }
+
+    private func item(symbol: String, value: String, caption: LocalizedStringKey) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: symbol)
+                .font(.title3)
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(theme.accentColor)
+                .frame(height: 26)
+            Text(value)
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text(caption)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 2)
+    }
+
+    private func phaseItem(_ moon: ForecastMoonInfo) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: moon.symbolName)
+                .font(.title3)
+                .foregroundStyle(theme.accentColor)
+                .frame(height: 26)
+            Text(moon.phaseName)
+                .font(.caption.weight(.semibold))
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(moon.illuminationText)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity)
+        .layoutPriority(1)
+        .padding(.horizontal, 2)
     }
 }
 
@@ -69,6 +119,7 @@ public struct ForecastWeatherDetails: View {
     public let modelNamesByID: [String: String]
     public let isModelComparisonEnabled: Bool
     @State private var showsCloudLayers = false
+    @Environment(\.forecastDetailRowSpacing) private var rowSpacing
 
     public init(
         forecast: SpotForecast,
@@ -93,7 +144,7 @@ public struct ForecastWeatherDetails: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: rowSpacing) {
             cloudCover(
                 total: weather?.cloudCoverTotal(hh: hour),
                 high: weather?.cloudCoverHigh(hh: hour),
@@ -195,27 +246,28 @@ public struct ForecastWeatherDetails: View {
     }
 
     private func cloudCover(total: Int?, high: Int?, mid: Int?, low: Int?) -> some View {
-        HStack(alignment: .bottom, spacing: 16) {
-            Button {
-                showsCloudLayers.toggle()
-            } label: {
-                Label("Cloud", systemImage: "cloud.fill")
-                    .foregroundStyle(theme.accentColor)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Cloud cover")
-            .accessibilityHint(showsCloudLayers ? "Shows total cloud cover" : "Shows high, mid, and low cloud cover")
-            Spacer(minLength: 16)
+        LabeledContent {
             if showsCloudLayers {
                 HStack(alignment: .bottom, spacing: 8) {
                     cloudColumn("High", value: high)
                     cloudColumn("Mid", value: mid)
                     cloudColumn("Low", value: low)
                 }
+                .frame(maxWidth: 180)
             } else {
                 Text(percent(total))
                     .monospacedDigit()
             }
+        } label: {
+            Button {
+                showsCloudLayers.toggle()
+            } label: {
+                Label("Cloud cover", systemImage: "cloud.fill")
+                    .foregroundStyle(theme.accentColor)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Cloud cover")
+            .accessibilityHint(showsCloudLayers ? "Shows total cloud cover" : "Shows high, mid, and low cloud cover")
         }
     }
 

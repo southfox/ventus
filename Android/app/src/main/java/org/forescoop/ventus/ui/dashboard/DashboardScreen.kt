@@ -1,5 +1,14 @@
 package org.forescoop.ventus.ui.dashboard
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -114,14 +123,19 @@ fun DashboardScreen(
                     )
                 ) {
                     AnimatedWeatherBackground(forecast = state.spotForecast, hour = state.selectedHour)
-                    
+                    val dashboardScroll = rememberScrollState()
+                    val locationTitleThreshold = with(LocalDensity.current) { 420.dp.toPx() }
+                    val showsLocationTitle by remember {
+                        derivedStateOf { dashboardScroll.value > locationTitleThreshold }
+                    }
+
                     Column(
                         modifier = Modifier
                             .fillMaxHeight()
                             .widthIn(max = 1100.dp)
                             .fillMaxWidth()
                             .align(Alignment.TopCenter)
-                            .verticalScroll(rememberScrollState())
+                            .verticalScroll(dashboardScroll)
                     ) {
                         VentusTopBar(
                             currentRoute = "dashboard",
@@ -151,12 +165,7 @@ fun DashboardScreen(
                                 .padding(start = 24.dp, end = 16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = "Ventus",
-                                modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.headlineLarge,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Spacer(modifier = Modifier.weight(1f))
                             IconButton(onClick = { viewModel.retry() }) {
                                 Icon(
                                     imageVector = Icons.Outlined.Refresh,
@@ -342,6 +351,32 @@ fun DashboardScreen(
                             SummarySection(state.summary)
                         }
                     }
+                    AnimatedVisibility(
+                        visible = showsLocationTitle,
+                        enter = fadeIn() + slideInVertically { -it },
+                        exit = fadeOut() + slideOutVertically { -it },
+                        modifier = Modifier.align(Alignment.TopCenter)
+                    ) {
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .statusBarsPadding(),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                            shadowElevation = 2.dp
+                        ) {
+                            Text(
+                                text = state.spotForecast.locationDisplayName(),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { onNavigateToSearch() }
+                                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                            )
+                        }
+                    }
                 }
             }
             is DashboardUiState.Error -> {
@@ -432,7 +467,7 @@ fun DashboardContent(
         val availableModels = spotForecast.forecasts.filter { it.model != null && it.info != null }
         var modelMenuExpanded by remember { mutableStateOf(false) }
         val mixCount = spotForecast.forecasts.count { it.model != MIX_MODEL_ID && it.info != null }
-        val mixTitle = stringResource(R.string.ventus_mix, mixCount)
+        val mixTitle = stringResource(R.string.forecast_models_count, mixCount)
         val modelTitle = if (spotForecast.forecastModel?.model == MIX_MODEL_ID) mixTitle
             else forecast?.modelName ?: spotForecast.forecastModel?.model ?: stringResource(R.string.forecast_model)
         Row(

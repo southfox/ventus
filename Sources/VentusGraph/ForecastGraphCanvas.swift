@@ -18,10 +18,18 @@ public struct ForecastGraphCanvas: View {
     public let temperatureColorStops: [ForecastGraphColorStop]
     public let temperatureUnitLabel: String
     public let temperatureToCelsius: @Sendable (Double) -> Double
+    public let waveUnitLabel: String
 
     @Environment(\.colorScheme) private var colorScheme
+#if os(iOS) || os(visionOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+#endif
     @State private var scrollPosition = ScrollPosition(edge: .leading)
     @State private var didScrollToSelection = false
+    @State private var showsInspector = false
+    @State private var scrollOffset: CGFloat = 0
+    @State private var viewportWidth: CGFloat = 0
+    @AppStorage("graph.hiddenLayers") private var hiddenLayersRaw = ""
 
     public init(
         points: [ForecastGraphPoint],
@@ -32,7 +40,8 @@ public struct ForecastGraphCanvas: View {
         windColorStops: [ForecastGraphColorStop] = ForecastGraphScale.windKnots,
         temperatureColorStops: [ForecastGraphColorStop] = ForecastGraphScale.temperatureCelsius,
         temperatureUnitLabel: String = "°C",
-        temperatureToCelsius: @escaping @Sendable (Double) -> Double = { $0 }
+        temperatureToCelsius: @escaping @Sendable (Double) -> Double = { $0 },
+        waveUnitLabel: String = "m"
     ) {
         self.points = points
         self.comparisonSeries = comparisonSeries
@@ -43,7 +52,21 @@ public struct ForecastGraphCanvas: View {
         self.temperatureColorStops = temperatureColorStops.count > 1 ? temperatureColorStops : ForecastGraphScale.temperatureCelsius
         self.temperatureUnitLabel = temperatureUnitLabel
         self.temperatureToCelsius = temperatureToCelsius
+        self.waveUnitLabel = waveUnitLabel
     }
+
+    private var visibility: ForecastGraphLayerVisibility {
+        get { ForecastGraphLayerVisibility(rawValue: hiddenLayersRaw) }
+        nonmutating set { hiddenLayersRaw = newValue.rawValue }
+    }
+
+    private func shows(_ layer: ForecastGraphLayer) -> Bool { visibility.shows(layer) }
+
+    private var availableLayers: [ForecastGraphLayer] {
+        ForecastGraphLayer.allCases.filter { $0 != .wave || hasWaveData }
+    }
+
+    private var selectedIndex: Int? { samples.firstIndex { $0.id == selectedID } }
 
     static let hourWidth: CGFloat = 16
     static let horizontalInset: CGFloat = 14
@@ -75,9 +98,12 @@ public struct ForecastGraphCanvas: View {
                 .contentShape(Rectangle())
 #if !os(tvOS)
                 .simultaneousGesture(SpatialTapGesture().onEnded { value in
-                    selectSample(at: value.location.x)
+                    handleTap(at: value.location.x)
                 })
 #endif
+                .overlay(alignment: .topLeading) {
+                    inspector
+                }
             }
             .scrollPosition($scrollPosition)
             .scrollIndicators(.hidden)
@@ -85,36 +111,139 @@ public struct ForecastGraphCanvas: View {
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.containerSize.width
             } action: { _, viewportWidth in
+                self.viewportWidth = viewportWidth
                 scrollToSelection(viewportWidth: viewportWidth)
             }
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.contentOffset.x
+            } action: { _, offset in
+                scrollOffset = offset
+            }
+        }
+        .onChange(of: selectedID) { _, _ in
+            if selectedIndex == nil { showsInspector = false }
         }
         .accessibilityLabel(hasWaveData
             ? "Wind, gust, cloud cover, humidity, pressure, temperature, precipitation and wave forecast graph"
             : "Wind, gust, cloud cover, humidity, pressure, temperature and precipitation forecast graph")
     }
 
-    private var legend: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 12) {
-                ForecastGraphLegendItem(label: Text("Wind (\(windUnitLabel))"), color: .primary, style: .line)
-                ForecastGraphLegendItem(label: Text("Gusts"), style: .gradient(ForecastGraphScale.gradientStops(for: windColorStops, from: 0, to: 35)))
-                ForecastGraphLegendItem(label: Text("Cloud cover"), color: .gray.opacity(0.55), style: .area)
-                ForecastGraphLegendItem(label: Text("Humidity"), color: .green, style: .line)
-                ForecastGraphLegendItem(label: Text("Pressure"), color: .blue, style: .line)
-                ForecastGraphLegendItem(label: Text("Temperature (\(temperatureUnitLabel))"), style: .gradientDot(ForecastGraphScale.gradientStops(for: temperatureColorStops, from: 5, to: 30)))
-                ForecastGraphLegendItem(label: Text("Rain"), color: .blue.opacity(0.6), style: .bar)
-                ForecastGraphLegendItem(label: Text("Wind direction"), color: .primary, style: .arrow)
-                if hasWaveData {
-                    ForecastGraphLegendItem(label: Text("Wave"), color: .indigo, style: .area)
+    @ViewBuilder private var legend: some View {
+        if usesWrappingLegend {
+            ForecastGraphFlowLayout(spacing: 14, lineSpacing: 8) {
+                legendItems
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        } else {
+            ScrollView(.horizontal) {
+                HStack(spacing: 14) {
+                    legendItems
                 }
-                ForEach(Array(comparisonSeries.enumerated()), id: \.element.id) { index, series in
-                    ForecastGraphLegendItem(label: Text(series.name), color: comparisonColor(for: index), style: .line)
-                }
+                .padding(.vertical, 4)
+            }
+            .scrollIndicators(.hidden)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+    }
+
+    private var usesWrappingLegend: Bool {
+#if os(iOS) || os(visionOS)
+        horizontalSizeClass != .compact
+#else
+        true
+#endif
+    }
+
+    @ViewBuilder private var legendItems: some View {
+        ForEach(availableLayers) { layer in
+            legendItem(layer)
+        }
+        if shows(.wind) {
+            ForEach(Array(comparisonSeries.enumerated()), id: \.element.id) { index, series in
+                ForecastGraphLegendItem(label: Text(series.name), color: comparisonColor(for: index), style: .line)
             }
         }
-        .scrollIndicators(.hidden)
-        .font(.caption2)
-        .foregroundStyle(.secondary)
+    }
+
+    private func legendItem(_ layer: ForecastGraphLayer) -> some View {
+        let swatch = swatch(for: layer)
+        let isHidden = !shows(layer)
+        return ForecastGraphLegendItem(label: legendTitle(for: layer), color: swatch.color, style: swatch.style, isHidden: isHidden)
+            .padding(.vertical, 4)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                withAnimation(.easeInOut(duration: 0.2)) { visibility.toggle(layer) }
+            }
+            .onLongPressGesture(minimumDuration: 0.4) {
+                withAnimation(.easeInOut(duration: 0.2)) { visibility.isolate(layer, among: availableLayers) }
+            }
+            .help(layer.detail)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityValue(isHidden ? Text("Hidden") : Text("Shown"))
+            .accessibilityHint(Text("Shows or hides this layer"))
+            .accessibilityAction(named: Text("Isolate")) {
+                visibility.isolate(layer, among: availableLayers)
+            }
+    }
+
+    private func legendTitle(for layer: ForecastGraphLayer) -> Text {
+        switch layer {
+        case .wind: Text("Wind (\(windUnitLabel))")
+        case .temperature: Text("Temperature (\(temperatureUnitLabel))")
+        default: Text(layer.title)
+        }
+    }
+
+    private func swatch(for layer: ForecastGraphLayer) -> (color: Color, style: ForecastGraphSwatch.Style) {
+        switch layer {
+        case .wind: (.primary, .line)
+        case .gusts: (.clear, .gradient(ForecastGraphScale.gradientStops(for: windColorStops, from: 0, to: 35)))
+        case .cloud: (.gray.opacity(0.55), .area)
+        case .humidity: (.green, .line)
+        case .pressure: (.blue, .line)
+        case .temperature: (.clear, .gradientDot(ForecastGraphScale.gradientStops(for: temperatureColorStops, from: 5, to: 30)))
+        case .rain: (.blue.opacity(0.6), .bar)
+        case .direction: (.primary, .arrow)
+        case .wave: (.indigo, .area)
+        }
+    }
+
+    @ViewBuilder private var inspector: some View {
+        if showsInspector, let index = selectedIndex {
+            let sample = samples[index]
+            let cardWidth: CGFloat = 236
+            let gap: CGFloat = 14
+            let selectedX = x(for: sample.date)
+            let visibleRight = scrollOffset + (viewportWidth > 0 ? viewportWidth : width)
+            let fitsRight = selectedX + gap + cardWidth <= visibleRight
+            let proposed = fitsRight ? selectedX + gap : selectedX - gap - cardWidth
+            let cardX = min(max(proposed, scrollOffset + 4), max(visibleRight - cardWidth - 4, scrollOffset + 4))
+            ForecastGraphInspector(
+                point: sample,
+                title: "\(sample.date.formatted(.dateTime.weekday(.wide).month(.wide).day())) · \(hourLabel(for: sample.date))",
+                layers: availableLayers.filter(shows),
+                swatch: swatch(for:),
+                windUnitLabel: windUnitLabel,
+                waveUnitLabel: waveUnitLabel,
+                temperatureUnitLabel: temperatureUnitLabel
+            )
+            .contentShape(Rectangle())
+            .onTapGesture {}
+            .offset(x: cardX, y: 44)
+            .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: fitsRight ? .leading : .trailing)))
+            .id(sample.id)
+        }
+    }
+
+    private func handleTap(at locationX: CGFloat) {
+        if showsInspector {
+            withAnimation(.easeOut(duration: 0.15)) { showsInspector = false }
+            return
+        }
+        selectSample(at: locationX)
+        withAnimation(.snappy(duration: 0.25)) { showsInspector = true }
     }
 
     private func selectSample(at locationX: CGFloat) {
@@ -186,11 +315,28 @@ public struct ForecastGraphCanvas: View {
             drawWavePanel(in: &context, rect: wave)
         }
         if let selected = samples.first(where: { $0.id == selectedID }) {
+            let selectedX = x(for: selected.date)
             var selection = Path()
-            selection.move(to: CGPoint(x: x(for: selected.date), y: layout.top))
-            selection.addLine(to: CGPoint(x: x(for: selected.date), y: layout.bottom))
+            selection.move(to: CGPoint(x: selectedX, y: layout.axis.maxY - 2))
+            selection.addLine(to: CGPoint(x: selectedX, y: layout.bottom))
             context.stroke(selection, with: .color(.accentColor), style: StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
+            let label = context.resolve(
+                Text(hourLabel(for: selected.date)).font(.caption2.weight(.bold).monospacedDigit()).foregroundStyle(.white)
+            )
+            let size = label.measure(in: CGSize(width: 120, height: 40))
+            let pill = CGRect(x: selectedX - size.width / 2 - 8, y: 27 - size.height / 2 - 3, width: size.width + 16, height: size.height + 6)
+            context.fill(Path(roundedRect: pill, cornerRadius: pill.height / 2), with: .color(.accentColor))
+            context.draw(label, at: CGPoint(x: selectedX, y: 27))
         }
+    }
+
+    private func drawMarker(in context: inout GraphicsContext, at point: CGPoint, color: Color, radius: CGFloat = 4.5) {
+        let outer = Path(ellipseIn: CGRect(x: point.x - radius - 1.5, y: point.y - radius - 1.5, width: (radius + 1.5) * 2, height: (radius + 1.5) * 2))
+        let inner = Path(ellipseIn: CGRect(x: point.x - radius, y: point.y - radius, width: radius * 2, height: radius * 2))
+        context.fill(outer, with: .color(colorScheme == .dark ? .black : .white))
+        context.fill(inner, with: .color(color))
+        let core = Path(ellipseIn: CGRect(x: point.x - radius / 2.4, y: point.y - radius / 2.4, width: radius / 1.2, height: radius / 1.2))
+        context.fill(core, with: .color(colorScheme == .dark ? .black : .white))
     }
 
     private func drawNightShading(in context: inout GraphicsContext, layout: Layout) {
@@ -275,34 +421,38 @@ public struct ForecastGraphCanvas: View {
             for: windColorStops,
             from: 0,
             to: maximum * windToKnots,
-            opacity: colorScheme == .dark ? 0.72 : 0.85,
+            opacity: colorScheme == .dark ? 0.6 : 0.72,
             dimsBrightColors: colorScheme == .dark
         )
-        context.fill(gustArea, with: .linearGradient(
-            Gradient(stops: stops),
-            startPoint: CGPoint(x: 0, y: rect.maxY),
-            endPoint: CGPoint(x: 0, y: plotTop)
-        ))
+        if shows(.gusts) {
+            context.fill(gustArea, with: .linearGradient(
+                Gradient(stops: stops),
+                startPoint: CGPoint(x: 0, y: rect.maxY),
+                endPoint: CGPoint(x: 0, y: plotTop)
+            ))
+        }
 
         var baseline = Path()
         baseline.move(to: CGPoint(x: xs[0], y: rect.maxY))
         baseline.addLine(to: CGPoint(x: xs[xs.count - 1], y: rect.maxY))
         context.stroke(baseline, with: .color(.secondary.opacity(0.35)), lineWidth: 1)
 
-        for (seriesIndex, series) in comparisonSeries.enumerated() {
-            let valuesByID = Dictionary(series.points.map { ($0.id, $0.wind) }, uniquingKeysWith: { first, _ in first })
-            let values = samples.map { valuesByID[$0.id] ?? $0.wind }
-            context.stroke(smoothPath(values, xs: xs, y: y), with: .color(comparisonColor(for: seriesIndex)), lineWidth: 1.5)
+        if shows(.wind) {
+            for (seriesIndex, series) in comparisonSeries.enumerated() {
+                let valuesByID = Dictionary(series.points.map { ($0.id, $0.wind) }, uniquingKeysWith: { first, _ in first })
+                let values = samples.map { valuesByID[$0.id] ?? $0.wind }
+                context.stroke(smoothPath(values, xs: xs, y: y), with: .color(comparisonColor(for: seriesIndex)), lineWidth: 1.5)
+            }
+            context.stroke(smoothPath(samples.map(\.wind), xs: xs, y: y), with: .color(.primary), lineWidth: 2)
         }
-        context.stroke(smoothPath(samples.map(\.wind), xs: xs, y: y), with: .color(.primary), lineWidth: 2)
 
         var labels = context
         labels.addFilter(.shadow(color: colorScheme == .dark ? .black.opacity(0.9) : .white.opacity(0.95), radius: 1.5))
-        for index in labelIndices() {
+        for index in labelIndices(every: 2) {
             let sample = samples[index]
             let gustPoint = CGPoint(x: xs[index], y: y(sample.gust))
             let windPoint = CGPoint(x: xs[index], y: y(sample.wind))
-            if windPoint.y - gustPoint.y >= 14 {
+            if shows(.gusts), windPoint.y - gustPoint.y >= 14 {
                 context.draw(
                     Text(sample.gust, format: .number.precision(.fractionLength(0)))
                         .font(.caption2.monospacedDigit())
@@ -310,16 +460,31 @@ public struct ForecastGraphCanvas: View {
                     at: CGPoint(x: gustPoint.x, y: gustPoint.y - 8)
                 )
             }
-            labels.draw(
-                Text(sample.wind, format: .number.precision(.fractionLength(0)))
-                    .font(.caption2.monospacedDigit().weight(.semibold)),
-                at: CGPoint(x: windPoint.x, y: windPoint.y - 9)
-            )
-            if let direction = sample.direction {
+            if shows(.wind) {
+                labels.draw(
+                    Text(sample.wind, format: .number.precision(.fractionLength(0)))
+                        .font(.caption2.monospacedDigit().weight(.semibold)),
+                    at: CGPoint(x: windPoint.x, y: windPoint.y - 9)
+                )
+            }
+        }
+        if shows(.direction) {
+            for index in labelIndices() {
+                let sample = samples[index]
+                guard let direction = sample.direction else { continue }
+                let windY = shows(.wind) ? y(sample.wind) + 14 : rect.maxY - 10
                 var arrow = labels
-                arrow.translateBy(x: windPoint.x, y: min(windPoint.y + 14, rect.maxY + 14))
+                arrow.translateBy(x: xs[index], y: min(windY, rect.maxY + 14))
                 arrow.rotate(by: .degrees(direction))
                 arrow.draw(Text(Image(systemName: "arrow.down")).font(.caption2.weight(.bold)), at: .zero)
+            }
+        }
+        if let index = selectedIndex {
+            if shows(.gusts) {
+                drawMarker(in: &context, at: CGPoint(x: xs[index], y: y(samples[index].gust)), color: .orange, radius: 3.5)
+            }
+            if shows(.wind) {
+                drawMarker(in: &context, at: CGPoint(x: xs[index], y: y(samples[index].wind)), color: .accentColor)
             }
         }
     }
@@ -327,16 +492,18 @@ public struct ForecastGraphCanvas: View {
     private func drawWeatherPanel(in context: inout GraphicsContext, layout: Layout) {
         let rect = layout.weather
         let xs = samples.map { x(for: $0.date) }
-        drawClouds(in: &context, rect: rect, xs: xs)
+        if shows(.cloud) {
+            drawClouds(in: &context, rect: rect, xs: xs)
+        }
 
-        for (index, sample) in samples.enumerated() where sample.precipitation > 0.05 {
+        for (index, sample) in samples.enumerated() where shows(.rain) && sample.precipitation > 0.05 {
             let barHeight = min(CGFloat(sample.precipitation) * 14, rect.height * 0.4)
             let barWidth = max(Self.hourWidth * CGFloat(typicalStep) - 3, 3)
             context.fill(
                 Path(roundedRect: CGRect(x: xs[index] - barWidth / 2, y: rect.maxY - barHeight, width: barWidth, height: barHeight), cornerRadius: 1),
                 with: .color(.blue.opacity(0.55))
             )
-            if sample.precipitation >= 1, labelIndices().contains(index) {
+            if sample.precipitation >= 1, labelIndices(every: 2).contains(index) {
                 context.draw(
                     Text(sample.precipitation, format: .number.precision(.fractionLength(0...1)))
                         .font(.caption2.monospacedDigit())
@@ -348,8 +515,10 @@ public struct ForecastGraphCanvas: View {
 
         let inner = rect.insetBy(dx: 0, dy: 14)
         let humidityY: (Double) -> CGFloat = { inner.maxY - CGFloat(min(max($0, 0), 100) / 100) * inner.height }
-        context.stroke(smoothPath(samples.map(\.humidity), xs: xs, y: humidityY), with: .color(.green), lineWidth: 1.5)
-        for index in labelIndices(every: 2) {
+        if shows(.humidity) {
+            context.stroke(smoothPath(samples.map(\.humidity), xs: xs, y: humidityY), with: .color(.green), lineWidth: 1.5)
+        }
+        for index in labelIndices(every: 4) where shows(.humidity) {
             context.draw(
                 Text(samples[index].humidity, format: .number.precision(.fractionLength(0)))
                     .font(.caption2.monospacedDigit())
@@ -359,7 +528,7 @@ public struct ForecastGraphCanvas: View {
         }
 
         let pressures = samples.map(\.pressure).filter { $0 > 0 }
-        if let low = pressures.min(), let high = pressures.max() {
+        if shows(.pressure), let low = pressures.min(), let high = pressures.max() {
             let center = (low + high) / 2
             let halfSpan = max((high - low) / 2 + 2, 6)
             let pressureY: (Double) -> CGFloat = { value in
@@ -368,7 +537,7 @@ public struct ForecastGraphCanvas: View {
             }
             let values = samples.map { $0.pressure > 0 ? $0.pressure : center }
             context.stroke(smoothPath(values, xs: xs, y: pressureY), with: .color(.blue), lineWidth: 1.5)
-            for index in labelIndices(offset: 1, every: 2) where samples[index].pressure > 0 {
+            for index in labelIndices(offset: 2, every: 4) where samples[index].pressure > 0 {
                 context.draw(
                     Text(samples[index].pressure, format: .number.precision(.fractionLength(0)).grouping(.never))
                         .font(.caption2.monospacedDigit())
@@ -376,10 +545,16 @@ public struct ForecastGraphCanvas: View {
                     at: CGPoint(x: xs[index], y: pressureY(samples[index].pressure) - 8)
                 )
             }
+            if let index = selectedIndex, samples[index].pressure > 0 {
+                drawMarker(in: &context, at: CGPoint(x: xs[index], y: pressureY(samples[index].pressure)), color: .blue, radius: 3.5)
+            }
+        }
+        if shows(.humidity), let index = selectedIndex {
+            drawMarker(in: &context, at: CGPoint(x: xs[index], y: humidityY(samples[index].humidity)), color: .green, radius: 3.5)
         }
 
         let temperatures = samples.map(\.temperature)
-        if let low = temperatures.min(), let high = temperatures.max() {
+        if shows(.temperature), let low = temperatures.min(), let high = temperatures.max() {
             let center = (low + high) / 2
             let halfSpan = max((high - low) / 2 + 1.5, 4)
             let band = inner.insetBy(dx: 0, dy: 10)
@@ -388,10 +563,21 @@ public struct ForecastGraphCanvas: View {
                 return band.maxY - CGFloat(normalized) * band.height
             }
             context.stroke(smoothPath(temperatures, xs: xs, y: temperatureY), with: .color(.primary.opacity(0.7)), lineWidth: 1)
-            for index in labelIndices() {
+            var bubbleIndices = labelIndices(every: 2)
+            if let selected = selectedIndex {
+                bubbleIndices.removeAll { abs($0 - selected) < labelStride }
+                bubbleIndices.append(selected)
+            }
+            for index in bubbleIndices {
                 let value = samples[index].temperature
                 let center = CGPoint(x: xs[index], y: temperatureY(value))
-                let circle = Path(ellipseIn: CGRect(x: center.x - 10, y: center.y - 10, width: 20, height: 20))
+                let isSelected = index == selectedIndex
+                let radius: CGFloat = isSelected ? 12 : 10
+                let circle = Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
+                if isSelected {
+                    let ring = Path(ellipseIn: CGRect(x: center.x - radius - 3, y: center.y - radius - 3, width: (radius + 3) * 2, height: (radius + 3) * 2))
+                    context.fill(ring, with: .color(.accentColor))
+                }
                 context.fill(circle, with: .color(ForecastGraphScale.color(for: temperatureToCelsius(value), in: temperatureColorStops)))
                 context.stroke(circle, with: .color(.black.opacity(0.55)), lineWidth: 0.75)
                 context.draw(
@@ -444,6 +630,7 @@ public struct ForecastGraphCanvas: View {
     }
 
     private func drawWavePanel(in context: inout GraphicsContext, rect: CGRect) {
+        guard shows(.wave) else { return }
         let xs = samples.map { x(for: $0.date) }
         let maxWave = max((samples.compactMap(\.wave) + comparisonSeries.flatMap { $0.points.compactMap(\.wave) }).max() ?? 1, 1)
         let waveY: (Double) -> CGFloat = { rect.maxY - CGFloat($0 / maxWave) * (rect.height - 14) }
@@ -454,7 +641,10 @@ public struct ForecastGraphCanvas: View {
         waveArea.closeSubpath()
         context.fill(waveArea, with: .color(.indigo.opacity(0.25)))
         context.stroke(smoothPath(waveValues, xs: xs, y: waveY), with: .color(.indigo), lineWidth: 1.5)
-        for index in labelIndices() where samples[index].wave != nil {
+        if let index = selectedIndex, let wave = samples[index].wave {
+            drawMarker(in: &context, at: CGPoint(x: xs[index], y: waveY(wave)), color: .indigo, radius: 3.5)
+        }
+        for index in labelIndices(every: 2) where samples[index].wave != nil {
             let point = CGPoint(x: xs[index], y: waveY(samples[index].wave ?? 0))
             context.draw(
                 Text(samples[index].wave ?? 0, format: .number.precision(.fractionLength(1))).font(.caption2.monospacedDigit()),

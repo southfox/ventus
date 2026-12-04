@@ -8,25 +8,20 @@
 
 import SwiftUI
 
-struct ForecastGraphLegendItem: View {
+struct ForecastGraphSwatch: View {
     enum Style { case line, area, dot, bar, arrow, gradient([Gradient.Stop]), gradientDot([Gradient.Stop]) }
 
-    let label: Text
     var color: Color = .clear
     let style: Style
 
     var body: some View {
-        HStack(spacing: 5) {
-            swatch.frame(width: 22, height: 12)
-            label.lineLimit(1)
-        }
-        .accessibilityElement(children: .combine)
+        content.frame(width: 22, height: 12)
     }
 
-    @ViewBuilder private var swatch: some View {
+    @ViewBuilder private var content: some View {
         switch style {
         case .line:
-            Capsule().fill(color).frame(height: 2)
+            Capsule().fill(color).frame(height: 3)
         case .area:
             RoundedRectangle(cornerRadius: 2).fill(color)
         case .dot:
@@ -43,5 +38,24 @@ struct ForecastGraphLegendItem: View {
                 .fill(LinearGradient(stops: stops, startPoint: .leading, endPoint: .trailing))
                 .frame(width: 12)
         }
+    }
+}
+
+struct ForecastGraphLegendItem: View {
+    let label: Text
+    var color: Color = .clear
+    let style: ForecastGraphSwatch.Style
+    var isHidden = false
+
+    var body: some View {
+        HStack(spacing: 5) {
+            ForecastGraphSwatch(color: color, style: style)
+                .opacity(isHidden ? 0.3 : 1)
+            label
+                .lineLimit(1)
+                .strikethrough(isHidden)
+                .opacity(isHidden ? 0.5 : 1)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

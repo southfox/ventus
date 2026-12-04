@@ -18,6 +18,7 @@ public struct ForecastWindDetails: View {
     public let modelForecasts: [SpotForecast]
     public let modelNamesByID: [String: String]
     public let isModelComparisonEnabled: Bool
+    @Environment(\.forecastDetailRowSpacing) private var rowSpacing
 
     public init(
         forecast: SpotForecast,
@@ -40,7 +41,7 @@ public struct ForecastWindDetails: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: rowSpacing) {
             ForecastUnitSelector(
                 "Wind speed unit",
                 selection: $windSpeedUnit,

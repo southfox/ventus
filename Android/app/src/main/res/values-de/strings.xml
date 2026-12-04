@@ -114,9 +114,9 @@
     <string name="lavender">Lavendel</string>
     <string name="desert">Wüste</string>
 
-    <string name="menu_dashboard">Vorhersage-Dashboard</string>
+    <string name="menu_dashboard">Dashboard</string>
     <string name="menu_grid">Vorhersage-Gitter</string>
-    <string name="menu_graph">Vorhersage-Grafik</string>
+    <string name="menu_graph">Diagramm</string>
     <string name="menu_settings">Einstellungen</string>
     <string name="menu_help">Hilfe</string>
     <string name="menu_about">Über</string>
@@ -161,6 +161,12 @@
     <string name="forecast_date_and_hour">Datum und Uhrzeit der Vorhersage</string>
     <string name="choose_location">Ort auswählen</string>
     <string name="forecast_model">Vorhersagemodell</string>
-    <string name="ventus_mix">Ventus Mix (%1$d Modelle)</string>
+    <string name="forecast_models_count">Vorhersagemodelle (%1$d)</string>
     <string name="condition_windy">Windig</string>
+    <string name="launch_intro_tagline">Wind- und Wettervorhersagen</string>
+    <string name="launch_intro_skip">Intro überspringen</string>
+    <string name="about_launch_video">Startvideo</string>
+    <string name="about_launch_video_title">Sturmwolken über Torres del Paine</string>
+    <string name="about_launch_video_author">Video von Marek Piwnicki auf Pexels</string>
+    <string name="about_launch_video_thanks">Danke an Marek Piwnicki für dieses kostenlose Video aus Patagonien.</string>
 </resources>

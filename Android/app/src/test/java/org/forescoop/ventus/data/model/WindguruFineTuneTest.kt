@@ -53,7 +53,7 @@ class WindguruFineTuneTest {
         val mix = blendForecasts(listOf(gfs, ifs), fineTune)!!
         val expected = (10 / 13.0 + 20 / 9.0) / (1 / 13.0 + 1 / 9.0)
         assertEquals(expected, mix.windSpeed("0")!!, 0.01)
-        assertEquals("Ventus Mix (2 models)", mix.modelName)
+        assertEquals("Forecast models (2)", mix.modelName)
         assertTrue(mix.windDirection("0")!! in 90.0..180.0)
 
         val old = model("117", "IFS-HRES 9 km", 1_700_000_000 - 40 * 3_600L, "40", 20.0, 180.0)

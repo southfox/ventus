@@ -1,11 +1,16 @@
 package org.forescoop.ventus.ui.forecast
 
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -14,12 +19,27 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -38,6 +58,15 @@ import org.forescoop.ventus.data.model.precipitationAgreement
 import org.forescoop.ventus.ui.common.*
 import java.util.Date
 import java.util.Locale
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+
+private val GridColumnWidth = 60.dp
+private val GridDayBandHeight = 20.dp
+private val LocalGridColumnSelected = compositionLocalOf { false }
+
+data class GridDaySegment(val date: Date, val start: Int, val end: Int)
 
 sealed class GridHour {
     data class Forecast(val hour: String) : GridHour()
@@ -94,6 +123,26 @@ fun ForecastGridScreen(
     val waveUnit by viewModel.waveHeightUnit.collectAsState()
     val isLabelsExpanded by viewModel.isLabelsExpanded.collectAsState()
     val listState = rememberLazyListState()
+    var selectedHour by rememberSaveable(spotForecast.idSpot) { mutableStateOf(spotForecast.currentForecastHour) }
+    val daySegments = remember(hours) {
+        val segments = mutableListOf<GridDaySegment>()
+        var lastKey: String? = null
+        hours.forEachIndexed { index, hour ->
+            val date = when (hour) {
+                is GridHour.Forecast -> spotForecast.forecastDate(hour.hour)
+                is GridHour.SunEvent -> hour.date
+            } ?: return@forEachIndexed
+            val key = ForecastDateFormatter.dayKey(date, spotForecast.tz)
+            if (key == lastKey) {
+                segments[segments.size - 1] = segments.last().copy(end = index + 1)
+            } else {
+                segments.add(GridDaySegment(date, index, index + 1))
+                lastKey = key
+            }
+        }
+        segments.toList()
+    }
+    val firstHoursOfDay = remember(daySegments) { daySegments.drop(1).map { hours[it.start].id }.toSet() }
     
     val hasWaveData = remember(spotForecast) {
         spotForecast.forecast?.let { it.waveHeight("0") != null } ?: false
@@ -148,11 +197,19 @@ fun ForecastGridScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            val isTablet = LocalConfiguration.current.smallestScreenWidthDp >= 600
+            val labelColumnWidth by animateDpAsState(
+                targetValue = when {
+                    isLabelsExpanded -> 150.dp
+                    isTablet -> 72.dp
+                    else -> 44.dp
+                },
+                label = "labelColumnWidth"
+            )
             Row(modifier = Modifier.fillMaxSize()) {
-                // Row Labels (Fixed)
                 Column(
                     modifier = Modifier
-                        .width(if (isLabelsExpanded) 150.dp else 30.dp)
+                        .width(labelColumnWidth)
                         .verticalScroll(rememberScrollState())
                 ) {
                     GridLabel(
@@ -180,14 +237,71 @@ fun ForecastGridScreen(
                 }
 
                 // Forecast Data (LazyRow)
-                LazyRow(
-                    state = listState,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    items(hours, key = { it.id }) { hour ->
-                        ForecastColumn(hour, spotForecast, windUnit, tempUnit, precipUnit, pressureUnit, freezingLevelUnit, waveUnit)
+                Column(modifier = Modifier.weight(1f)) {
+                    GridDayBand(listState, daySegments, GridColumnWidth, spotForecast.tz)
+                    LazyRow(state = listState) {
+                        items(hours, key = { it.id }) { hour ->
+                            ForecastColumn(
+                                hour, spotForecast, windUnit, tempUnit, precipUnit, pressureUnit, freezingLevelUnit, waveUnit,
+                                isSelected = hour is GridHour.Forecast && hour.hour == selectedHour,
+                                isFirstOfDay = hour.id in firstHoursOfDay,
+                                onSelect = {
+                                    selectedHour = when (hour) {
+                                        is GridHour.Forecast -> hour.hour
+                                        is GridHour.SunEvent -> hour.previousHour
+                                    }
+                                }
+                            )
+                        }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun GridDayBand(listState: LazyListState, segments: List<GridDaySegment>, columnWidth: Dp, timeZone: String?) {
+    val density = LocalDensity.current
+    val columnPx = with(density) { columnWidth.toPx() }
+    val accent = MaterialTheme.colorScheme.primary
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(GridDayBandHeight)
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
+            .clipToBounds()
+    ) {
+        val viewport = constraints.maxWidth.toFloat()
+        val offset = listState.firstVisibleItemIndex * columnPx + listState.firstVisibleItemScrollOffset
+        segments.forEach { segment ->
+            val start = segment.start * columnPx
+            val end = segment.end * columnPx
+            if (end <= offset || start >= offset + viewport) return@forEach
+            val visibleStart = max(start, offset)
+            val visibleEnd = min(end, offset + viewport)
+            val width = with(density) { (visibleEnd - visibleStart).toDp() }
+            Box(
+                modifier = Modifier
+                    .offset { IntOffset((visibleStart - offset).roundToInt(), 0) }
+                    .width(width)
+                    .fillMaxHeight()
+                    .drawBehind {
+                        if (start >= offset && segment.start > 0) {
+                            drawLine(accent.copy(alpha = 0.45f), Offset(0f, 0f), Offset(0f, size.height), 1.dp.toPx())
+                        }
+                    }
+                    .padding(horizontal = 4.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = ForecastDateFormatter.formatDayTitle(segment.date, timeZone, compact = width < 180.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = accent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }
@@ -225,10 +339,11 @@ fun GridLabel(
                 )
             } else {
                 if (icon != null) {
+                    val collapsedIconSize = if (LocalConfiguration.current.smallestScreenWidthDp >= 600) 24.dp else 20.dp
                     Icon(
                         imageVector = icon,
-                        contentDescription = null,
-                        modifier = Modifier.size(14.dp),
+                        contentDescription = if (isExpanded) null else text,
+                        modifier = Modifier.size(if (isExpanded) 14.dp else collapsedIconSize),
                         tint = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                     )
                     if (isExpanded) {
@@ -269,14 +384,16 @@ fun ForecastColumn(
     precipUnit: PrecipitationUnit,
     pressureUnit: PressureUnit,
     freezingLevelUnit: FreezingLevelUnit,
-    waveUnit: WaveHeightUnit
+    waveUnit: WaveHeightUnit,
+    isSelected: Boolean = false,
+    isFirstOfDay: Boolean = false,
+    onSelect: () -> Unit = {}
 ) {
     val forecast = spotForecast.forecast ?: return
     val date = when (gridHour) {
         is GridHour.Forecast -> spotForecast.forecastDate(gridHour.hour)
         is GridHour.SunEvent -> gridHour.date
     }
-    val showDay = ForecastDateFormatter.shouldShowDay(date, spotForecast.tz)
     val hourLabel = ForecastDateFormatter.formatHour(LocalContext.current, date, spotForecast.tz)
     
     val hasWaveData = forecast.waveHeight("0") != null
@@ -287,7 +404,13 @@ fun ForecastColumn(
         } else null
     }
 
-    Column(modifier = Modifier.width(60.dp)) {
+    val separatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+    CompositionLocalProvider(LocalGridColumnSelected provides isSelected) {
+    Column(
+        modifier = Modifier
+            .width(GridColumnWidth)
+            .drawWithSeparator(isFirstOfDay, separatorColor)
+    ) {
         val symbols = mutableListOf<String>()
         when (gridHour) {
             is GridHour.SunEvent -> symbols.add(gridHour.symbolName)
@@ -297,10 +420,11 @@ fun ForecastColumn(
         }
         
         GridHeaderCell(
-            day = if (showDay) ForecastDateFormatter.formatDay(date, spotForecast.tz) else null,
             hour = hourLabel,
             symbols = symbols.take(3),
-            precipitationAgreement = agreement
+            precipitationAgreement = agreement,
+            isSelected = isSelected,
+            onClick = onSelect
         )
         
         // Wind speed
@@ -493,20 +617,31 @@ fun ForecastColumn(
             } ?: "--")
         }
     }
+    }
 }
+
+private fun Modifier.drawWithSeparator(enabled: Boolean, color: Color): Modifier =
+    if (!enabled) this else drawWithContent {
+        drawContent()
+        drawLine(color, Offset(0f, 0f), Offset(0f, size.height), 1.dp.toPx())
+    }
 
 @Composable
 fun GridHeaderCell(
-    day: String?, 
-    hour: String, 
+    hour: String,
     symbols: List<String> = emptyList(),
-    precipitationAgreement: ForecastPrecipitationAgreement? = null
+    precipitationAgreement: ForecastPrecipitationAgreement? = null,
+    isSelected: Boolean = false,
+    onClick: () -> Unit = {}
 ) {
+    val accent = MaterialTheme.colorScheme.primary
     Box(
         modifier = Modifier
-            .height(85.dp)
+            .height(85.dp - GridDayBandHeight)
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.secondaryContainer)
+            .semantics { selected = isSelected }
+            .clickable(onClick = onClick)
             .padding(2.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -516,20 +651,15 @@ fun GridHeaderCell(
             modifier = Modifier.padding(vertical = 2.dp)
         ) {
             Text(
-                text = day ?: " ",
-                style = MaterialTheme.typography.labelSmall,
-                fontSize = 9.sp,
-                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
-                maxLines = 1
-            )
-            
-            Text(
                 text = hour,
                 style = MaterialTheme.typography.bodySmall,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                maxLines = 1
+                fontSize = 12.sp,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else accent,
+                maxLines = 1,
+                modifier = Modifier
+                    .background(if (isSelected) accent else Color.Transparent, RoundedCornerShape(50))
+                    .padding(horizontal = 8.dp, vertical = 1.dp)
             )
 
             Spacer(modifier = Modifier.height(2.dp))
@@ -553,7 +683,7 @@ fun GridHeaderCell(
             } else {
                 Spacer(modifier = Modifier.height(10.dp))
             }
-            
+
             Row(
                 modifier = Modifier.height(24.dp),
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -599,6 +729,12 @@ fun GridHeaderCell(
                     }
                 }
             }
+            Box(
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .size(5.dp)
+                    .background(if (isSelected) accent else Color.Transparent, CircleShape)
+            )
         }
     }
 }
@@ -623,7 +759,7 @@ fun DataCell(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
             fontSize = if (isDirection) 14.sp else if (isHeader) 12.sp else 11.sp,
-            fontWeight = if (isHeader || isDirection) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = if (isHeader || isDirection || LocalGridColumnSelected.current) FontWeight.Bold else FontWeight.Normal,
             color = if (isHeader) MaterialTheme.colorScheme.onSecondaryContainer else textColor
         )
     }

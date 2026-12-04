@@ -49,37 +49,29 @@ public struct ForecastIntelligenceSummary: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
                 Label("Overview", systemImage: "sparkles")
-                    .font(.headline)
+                    .font(.title3.weight(.semibold))
                     .foregroundStyle(theme.accentColor)
                 if isGenerating {
                     ProgressView().controlSize(.small)
                 }
             }
-            VStack(alignment: .leading, spacing: 10) {
-                ForEach(Array(summary.markdownSections.enumerated()), id: \.offset) { _, section in
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(Array(summary.markdownSections.enumerated()), id: \.offset) { index, section in
+                    if index == 1 {
+                        Divider()
+                    }
                     Text(markdown: section)
-                        .font(.subheadline)
+                        .font(index == 0 ? .body : .subheadline)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
-        .padding(12)
-        .background {
-            if theme.usesMaterial {
-                RoundedRectangle(cornerRadius: 14).fill(.regularMaterial)
-            } else {
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(theme.backgroundColor(for: colorScheme).opacity(theme == .system ? 0.2 : 0.82))
-            }
-        }
-        .overlay {
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(theme.accentColor.opacity(0.25))
-        }
-        .ventusGlassEffect(theme: theme, in: RoundedRectangle(cornerRadius: 14))
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .forecastCard()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Overview. \(summary)")
         .accessibilityAddTraits(.isStaticText)

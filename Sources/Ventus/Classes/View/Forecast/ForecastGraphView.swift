@@ -20,6 +20,7 @@ public struct ForecastGraphView: View {
     private let modelForecasts: [SpotForecast]
     private let modelNamesByID: [String: String]
     @Binding private var isModelComparisonEnabled: Bool
+    private let showsLocationHeader: Bool
     private let onSelectLocation: () -> Void
     private let onShowMap: () -> Void
 
@@ -36,6 +37,7 @@ public struct ForecastGraphView: View {
         modelForecasts: [SpotForecast] = [],
         modelNamesByID: [String: String] = [:],
         isModelComparisonEnabled: Binding<Bool> = .constant(false),
+        showsLocationHeader: Bool = true,
         onSelectLocation: @escaping () -> Void = {},
         onShowMap: @escaping () -> Void = {}
     ) {
@@ -51,6 +53,7 @@ public struct ForecastGraphView: View {
         self.modelForecasts = modelForecasts
         self.modelNamesByID = modelNamesByID
         _isModelComparisonEnabled = isModelComparisonEnabled
+        self.showsLocationHeader = showsLocationHeader
         self.onSelectLocation = onSelectLocation
         self.onShowMap = onShowMap
     }
@@ -186,11 +189,13 @@ public struct ForecastGraphView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                ForecastLocationHeader(
-                    locationName: locationName,
-                    onSelectLocation: onSelectLocation,
-                    onShowMap: onShowMap
-                )
+                if showsLocationHeader {
+                    ForecastLocationHeader(
+                        locationName: locationName,
+                        onSelectLocation: onSelectLocation,
+                        onShowMap: onShowMap
+                    )
+                }
                 if points.isEmpty {
                     ContentUnavailableView("Graph unavailable", systemImage: "chart.xyaxis.line")
                 } else {
@@ -203,7 +208,8 @@ public struct ForecastGraphView: View {
                         windColorStops: Self.colorStops(from: windColors, thresholdScale: 1 / 1.852),
                         temperatureColorStops: Self.colorStops(from: temperatureColors, thresholdScale: 1),
                         temperatureUnitLabel: temperatureUnit.label,
-                        temperatureToCelsius: temperatureToCelsius
+                        temperatureToCelsius: temperatureToCelsius,
+                        waveUnitLabel: waveHeightUnit.label
                     )
                     .frame(maxHeight: .infinity)
                 }

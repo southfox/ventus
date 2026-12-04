@@ -114,9 +114,9 @@
     <string name="lavender">Lavande</string>
     <string name="desert">Désert</string>
 
-    <string name="menu_dashboard">Tableau de bord des prévisions</string>
+    <string name="menu_dashboard">Tableau de bord</string>
     <string name="menu_grid">Grille de prévision</string>
-    <string name="menu_graph">Graphique de prévision</string>
+    <string name="menu_graph">Graphique</string>
     <string name="menu_settings">Réglages</string>
     <string name="menu_help">Aide</string>
     <string name="menu_about">À propos</string>
@@ -162,6 +162,12 @@
     <string name="forecast_date_and_hour">Date et heure des prévisions</string>
     <string name="choose_location">Choisir un lieu</string>
     <string name="forecast_model">Modèle de prévision</string>
-    <string name="ventus_mix">Ventus Mix (%1$d modèles)</string>
+    <string name="forecast_models_count">Modèles de prévision (%1$d)</string>
     <string name="condition_windy">Venteux</string>
+    <string name="launch_intro_tagline">Prévisions de vent et météo</string>
+    <string name="launch_intro_skip">Passer l’intro</string>
+    <string name="about_launch_video">Vidéo de lancement</string>
+    <string name="about_launch_video_title">Nuages d’orage sur Torres del Paine</string>
+    <string name="about_launch_video_author">Vidéo de Marek Piwnicki sur Pexels</string>
+    <string name="about_launch_video_thanks">Merci à Marek Piwnicki d’avoir partagé gratuitement cette vidéo de Patagonie.</string>
 </resources>

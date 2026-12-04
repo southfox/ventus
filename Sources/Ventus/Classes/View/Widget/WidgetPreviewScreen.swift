@@ -30,8 +30,16 @@ struct WidgetPreviewScreen: View {
         )
     }
 
-    private var detailedHours: [ForecastOverviewHour] {
-        ForecastWidgetEntryBuilder.detailedHourlyForecast(for: forecast, environment: environment)
+    private var hourly: ForecastOverviewHourly {
+        ForecastWidgetEntryBuilder.todayHourlyForecast(for: forecast, environment: environment)
+    }
+
+    private var usesDailyTable: Bool {
+#if os(iOS)
+        true
+#else
+        false
+#endif
     }
 
     var body: some View {
@@ -39,9 +47,10 @@ struct WidgetPreviewScreen: View {
             ForecastOverviewWidgetView(
                 entry: entry,
                 theme: theme,
-                detailedHours: detailedHours,
+                hourly: hourly,
                 temperatureUnit: temperatureUnit,
                 showsInlineDailyTemperatureRange: true,
+                usesDailyTable: usesDailyTable,
                 onSelectLocation: onSelectLocation,
                 onShowMap: onShowMap
             )

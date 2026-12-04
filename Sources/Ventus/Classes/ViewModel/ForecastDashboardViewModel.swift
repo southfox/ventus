@@ -230,30 +230,27 @@ public final class ForecastDashboardViewModel: ObservableObject {
               Calendar.autoupdatingCurrent.isDateInToday(cached.savedAt) else {
             return false
         }
-        forecast = cached.forecast
-        coordinateLocationName = cached.coordinateLocationName
-        lastUpdatedAt = cached.savedAt
-        displayedModelForecasts = [cached.forecast]
-        let modelIDs = cached.forecast.forecasts.compactMap(\.model)
-        usableModelIDs = modelIDs
-        selectedModelIDs = modelIDs
-        displayedForecastSpotID = cached.forecast.identifier
-        if let spotID = cached.forecast.identifier {
-            modelIDsBySpot[spotID] = modelIDs
-            selectedModelIDsBySpot[spotID] = modelIDs
+        let key: String? = if let spotID = cached.forecast.identifier {
+            RecentForecastCache<RecentForecast>.spotKey(spotID)
+        } else if let coordinate = cached.forecast.location?.coordinate {
+            RecentForecastCache<RecentForecast>.coordinateKey(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        } else {
+            nil
         }
-        selectedHour = closestHour(to: Date(), in: cached.forecast)
+        let stored = key.flatMap { forecastCacheStore.loadRecent(for: $0) }
+        let modelIDs = stored?.availableModelIDs.filter { $0 != SpotForecast.blendedModelID }
+            ?? cached.forecast.forecasts.compactMap(\.model).filter { $0 != SpotForecast.blendedModelID }
+        let selectedIDs = stored?.selectedModelIDs.filter { modelIDs.contains($0) } ?? modelIDs
         let recent = RecentForecast(
             forecast: cached.forecast,
-            modelForecasts: [cached.forecast],
+            modelForecasts: stored?.modelForecasts.isEmpty == false ? stored!.modelForecasts : [cached.forecast],
             availableModelIDs: modelIDs,
-            selectedModelIDs: modelIDs,
+            selectedModelIDs: selectedIDs,
             coordinateLocationName: cached.coordinateLocationName
         )
-        if let spotID = cached.forecast.identifier {
-            recentForecasts.store(recent, for: RecentForecastCache<RecentForecast>.spotKey(spotID), fetchedAt: cached.savedAt)
-        } else if let coordinate = cached.forecast.location?.coordinate {
-            recentForecasts.store(recent, for: RecentForecastCache<RecentForecast>.coordinateKey(latitude: coordinate.latitude, longitude: coordinate.longitude), fetchedAt: cached.savedAt)
+        applyRecentForecast(.init(value: recent, fetchedAt: cached.savedAt), spotID: cached.forecast.identifier)
+        if let key {
+            recentForecasts.store(recent, for: key, fetchedAt: cached.savedAt)
         }
         return true
     }

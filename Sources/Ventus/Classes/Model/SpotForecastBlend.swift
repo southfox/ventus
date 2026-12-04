@@ -1,6 +1,8 @@
 import Foundation
 
 public extension SpotForecast {
+    static let blendedModelID = "ventus-mix"
+
     static func blended(_ forecasts: [SpotForecast], fineTune: WindguruFineTune = .current) throws -> SpotForecast? {
         guard let base = forecasts.first,
               forecasts.count > 1,
@@ -70,7 +72,7 @@ public extension SpotForecast {
             }
         }
 
-        let mixName = "Ventus Mix (%lld models)".localized(formatArguments: [forecasts.count])
+        let mixName = "Forecast models (\(forecasts.count))"
         var model: [String: Any] = blendedWeather
         model["initdate"] = base.forecast?.initdate ?? ""
         model["initstamp"] = base.forecast?.initStamp ?? 0
@@ -88,7 +90,7 @@ public extension SpotForecast {
             "sunrise": base.sunrise ?? "",
             "sunset": base.sunset ?? "",
             "models": base.models,
-            "forecast": ["ventus-mix": model]
+            "forecast": [SpotForecast.blendedModelID: model]
         ]
         return try SpotForecast(map: map)
     }
