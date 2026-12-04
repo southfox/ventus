@@ -468,7 +468,7 @@ public struct ForecastDashboardView: View {
                         startForecastLoad { await loadForecast(coordinate: coordinate, locationName: locationName) }
                     }
                 )
-#if os(tvOS)
+#if os(tvOS) || os(iOS)
                 .presentationSizing(.page)
 #endif
 #if os(macOS)
