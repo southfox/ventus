@@ -160,15 +160,12 @@ public struct ForecastDashboardView: View {
     private var accountMenu: some View {
         DashboardAccountMenu(
             isShowingGrid: content == .grid,
-            isShowingWorkspace: content == .workspace,
             isShowingGraph: content == .graph,
             isShowingOverview: content == .overview,
-            showsWorkspaceOption: ForecastViewMode.workspace.isAvailable,
             showsOverviewOption: ForecastViewMode.overview.isAvailable,
             isLoggedIn: !account.username.isEmpty,
             onShowDashboard: { setContent(.dashboard) },
             onShowGrid: { setContent(.grid) },
-            onShowWorkspace: { setContent(.workspace) },
             onShowGraph: { setContent(.graph) },
             onShowOverview: { setContent(.overview) },
             onShowSettings: { activeSheet = .weatherBackgroundSettings },
@@ -188,7 +185,6 @@ public struct ForecastDashboardView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     tvMenuButton("Forecast Dashboard", symbol: "rectangle.3.group") { setContent(.dashboard) }
                     tvMenuButton("Forecast Grid", symbol: "tablecells") { setContent(.grid) }
-                    tvMenuButton("Grid and Dashboard", symbol: "rectangle.split.2x1") { setContent(.workspace) }
                     tvMenuButton("Forecast Graph", symbol: "chart.xyaxis.line") { setContent(.graph) }
                     tvMenuButton("Overview", symbol: "square.grid.2x2") { setContent(.overview) }
 
@@ -290,8 +286,6 @@ public struct ForecastDashboardView: View {
                     Group {
                         if content == .grid {
                             forecastGridContent(for: forecast)
-                        } else if content == .workspace {
-                            forecastWorkspaceContent(for: forecast)
                         } else if content == .graph {
                             ForecastGraphView(
                                 forecast: forecast,
@@ -856,20 +850,6 @@ public struct ForecastDashboardView: View {
         }
     }
 
-    private func forecastWorkspaceContent(for forecast: SpotForecast) -> some View {
-        ForecastGridDashboardWorkspace(environment: environment) {
-            forecastGridContent(for: forecast)
-        } dashboard: {
-            forecastContent(
-                for: forecast,
-                includesLocationWorkspace: false,
-                showsLocationHeader: false,
-                showsModelSummary: false,
-                isCompactOverview: true
-            )
-        }
-    }
-
     private func toggleGridModel(
         _ modelID: String,
         for spotID: String,
@@ -1236,7 +1216,7 @@ public struct ForecastDashboardView: View {
             .background(.thinMaterial)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Forecast update unavailable. \(errorMessage)")
-        } else if let lastUpdatedAt, content != .grid, content != .workspace {
+        } else if let lastUpdatedAt, content != .grid {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 HStack(spacing: 5) {
                     Image(systemName: "clock")

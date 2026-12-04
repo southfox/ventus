@@ -1,6 +1,34 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Switch between Dashboard, Forecast Grid, Graph, or Overview from the menu or Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechsle im Menü oder in den Einstellungen zwischen Dashboard, Vorhersagetabelle, Grafik oder Übersicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia entre Panel, Grilla de pronóstico, Gráfico o Resumen desde el menú o los ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basculez entre Tableau de bord, Grille de prévision, Graphique ou Aperçu depuis le menu ou les réglages."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alterne entre Painel, Grade de previsão, Gráfico ou Visão geral pelo menu ou nos Ajustes."
+          }
+        }
+      }
+    },
     "" : {
       "shouldTranslate" : false
     },
@@ -4121,34 +4149,6 @@
         }
       }
     },
-    "Drag the separator to choose your preferred balance. The selected hour, units, location, and models stay synchronized." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ziehe den Trenner, um dein bevorzugtes Verhältnis festzulegen. Die ausgewählte Stunde, Einheiten, der Ort und die Modelle bleiben synchronisiert."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrastra el separador para elegir el equilibrio que prefieras. La hora seleccionada, las unidades, la ubicación y los modelos permanecen sincronizados."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Faites glisser le séparateur pour choisir l'équilibre souhaité. L'heure sélectionnée, les unités, le lieu et les modèles restent synchronisés."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arraste o separador para escolher o equilíbrio de sua preferência. A hora selecionada, as unidades, o local e os modelos permanecem sincronizados."
-          }
-        }
-      }
-    },
     "Drag up or down to resize the grid" : {
       "localizations" : {
         "de" : {
@@ -6014,34 +6014,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gráfico indisponível"
-          }
-        }
-      }
-    },
-    "Grid and Dashboard" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tabelle und Dashboard"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grilla y panel"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grille et tableau de bord"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grade e painel"
           }
         }
       }
@@ -13318,34 +13290,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deslize para ver a previsão por hora"
-          }
-        }
-      }
-    },
-    "Switch between Forecast Dashboard, Forecast Grid, Grid and Dashboard, or Overview from the menu or Settings." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wechsle im Menü oder in den Einstellungen zwischen Vorhersage-Dashboard, Vorhersagetabelle, Tabelle und Dashboard oder Übersicht."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cambia entre Panel de pronóstico, Grilla de pronóstico, Grilla y panel o Resumen desde el menú o los ajustes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Basculez entre Tableau de bord des prévisions, Grille de prévision, Grille et tableau de bord ou Aperçu depuis le menu ou les réglages."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alterne entre Painel de previsão, Grade de previsão, Grade e painel ou Visão geral pelo menu ou nos Ajustes."
           }
         }
       }

@@ -7,7 +7,6 @@ import UIKit
 public enum ForecastViewMode: String, CaseIterable, Identifiable, Sendable {
     case dashboard
     case grid
-    case workspace
     case graph
     case overview
 
@@ -17,7 +16,6 @@ public enum ForecastViewMode: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .dashboard: "Forecast Dashboard"
         case .grid: "Forecast Grid"
-        case .workspace: "Grid and Dashboard"
         case .graph: "Forecast Graph"
         case .overview: "Overview"
         }
@@ -27,7 +25,6 @@ public enum ForecastViewMode: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .dashboard: "rectangle.3.group"
         case .grid: "tablecells"
-        case .workspace: "rectangle.split.2x1"
         case .graph: "chart.xyaxis.line"
         case .overview: "square.grid.2x2"
         }
@@ -35,14 +32,6 @@ public enum ForecastViewMode: String, CaseIterable, Identifiable, Sendable {
 
     public var isAvailable: Bool {
         switch self {
-        case .workspace:
-#if os(watchOS)
-            return false
-#elseif os(iOS)
-            return !DeviceIdiom.isPhone
-#else
-            return true
-#endif
         case .overview:
 #if os(watchOS) || !canImport(WidgetKit)
             return false
@@ -82,13 +71,7 @@ public final class ForecastViewModeStore: ForecastViewModeStoring {
         return saved?.isAvailable == true ? saved! : Self.defaultMode
     }
 
-    private static var defaultMode: ForecastViewMode {
-#if os(iOS)
-        DeviceIdiom.isPad ? .workspace : .dashboard
-#else
-        .dashboard
-#endif
-    }
+    private static var defaultMode: ForecastViewMode { .dashboard }
 
     public func save(_ mode: ForecastViewMode) {
         let context = ModelContext(container)

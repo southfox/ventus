@@ -11,15 +11,12 @@ import SwiftUI
 
 struct DashboardAccountMenu: View {
     let isShowingGrid: Bool
-    let isShowingWorkspace: Bool
     let isShowingGraph: Bool
     let isShowingOverview: Bool
-    let showsWorkspaceOption: Bool
     let showsOverviewOption: Bool
     let isLoggedIn: Bool
     let onShowDashboard: () -> Void
     let onShowGrid: () -> Void
-    let onShowWorkspace: () -> Void
     let onShowGraph: () -> Void
     let onShowOverview: () -> Void
     let onShowSettings: () -> Void
@@ -32,14 +29,11 @@ struct DashboardAccountMenu: View {
 
     var body: some View {
         Menu {
-            if isShowingGrid || isShowingWorkspace || isShowingGraph || isShowingOverview {
+            if isShowingGrid || isShowingGraph || isShowingOverview {
                 Button("Dashboard", systemImage: "rectangle.3.group", action: onShowDashboard)
             }
             if !isShowingGrid {
                 Button("Forecast Grid", systemImage: "tablecells", action: onShowGrid)
-            }
-            if showsWorkspaceOption, !isShowingWorkspace {
-                Button("Grid and Dashboard", systemImage: "rectangle.split.2x1", action: onShowWorkspace)
             }
             if !isShowingGraph {
                 Button("Graph", systemImage: "chart.xyaxis.line", action: onShowGraph)
@@ -77,15 +71,12 @@ struct DashboardAccountMenu: View {
 #Preview("Dashboard account menu") {
     DashboardAccountMenu(
         isShowingGrid: false,
-        isShowingWorkspace: false,
         isShowingGraph: false,
         isShowingOverview: false,
-        showsWorkspaceOption: true,
         showsOverviewOption: true,
         isLoggedIn: true,
         onShowDashboard: {},
         onShowGrid: {},
-        onShowWorkspace: {},
         onShowGraph: {},
         onShowOverview: {},
         onShowSettings: {},
