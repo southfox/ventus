@@ -78,6 +78,9 @@ public struct WatchForecastView: View {
         .task { await loadForecast() }
         .onChange(of: selectedSpotID) { _, _ in Task { await loadForecast() } }
         .onChange(of: widgetUnits) { _, _ in updateWidget() }
+        .onReceive(NotificationCenter.default.publisher(for: WatchAccountSync.didChangeNotification)) { _ in
+            Task { await loadForecast(forceRefresh: true) }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 theme = environment.ventusThemeStore.load()
@@ -240,7 +243,9 @@ public struct WatchForecastView: View {
         }
         do {
             errorMessage = nil
-            forecast = try await forecastService.bestForecast(bySpotId: selectedSpotID, model: nil)
+            let username = environment.windguruCredentialStore.activeUsername()
+            let password = username.flatMap(environment.windguruCredentialStore.password(for:))
+            forecast = try await forecastService.bestForecast(bySpotId: selectedSpotID, model: nil, username: username, password: password)
             selectedHour = forecast?.currentForecastHour
             selectedModelID = forecast?.model
             if let forecast {
