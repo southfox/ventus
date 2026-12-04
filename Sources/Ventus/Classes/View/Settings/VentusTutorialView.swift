@@ -50,7 +50,7 @@ public struct VentusTutorialView: View {
                         TutorialRow(
                             symbol: "mappin.and.ellipse",
                             title: "Choose a location".localized,
-                            detail: "Use the location control to search Windguru spots, open the map, or select a saved place.".localized
+                            detail: "Tap the location name at the top of the screen to search spots and places or pick a saved location, then tap Done. Viewing a new place doesn’t save it.".localized
                         )
                         TutorialRow(
                             symbol: "rectangle.3.group",
@@ -60,7 +60,7 @@ public struct VentusTutorialView: View {
                         TutorialRow(
                             symbol: "line.3.horizontal",
                             title: "Explore forecast views".localized,
-                            detail: "The menu opens the Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync.".localized
+                            detail: "The menu opens Dashboard, Forecast Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync.".localized
                         )
                     }
 
