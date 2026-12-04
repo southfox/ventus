@@ -32,6 +32,10 @@ import org.forescoop.ventus.VentusApplication
 import org.forescoop.ventus.data.model.SpotOwner
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.LambdaViewModelFactory
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 
 @Composable
 private fun rememberSpotSearchViewModel(): SpotSearchViewModel {
@@ -53,6 +57,7 @@ fun SpotSearchScreen(
     onNavigateBack: () -> Unit
 ) {
     var searchQuery by remember { mutableStateOf("") }
+    val keyboardController = LocalSoftwareKeyboardController.current
     val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
@@ -68,6 +73,11 @@ fun SpotSearchScreen(
                         placeholder = { Text(stringResource(R.string.search_placeholder)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = {
+                            viewModel.search(searchQuery)
+                            keyboardController?.hide()
+                        }),
                         colors = TextFieldDefaults.colors(
                             focusedContainerColor = Color.Transparent,
                             unfocusedContainerColor = Color.Transparent,
@@ -117,7 +127,7 @@ fun SpotSearchScreen(
                             SectionHeader(stringResource(R.string.favorites_header))
                         }
                         items(state.favorites) { spot ->
-                            SpotRow(spot, isFavorite = true, onClick = { onSpotSelected(spot.idSpot.toString()) })
+                            SpotRow(spot, isFavorite = true, onClick = { keyboardController?.hide(); onSpotSelected(spot.idSpot.toString()) })
                         }
                     }
                     
@@ -126,7 +136,7 @@ fun SpotSearchScreen(
                             SectionHeader(stringResource(R.string.spots_header))
                         }
                         items(state.spots) { spot ->
-                            SpotRow(spot, isFavorite = false, onClick = { onSpotSelected(spot.idSpot.toString()) })
+                            SpotRow(spot, isFavorite = false, onClick = { keyboardController?.hide(); onSpotSelected(spot.idSpot.toString()) })
                         }
                     } else if (searchQuery.isNotEmpty()) {
                         item {

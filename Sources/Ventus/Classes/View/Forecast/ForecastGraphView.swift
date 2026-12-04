@@ -17,9 +17,6 @@ public struct ForecastGraphView: View {
     private let windColors: [CustomColor]
     private let hourStep: Int
     private let temperatureColors: [CustomColor]
-    private let modelForecasts: [SpotForecast]
-    private let modelNamesByID: [String: String]
-    @Binding private var isModelComparisonEnabled: Bool
     private let showsLocationHeader: Bool
     private let onSelectLocation: () -> Void
     private let onShowMap: () -> Void
@@ -34,9 +31,6 @@ public struct ForecastGraphView: View {
         windColors: [CustomColor] = [],
         temperatureColors: [CustomColor] = [],
         hourStep: Int = 1,
-        modelForecasts: [SpotForecast] = [],
-        modelNamesByID: [String: String] = [:],
-        isModelComparisonEnabled: Binding<Bool> = .constant(false),
         showsLocationHeader: Bool = true,
         onSelectLocation: @escaping () -> Void = {},
         onShowMap: @escaping () -> Void = {}
@@ -50,9 +44,6 @@ public struct ForecastGraphView: View {
         self.windColors = windColors
         self.temperatureColors = temperatureColors
         self.hourStep = hourStep
-        self.modelForecasts = modelForecasts
-        self.modelNamesByID = modelNamesByID
-        _isModelComparisonEnabled = isModelComparisonEnabled
         self.showsLocationHeader = showsLocationHeader
         self.onSelectLocation = onSelectLocation
         self.onShowMap = onShowMap
@@ -174,18 +165,6 @@ public struct ForecastGraphView: View {
         }
     }
 
-    private var comparisonSeries: [ForecastGraphSeries] {
-        guard isModelComparisonEnabled else { return [] }
-        return modelForecasts.enumerated().compactMap { index, modelForecast in
-            let modelID = modelForecast.model ?? "model-\(index)"
-            return ForecastGraphSeries(
-                id: modelID,
-                name: modelNamesByID[modelID] ?? modelForecast.forecast?.model_name ?? modelID,
-                points: points(for: modelForecast)
-            )
-        }
-    }
-
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
@@ -201,7 +180,6 @@ public struct ForecastGraphView: View {
                 } else {
                     ForecastGraphCanvas(
                         points: points,
-                        comparisonSeries: comparisonSeries,
                         selectedID: $selectedHour,
                         windUnitLabel: windSpeedUnit.label,
                         windToKnots: windToKnots,
@@ -235,10 +213,7 @@ public struct ForecastGraphView: View {
     ForecastGraphView(
         forecast: .init(),
         selectedHour: .constant(nil),
-        windSpeedUnit: .constant(.knots),
-        modelForecasts: [],
-        modelNamesByID: [:],
-        isModelComparisonEnabled: .constant(false)
+        windSpeedUnit: .constant(.knots)
     )
 }
 #endif

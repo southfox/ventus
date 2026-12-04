@@ -296,9 +296,6 @@ public struct ForecastDashboardView: View {
                                 windColors: viewModel.userProfile?.windColor ?? [],
                                 temperatureColors: viewModel.userProfile?.temperatureColor ?? [],
                                 hourStep: gridHourStep,
-                                modelForecasts: displayedModelForecasts,
-                                modelNamesByID: modelNamesByID,
-                                isModelComparisonEnabled: $showsDashboardModelComparison,
                                 showsLocationHeader: !usesGlobalLocationHeader,
                                 onSelectLocation: { activeSheet = .spotPicker },
                                 onShowMap: { activeSheet = .forecastMap }

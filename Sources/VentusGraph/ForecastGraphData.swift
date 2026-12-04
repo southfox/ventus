@@ -47,15 +47,3 @@ public struct ForecastGraphPoint: Identifiable, Sendable {
         id.hasPrefix("sun:") || id.hasPrefix("moon:")
     }
 }
-
-public struct ForecastGraphSeries: Identifiable, Sendable {
-    public let id: String
-    public let name: String
-    public let points: [ForecastGraphPoint]
-
-    public init(id: String, name: String, points: [ForecastGraphPoint]) {
-        self.id = id
-        self.name = name
-        self.points = points
-    }
-}

@@ -30,9 +30,3 @@ data class ForecastGraphPoint(
     val isAstronomyEvent: Boolean
         get() = id.startsWith("sun:") || id.startsWith("moon:")
 }
-
-data class ForecastGraphSeries(
-    val id: String,
-    val name: String,
-    val points: List<ForecastGraphPoint>
-)

@@ -77,7 +77,7 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
                 dailyTable(compact: false)
             } else {
                 Divider()
-                dailySection(columns: 2)
+                dailySection(columns: 1)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
