@@ -22,6 +22,7 @@ public struct WindguruForecastGridView: View {
     public let selectedModelIDs: [String]
     @Binding public var windDirectionDisplayMode: WindDirectionDisplayMode
     @Binding public var gridHourStep: Int
+    private let showsLocationHeader: Bool
     private let onSelectLocation: () -> Void
     private let onShowMap: () -> Void
     private let onToggleModel: (String) -> Void
@@ -105,6 +106,7 @@ public struct WindguruForecastGridView: View {
         selectedModelIDs: [String] = [],
         windDirectionDisplayMode: Binding<WindDirectionDisplayMode>,
         gridHourStep: Binding<Int>,
+        showsLocationHeader: Bool = true,
         onSelectLocation: @escaping () -> Void,
         onToggleModel: @escaping (String) -> Void,
         onResetModels: (() -> Void)? = nil,
@@ -120,6 +122,7 @@ public struct WindguruForecastGridView: View {
         self.selectedModelIDs = selectedModelIDs
         _windDirectionDisplayMode = windDirectionDisplayMode
         _gridHourStep = gridHourStep
+        self.showsLocationHeader = showsLocationHeader
         self.onSelectLocation = onSelectLocation
         self.onShowMap = onShowMap
         self.onToggleModel = onToggleModel
@@ -131,7 +134,7 @@ public struct WindguruForecastGridView: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if !isPhoneLandscape {
+            if showsLocationHeader, !isPhoneLandscape {
                 locationHeader
             }
 
@@ -173,7 +176,7 @@ public struct WindguruForecastGridView: View {
             identifier: "forecast.grid"
         )
         .toolbar {
-            if isPhoneLandscape {
+            if showsLocationHeader, isPhoneLandscape {
                 ToolbarItem(placement: .principal) {
                     locationHeader
                 }

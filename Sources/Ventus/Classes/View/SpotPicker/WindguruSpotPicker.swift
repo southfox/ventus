@@ -798,28 +798,14 @@ public struct WindguruSpotPicker: View {
             Button {
                 choose(location)
             } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : symbol(for: location))
-                        .font(.body)
-                        .foregroundStyle(isSelected ? Color.accentColor : .secondary)
-                        .frame(width: 24)
-                        .contentTransition(.symbolEffect(.replace))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(location.title)
-                            .font(.body.weight(.medium))
-                            .foregroundStyle(isSelected ? Color.accentColor : .primary)
-                            .lineLimit(1)
-                        if !location.subtitle.isEmpty {
-                            Text(location.subtitle)
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                    }
-                    Spacer(minLength: 0)
-                }
+                LocationSelectionLabel(
+                    title: location.title,
+                    subtitle: location.subtitle,
+                    symbol: symbol(for: location),
+                    isFavorite: status(of: location) == .favorite,
+                    isSelected: isSelected
+                )
                 .frame(maxHeight: .infinity)
-                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -845,27 +831,13 @@ public struct WindguruSpotPicker: View {
             Button {
                 choose(location)
             } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : symbol)
-                        .font(.title3)
-                        .foregroundStyle(isSelected ? Color.accentColor : .secondary)
-                        .frame(width: 26)
-                        .contentTransition(.symbolEffect(.replace))
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(location.title)
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(isSelected ? Color.accentColor : .primary)
-                            .multilineTextAlignment(.leading)
-                        if !location.subtitle.isEmpty {
-                            Text(location.subtitle)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                    }
-                    Spacer(minLength: 0)
-                }
-                .contentShape(Rectangle())
+                LocationSelectionLabel(
+                    title: location.title,
+                    subtitle: location.subtitle,
+                    symbol: symbol,
+                    isFavorite: status(of: location) == .favorite,
+                    isSelected: isSelected
+                )
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -875,8 +847,8 @@ public struct WindguruSpotPicker: View {
             }
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .background(rowBackground(isSelected: isSelected))
+        .frame(minHeight: 60)
+        .background(LocationSelectionBackground(isSelected: isSelected))
         .disabled(isLoading || isApplying)
     }
 

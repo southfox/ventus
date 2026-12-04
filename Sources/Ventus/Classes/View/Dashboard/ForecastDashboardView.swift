@@ -31,6 +31,9 @@ public struct ForecastDashboardView: View {
     private let usesPreviewForecast: Bool
 #if !os(macOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+#if os(iOS)
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+#endif
 #endif
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var deviceDynamicTypeSize
@@ -51,9 +54,6 @@ public struct ForecastDashboardView: View {
     @State private var preferredReadingSize: PreferredReadingSize
     @State private var showsDashboardModelComparison = false
     @State private var showsLocationTitle = false
-    @State private var iPadMapPosition: MapCameraPosition = .automatic
-    @State private var selectedMapLocationID: SavedMapLocation.ID?
-    @State private var loadingMapLocationID: SavedMapLocation.ID?
     @State private var favoriteMapLocations = [SavedMapLocation]()
     @State private var cachedSnapshot: SharedForecastSnapshot?
     @State private var forecastLoadTask: Task<Void, Never>?
@@ -261,7 +261,6 @@ public struct ForecastDashboardView: View {
         viewModel.resetSessionForecastState()
         viewModel.clearPersistedSessionData()
         favoriteMapLocations = []
-        selectedMapLocationID = nil
 
         applyDevicePreferences()
 
@@ -300,6 +299,7 @@ public struct ForecastDashboardView: View {
                                 modelForecasts: displayedModelForecasts,
                                 modelNamesByID: modelNamesByID,
                                 isModelComparisonEnabled: $showsDashboardModelComparison,
+                                showsLocationHeader: !usesGlobalLocationHeader,
                                 onSelectLocation: { activeSheet = .spotPicker },
                                 onShowMap: { activeSheet = .forecastMap }
                             )
@@ -331,6 +331,9 @@ public struct ForecastDashboardView: View {
                             .padding(.vertical, 8)
                             .background(.red.gradient)
                             .accessibilityLabel(severeWeatherAlert.title + ". " + severeWeatherAlert.body)
+                    }
+                    if usesGlobalLocationHeader, let forecast {
+                        locationContextHeader(for: forecast)
                     }
                     forecastLoadStatusBanner
                 }
@@ -683,6 +686,37 @@ public struct ForecastDashboardView: View {
 #endif
     }
 
+    private var usesGlobalLocationHeader: Bool {
+#if os(tvOS)
+        false
+#else
+        content != .overview
+#endif
+    }
+
+    private var isCompactHeight: Bool {
+#if os(iOS)
+        verticalSizeClass == .compact
+#else
+        false
+#endif
+    }
+
+    private func locationContextHeader(for forecast: SpotForecast) -> some View {
+        ForecastContextHeader(
+            title: forecast.locationDisplayName(coordinateLocationName: coordinateLocationName),
+            subtitle: forecast.contextSubtitle(isCoordinateForecast: coordinateLocationName != nil),
+            lastUpdatedAt: lastUpdatedAt,
+            timeZone: forecast.timezone,
+            isCompact: isCompactHeight,
+            onSelectLocation: { activeSheet = .spotPicker },
+            onShowMap: { activeSheet = .forecastMap }
+        )
+        .padding(.horizontal, usesWideLayout ? 20 : 12)
+        .padding(.top, 4)
+        .padding(.bottom, 6)
+    }
+
     private var navigationTitleText: String {
 #if os(iOS)
         guard showsLocationTitle else { return "" }
@@ -698,7 +732,6 @@ public struct ForecastDashboardView: View {
 
     private func forecastContent(
         for forecast: SpotForecast,
-        includesLocationWorkspace: Bool = true,
         showsLocationHeader: Bool = true,
         showsModelSummary: Bool = true,
         isCompactOverview: Bool = false
@@ -717,7 +750,7 @@ public struct ForecastDashboardView: View {
                 if usesWideLayout {
                     HStack(alignment: .top, spacing: 56) {
                         VStack(alignment: .leading, spacing: 28) {
-                            ForecastOverview(forecast: forecast, selectedHour: selectedHour, temperatureUnit: $viewModel.temperatureUnit, coordinateLocationName: coordinateLocationName, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison, showsLocationHeader: showsLocationHeader, showsModelSummary: showsModelSummary, isCompact: isCompactOverview, onSelectLocation: { activeSheet = .spotPicker }, onSelectModel: { activeSheet = .modelPicker }, onShowMap: { activeSheet = .forecastMap }, onLocationVisibilityChange: updateLocationTitle)
+                            ForecastOverview(forecast: forecast, selectedHour: selectedHour, temperatureUnit: $viewModel.temperatureUnit, coordinateLocationName: coordinateLocationName, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison, showsLocationHeader: showsLocationHeader && !usesGlobalLocationHeader, showsModelSummary: showsModelSummary, isCompact: isCompactOverview, onSelectLocation: { activeSheet = .spotPicker }, onSelectModel: { activeSheet = .modelPicker }, onShowMap: { activeSheet = .forecastMap }, onLocationVisibilityChange: updateLocationTitle)
                         }
                         .frame(maxWidth: .infinity)
 
@@ -730,27 +763,11 @@ public struct ForecastDashboardView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
-                    if includesLocationWorkspace {
-#if !os(tvOS)
-                        DashboardLocationWorkspace(
-                            savedLocations: savedMapLocations,
-                            favoriteLocations: favoriteLocationsNotSaved,
-                            mapPosition: $iPadMapPosition,
-                            selectedLocationID: $selectedMapLocationID,
-                            selectedHour: selectedHour,
-                            forecast: forecast,
-                            temperatureUnit: viewModel.temperatureUnit,
-                            loadingLocationID: loadingMapLocationID,
-                            onManageLocations: { activeSheet = .spotPicker },
-                            onSelectLocation: selectMapLocation
-                        )
-#endif
-                    }
 
                     ForecastIntelligenceSummary(forecast: forecast, hour: selectedHour, coordinateLocationName: coordinateLocationName, temperatureUnit: viewModel.temperatureUnit, windSpeedUnit: viewModel.windSpeedUnit, precipitationUnit: viewModel.precipitationUnit, freezingLevelUnit: viewModel.freezingLevelUnit, pressureUnit: viewModel.pressureUnit, waveHeightUnit: viewModel.waveHeightUnit)
                 } else {
                     VStack(spacing: 24) {
-                        ForecastOverview(forecast: forecast, selectedHour: selectedHour, temperatureUnit: $viewModel.temperatureUnit, coordinateLocationName: coordinateLocationName, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison, showsLocationHeader: showsLocationHeader, showsModelSummary: showsModelSummary, isCompact: isCompactOverview, onSelectLocation: { activeSheet = .spotPicker }, onSelectModel: { activeSheet = .modelPicker }, onShowMap: { activeSheet = .forecastMap }, onLocationVisibilityChange: updateLocationTitle)
+                        ForecastOverview(forecast: forecast, selectedHour: selectedHour, temperatureUnit: $viewModel.temperatureUnit, coordinateLocationName: coordinateLocationName, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison, showsLocationHeader: showsLocationHeader && !usesGlobalLocationHeader, showsModelSummary: showsModelSummary, isCompact: isCompactOverview, onSelectLocation: { activeSheet = .spotPicker }, onSelectModel: { activeSheet = .modelPicker }, onShowMap: { activeSheet = .forecastMap }, onLocationVisibilityChange: updateLocationTitle)
                         ForecastDetailCard {
                             ForecastWindDetails(forecast: forecast, selectedHour: selectedHour, windSpeedUnit: $viewModel.windSpeedUnit, windDirectionDisplayMode: $windDirectionDisplayMode, temperatureUnit: $viewModel.temperatureUnit, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison)
                             ForecastWeatherDetails(forecast: forecast, selectedHour: selectedHour, waveHeightUnit: $viewModel.waveHeightUnit, precipitationUnit: $viewModel.precipitationUnit, freezingLevelUnit: $viewModel.freezingLevelUnit, pressureUnit: $viewModel.pressureUnit, modelForecasts: displayedModelForecasts, modelNamesByID: modelNamesByID, isModelComparisonEnabled: showsDashboardModelComparison)
@@ -816,6 +833,7 @@ public struct ForecastDashboardView: View {
             selectedModelIDs: selectedForecastModelIDs,
             windDirectionDisplayMode: $windDirectionDisplayMode,
             gridHourStep: $gridHourStep,
+            showsLocationHeader: !usesGlobalLocationHeader,
             onSelectLocation: { activeSheet = .spotPicker },
             onToggleModel: { modelID in
                 let isEnabling = !selectedForecastModelIDs.contains(modelID)
@@ -903,12 +921,6 @@ public struct ForecastDashboardView: View {
         savedMapLocations = environment.savedMapLocationStore.load()
     }
 
-    private var favoriteLocationsNotSaved: [SavedMapLocation] {
-        favoriteMapLocations.filter { favorite in
-            !savedMapLocations.contains { SavedMapLocationStore.isSameLocation($0, favorite) }
-        }
-    }
-
     @MainActor
     private func loadFavoriteMapLocations() async {
         guard !account.username.isEmpty, let password = account.password else {
@@ -936,63 +948,6 @@ public struct ForecastDashboardView: View {
             locations.append(location)
         }
         favoriteMapLocations = locations
-    }
-
-    private func selectMapLocation(_ location: SavedMapLocation) {
-        if selectedMapLocationID == location.id {
-            loadingMapLocationID = location.id
-            startForecastLoad {
-                await loadSavedLocation(location)
-                if loadingMapLocationID == location.id {
-                    loadingMapLocationID = nil
-                }
-            }
-        } else {
-            selectedMapLocationID = location.id
-        }
-    }
-
-    @MainActor
-    private func loadSavedLocation(_ location: SavedMapLocation) async {
-        environment.selectedSpotStore.saveUsesCurrentLocation(false)
-        if let spotID = location.spotID, spotID != "0" {
-            await selectSpot(spotID)
-            return
-        }
-
-        if isProUser {
-            await loadForecast(
-                coordinate: location.coordinate,
-                locationName: location.placeDescription?.isEmpty == false
-                    ? location.placeDescription
-                    : location.name
-            )
-            return
-        }
-
-        isLoading = true
-        errorMessage = nil
-        defer { isLoading = false }
-        do {
-            let coordinate = CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude)
-            let clLocation = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-            let searchTerm = try await reverseGeocodedSearchTerm(for: clLocation)
-            guard !Task.isCancelled else { return }
-            guard let searchTerm else {
-                errorMessage = "The selected map location could not be identified."
-                return
-            }
-            let foundSpotID = try await spotSearch(searchTerm)?.allSpots.first?.identifier
-            guard !Task.isCancelled else { return }
-            guard let spotID = foundSpotID else {
-                errorMessage = "No Windguru spot was found near the selected map location."
-                return
-            }
-            await selectSpot(spotID)
-        } catch {
-            guard !Task.isCancelled, !(error is CancellationError) else { return }
-            errorMessage = viewModel.forecastErrorMessage(for: error)
-        }
     }
 
     private func reverseGeocodedSearchTerm(for location: CLLocation) async throws -> String? {
@@ -1216,7 +1171,7 @@ public struct ForecastDashboardView: View {
             .background(.thinMaterial)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Forecast update unavailable. \(errorMessage)")
-        } else if let lastUpdatedAt, content != .grid {
+        } else if let lastUpdatedAt, content != .grid, !usesGlobalLocationHeader {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 HStack(spacing: 5) {
                     Image(systemName: "clock")
