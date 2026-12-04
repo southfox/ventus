@@ -77,6 +77,7 @@ public struct WatchForecastView: View {
         .appLanguage(appLanguage)
         .task { await loadForecast() }
         .onChange(of: selectedSpotID) { _, _ in Task { await loadForecast() } }
+        .onChange(of: widgetUnits) { _, _ in updateWidget() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 theme = environment.ventusThemeStore.load()
@@ -243,6 +244,7 @@ public struct WatchForecastView: View {
             selectedHour = forecast?.currentForecastHour
             selectedModelID = forecast?.model
             if let forecast {
+                updateWidget()
                 recentForecasts.store(forecast, for: key)
                 environment.forecastCacheStore.saveRecent(StoredRecentForecast(
                     forecast: forecast,
@@ -270,6 +272,31 @@ public struct WatchForecastView: View {
         forecast = cached
         selectedHour = cached.currentForecastHour
         selectedModelID = cached.model
+        updateWidget()
+    }
+
+    private var widgetUnits: ForecastUnitPreferences {
+        ForecastUnitPreferences(
+            temperatureUnit: temperatureUnit,
+            windSpeedUnit: windSpeedUnit,
+            waveHeightUnit: waveHeightUnit,
+            pressureUnit: pressureUnit,
+            precipitationUnit: precipitationUnit,
+            freezingLevelUnit: freezingLevelUnit
+        )
+    }
+
+    private func updateWidget() {
+        if environment.selectedSpotStore.load() != selectedSpotID {
+            environment.selectedSpotStore.save(selectedSpotID)
+        }
+        environment.ventusForecastUnitStore.save(widgetUnits)
+        guard let forecast, forecast.id_spot == selectedSpotID else { return }
+        environment.sharedForecastSnapshotStore.save(.make(
+            from: forecast,
+            units: widgetUnits,
+            gridHourStepStore: environment.gridHourStepStore
+        ))
     }
 
     private var selectedLocation: WatchLocation? { locations.first { $0.spotID == selectedSpotID } }
