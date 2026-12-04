@@ -32,15 +32,6 @@ private struct ForecastGraphCanvasPreview: View {
     var body: some View {
         ForecastGraphCanvas(
             points: points,
-            comparisonSeries: [
-                ForecastGraphSeries(id: "icon", name: "ICON", points: points.map { point in
-                    ForecastGraphPoint(
-                        id: point.id, date: point.date, wind: point.wind + 2, gust: point.gust + 2,
-                        direction: point.direction, cloudCover: point.cloudCover, humidity: point.humidity,
-                        pressure: point.pressure, temperature: point.temperature + 1, precipitation: point.precipitation
-                    )
-                })
-            ],
             selectedID: $selectedID,
             windUnitLabel: "kt"
         )

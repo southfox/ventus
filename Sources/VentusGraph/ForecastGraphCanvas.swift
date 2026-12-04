@@ -10,7 +10,6 @@ import SwiftUI
 
 public struct ForecastGraphCanvas: View {
     public let points: [ForecastGraphPoint]
-    public let comparisonSeries: [ForecastGraphSeries]
     @Binding public var selectedID: String?
     public let windUnitLabel: String
     public let windToKnots: Double
@@ -33,7 +32,6 @@ public struct ForecastGraphCanvas: View {
 
     public init(
         points: [ForecastGraphPoint],
-        comparisonSeries: [ForecastGraphSeries] = [],
         selectedID: Binding<String?>,
         windUnitLabel: String,
         windToKnots: Double = 1,
@@ -44,7 +42,6 @@ public struct ForecastGraphCanvas: View {
         waveUnitLabel: String = "m"
     ) {
         self.points = points
-        self.comparisonSeries = comparisonSeries
         _selectedID = selectedID
         self.windUnitLabel = windUnitLabel
         self.windToKnots = windToKnots
@@ -78,7 +75,7 @@ public struct ForecastGraphCanvas: View {
     private var hourSpan: Double { max(endDate.timeIntervalSince(startDate) / 3_600, 1) }
     private var width: CGFloat { Self.horizontalInset * 2 + CGFloat(hourSpan) * Self.hourWidth }
     private var hasWaveData: Bool {
-        points.contains { $0.wave != nil } || comparisonSeries.contains { $0.points.contains { $0.wave != nil } }
+        points.contains { $0.wave != nil }
     }
     private var minimumHeight: CGFloat { hasWaveData ? 340 : 260 }
 
@@ -159,11 +156,6 @@ public struct ForecastGraphCanvas: View {
     @ViewBuilder private var legendItems: some View {
         ForEach(availableLayers) { layer in
             legendItem(layer)
-        }
-        if shows(.wind) {
-            ForEach(Array(comparisonSeries.enumerated()), id: \.element.id) { index, series in
-                ForecastGraphLegendItem(label: Text(series.name), color: comparisonColor(for: index), style: .line)
-            }
         }
     }
 
@@ -407,8 +399,7 @@ public struct ForecastGraphCanvas: View {
 
     private func drawWindPanel(in context: inout GraphicsContext, layout: Layout) {
         let rect = layout.wind
-        let allGusts = samples.map(\.gust) + comparisonSeries.flatMap { $0.points.map(\.gust) }
-        let maximum = max((allGusts.max() ?? 1) * 1.18, 10 / max(windToKnots, .ulpOfOne))
+        let maximum = max((samples.map(\.gust).max() ?? 1) * 1.18, 10 / max(windToKnots, .ulpOfOne))
         let plotTop = rect.minY + 18
         let y: (Double) -> CGFloat = { rect.maxY - CGFloat(max($0, 0) / maximum) * (rect.maxY - plotTop) }
         let xs = samples.map { x(for: $0.date) }
@@ -438,11 +429,6 @@ public struct ForecastGraphCanvas: View {
         context.stroke(baseline, with: .color(.secondary.opacity(0.35)), lineWidth: 1)
 
         if shows(.wind) {
-            for (seriesIndex, series) in comparisonSeries.enumerated() {
-                let valuesByID = Dictionary(series.points.map { ($0.id, $0.wind) }, uniquingKeysWith: { first, _ in first })
-                let values = samples.map { valuesByID[$0.id] ?? $0.wind }
-                context.stroke(smoothPath(values, xs: xs, y: y), with: .color(comparisonColor(for: seriesIndex)), lineWidth: 1.5)
-            }
             context.stroke(smoothPath(samples.map(\.wind), xs: xs, y: y), with: .color(.primary), lineWidth: 2)
         }
 
@@ -632,7 +618,7 @@ public struct ForecastGraphCanvas: View {
     private func drawWavePanel(in context: inout GraphicsContext, rect: CGRect) {
         guard shows(.wave) else { return }
         let xs = samples.map { x(for: $0.date) }
-        let maxWave = max((samples.compactMap(\.wave) + comparisonSeries.flatMap { $0.points.compactMap(\.wave) }).max() ?? 1, 1)
+        let maxWave = max(samples.compactMap(\.wave).max() ?? 1, 1)
         let waveY: (Double) -> CGFloat = { rect.maxY - CGFloat($0 / maxWave) * (rect.height - 14) }
         let waveValues = samples.map { $0.wave ?? 0 }
         var waveArea = smoothPath(waveValues, xs: xs, y: waveY)
@@ -689,10 +675,6 @@ public struct ForecastGraphCanvas: View {
         formatter.setLocalizedDateFormatFromTemplate("j")
         let text = formatter.string(from: date)
         return formatter.dateFormat.contains("a") ? text : "\(text)h"
-    }
-
-    private func comparisonColor(for index: Int) -> Color {
-        [.purple, .orange, .pink, .teal, .indigo][index % 5]
     }
 
     private func astronomySymbolName(for id: String) -> String? {
