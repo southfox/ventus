@@ -399,7 +399,7 @@ public struct ForecastDashboardView: View {
                             Button("Refresh", systemImage: "arrow.clockwise") { startForecastRefresh() }
                         }
 #endif
-                        if (content == .dashboard || content == .graph), displayedModelForecasts.count > 1 {
+                        if content == .dashboard, displayedModelForecasts.count > 1 {
 #if os(tvOS)
                             Button {
                                 showsDashboardModelComparison.toggle()
