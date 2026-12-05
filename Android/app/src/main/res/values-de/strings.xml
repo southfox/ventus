@@ -174,4 +174,7 @@
     <string name="header_local_time">Ortszeit · %1$s</string>
     <string name="header_show_on_map">%1$s auf der Karte zeigen</string>
     <string name="forecast_single_time">Ein Vorhersagezeitpunkt</string>
+    <string name="forecast_date_hour">Vorhersagedatum und -uhrzeit</string>
+    <string name="forecast_date_hour_hint">Nutze Zurück und Weiter oder öffne die Liste, um eine Vorhersagestunde zu wählen.</string>
+    <string name="hours_suffix">" Uhr"</string>
 </resources>

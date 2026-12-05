@@ -176,4 +176,7 @@
     <string name="header_local_time">Hora local · %1$s</string>
     <string name="header_show_on_map">Mostrar %1$s en el mapa</string>
     <string name="forecast_single_time">Un solo horario de pronóstico</string>
+    <string name="forecast_date_hour">Fecha y hora del pronóstico</string>
+    <string name="forecast_date_hour_hint">Usa anterior y siguiente, o abre la lista para elegir una hora del pronóstico.</string>
+    <string name="hours_suffix">" hs"</string>
 </resources>

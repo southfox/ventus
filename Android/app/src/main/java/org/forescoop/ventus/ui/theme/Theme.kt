@@ -75,7 +75,14 @@ fun VentusTheme(
             onSurfaceVariant = colors.secondaryText,
             outline = colors.separator,
             outlineVariant = colors.separator,
-            error = SystemRed
+            error = SystemRed,
+            surfaceContainerLowest = colors.card,
+            surfaceContainerLow = colors.card,
+            surfaceContainer = colors.card,
+            surfaceContainerHigh = colors.card,
+            surfaceContainerHighest = colors.secondaryCard,
+            surfaceBright = colors.card,
+            surfaceDim = colors.background
         )
     } else {
         lightColorScheme(
@@ -93,7 +100,14 @@ fun VentusTheme(
             onSurfaceVariant = colors.secondaryText,
             outline = colors.separator,
             outlineVariant = colors.separator,
-            error = SystemRed
+            error = SystemRed,
+            surfaceContainerLowest = colors.card,
+            surfaceContainerLow = colors.card,
+            surfaceContainer = colors.card,
+            surfaceContainerHigh = colors.card,
+            surfaceContainerHighest = colors.secondaryCard,
+            surfaceBright = colors.card,
+            surfaceDim = colors.background
         )
     }
     CompositionLocalProvider(LocalVentusColors provides colors) {

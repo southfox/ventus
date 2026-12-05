@@ -179,4 +179,7 @@
     <string name="header_local_time">Local time · %1$s</string>
     <string name="header_show_on_map">Show %1$s on the map</string>
     <string name="forecast_single_time">One forecast time</string>
+    <string name="forecast_date_hour">Forecast date and hour</string>
+    <string name="forecast_date_hour_hint">Use previous and next, or open the list to choose a forecast hour.</string>
+    <string name="hours_suffix">" hs"</string>
 </resources>
