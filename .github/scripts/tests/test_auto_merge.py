@@ -43,8 +43,25 @@ GREEN = [run("Tests / Package tests"), run("Build iOS"), run("Build macOS"), run
 
 
 class DecideTests(unittest.TestCase):
-    def decide(self, pr=None, runs=None, own_ok=True, bases=("dev",)):
-        return auto_merge.decide(pr or pull(), GREEN if runs is None else runs, own_ok, set(bases))
+    def decide(self, pr=None, runs=None, own_ok=True, bases=("dev",), codex=0):
+        return auto_merge.decide(pr or pull(), GREEN if runs is None else runs, own_ok, set(bases), codex)
+
+    def test_blocks_when_codex_commented(self):
+        action, reason = self.decide(codex=2)
+        self.assertEqual(action, "blocked")
+        self.assertIn("Codex left 2 review comments", reason)
+        self.assertIn("Codex left 1 review comment;", self.decide(codex=1)[1])
+
+    def test_counts_only_codex_bot_feedback(self):
+        items = [
+            {"user": {"login": "chatgpt-codex-connector[bot]", "type": "Bot"}},
+            {"user": {"login": "chatgpt-codex-connector", "type": "Bot"}},
+            {"user": {"login": "southfox", "type": "User"}, "body": "@codex review"},
+            {"user": {"login": "codexfan", "type": "User"}},
+            {"user": {"login": "github-actions[bot]", "type": "Bot"}},
+            {"user": None},
+        ]
+        self.assertEqual(auto_merge.codex_feedback(items), 2)
 
     def test_merges_when_everything_passed(self):
         self.assertEqual(self.decide()[0], "merge")
