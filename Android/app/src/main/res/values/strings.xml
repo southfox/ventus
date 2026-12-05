@@ -182,4 +182,7 @@
     <string name="forecast_date_hour">Forecast date and hour</string>
     <string name="forecast_date_hour_hint">Use previous and next, or open the list to choose a forecast hour.</string>
     <string name="hours_suffix">" hs"</string>
+    <string name="sunrise">Sunrise</string>
+    <string name="moonrise">Moonrise</string>
+    <string name="moonset">Moonset</string>
 </resources>

@@ -178,4 +178,7 @@
     <string name="forecast_date_hour">Date et heure de la prévision</string>
     <string name="forecast_date_hour_hint">Utilisez précédent et suivant, ou ouvrez la liste pour choisir une heure de prévision.</string>
     <string name="hours_suffix">" h"</string>
+    <string name="sunrise">Lever du soleil</string>
+    <string name="moonrise">Lever de lune</string>
+    <string name="moonset">Coucher de lune</string>
 </resources>

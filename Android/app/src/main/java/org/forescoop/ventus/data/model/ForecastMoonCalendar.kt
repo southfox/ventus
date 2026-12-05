@@ -41,7 +41,7 @@ object ForecastMoonCalendar {
                 .execute()
 
             val illumination = parameters.fraction
-            val phaseAngle = parameters.phase // 0 to 360
+            val phaseAngle = parameters.phase + 180.0
 
             val times = MoonTimes.compute()
                 .on(day)

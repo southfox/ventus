@@ -179,4 +179,7 @@
     <string name="forecast_date_hour">Fecha y hora del pronóstico</string>
     <string name="forecast_date_hour_hint">Usa anterior y siguiente, o abre la lista para elegir una hora del pronóstico.</string>
     <string name="hours_suffix">" hs"</string>
+    <string name="sunrise">Amanecer</string>
+    <string name="moonrise">Salida de la luna</string>
+    <string name="moonset">Puesta de la luna</string>
 </resources>

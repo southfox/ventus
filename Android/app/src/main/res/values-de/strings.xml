@@ -177,4 +177,7 @@
     <string name="forecast_date_hour">Vorhersagedatum und -uhrzeit</string>
     <string name="forecast_date_hour_hint">Nutze Zurück und Weiter oder öffne die Liste, um eine Vorhersagestunde zu wählen.</string>
     <string name="hours_suffix">" Uhr"</string>
+    <string name="sunrise">Sonnenaufgang</string>
+    <string name="moonrise">Mondaufgang</string>
+    <string name="moonset">Monduntergang</string>
 </resources>
