@@ -41,8 +41,10 @@ class MainActivity : AppCompatActivity() {
         val analytics = app.analytics
         val locationTracker = LocationTracker(app)
         enableEdgeToEdge()
+        val preferenceStore = org.forescoop.ventus.data.local.PreferenceStore(app)
         setContent {
-            VentusTheme {
+            val themeKey by preferenceStore.getString(org.forescoop.ventus.data.local.PreferenceStore.KEY_THEME_TYPE).collectAsState(initial = null)
+            VentusTheme(palette = org.forescoop.ventus.ui.theme.VentusPalette.from(themeKey)) {
                 val navController = rememberNavController()
                 val dashboardViewModel: DashboardViewModel = viewModel(
                     factory = LambdaViewModelFactory { 

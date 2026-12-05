@@ -21,6 +21,15 @@ import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.WindguruFineTune
 import org.forescoop.ventus.data.model.withMix
+import org.forescoop.ventus.R
+import org.forescoop.ventus.data.model.ForecastModel
+import org.forescoop.ventus.data.model.MIX_MODEL_ID
+import org.forescoop.ventus.data.model.modelShares
+import org.forescoop.ventus.data.model.restrictedTo
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.forescoop.ventus.data.model.RecentForecastCache
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.*
@@ -47,6 +56,7 @@ sealed class DashboardUiState {
         val refreshError: String? = null
     ) : DashboardUiState()
     data class Error(val message: String) : DashboardUiState()
+    data object Empty : DashboardUiState()
 }
 
 class DashboardViewModel(
@@ -117,8 +127,36 @@ class DashboardViewModel(
         .map { if (it == "ft") WaveHeightUnit.FEET else WaveHeightUnit.METERS }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), WaveHeightUnit.METERS)
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val selectedModelIds: StateFlow<Set<String>> = _spotForecast
+        .map { it?.let(::modelSelectionKey) }
+        .distinctUntilChanged()
+        .flatMapLatest { key -> if (key == null) flowOf(null) else preferenceStore.getString(key) }
+        .map { raw -> raw?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty() }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+
+    private val displayedForecast: StateFlow<SpotForecast?> = combine(_spotForecast, selectedModelIds) { forecast, ids ->
+        forecast?.restrictedTo(ids, fineTune)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    val availableModels: StateFlow<List<ForecastModel>> = _spotForecast
+        .map { forecast -> forecast?.forecasts?.filter { it.model != MIX_MODEL_ID && it.info != null }.orEmpty() }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    fun setModelSelection(ids: Set<String>) {
+        val forecast = _spotForecast.value ?: return
+        val all = availableModels.value.mapNotNull { it.model }.toSet()
+        val value = if (ids.isEmpty() || ids.containsAll(all)) "" else ids.sorted().joinToString(",")
+        viewModelScope.launch { preferenceStore.saveString(modelSelectionKey(forecast), value) }
+    }
+
+    fun modelShares(forecast: SpotForecast): Map<String, Double> = forecast.modelShares(fineTune)
+
+    private fun modelSelectionKey(forecast: SpotForecast): String =
+        "selected_models_${forecast.idSpot?.takeIf { it.isNotBlank() && it != "0" } ?: "coordinate"}"
+
     val uiState: StateFlow<DashboardUiState> = combine(
-        _spotForecast, _selectedHour, windUnit, tempUnit, 
+        displayedForecast, _selectedHour, windUnit, tempUnit, 
         precipitationUnit, pressureUnit, freezingLevelUnit, waveHeightUnit,
         favorites, isAuthenticated, _error, _loading
     ) { args ->
@@ -162,7 +200,8 @@ class DashboardViewModel(
                     refreshError = error
                 )
             }
-            else -> DashboardUiState.Loading
+            loading -> DashboardUiState.Loading
+            else -> DashboardUiState.Empty
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DashboardUiState.Loading)
 
@@ -171,6 +210,15 @@ class DashboardViewModel(
     fun cancelForecastLoad() {
         loadJob?.cancel()
         _loading.value = false
+    }
+
+    private fun string(id: Int): String = getApplication<Application>().getString(id)
+
+    private fun loadErrorMessage(error: Exception): String = when (error) {
+        is java.net.UnknownHostException, is java.net.ConnectException, is java.net.SocketTimeoutException, is java.io.InterruptedIOException ->
+            "${string(R.string.cant_reach_windguru)}. ${string(R.string.check_connection_try_again)}"
+        is java.io.IOException -> string(R.string.cant_reach_windguru)
+        else -> string(R.string.forecast_load_failed)
     }
 
     fun dismissRefreshError() {
@@ -248,7 +296,7 @@ class DashboardViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _error.value = e.message ?: "Unknown error"
+                _error.value = loadErrorMessage(e)
                 analytics.log(AnalyticsEvent.ForecastLoadFailed(spotId, e.message ?: e.toString()))
                 analytics.recordException(e)
             } finally {
@@ -270,7 +318,7 @@ class DashboardViewModel(
             try {
                 val location = locationTracker.getCurrentLocation()
                 if (location == null) {
-                    _error.value = "Could not retrieve current location"
+                    _error.value = string(R.string.current_location_unavailable)
                     _loading.value = false
                     return@launch
                 }
@@ -279,7 +327,7 @@ class DashboardViewModel(
                 val password = accountManager.getPassword()()
 
                 if (username.isNullOrEmpty() || password == null) {
-                    _error.value = "Current location forecasts are only available for PRO users. Please log in."
+                    _error.value = string(R.string.current_location_pro_only)
                     _loading.value = false
                     return@launch
                 }
@@ -311,7 +359,7 @@ class DashboardViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _error.value = e.message ?: "Unknown error"
+                _error.value = loadErrorMessage(e)
                 analytics.log(AnalyticsEvent.ForecastLoadFailed("current_location", e.message ?: e.toString()))
                 analytics.recordException(e)
             } finally {

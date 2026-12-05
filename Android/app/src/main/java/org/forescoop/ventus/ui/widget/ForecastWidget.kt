@@ -211,7 +211,7 @@ private fun BigWidget(entry: ForecastWidgetEntry) {
             Spacer(modifier = GlanceModifier.width(16.dp))
             Column(modifier = GlanceModifier.defaultWeight()) {
                 Text(
-                    text = "Resumen del Pronóstico",
+                    text = androidx.glance.LocalContext.current.getString(org.forescoop.ventus.R.string.overview),
                     style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ColorProvider(org.forescoop.ventus.R.color.widget_text))
                 )
                 Text(

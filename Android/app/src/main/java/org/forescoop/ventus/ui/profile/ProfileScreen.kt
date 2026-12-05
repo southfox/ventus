@@ -109,7 +109,7 @@ fun ProfileContent(user: User, onLogout: () -> Unit) {
                 }
                 if (user.isPro) {
                     Spacer(modifier = Modifier.weight(1f))
-                    Icon(imageVector = Icons.Default.CheckCircle, contentDescription = "Pro", tint = Color(0xFF2196F3))
+                    Icon(imageVector = Icons.Default.CheckCircle, contentDescription = stringResource(R.string.pro_account), tint = Color(0xFF2196F3))
                 }
             }
             

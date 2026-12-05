@@ -8,6 +8,7 @@
 
 package org.forescoop.ventus.ui.forecast
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -131,7 +132,7 @@ fun ForecastGraphScreen(
 
             if (points.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Graph unavailable")
+                    Text(stringResource(R.string.graph_unavailable))
                 }
             } else {
                 ForecastGraphContent(points, tempUnit, windStops, temperatureStops)

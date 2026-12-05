@@ -42,8 +42,12 @@ fun VentusTopBar(
 ) {
     var showMenu by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
+    var showHelp by remember { mutableStateOf(false) }
     if (showAbout) {
         AboutDialog(onDismiss = { showAbout = false })
+    }
+    if (showHelp) {
+        VentusHelpDialog(onDismiss = { showHelp = false })
     }
 
     Row(
@@ -95,7 +99,7 @@ fun VentusTopBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_help)) },
-                        onClick = { showMenu = false },
+                        onClick = { showMenu = false; showHelp = true },
                         leadingIcon = { Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null) }
                     )
                     DropdownMenuItem(
@@ -104,16 +108,22 @@ fun VentusTopBar(
                         leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) }
                     )
                     HorizontalDivider()
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.menu_favorites)) },
+                        onClick = { showMenu = false; onNavigateToSearch() },
+                        leadingIcon = { Icon(Icons.Default.StarBorder, contentDescription = null) }
+                    )
                     if (isAuthenticated) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.menu_profile)) },
                             onClick = { showMenu = false; onNavigateToProfile() },
                             leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = null) }
                         )
+                        HorizontalDivider()
                         DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_logout), color = Color.Red) },
+                            text = { Text(stringResource(R.string.menu_logout), color = org.forescoop.ventus.ui.theme.SystemRed) },
                             onClick = { showMenu = false; onLogout() },
-                            leadingIcon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = Color.Red) }
+                            leadingIcon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = org.forescoop.ventus.ui.theme.SystemRed) }
                         )
                     } else {
                         DropdownMenuItem(
@@ -146,7 +156,7 @@ fun VentusTopBar(
                 Icon(
                     imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
                     contentDescription = stringResource(R.string.favorite),
-                    tint = if (isFavorite) Color.Yellow else MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = if (isFavorite) org.forescoop.ventus.ui.theme.SystemYellow else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

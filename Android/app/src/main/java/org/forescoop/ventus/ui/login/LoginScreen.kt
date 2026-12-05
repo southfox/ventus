@@ -8,6 +8,8 @@
 
 package org.forescoop.ventus.ui.login
 
+import androidx.compose.ui.res.stringResource
+import org.forescoop.ventus.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -49,10 +51,10 @@ fun LoginScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Windguru Login") },
+                title = { Text(stringResource(R.string.windguru_login)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
@@ -69,7 +71,7 @@ fun LoginScreen(
             TextField(
                 value = username,
                 onValueChange = { username = it },
-                label = { Text("Username") },
+                label = { Text(stringResource(R.string.username)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -77,7 +79,7 @@ fun LoginScreen(
             TextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("Password") },
+                label = { Text(stringResource(R.string.password)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
@@ -92,7 +94,7 @@ fun LoginScreen(
                 if (uiState is LoginUiState.Loading) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
                 } else {
-                    Text("Login")
+                    Text(stringResource(R.string.menu_login))
                 }
             }
             if (uiState is LoginUiState.Error) {
@@ -104,7 +106,7 @@ fun LoginScreen(
             }
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Logging in allows access to your favorites and Windguru PRO features.",
+                text = stringResource(R.string.login_footer),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(horizontal = 16.dp)
             )

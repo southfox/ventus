@@ -17,9 +17,9 @@ object WeatherColorScale {
             celsius < 0 -> Color(0xFF599EFF)
             celsius < 10 -> Color(0xFF4CD1F2)
             celsius < 18 -> Color(0xFF66CC8C)
-            celsius < 25 -> Color.Yellow
-            celsius < 32 -> Color(0xFFFFA500) // Orange
-            else -> Color.Red
+            celsius < 25 -> Color(0xFFFFCC00)
+            celsius < 32 -> Color(0xFFFF9500)
+            else -> Color(0xFFFF3B30)
         }
     }
 

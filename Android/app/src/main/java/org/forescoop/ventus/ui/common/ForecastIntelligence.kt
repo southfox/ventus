@@ -234,7 +234,7 @@ object ForecastIntelligence {
             val source = forecast.forecast ?: return emptyList()
             val grouped = hours.groupBy { item ->
                 val date = forecast.forecastDate(item.first) ?: Date()
-                Calendar.getInstance().apply { time = date }.let {
+                Calendar.getInstance(spotTimeZone(forecast)).apply { time = date }.let {
                     it.set(Calendar.HOUR_OF_DAY, 0)
                     it.set(Calendar.MINUTE, 0)
                     it.set(Calendar.SECOND, 0)
@@ -244,7 +244,7 @@ object ForecastIntelligence {
             }
             
             val sortedDays = grouped.keys.sorted().take(10)
-            val now = Calendar.getInstance()
+            val now = Calendar.getInstance(spotTimeZone(forecast))
 
             return sortedDays.mapNotNull { dayDate ->
                 val dayHours = grouped[dayDate] ?: return@mapNotNull null
@@ -273,12 +273,12 @@ object ForecastIntelligence {
                 val representativeHour = dayHours[dayHours.size / 2].first
                 val condition = getConditionWord(context, forecast, representativeHour, locale)
                 
-                val dayCal = Calendar.getInstance().apply { time = dayDate }
+                val dayCal = Calendar.getInstance(spotTimeZone(forecast)).apply { time = dayDate }
                 val label = if (now.get(Calendar.YEAR) == dayCal.get(Calendar.YEAR) &&
                     now.get(Calendar.DAY_OF_YEAR) == dayCal.get(Calendar.DAY_OF_YEAR)) {
                     context.getString(R.string.today)
                 } else {
-                    SimpleDateFormat("EEE d", locale).format(dayDate)
+                    SimpleDateFormat("EEE d", locale).apply { timeZone = spotTimeZone(forecast) }.format(dayDate)
                 }
                 
                 DayDetail(label, low, high, precipTotal, isSnowDay, peakBft, condition)
@@ -429,17 +429,25 @@ object ForecastIntelligence {
 
         private fun getHourLabel(context: Context, hour: String, forecast: SpotForecast, locale: Locale): String {
             val date = forecast.forecastDate(hour) ?: return String.format("%02d:00", (hour.toIntOrNull() ?: 0) % 24)
-            val now = Calendar.getInstance()
-            val forecastCal = Calendar.getInstance().apply { time = date }
-            
+            val zone = spotTimeZone(forecast)
+            val now = Calendar.getInstance(zone)
+            val forecastCal = Calendar.getInstance(zone).apply { time = date }
+
             val isToday = now.get(Calendar.YEAR) == forecastCal.get(Calendar.YEAR) &&
                     now.get(Calendar.DAY_OF_YEAR) == forecastCal.get(Calendar.DAY_OF_YEAR)
-            
-            val dayPart = if (isToday) context.getString(R.string.today) else SimpleDateFormat("EEE d", locale).format(date)
-            val timePart = SimpleDateFormat("HH:mm", locale).format(date)
-            
+
+            val dayPart = if (isToday) context.getString(R.string.today)
+                else SimpleDateFormat("EEE d", locale).apply { timeZone = zone }.format(date)
+            val skeleton = if (android.text.format.DateFormat.is24HourFormat(context)) "Hm" else "hm"
+            val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton)
+            val timePart = SimpleDateFormat(pattern, locale).apply { timeZone = zone }.format(date)
+
             return "$dayPart, $timePart"
         }
+
+        private fun spotTimeZone(forecast: SpotForecast): java.util.TimeZone =
+            forecast.tz?.takeIf { it.isNotBlank() }?.let { java.util.TimeZone.getTimeZone(it) }
+                ?: java.util.TimeZone.getTimeZone("GMT${if (forecast.gmtHourOffset >= 0) "+" else ""}${forecast.gmtHourOffset}")
 
         private fun formatTemperature(celsius: Double, unit: TemperatureUnit, locale: Locale): String {
             val value = Temperature(celsius).value(unit)
