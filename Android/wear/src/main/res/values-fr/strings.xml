@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_hours">Heures</string>
+    <string name="wear_spots">Spots</string>
+    <string name="wear_refresh">Actualiser la prévision</string>
+    <string name="wear_settings">Réglages</string>
+    <string name="wear_unavailable">Prévision indisponible. Vérifiez la connexion et actualisez.</string>
+    <string name="wear_gust_direction">Rafales %1$s · %2$s</string>
+    <string name="wear_wind_description">Vent %1$s %2$s, rafales %3$s, du %4$s</string>
+    <string name="wear_search">Rechercher des spots</string>
+    <string name="wear_no_results">Aucun spot trouvé</string>
+    <string name="wear_clear_search">Retour aux spots enregistrés</string>
+    <string name="wear_remove">Retirer le spot</string>
+    <string name="wear_long_press_remove">Appui long pour retirer</string>
+    <string name="wear_wind_unit">Unité de vent</string>
+    <string name="wear_temperature_unit">Unité de température</string>
+    <string name="wear_attribution">Prévision Windguru</string>
+</resources>

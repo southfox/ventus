@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_hours">Horas</string>
+    <string name="wear_spots">Spots</string>
+    <string name="wear_refresh">Actualizar pronóstico</string>
+    <string name="wear_settings">Ajustes</string>
+    <string name="wear_unavailable">Pronóstico no disponible. Revisa la conexión y actualiza.</string>
+    <string name="wear_gust_direction">Ráfagas %1$s · %2$s</string>
+    <string name="wear_wind_description">Viento %1$s %2$s, ráfagas %3$s, del %4$s</string>
+    <string name="wear_search">Buscar spots</string>
+    <string name="wear_no_results">No se encontraron spots</string>
+    <string name="wear_clear_search">Volver a los spots guardados</string>
+    <string name="wear_remove">Quitar spot</string>
+    <string name="wear_long_press_remove">Mantén pulsado para quitar</string>
+    <string name="wear_wind_unit">Unidad de viento</string>
+    <string name="wear_temperature_unit">Unidad de temperatura</string>
+    <string name="wear_attribution">Pronóstico de Windguru</string>
+</resources>
