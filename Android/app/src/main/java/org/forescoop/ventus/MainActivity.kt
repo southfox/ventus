@@ -65,6 +65,7 @@ class MainActivity : AppCompatActivity() {
 
                 androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
                 androidx.compose.runtime.CompositionLocalProvider(
+                    org.forescoop.ventus.ui.common.LocalNavigateToFavorites provides { navController.navigate("favorites") },
                     org.forescoop.ventus.ui.common.LocalNavigateToOverview provides {
                         navController.navigate("overview") {
                             popUpTo("dashboard") { saveState = true }
@@ -153,6 +154,15 @@ class MainActivity : AppCompatActivity() {
                             onNavigateBack = {
                                 navController.popBackStack()
                             }
+                        )
+                    }
+                    composable("favorites") {
+                        org.forescoop.ventus.ui.favorites.FavoritesScreen(
+                            onSpotSelected = { spotId ->
+                                dashboardViewModel.loadForecast(spotId)
+                                navController.popBackStack()
+                            },
+                            onNavigateBack = { navController.popBackStack() }
                         )
                     }
                     composable("search") {

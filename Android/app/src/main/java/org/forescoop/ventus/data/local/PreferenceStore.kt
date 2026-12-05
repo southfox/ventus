@@ -86,6 +86,25 @@ class PreferenceStore(private val context: Context) {
         }
     }
 
+    fun getFavoriteOrder(): Flow<List<String>> = getString(KEY_FAVORITES_ORDER).map { value ->
+        value?.split(",")?.filter { it.isNotBlank() } ?: emptyList()
+    }
+
+    suspend fun saveFavoriteOrder(ids: List<String>) {
+        saveString(KEY_FAVORITES_ORDER, ids.joinToString(","))
+    }
+
+    fun getFavoriteNames(): Flow<Map<String, String>> = getString(KEY_FAVORITE_NAMES).map { value ->
+        if (value.isNullOrBlank()) emptyMap() else runCatching {
+            val type = object : com.google.gson.reflect.TypeToken<Map<String, String>>() {}.type
+            com.google.gson.Gson().fromJson<Map<String, String>>(value, type)
+        }.getOrDefault(emptyMap())
+    }
+
+    suspend fun saveFavoriteNames(names: Map<String, String>) {
+        saveString(KEY_FAVORITE_NAMES, com.google.gson.Gson().toJson(names))
+    }
+
     companion object {
         const val KEY_WIND_UNIT = "wind_unit"
         const val KEY_TEMP_UNIT = "temp_unit"
@@ -94,6 +113,8 @@ class PreferenceStore(private val context: Context) {
         const val KEY_FREEZING_LEVEL_UNIT = "freezing_level_unit"
         const val KEY_WAVE_HEIGHT_UNIT = "wave_unit"
         const val KEY_FAVORITES = "favorites"
+        const val KEY_FAVORITES_ORDER = "favorites_order"
+        const val KEY_FAVORITE_NAMES = "favorite_names"
         
         const val KEY_GRID_HOUR_STEP = "grid_hour_step"
         const val KEY_WEATHER_BACKGROUND_TYPE = "weather_background_type"

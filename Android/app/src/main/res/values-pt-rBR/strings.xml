@@ -305,4 +305,18 @@
         <item quantity="other">%1$d horas</item>
         <item quantity="many">%1$d horas</item>
     </plurals>
+    <string name="favorites_title">Favoritos</string>
+    <string name="favorites_manage">Gerenciar</string>
+    <string name="favorites_rename">Renomear</string>
+    <string name="favorites_rename_title">Renomear localização</string>
+    <string name="favorites_name">Nome</string>
+    <string name="favorites_save">Salvar</string>
+    <string name="favorites_remove">Remover dos favoritos</string>
+    <string name="favorites_empty_title">Nenhum spot favorito</string>
+    <string name="favorites_empty_detail">Toque na estrela de uma previsão para salvar o spot aqui.</string>
+    <string name="favorites_loading">Carregando favoritos…</string>
+    <string name="favorites_move_up">Mover para cima</string>
+    <string name="favorites_move_down">Mover para baixo</string>
+    <string name="favorites_selected">Local selecionado</string>
+    <string name="favorites_reset_name">Usar o nome do spot</string>
 </resources>
