@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.ui.R as UiR
 import org.forescoop.ventus.ui.common.FoldLayout
 import org.forescoop.ventus.ui.common.LocalFoldLayout
 import org.forescoop.ventus.ui.common.TabletopLayout
@@ -426,7 +427,7 @@ fun DashboardScreen(
 @Composable
 internal fun ForecastUnavailable(message: String? = null, onRetry: () -> Unit, onSearch: () -> Unit) {
     if (message != null) {
-        val networkMessage = "${stringResource(R.string.cant_reach_windguru)}. ${stringResource(R.string.check_connection_try_again)}"
+        val networkMessage = "${stringResource(UiR.string.cant_reach_windguru)}. ${stringResource(UiR.string.check_connection_try_again)}"
         ForecastOfflineView(onRetry = onRetry, onSearch = onSearch, errorMessage = message.takeIf { it != networkMessage })
     } else {
         ForecastEmptyView(onRetry = onRetry, onSearch = onSearch, message = message)

@@ -8,6 +8,7 @@
 
 package org.forescoop.ventus.ui.search
 
+import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.foundation.clickable
 import org.forescoop.ventus.ui.common.ContextMenuAction
 import org.forescoop.ventus.ui.common.ContextMenuArea
@@ -130,7 +131,7 @@ fun SpotSearchScreen(
             TextField(
                 value = state.query,
                 onValueChange = viewModel::onQueryChange,
-                placeholder = { Text(stringResource(R.string.search_placeholder)) },
+                placeholder = { Text(stringResource(UiR.string.search_placeholder)) },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
                 singleLine = true,
                 shape = MaterialTheme.shapes.large,
@@ -201,7 +202,7 @@ fun SpotSearchScreen(
                     }
                     SearchPhase.ERROR -> item {
                         EmptyState(Icons.Default.WifiOff, stringResource(R.string.search_failed)) {
-                            OutlinedButton(onClick = viewModel::retry) { Text(stringResource(R.string.retry)) }
+                            OutlinedButton(onClick = viewModel::retry) { Text(stringResource(UiR.string.retry)) }
                         }
                     }
                     SearchPhase.RESULTS -> {

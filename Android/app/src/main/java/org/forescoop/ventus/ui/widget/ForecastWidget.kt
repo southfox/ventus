@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.widget
 
+import org.forescoop.ventus.ui.R as UiR
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -115,7 +116,7 @@ class ForecastWidget : GlanceAppWidget() {
                 ?: runCatching { repo.getSpotInfo(spotId).spotName }.getOrNull()?.takeIf { it.isNotBlank() }
             if (name != null) built.copy(locationName = name, insight = built.insight.replace(built.locationName, name)) else built
         } catch (e: Exception) {
-            ForecastWidgetEntry.placeholder.copy(errorMessage = context.getString(R.string.forecast_unavailable), spotId = spotId)
+            ForecastWidgetEntry.placeholder.copy(errorMessage = context.getString(UiR.string.forecast_unavailable), spotId = spotId)
         }
 
         provideContent {
@@ -288,9 +289,9 @@ private fun ExtraLargeWidget(entry: ForecastWidgetEntry, colors: WidgetColors) {
             Spacer(GlanceModifier.width(12.dp))
             Column(modifier = GlanceModifier.width(120.dp)) {
                 Metric(context.getString(R.string.widget_gusts), entry.gust, colors)
-                Metric(context.getString(R.string.humidity), entry.humidity, colors)
+                Metric(context.getString(UiR.string.humidity), entry.humidity, colors)
                 Metric(context.getString(R.string.cloud_cover), entry.cloudCover, colors)
-                Metric(context.getString(R.string.pressure), entry.pressure, colors)
+                Metric(context.getString(UiR.string.pressure), entry.pressure, colors)
                 Spacer(GlanceModifier.height(4.dp))
                 Text(context.getString(R.string.overview), style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, color = colors.text))
                 Text(entry.insight, maxLines = 4, style = TextStyle(fontSize = 10.sp, color = colors.secondary))

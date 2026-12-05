@@ -24,7 +24,7 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.forescoop.ventus.R
+import org.forescoop.ventus.ui.R
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.ui.theme.VentusSpacing
 import java.text.SimpleDateFormat

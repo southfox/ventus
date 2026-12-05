@@ -19,14 +19,11 @@
     <string name="wind_speed">Velocidade do vento</string>
     <string name="wind_gusts">Rajadas de vento</string>
     <string name="wind_direction">Direção do vento</string>
-    <string name="temperature">Temperatura</string>
     <string name="real_temperature">Temperatura real</string>
     <string name="wind_chill">Sensação térmica</string>
     <string name="freezing_level">Isoterma 0°C</string>
     <string name="cloud_cover">Cobertura de nuvens</string>
     <string name="precipitation">Precipitação</string>
-    <string name="pressure">Pressão</string>
-    <string name="humidity">Umidade</string>
     <string name="wave_height">Altura da onda</string>
     <string name="wave_period">Período da onda</string>
     <string name="wave_direction">Direção da onda</string>
@@ -69,7 +66,6 @@
     <string name="cold_snap_body">As mínimas noturnas caem para cerca de %1$s em %2$s — vista-se para um frio intenso após o anoitecer.</string>
     <string name="heat_body">As máximas sobem para cerca de %1$s em %2$s, bem acima do restante da perspectiva.</string>
 
-    <string name="today">hoje</string>
     <string name="rain">chuva</string>
     <string name="snow">neve</string>
     <string name="rain_or_snow">chuva ou neve</string>
@@ -80,7 +76,6 @@
 
     <string name="profile_title">Perfil do Windguru</string>
     <string name="cancel">Cancelar</string>
-    <string name="retry">Tentar novamente</string>
     <string name="account">Conta</string>
     <string name="membership">Assinatura</string>
     <string name="pro_member">Windguru PRO</string>
@@ -114,20 +109,13 @@
     <string name="menu_logout">Sair</string>
     <string name="menu_login">Entrar</string>
 
-    <string name="search_placeholder">Pesquisar locais…</string>
     <string name="favorites_header">Favoritos</string>
     <string name="spots_header">Locais</string>
     <string name="no_spots_found">Nenhum local encontrado</string>
     <string name="favorite">Favorito</string>
     <string name="menu">Menu</string>
-    <string name="previous_hour">Hora anterior</string>
-    <string name="next_hour">Próxima hora</string>
 
-    <string name="accessibility_temp_label">temperatura %1$d graus Celsius</string>
-    <string name="accessibility_wind_label">vento %1$d nós</string>
-    <string name="accessibility_rain_label">chuva %1$.1f milímetros</string>
     <string name="accessibility_detail_row_template">%1$s: %2$s</string>
-    <string name="forecast_unavailable">Previsão indisponível</string>
     <string name="refresh_forecast">Atualizar previsão</string>
     <string name="forecast_hourly">A cada hora</string>
     <plurals name="forecast_every_hours">
@@ -135,8 +123,6 @@
         <item quantity="other">A cada %1$d horas</item>
         <item quantity="many">A cada %1$d horas</item>
     </plurals>
-    <string name="cant_reach_windguru">Não foi possível conectar ao Windguru</string>
-    <string name="check_connection_try_again">Verifique seu Wi-Fi ou dados móveis e tente novamente.</string>
     <string name="loading_forecast">Carregando previsão…</string>
     <string name="updating_forecast">Atualizando previsão…</string>
     <string name="overview">Visão geral</string>
@@ -157,9 +143,6 @@
     <string name="header_local_time">Hora local · %1$s</string>
     <string name="header_show_on_map">Mostrar %1$s no mapa</string>
     <string name="forecast_single_time">Um único horário de previsão</string>
-    <string name="forecast_date_hour">Data e hora da previsão</string>
-    <string name="forecast_date_hour_hint">Use anterior e próximo, ou abra a lista para escolher um horário da previsão.</string>
-    <string name="hours_suffix">" h"</string>
     <string name="sunrise">Nascer do sol</string>
     <string name="moonrise">Nascer da lua</string>
     <string name="moonset">Pôr da lua</string>
@@ -227,7 +210,6 @@
     <string name="spritekit">SpriteKit</string>
     <string name="current_location">Localização atual</string>
     <string name="graph_unavailable">Gráfico indisponível</string>
-    <string name="toggle_labels">Mostrar ou ocultar rótulos</string>
     <string name="clear_search">Limpar busca</string>
     <string name="pro_account">Conta PRO</string>
     <string name="windguru_login">Login do Windguru</string>
@@ -308,20 +290,6 @@
     <string name="favorites_move_down">Mover para baixo</string>
     <string name="favorites_selected">Local selecionado</string>
     <string name="favorites_reset_name">Usar o nome do spot</string>
-    <string name="grid_open_in_dashboard">Abrir no Painel</string>
-    <string name="grid_select_hour">Selecionar hora</string>
-    <string name="grid_column_a11y">%1$s: vento %2$s, rajadas %3$s, temperatura %4$s</string>
-    <string name="graph_layer_wind">Vento</string>
-    <string name="graph_layer_gusts">Rajadas</string>
-    <string name="graph_layer_clouds">Nuvens</string>
-    <string name="graph_layer_rain">Chuva</string>
-    <string name="graph_layer_wave">Onda</string>
-    <string name="graph_layer_hidden">Oculto</string>
-    <string name="graph_layer_shown">Visível</string>
-    <string name="graph_layer_toggle">Mostra ou oculta esta camada</string>
-    <string name="graph_layer_show_only">Mostrar só esta camada</string>
-    <string name="graph_series_summary">%1$s de %2$s a %3$s</string>
-    <string name="graph_close_values">Fechar</string>
     <string name="search_also_favorite">Salvar também nos Favoritos</string>
     <string name="search_choose_location">Escolher localização</string>
     <string name="search_clear">Limpo</string>

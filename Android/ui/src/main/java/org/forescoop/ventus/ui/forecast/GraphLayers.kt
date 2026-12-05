@@ -1,7 +1,7 @@
 package org.forescoop.ventus.ui.forecast
 
 import java.util.Date
-import org.forescoop.ventus.R
+import org.forescoop.ventus.ui.R
 import org.forescoop.ventus.data.model.ForecastGraphPoint
 
 enum class GraphLayer(val labelRes: Int) {

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_rain_label">rain %1$.1f millimeters</string>
+    <string name="accessibility_temp_label">temperature %1$d degrees Celsius</string>
+    <string name="accessibility_wind_label">wind %1$d knots</string>
+    <string name="cant_reach_windguru">Can’t reach Windguru</string>
+    <string name="check_connection_try_again">Check your Wi-Fi or mobile data, then try again.</string>
+    <string name="forecast_date_hour">Forecast date and hour</string>
+    <string name="forecast_date_hour_hint">Use previous and next, or open the list to choose a forecast hour.</string>
+    <string name="forecast_unavailable">Forecast unavailable</string>
+    <string name="graph_close_values">Close</string>
+    <string name="graph_layer_clouds">Clouds</string>
+    <string name="graph_layer_gusts">Gusts</string>
+    <string name="graph_layer_hidden">Hidden</string>
+    <string name="graph_layer_rain">Rain</string>
+    <string name="graph_layer_show_only">Show only this layer</string>
+    <string name="graph_layer_shown">Shown</string>
+    <string name="graph_layer_toggle">Shows or hides this layer</string>
+    <string name="graph_layer_wave">Wave</string>
+    <string name="graph_layer_wind">Wind</string>
+    <string name="graph_series_summary">%1$s from %2$s to %3$s</string>
+    <string name="grid_column_a11y">%1$s: wind %2$s, gusts %3$s, temperature %4$s</string>
+    <string name="grid_open_in_dashboard">Open in Dashboard</string>
+    <string name="grid_select_hour">Select hour</string>
+    <string name="hours_suffix">" hs"</string>
+    <string name="humidity">Humidity</string>
+    <string name="next_hour">Next Hour</string>
+    <string name="pressure">Pressure</string>
+    <string name="previous_hour">Previous Hour</string>
+    <string name="retry">Retry</string>
+    <string name="search_placeholder">Search spots…</string>
+    <string name="temperature">Temperature</string>
+    <string name="today">today</string>
+    <string name="toggle_labels">Show or hide labels</string>
+</resources>

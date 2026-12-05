@@ -5,6 +5,7 @@
 
 package org.forescoop.ventus.ui.common
 
+import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -37,12 +38,12 @@ fun ForecastDaylightSummary(forecast: SpotForecast, selectedHour: String? = null
 
     if (LocalDensity.current.fontScale >= 1.3f) {
         val rows = buildList {
-            add(Triple(R.drawable.ic_sunrise, stringResource(R.string.sunrise), sunrise))
-            add(Triple(R.drawable.ic_sunset, stringResource(R.string.sunset), sunset))
+            add(Triple(UiR.drawable.ic_sunrise, stringResource(R.string.sunrise), sunrise))
+            add(Triple(UiR.drawable.ic_sunset, stringResource(R.string.sunset), sunset))
             if (moon != null) {
                 add(Triple(moonPhaseIcon(moon.symbolName), stringResource(moon.phaseNameResId), moon.illuminationText))
-                moon.moonrise?.let { add(Triple(R.drawable.ic_moonrise, stringResource(R.string.moonrise), ForecastDateFormatter.formatHour(context, it, forecast.tz))) }
-                moon.moonset?.let { add(Triple(R.drawable.ic_moonset, stringResource(R.string.moonset), ForecastDateFormatter.formatHour(context, it, forecast.tz))) }
+                moon.moonrise?.let { add(Triple(UiR.drawable.ic_moonrise, stringResource(R.string.moonrise), ForecastDateFormatter.formatHour(context, it, forecast.tz))) }
+                moon.moonset?.let { add(Triple(UiR.drawable.ic_moonset, stringResource(R.string.moonset), ForecastDateFormatter.formatHour(context, it, forecast.tz))) }
             }
         }
         Column(
@@ -83,9 +84,9 @@ fun ForecastDaylightSummary(forecast: SpotForecast, selectedHour: String? = null
             .semantics(mergeDescendants = true) { testTag = "forecast.daylight" },
         verticalAlignment = Alignment.Top
     ) {
-        DaylightItem(R.drawable.ic_sunrise, sunrise, stringResource(R.string.sunrise))
+        DaylightItem(UiR.drawable.ic_sunrise, sunrise, stringResource(R.string.sunrise))
         DaylightSeparator()
-        DaylightItem(R.drawable.ic_sunset, sunset, stringResource(R.string.sunset))
+        DaylightItem(UiR.drawable.ic_sunset, sunset, stringResource(R.string.sunset))
         if (moon != null) {
             DaylightSeparator()
             Column(
@@ -115,11 +116,11 @@ fun ForecastDaylightSummary(forecast: SpotForecast, selectedHour: String? = null
             }
             moon.moonrise?.let {
                 DaylightSeparator()
-                DaylightItem(R.drawable.ic_moonrise, ForecastDateFormatter.formatHour(context, it, forecast.tz), stringResource(R.string.moonrise))
+                DaylightItem(UiR.drawable.ic_moonrise, ForecastDateFormatter.formatHour(context, it, forecast.tz), stringResource(R.string.moonrise))
             }
             moon.moonset?.let {
                 DaylightSeparator()
-                DaylightItem(R.drawable.ic_moonset, ForecastDateFormatter.formatHour(context, it, forecast.tz), stringResource(R.string.moonset))
+                DaylightItem(UiR.drawable.ic_moonset, ForecastDateFormatter.formatHour(context, it, forecast.tz), stringResource(R.string.moonset))
             }
         }
     }
@@ -166,13 +167,13 @@ private fun DaylightSeparator() {
 }
 
 private fun moonPhaseIcon(symbolName: String): Int = when (symbolName) {
-    "moonphase.new.moon" -> R.drawable.ic_moon_new
-    "moonphase.waxing.crescent" -> R.drawable.ic_moon_waxing_crescent
-    "moonphase.first.quarter" -> R.drawable.ic_moon_first_quarter
-    "moonphase.waxing.gibbous" -> R.drawable.ic_moon_waxing_gibbous
-    "moonphase.full.moon" -> R.drawable.ic_moon_full
-    "moonphase.waning.gibbous" -> R.drawable.ic_moon_waning_gibbous
-    "moonphase.last.quarter" -> R.drawable.ic_moon_last_quarter
-    "moonphase.waning.crescent" -> R.drawable.ic_moon_waning_crescent
-    else -> R.drawable.ic_moon_new
+    "moonphase.new.moon" -> UiR.drawable.ic_moon_new
+    "moonphase.waxing.crescent" -> UiR.drawable.ic_moon_waxing_crescent
+    "moonphase.first.quarter" -> UiR.drawable.ic_moon_first_quarter
+    "moonphase.waxing.gibbous" -> UiR.drawable.ic_moon_waxing_gibbous
+    "moonphase.full.moon" -> UiR.drawable.ic_moon_full
+    "moonphase.waning.gibbous" -> UiR.drawable.ic_moon_waning_gibbous
+    "moonphase.last.quarter" -> UiR.drawable.ic_moon_last_quarter
+    "moonphase.waning.crescent" -> UiR.drawable.ic_moon_waning_crescent
+    else -> UiR.drawable.ic_moon_new
 }

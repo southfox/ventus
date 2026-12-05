@@ -33,7 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.forescoop.ventus.R
+import org.forescoop.ventus.ui.R
 
 @Composable
 fun ForecastOfflineView(

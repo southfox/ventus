@@ -1,7 +1,7 @@
 package org.forescoop.ventus.ui.common
 
 import android.content.Context
-import org.forescoop.ventus.R
+import org.forescoop.ventus.ui.R
 import org.forescoop.ventus.data.model.SpotForecast
 import java.util.Locale
 import kotlin.math.roundToInt

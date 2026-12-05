@@ -8,6 +8,7 @@
 
 package org.forescoop.ventus.ui.common
 
+import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
@@ -160,7 +161,7 @@ fun VentusTopBar(
                 onClick = onNavigateToSearch,
                 colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f))
             ) {
-                Icon(imageVector = Icons.Default.Search, contentDescription = stringResource(R.string.search_placeholder), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(imageVector = Icons.Default.Search, contentDescription = stringResource(UiR.string.search_placeholder), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
             IconButton(

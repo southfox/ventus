@@ -8,6 +8,7 @@
 
 package org.forescoop.ventus.ui.profile
 
+import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -77,7 +78,7 @@ fun ProfileScreen(
                 is ProfileUiState.Error -> {
                     Text(text = state.message, color = MaterialTheme.colorScheme.error)
                     Button(onClick = { viewModel.refreshProfile() }, modifier = Modifier.padding(top = 16.dp)) {
-                        Text(stringResource(R.string.retry))
+                        Text(stringResource(UiR.string.retry))
                     }
                 }
             }
@@ -150,7 +151,7 @@ fun ProfileContent(user: User, onLogout: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             ProfileRow(label = stringResource(R.string.wind_speed), value = user.windUnits?.uppercase() ?: "--")
-            ProfileRow(label = stringResource(R.string.temperature), value = user.tempUnits?.uppercase() ?: "--")
+            ProfileRow(label = stringResource(UiR.string.temperature), value = user.tempUnits?.uppercase() ?: "--")
             ProfileRow(label = stringResource(R.string.wave_height), value = user.waveUnits?.uppercase() ?: "--")
             ProfileRow(label = stringResource(R.string.visible_hours), value = "${user.viewHoursFrom}:00–${user.viewHoursTo}:00")
             ProfileRow(label = stringResource(R.string.wind_ratings), value = user.windRatingLimits.joinToString(", "))

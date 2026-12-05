@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.ui.R as UiR
 import org.forescoop.ventus.data.remote.RemoteSettings
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -217,8 +218,8 @@ class DashboardViewModel(
 
     private fun loadErrorMessage(error: Exception): String = when (error) {
         is java.net.UnknownHostException, is java.net.ConnectException, is java.net.SocketTimeoutException, is java.io.InterruptedIOException ->
-            "${string(R.string.cant_reach_windguru)}. ${string(R.string.check_connection_try_again)}"
-        is java.io.IOException -> string(R.string.cant_reach_windguru)
+            "${string(UiR.string.cant_reach_windguru)}. ${string(UiR.string.check_connection_try_again)}"
+        is java.io.IOException -> string(UiR.string.cant_reach_windguru)
         else -> string(R.string.forecast_load_failed)
     }
 

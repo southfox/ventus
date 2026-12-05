@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -37,9 +38,9 @@ class ForecastUnavailableTest {
         var searches = 0
         compose.setContent { ForecastUnavailable(onRetry = { retries++ }, onSearch = { searches++ }) }
 
-        compose.onNodeWithText(context.getString(R.string.forecast_unavailable)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.retry)).performClick()
-        compose.onNodeWithText(context.getString(R.string.search_placeholder)).performClick()
+        compose.onNodeWithText(context.getString(UiR.string.forecast_unavailable)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(UiR.string.retry)).performClick()
+        compose.onNodeWithText(context.getString(UiR.string.search_placeholder)).performClick()
         compose.runOnIdle {
             assertEquals(1, retries)
             assertEquals(1, searches)
@@ -52,7 +53,7 @@ class ForecastUnavailableTest {
         compose.setContent { ForecastUnavailable(message = "Network unavailable", onRetry = { retries++ }, onSearch = {}) }
 
         compose.onNodeWithText("Network unavailable").assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.retry)).performClick()
+        compose.onNodeWithText(context.getString(UiR.string.retry)).performClick()
         compose.runOnIdle { assertEquals(1, retries) }
     }
 }
