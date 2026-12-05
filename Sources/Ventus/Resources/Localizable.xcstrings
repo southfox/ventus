@@ -15378,6 +15378,34 @@
         }
       }
     },
+    "Ventus couldn't get your current location. Check that Location Services are on for Ventus in System Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus konnte deinen aktuellen Standort nicht ermitteln. Prüfe in den Systemeinstellungen, ob die Ortungsdienste für Ventus aktiviert sind."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus no pudo obtener tu ubicación actual. Comprobá que los Servicios de ubicación estén activados para Ventus en Ajustes del Sistema."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus n’a pas pu obtenir votre position actuelle. Vérifiez que le service de localisation est activé pour Ventus dans Réglages Système."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Ventus não conseguiu obter sua localização atual. Verifique se os Serviços de Localização estão ativados para o Ventus nos Ajustes do Sistema."
+          }
+        }
+      }
+    },
     "Ventus on GitHub" : {
       "localizations" : {
         "de" : {

@@ -40,6 +40,8 @@
 	<string>© 2023–2026 southfox · MIT License</string>
 	<key>NSLocationUsageDescription</key>
 	<string>Ventus uses your location to load the forecast for where you are.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Ventus uses your location to load the forecast for where you are.</string>
 	<key>NSMainStoryboardFile</key>
 	<string>Main</string>
 	<key>NSPrincipalClass</key>
