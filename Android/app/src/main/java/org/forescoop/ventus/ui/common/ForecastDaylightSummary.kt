@@ -28,7 +28,7 @@ import org.forescoop.ventus.ui.theme.VentusSpacing
 import java.util.Date
 
 @Composable
-fun ForecastDaylightSummary(forecast: SpotForecast, selectedHour: String? = null, modifier: Modifier = Modifier) {
+fun ForecastDaylightSummary(forecast: SpotForecast, selectedHour: String? = null, modifier: Modifier = Modifier, horizontalInset: androidx.compose.ui.unit.Dp = VentusSpacing.screenHorizontal) {
     val context = LocalContext.current
     val sunrise = forecast.sunrise ?: return
     val sunset = forecast.sunset ?: return
@@ -48,7 +48,7 @@ fun ForecastDaylightSummary(forecast: SpotForecast, selectedHour: String? = null
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(horizontal = VentusSpacing.screenHorizontal, vertical = VentusSpacing.s)
+                .padding(horizontal = horizontalInset, vertical = VentusSpacing.s)
                 .background(accent.copy(alpha = 0.10f), VentusShapes.card)
                 .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.s)
                 .semantics { testTag = "forecast.daylight" }
@@ -76,7 +76,7 @@ fun ForecastDaylightSummary(forecast: SpotForecast, selectedHour: String? = null
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = VentusSpacing.screenHorizontal, vertical = VentusSpacing.s)
+            .padding(horizontal = horizontalInset, vertical = VentusSpacing.s)
             .background(accent.copy(alpha = 0.10f), VentusShapes.card)
             .padding(horizontal = 6.dp, vertical = VentusSpacing.m)
             .height(IntrinsicSize.Min)

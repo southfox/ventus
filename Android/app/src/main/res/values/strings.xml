@@ -230,7 +230,7 @@
     <string name="help_close">Close help</string>
     <string name="help_tagline">A practical guide to Windguru-powered forecasts on Android.</string>
     <string name="help_step1_detail">Tap the location name at the top of the Dashboard, or the search button, to find Windguru spots, pick a favorite, or use your current location.</string>
-    <string name="help_step2_detail">Switch between Dashboard, Grid and Graph from the menu.</string>
+    <string name="help_step2_detail">Switch between Dashboard, Grid, Graph and Overview from the menu.</string>
     <string name="help_step3_detail">Use the arrows or swipe to change the hour. Tap a blue label to change its unit, and use Compare models to see each model\'s values.</string>
     <string name="help_models_choose_detail">Tap Forecast models to choose the sources: check the models, use Select all or Reset to defaults, then tap Done.</string>
     <string name="help_grid_detail">Scroll through the hours to see every forecast field side by side.</string>
@@ -278,4 +278,28 @@
     <string name="tutorial_start_exploring">Start exploring</string>
     <string name="menu_tutorial">Tutorial</string>
     <string name="tutorial_close">Close</string>
+    <string name="menu_overview">Overview</string>
+    <string name="overview_hourly">Hourly forecast</string>
+    <string name="overview_now">Now</string>
+    <string name="overview_conditions">Conditions</string>
+    <string name="overview_insight">Forecast insight</string>
+    <string name="overview_daily">10-Day Forecast</string>
+    <string name="overview_today">Today</string>
+    <string name="overview_swipe_hint">Swipe to explore hourly forecast</string>
+    <string name="overview_wind">Wind</string>
+    <string name="overview_gusts">Gusts</string>
+    <string name="overview_direction">Direction</string>
+    <string name="overview_rain">Rain</string>
+    <string name="overview_humidity">Humidity</string>
+    <string name="overview_clouds">Clouds</string>
+    <string name="overview_pressure">Pressure</string>
+    <string name="overview_row_temp">Temp. %1$s</string>
+    <string name="overview_row_wind">Wind (%1$s)</string>
+    <string name="overview_row_gusts">Gusts (%1$s)</string>
+    <string name="overview_row_freezing">0° level (%1$s)</string>
+    <string name="overview_row_precip">Precip. (%1$s)</string>
+    <plurals name="overview_hours_count">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
 </resources>

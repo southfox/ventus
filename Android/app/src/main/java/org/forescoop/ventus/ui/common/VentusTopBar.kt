@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.forescoop.ventus.R
 
+val LocalNavigateToOverview = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
+
 @Composable
 fun VentusTopBar(
     currentRoute: String,
@@ -93,6 +95,14 @@ fun VentusTopBar(
                             text = { Text(stringResource(R.string.menu_graph)) },
                             onClick = { showMenu = false; onNavigateToGraph() },
                             leadingIcon = { Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null) }
+                        )
+                    }
+                    val navigateToOverview = LocalNavigateToOverview.current
+                    if (currentRoute != "overview" && navigateToOverview != null) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.menu_overview)) },
+                            onClick = { showMenu = false; navigateToOverview() },
+                            leadingIcon = { Icon(Icons.Default.GridView, contentDescription = null) }
                         )
                     }
                     HorizontalDivider()

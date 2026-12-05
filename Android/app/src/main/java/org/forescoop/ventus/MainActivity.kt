@@ -64,6 +64,15 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
+                androidx.compose.runtime.CompositionLocalProvider(
+                    org.forescoop.ventus.ui.common.LocalNavigateToOverview provides {
+                        navController.navigate("overview") {
+                            popUpTo("dashboard") { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                ) {
                 NavHost(navController = navController, startDestination = "dashboard") {
                     composable("dashboard") {
                         DashboardScreen(
@@ -171,6 +180,54 @@ class MainActivity : AppCompatActivity() {
                             }
                         )
                     }
+                    composable("overview") {
+                        val state by dashboardViewModel.uiState.collectAsState()
+                        val lastUpdated by dashboardViewModel.lastUpdatedAt.collectAsState()
+                        if (state is DashboardUiState.Success) {
+                            val success = state as DashboardUiState.Success
+                            org.forescoop.ventus.ui.overview.ForecastOverviewScreen(
+                                spotForecast = success.spotForecast,
+                                summary = success.summary,
+                                units = org.forescoop.ventus.ui.overview.OverviewUnits(
+                                    wind = success.windUnit,
+                                    temperature = success.tempUnit,
+                                    precipitation = success.precipitationUnit,
+                                    pressure = success.pressureUnit,
+                                    freezingLevel = success.freezingLevelUnit
+                                ),
+                                lastUpdatedAt = lastUpdated,
+                                onRefresh = { dashboardViewModel.retry() },
+                                onNavigateToDashboard = {
+                                    navController.navigate("dashboard") {
+                                        popUpTo("dashboard") { inclusive = true }
+                                    }
+                                },
+                                onNavigateToGrid = {
+                                    navController.navigate("grid") {
+                                        popUpTo("dashboard") { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                onNavigateToGraph = {
+                                    navController.navigate("graph") {
+                                        popUpTo("dashboard") { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                onNavigateToSettings = { navController.navigate("settings") },
+                                onNavigateToSearch = { navController.navigate("search") },
+                                onNavigateToLogin = { navController.navigate("login") },
+                                onNavigateToProfile = { navController.navigate("profile") },
+                                onLogout = { dashboardViewModel.logout() },
+                                onToggleFavorite = { dashboardViewModel.toggleFavorite() },
+                                onCurrentLocationClick = { dashboardViewModel.loadForecastForCurrentLocation() },
+                                isFavorite = success.isFavorite,
+                                isAuthenticated = success.isAuthenticated
+                            )
+                        }
+                    }
                     composable("graph") {
                         val state by dashboardViewModel.uiState.collectAsState()
                         if (state is DashboardUiState.Success) {
@@ -219,6 +276,7 @@ class MainActivity : AppCompatActivity() {
                             )
                         }
                     }
+                }
                 }
                 org.forescoop.ventus.ui.common.AutomaticTutorial(onLogin = { navController.navigate("login") })
                 org.forescoop.ventus.ui.common.LaunchIntroOverlay()

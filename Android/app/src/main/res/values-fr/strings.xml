@@ -226,7 +226,7 @@
     <string name="help_close">Fermer l’aide</string>
     <string name="help_tagline">Un guide pratique des prévisions Windguru sur Android.</string>
     <string name="help_step1_detail">Touchez le nom du lieu en haut du tableau de bord, ou le bouton de recherche, pour trouver des spots Windguru, choisir un favori ou utiliser votre position actuelle.</string>
-    <string name="help_step2_detail">Passez du tableau de bord à la grille ou au graphique depuis le menu.</string>
+    <string name="help_step2_detail">Passez du tableau de bord à la grille, au graphique ou à l’aperçu depuis le menu.</string>
     <string name="help_step3_detail">Utilisez les flèches ou balayez pour changer d’heure. Touchez un libellé bleu pour changer son unité et utilisez Comparer les modèles pour voir les valeurs de chaque modèle.</string>
     <string name="help_models_choose_detail">Touchez Modèles de prévision pour choisir les sources : cochez les modèles, utilisez Tout sélectionner ou Rétablir les valeurs par défaut, puis touchez OK.</string>
     <string name="help_grid_detail">Faites défiler les heures pour voir tous les champs de la prévision côte à côte.</string>
@@ -280,4 +280,29 @@
     <string name="tutorial_start_exploring">Commencer l’exploration</string>
     <string name="menu_tutorial">Tutoriel</string>
     <string name="tutorial_close">Fermer</string>
+    <string name="menu_overview">Aperçu</string>
+    <string name="overview_hourly">Prévisions horaires</string>
+    <string name="overview_now">Maintenant</string>
+    <string name="overview_conditions">Conditions</string>
+    <string name="overview_insight">Analyse des prévisions</string>
+    <string name="overview_daily">Prévisions sur 10 jours</string>
+    <string name="overview_today">Aujourd’hui</string>
+    <string name="overview_swipe_hint">Balayez pour explorer les prévisions horaires</string>
+    <string name="overview_wind">Vent</string>
+    <string name="overview_gusts">Rafales</string>
+    <string name="overview_direction">Direction</string>
+    <string name="overview_rain">Pluie</string>
+    <string name="overview_humidity">Humidité</string>
+    <string name="overview_clouds">Nuages</string>
+    <string name="overview_pressure">Pression</string>
+    <string name="overview_row_temp">Temp. %1$s</string>
+    <string name="overview_row_wind">Vent (%1$s)</string>
+    <string name="overview_row_gusts">Rafales (%1$s)</string>
+    <string name="overview_row_freezing">Isotherme 0° (%1$s)</string>
+    <string name="overview_row_precip">Précip. (%1$s)</string>
+    <plurals name="overview_hours_count">
+        <item quantity="one">%1$d heure</item>
+        <item quantity="other">%1$d heures</item>
+        <item quantity="many">%1$d heures</item>
+    </plurals>
 </resources>
