@@ -54,6 +54,25 @@ Ventus is a single universal purchase (`org.forescoop.iOSnowatch`): buying it on
 
 Pushing a feature branch opens a pull request to `dev` automatically, with the template filled from the issue in the branch name (`190-…`), the commits and the changed files; later pushes refresh only the generated parts, and the Testing section is filled when the checks finish. Add `[no-pr]` to the commit message to skip it. The TestFlight notes of each build use only the pull request's Summary and Release notes. When GitHub has no macOS runner available, the failed jobs are retried automatically up to 3 times (after 5, 10 and 15 minutes); real build or test failures are never retried.
 
+## Codex pull request reviews
+
+Codex can review changes across this entire repository: Apple apps and packages,
+Android, the website, and CI. Repository-specific review rules live in
+[AGENTS.md](AGENTS.md).
+
+Enable reviews for `southfox/ventus` in
+[Codex code review settings](https://chatgpt.com/settings/code-review): select the
+repository and turn on **Automatic review** under **Review code**. Under
+**Personal preferences**, enable **Automatic review** and choose the desired
+**Review trigger** for your pull requests. These account settings are configured
+outside the repository; adding `AGENTS.md` does not enable reviews by itself.
+
+To request a review manually, comment `@codex review` on a pull request. The
+built-in integration uses your ChatGPT plan and does not require an
+`OPENAI_API_KEY` GitHub secret. Reviews complement the existing platform checks;
+they do not add a required approval or change the auto-merge policy. See the
+[Codex GitHub review guide](https://learn.chatgpt.com/docs/third-party/github).
+
 ## Compatibility
 
 The package requires Swift tools 6.2 and Apple platform version 26.0 or later.
