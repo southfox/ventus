@@ -45,3 +45,22 @@ jobs:
           flags=()
           [[ "$FALLBACK" == "true" ]] && flags+=(--fallback-token)
           python3 .github/scripts/auto-pr.py open --repo "${{ github.repository }}" --branch "${{ github.ref_name }}" --base dev "${flags[@]}"
+
+      - name: Request Codex review
+        if: ${{ !contains(github.event.head_commit.message, '[no-review]') }}
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_PR_TOKEN || github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          pr=$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [[ -z "$pr" ]]; then
+            echo "No open pull request for $BRANCH; skipping the Codex review request."
+            exit 0
+          fi
+          if [[ -z "${{ secrets.AUTO_PR_TOKEN }}" ]]; then
+            echo "::warning title=Codex review::AUTO_PR_TOKEN is not set; the request is posted by github-actions and Codex may ignore it."
+          fi
+          printf '@codex review\n\nPushed `%s` to `%s`.\n' "${SHA:0:7}" "$BRANCH" > codex-review.md
+          gh pr comment "$pr" --repo "$REPO" --body-file codex-review.md
