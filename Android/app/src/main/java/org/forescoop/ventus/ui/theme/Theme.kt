@@ -1,5 +1,12 @@
 package org.forescoop.ventus.ui.theme
 
+import androidx.compose.material3.ExperimentalMaterial3Api
+import android.content.pm.PackageManager
+import androidx.compose.material.ripple.RippleAlpha
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -53,6 +60,7 @@ private fun fontFamily(palette: VentusPalette): FontFamily = when (palette) {
 }
 
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun VentusTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     palette: VentusPalette = VentusPalette.System,
@@ -110,6 +118,8 @@ fun VentusTheme(
             surfaceDim = colors.background
         )
     }
+    val context = LocalContext.current
+    val isTelevision = remember(context) { context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
     CompositionLocalProvider(LocalVentusColors provides colors) {
         MaterialTheme(
             colorScheme = scheme,
@@ -121,7 +131,24 @@ fun VentusTheme(
                 large = RoundedCornerShape(20.dp),
                 extraLarge = RoundedCornerShape(28.dp)
             ),
-            content = content
+            content = {
+                if (isTelevision) {
+                    CompositionLocalProvider(
+                        LocalRippleConfiguration provides RippleConfiguration(
+                            color = colors.accent,
+                            rippleAlpha = RippleAlpha(
+                                draggedAlpha = 0.16f,
+                                focusedAlpha = 0.45f,
+                                hoveredAlpha = 0.12f,
+                                pressedAlpha = 0.3f
+                            )
+                        ),
+                        content = content
+                    )
+                } else {
+                    content()
+                }
+            }
         )
     }
 }

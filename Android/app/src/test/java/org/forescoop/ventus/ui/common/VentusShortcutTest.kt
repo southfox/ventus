@@ -26,6 +26,16 @@ class VentusShortcutTest {
     }
 
     @Test
+    fun tvRemoteKeysWithoutModifier() {
+        assertEquals(VentusShortcut.NEXT_HOUR, match(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD, command = false))
+        assertEquals(VentusShortcut.PREVIOUS_HOUR, match(KeyEvent.KEYCODE_MEDIA_REWIND, command = false))
+        assertEquals(VentusShortcut.NEXT_HOUR, match(KeyEvent.KEYCODE_CHANNEL_UP, command = false))
+        assertEquals(VentusShortcut.PREVIOUS_HOUR, match(KeyEvent.KEYCODE_CHANNEL_DOWN, command = false))
+        assertEquals(VentusShortcut.SEARCH, match(KeyEvent.KEYCODE_SEARCH, command = false))
+        assertNull(match(KeyEvent.KEYCODE_DPAD_CENTER, command = false))
+    }
+
+    @Test
     fun plainKeysAndOtherModifiersAreIgnored() {
         assertNull(match(KeyEvent.KEYCODE_R, command = false))
         assertNull(match(KeyEvent.KEYCODE_DPAD_RIGHT, command = false))

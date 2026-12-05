@@ -23,11 +23,20 @@ enum class VentusShortcut(@StringRes val label: Int, val keyCode: Int, val needs
     companion object {
         const val COMMAND_MODIFIER = KeyEvent.META_CTRL_ON
         val forecastRoutes = setOf("dashboard", "grid", "graph", "overview")
+        val remoteKeys = mapOf(
+            KeyEvent.KEYCODE_F5 to REFRESH,
+            KeyEvent.KEYCODE_SEARCH to SEARCH,
+            KeyEvent.KEYCODE_MEDIA_REWIND to PREVIOUS_HOUR,
+            KeyEvent.KEYCODE_MEDIA_PREVIOUS to PREVIOUS_HOUR,
+            KeyEvent.KEYCODE_CHANNEL_DOWN to PREVIOUS_HOUR,
+            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD to NEXT_HOUR,
+            KeyEvent.KEYCODE_MEDIA_NEXT to NEXT_HOUR,
+            KeyEvent.KEYCODE_CHANNEL_UP to NEXT_HOUR
+        )
 
         fun match(keyCode: Int, command: Boolean, shift: Boolean, alt: Boolean): VentusShortcut? {
             if (shift || alt) return null
-            if (keyCode == KeyEvent.KEYCODE_F5 && !command) return REFRESH
-            if (!command) return null
+            if (!command) return remoteKeys[keyCode]
             return entries.firstOrNull { it.keyCode == keyCode }
         }
 

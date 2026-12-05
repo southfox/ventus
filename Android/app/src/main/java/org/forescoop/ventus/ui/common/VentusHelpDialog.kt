@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.common
 
+import androidx.compose.foundation.ScrollState
 import org.forescoop.ventus.data.remote.RemoteSettings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -64,8 +65,12 @@ fun VentusHelpDialog(onDismiss: () -> Unit) {
         WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Box(modifier = Modifier.safeDrawingPadding().padding(bottom = navigationBottom), contentAlignment = Alignment.TopCenter) {
-                VentusHelpContent(modifier = Modifier.widthIn(max = 760.dp))
+            val scrollState = rememberScrollState()
+            Box(
+                modifier = Modifier.safeDrawingPadding().padding(bottom = navigationBottom).dpadScroll(scrollState),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                VentusHelpContent(modifier = Modifier.widthIn(max = 760.dp), scrollState = scrollState)
                 IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(VentusSpacing.s)) {
                     Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.help_close))
                 }
@@ -75,13 +80,13 @@ fun VentusHelpDialog(onDismiss: () -> Unit) {
 }
 
 @Composable
-fun VentusHelpContent(modifier: Modifier = Modifier) {
+fun VentusHelpContent(modifier: Modifier = Modifier, scrollState: ScrollState = rememberScrollState()) {
     val uriHandler = LocalUriHandler.current
     val accent = MaterialTheme.colorScheme.primary
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(VentusSpacing.xl)
     ) {

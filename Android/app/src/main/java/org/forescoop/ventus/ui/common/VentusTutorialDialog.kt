@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.common
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.navigationBars
@@ -109,13 +110,18 @@ fun VentusTutorialDialog(
         WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Box(modifier = Modifier.safeDrawingPadding().padding(bottom = navigationBottom), contentAlignment = Alignment.TopCenter) {
+            val scrollState = rememberScrollState()
+            Box(
+                modifier = Modifier.safeDrawingPadding().padding(bottom = navigationBottom).dpadScroll(scrollState),
+                contentAlignment = Alignment.TopCenter
+            ) {
                 VentusTutorialContent(
                     automaticallyShows = automaticallyShows,
                     onAutomaticallyShowsChange = onAutomaticallyShowsChange,
                     onLogin = { onDismiss(); onLogin() },
                     onStart = onDismiss,
-                    modifier = Modifier.widthIn(max = 720.dp)
+                    modifier = Modifier.widthIn(max = 720.dp),
+                    scrollState = scrollState
                 )
                 IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(VentusSpacing.s)) {
                     Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.tutorial_close))
@@ -131,12 +137,13 @@ fun VentusTutorialContent(
     onAutomaticallyShowsChange: (Boolean) -> Unit,
     onLogin: () -> Unit,
     onStart: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    scrollState: ScrollState = rememberScrollState()
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(VentusSpacing.xl)
     ) {
