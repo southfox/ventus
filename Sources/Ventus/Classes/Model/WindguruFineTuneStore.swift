@@ -100,6 +100,17 @@ public final class WindguruFineTuneStore: WindguruFineTuneStoring {
     }
 
     @discardableResult
+    public func applyRemote(_ data: Data?) -> Bool {
+        guard let data, let fineTune = WindguruFineTune.decoded(from: data),
+              fineTune.version > (load()?.version ?? WindguruFineTune.current.version) else {
+            return false
+        }
+        seed(with: fineTune)
+        WindguruFineTune.current = load() ?? fineTune
+        return true
+    }
+
+    @discardableResult
     public func activate(
         build: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
         bundled: () -> WindguruFineTune = { .bundled }

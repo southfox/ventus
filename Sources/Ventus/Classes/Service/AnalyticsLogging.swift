@@ -25,6 +25,10 @@ public protocol AnalyticsLogging: Sendable {
     func recordError(_ error: Error)
 }
 
+public protocol RemoteConfigProviding: Sendable {
+    func fetchValue(forKey key: String) async -> Data?
+}
+
 public extension AnalyticsLogging {
     func log(_ event: AnalyticsEvent) {
         logEvent(event.name, parameters: event.parameters)

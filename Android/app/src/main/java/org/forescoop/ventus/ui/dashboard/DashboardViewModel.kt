@@ -69,7 +69,7 @@ class DashboardViewModel(
     private val accountManager = (application as VentusApplication).accountManager
     private val preferenceStore = PreferenceStore(application)
     private val _spotForecast = MutableStateFlow<SpotForecast?>(null)
-    private val fineTune = WindguruFineTune.load(application)
+    private val fineTune get() = WindguruFineTune.load(getApplication())
     private val _selectedHour = MutableStateFlow<String?>(null)
     private val _error = MutableStateFlow<String?>(null)
     private val _loading = MutableStateFlow(true)

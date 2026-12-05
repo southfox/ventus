@@ -32,6 +32,29 @@ class WindguruFineTuneTest {
     }
 
     @Test
+    fun newerRemoteVersionReplacesBundled() {
+        val remote = WindguruFineTune.parse(fineTuneJson(fineTune.version + 1))
+        assertEquals(fineTune.version + 1, WindguruFineTune.newer(fineTune, remote).version)
+    }
+
+    @Test
+    fun olderOrSameRemoteVersionIsIgnored() {
+        assertTrue(WindguruFineTune.newer(fineTune, WindguruFineTune.parse(fineTuneJson(fineTune.version))) === fineTune)
+        assertTrue(WindguruFineTune.newer(fineTune, WindguruFineTune.parse(fineTuneJson(0))) === fineTune)
+    }
+
+    @Test
+    fun invalidOrPartialRemoteIsIgnored() {
+        assertNull(WindguruFineTune.parse("not json"))
+        assertNull(WindguruFineTune.parse("{\"version\":99}"))
+        assertNull(WindguruFineTune.parse("{\"version\":99,\"ageScaleHours\":12,\"cutoffHours\":30,\"models\":[{\"name\":\"\",\"resolutionKm\":0}]}"))
+        assertTrue(WindguruFineTune.newer(fineTune, WindguruFineTune.parse("")) === fineTune)
+    }
+
+    private fun fineTuneJson(version: Int) =
+        "{\"version\":$version,\"ageScaleHours\":12,\"cutoffHours\":30,\"models\":[{\"id\":3,\"model\":\"3\",\"name\":\"GFS 13 km\",\"resolutionKm\":13,\"preference\":1}]}"
+
+    @Test
     fun ageFactor() {
         assertEquals(1.0, fineTune.ageFactor(0.0), 0.0)
         assertEquals(0.5, fineTune.ageFactor(fineTune.ageScaleHours), 0.0001)

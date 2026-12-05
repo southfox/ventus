@@ -2,6 +2,7 @@ package org.forescoop.ventus.data.model
 
 import android.content.Context
 import com.google.gson.Gson
+import java.io.File
 
 data class WindguruFineTune(
     val version: Int = 0,
@@ -48,6 +49,7 @@ data class WindguruFineTune(
     companion object {
         const val FALLBACK_RESOLUTION_KM = 13.0
         const val ASSET_NAME = "WindguruFineTune.json"
+        const val REMOTE_FILE_NAME = "WindguruFineTuneRemote.json"
         private val resolutionPattern = Regex("""([0-9]+(?:[.,][0-9]+)?)\s*km""")
 
         @Volatile
@@ -55,17 +57,40 @@ data class WindguruFineTune(
 
         val default = WindguruFineTune()
 
-        fun fromJson(json: String): WindguruFineTune =
-            runCatching { Gson().fromJson(json, WindguruFineTune::class.java) }.getOrNull() ?: default
+        fun fromJson(json: String): WindguruFineTune = parse(json) ?: default
+
+        fun parse(json: String): WindguruFineTune? = runCatching {
+            Gson().fromJson(json, WindguruFineTune::class.java)?.takeIf {
+                it.version > 0 && it.models.isNotEmpty() && it.ageScaleHours > 0 && it.cutoffHours > 0 &&
+                    it.models.all { model -> model.name.isNotBlank() && model.resolutionKm > 0 }
+            }
+        }.getOrNull()
+
+        fun newer(current: WindguruFineTune, candidate: WindguruFineTune?): WindguruFineTune =
+            if (candidate != null && candidate.version > current.version) candidate else current
 
         fun load(context: Context): WindguruFineTune {
             cached?.let { return it }
-            val loaded = runCatching {
-                context.assets.open(ASSET_NAME).bufferedReader().use { fromJson(it.readText()) }
-            }.getOrDefault(default)
+            val bundled = runCatching {
+                context.assets.open(ASSET_NAME).bufferedReader().use { parse(it.readText()) }
+            }.getOrNull() ?: default
+            val stored = runCatching { parse(remoteFile(context).readText()) }.getOrNull()
+            val loaded = newer(bundled, stored)
             cached = loaded
             return loaded
         }
+
+        fun applyRemote(context: Context, json: String): Boolean {
+            val current = load(context)
+            val candidate = parse(json)
+            val active = newer(current, candidate)
+            if (active === current) return false
+            runCatching { remoteFile(context).writeText(json) }
+            cached = active
+            return true
+        }
+
+        private fun remoteFile(context: Context) = File(context.filesDir, REMOTE_FILE_NAME)
 
         fun resolutionFromName(name: String?): Double? {
             val match = name?.let { resolutionPattern.find(it) } ?: return null

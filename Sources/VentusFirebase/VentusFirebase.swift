@@ -18,6 +18,9 @@ import FirebaseCore
 #if canImport(FirebaseCrashlytics)
 import FirebaseCrashlytics
 #endif
+#if canImport(FirebaseRemoteConfig)
+import FirebaseRemoteConfig
+#endif
 
 public final class VentusFirebase: AnalyticsLogging, @unchecked Sendable {
     private static let deviceIdentifierKey = "ventusFirebaseDeviceIdentifier"
@@ -68,6 +71,20 @@ public final class VentusFirebase: AnalyticsLogging, @unchecked Sendable {
     public func recordError(_ error: Error) {
 #if canImport(FirebaseCrashlytics)
         Crashlytics.crashlytics().record(error: error)
+#endif
+    }
+}
+
+extension VentusFirebase: RemoteConfigProviding {
+    public func fetchValue(forKey key: String) async -> Data? {
+#if canImport(FirebaseRemoteConfig)
+        guard FirebaseApp.app() != nil else { return nil }
+        let config = RemoteConfig.remoteConfig()
+        _ = try? await config.fetchAndActivate()
+        let data = config.configValue(forKey: key).dataValue
+        return data.isEmpty ? nil : data
+#else
+        return nil
 #endif
     }
 }

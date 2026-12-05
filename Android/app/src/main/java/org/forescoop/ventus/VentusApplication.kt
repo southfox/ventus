@@ -17,6 +17,7 @@ import org.forescoop.ventus.analytics.AnalyticsLogging
 import org.forescoop.ventus.analytics.DebugAnalyticsLogger
 import org.forescoop.ventus.data.AccountManager
 import org.forescoop.ventus.data.local.PreferenceStore
+import org.forescoop.ventus.data.remote.RemoteFineTuneSync
 import org.forescoop.ventus.data.remote.RetrofitClient
 import org.forescoop.ventus.data.remote.WindguruService
 
@@ -27,6 +28,7 @@ class VentusApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        RemoteFineTuneSync.start(this)
         
         // Apply settings on startup
         val prefs = PreferenceStore(this)

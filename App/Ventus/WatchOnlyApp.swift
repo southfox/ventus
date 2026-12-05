@@ -28,6 +28,7 @@ class WatchExtensionDelegate: NSObject, WKApplicationDelegate {
 
     func applicationDidFinishLaunching() {
         environment.analytics.configure()
+        environment.syncRemoteConfig()
         WatchAccountSync.shared.activate(credentialStore: environment.windguruCredentialStore)
         ForecastAlertWatchBackgroundRefresh.schedule()
     }

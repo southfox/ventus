@@ -110,6 +110,35 @@ final class WindguruFineTuneTests: XCTestCase {
         WindguruFineTune.current = .bundled
     }
 
+    func testRemoteNewerVersionReplacesAndOlderOrInvalidIsIgnored() throws {
+        let container = try ModelContainer(
+            for: WindguruFineTuneRecord.self, WindguruModelRecord.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let store = WindguruFineTuneStore(container: container)
+        store.seed(with: WindguruFineTune(version: 2, ageScaleHours: 12, cutoffHours: 30, models: [
+            .init(id: 3, model: "gfs", name: "GFS 13 km", resolutionKm: 13, periodHours: 6, preference: 1)
+        ]))
+
+        XCTAssertFalse(store.applyRemote(nil))
+        XCTAssertFalse(store.applyRemote(Data("not json".utf8)))
+        XCTAssertFalse(store.applyRemote(Data(#"{"version":9}"#.utf8)))
+        XCTAssertFalse(store.applyRemote(remote(version: 3, resolution: 0)))
+        XCTAssertFalse(store.applyRemote(remote(version: 2)))
+        XCTAssertFalse(store.applyRemote(remote(version: 1)))
+        XCTAssertEqual(store.load()?.version, 2)
+
+        XCTAssertTrue(store.applyRemote(remote(version: 3)))
+        XCTAssertEqual(store.load()?.version, 3)
+        XCTAssertEqual(store.load()?.models.first?.name, "ICON 13 km")
+        XCTAssertEqual(WindguruFineTune.current.version, 3)
+        WindguruFineTune.current = .bundled
+    }
+
+    private func remote(version: Int, resolution: Double = 13) -> Data {
+        Data(#"{"version":\#(version),"ageScaleHours":10,"cutoffHours":24,"models":[{"id":45,"model":"icon","name":"ICON 13 km","resolutionKm":\#(resolution),"preference":0.9}]}"#.utf8)
+    }
+
     private func forecast(model: Int, name: String, initStamp: Int, wind: Double, hour: String = "0") throws -> SpotForecast {
         let forecast = try SpotForecast(map: [
             "id_spot": "1",

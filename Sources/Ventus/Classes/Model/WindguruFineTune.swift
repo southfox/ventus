@@ -43,6 +43,15 @@ public struct WindguruFineTune: Codable, Sendable, Equatable {
         return fineTune
     }()
 
+    public static func decoded(from data: Data) -> WindguruFineTune? {
+        guard let fineTune = try? JSONDecoder().decode(WindguruFineTune.self, from: data),
+              fineTune.version > 0, fineTune.ageScaleHours > 0, fineTune.cutoffHours > 0, !fineTune.models.isEmpty,
+              fineTune.models.allSatisfy({ !$0.name.isEmpty && $0.resolutionKm > 0 }) else {
+            return nil
+        }
+        return fineTune
+    }
+
     private static let active = Mutex<WindguruFineTune?>(nil)
 
     public static var current: WindguruFineTune {

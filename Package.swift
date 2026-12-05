@@ -70,6 +70,11 @@ let package = Package(
                     condition: .when(platforms: [.iOS, .macOS, .tvOS])
                 ),
                 .product(
+                    name: "FirebaseRemoteConfig",
+                    package: "firebase-ios-sdk",
+                    condition: .when(platforms: [.iOS, .macOS, .tvOS])
+                ),
+                .product(
                     name: "FirebaseCrashlytics",
                     package: "firebase-ios-sdk",
                     condition: .when(platforms: [.iOS, .macOS, .tvOS, .watchOS])
