@@ -19,19 +19,23 @@ final class ForecastSevereWeatherNotifier {
     private let notificationsStore: ForecastSevereWeatherNotificationsStoring
     private let alertStore: ForecastAlertStoring
     private let scheduler: ForecastNotificationScheduling
+    private let isAvailable: Bool
 
     nonisolated init(
         notificationsStore: ForecastSevereWeatherNotificationsStoring,
         alertStore: ForecastAlertStoring,
-        scheduler: ForecastNotificationScheduling = UserNotificationScheduler()
+        scheduler: ForecastNotificationScheduling = UserNotificationScheduler(),
+        isAvailable: Bool = FeatureFlags.severeWeatherAlerts
     ) {
         self.notificationsStore = notificationsStore
         self.alertStore = alertStore
         self.scheduler = scheduler
+        self.isAvailable = isAvailable
     }
 
     func evaluate(_ spotForecast: SpotForecast) -> ForecastSevereWeatherAlert? {
-        guard notificationsStore.load(),
+        guard isAvailable,
+              notificationsStore.load(),
               let forecast = spotForecast.forecast,
               let hour = Self.closestHour(in: spotForecast),
               let temperature = forecast.temperatureReal(hh: hour) ?? forecast.temperature(hh: hour) else {
