@@ -296,9 +296,15 @@ fun DashboardScreen(
 
                             ForecastDaylightSummary(forecast = state.spotForecast, selectedHour = state.selectedHour)
 
-                            val wideLayout = LocalConfiguration.current.screenWidthDp >= 700
+                            val windowWidth = LocalConfiguration.current.screenWidthDp
+                            val wideLayout = windowWidth >= 600
+                            val compactLayout = windowWidth < 360
                             if (wideLayout) {
-                                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.Top,
+                                    horizontalArrangement = Arrangement.spacedBy(if (windowWidth >= 840) 24.dp else 8.dp)
+                                ) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         DashboardContent(
                                             spotForecast = state.spotForecast,
@@ -309,6 +315,7 @@ fun DashboardScreen(
                                             onOpenModelInfo = { showModelInfo = true },
                                             isComparing = isComparing,
                                             onToggleCompare = { isComparing = !isComparing },
+                                            isCompact = compactLayout,
                                             onNextHour = { viewModel.nextHour() },
                                             onPreviousHour = { viewModel.previousHour() },
                                             onSelectTempUnit = viewModel::setTempUnit
@@ -341,6 +348,7 @@ fun DashboardScreen(
                                     onOpenModelInfo = { showModelInfo = true },
                                     isComparing = isComparing,
                                     onToggleCompare = { isComparing = !isComparing },
+                                    isCompact = compactLayout,
                                     onNextHour = { viewModel.nextHour() },
                                     onPreviousHour = { viewModel.previousHour() },
                                     onSelectTempUnit = viewModel::setTempUnit
@@ -439,7 +447,8 @@ fun DashboardContent(
     onOpenModelPicker: () -> Unit = {},
     onOpenModelInfo: () -> Unit = {},
     isComparing: Boolean = false,
-    onToggleCompare: () -> Unit = {}
+    onToggleCompare: () -> Unit = {},
+    isCompact: Boolean = false
 ) {
     val forecast = spotForecast.forecast
     val hour = selectedHour ?: spotForecast.currentForecastHour
@@ -549,7 +558,7 @@ fun DashboardContent(
                 Icon(
                     imageVector = conditionImageVector(spotForecast.weatherSymbolName(hour)),
                     contentDescription = null,
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier.size(if (isCompact) 36.dp else 48.dp),
                     tint = contentColor
                 )
                 if (spotForecast.weatherSymbolNames(hour).drop(1).contains("wind")) {
@@ -561,7 +570,7 @@ fun DashboardContent(
                     )
                 }
             }
-            HeroSeparator(56.dp)
+            HeroSeparator(if (isCompact) 44.dp else 56.dp)
             UnitMenu(TemperatureUnit.entries, { it.label }, onSelectTempUnit, selected = tempUnit) { open ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -571,12 +580,12 @@ fun DashboardContent(
                         imageVector = thermalImageVector(celsius),
                         contentDescription = null,
                         tint = WeatherColorScale.temperatureColor(celsius),
-                        modifier = Modifier.size(40.dp)
+                        modifier = Modifier.size(if (isCompact) 30.dp else 40.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "${displayTemp ?: "—"}${tempUnit.label}",
-                        style = MaterialTheme.typography.displayMedium,
+                        style = if (isCompact) MaterialTheme.typography.displaySmall else MaterialTheme.typography.displayMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = accent,
                         maxLines = 1
@@ -836,7 +845,7 @@ fun WeatherDetailsSection(
                     trackColor = SystemCyan.copy(alpha = 0.2f),
                     gapSize = 0.dp,
                     drawStopIndicator = {},
-                    modifier = Modifier.width(96.dp)
+                    modifier = Modifier.width(if (LocalConfiguration.current.screenWidthDp < 360) 48.dp else 96.dp)
                 )
             }
         )
