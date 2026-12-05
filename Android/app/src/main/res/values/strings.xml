@@ -356,4 +356,8 @@
     <string name="widget_cond_clear">Clear</string>
     <string name="widget_gusts">Gusts</string>
     <string name="widget_updated">Updated %1$s</string>
+    <string name="remote_update_title">Update Ventus</string>
+    <string name="remote_update_message">This version of Ventus is no longer supported. Please install the latest version to keep getting forecasts.</string>
+    <string name="remote_update_action">Update</string>
+    <string name="remote_banner_more">More info</string>
 </resources>

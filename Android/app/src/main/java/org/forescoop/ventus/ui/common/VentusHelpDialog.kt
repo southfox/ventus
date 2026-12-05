@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.common
 
+import org.forescoop.ventus.data.remote.RemoteSettings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -120,8 +121,8 @@ fun VentusHelpContent(modifier: Modifier = Modifier) {
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.s)) {
-            HelpLink(stringResource(R.string.help_open_intro)) { uriHandler.openUri("https://www.windguru.cz/help.php") }
-            HelpLink(stringResource(R.string.help_open_models)) { uriHandler.openUri("https://www.windguru.cz/help.php?sec=models") }
+            HelpLink(stringResource(R.string.help_open_intro)) { uriHandler.openUri(RemoteSettings.current.helpUrl) }
+            HelpLink(stringResource(R.string.help_open_models)) { uriHandler.openUri(RemoteSettings.current.modelsHelpUrl) }
         }
     }
 }

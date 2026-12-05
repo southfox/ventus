@@ -1,5 +1,6 @@
 package org.forescoop.ventus.domain.repository
 
+import org.forescoop.ventus.data.remote.RemoteSettings
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -12,18 +13,14 @@ import org.forescoop.ventus.data.remote.WindguruService
 
 class WindguruRepository(private val service: WindguruService) {
 
-    companion object {
-        const val WG_MODEL_ID = "100"
-    }
-
-    suspend fun getForecast(spotId: String, modelId: String? = "3"): SpotForecast {
+    suspend fun getForecast(spotId: String, modelId: String? = RemoteSettings.current.defaultModelId): SpotForecast {
         return service.getForecast(spotId = spotId, modelId = modelId)
     }
 
     suspend fun getForecastAllModels(spotId: String): SpotForecast = coroutineScope {
         val first = getForecast(spotId)
         val loaded = first.forecasts.mapNotNull { it.model }.toSet()
-        val missing = first.models.map { it.toString() }.filter { it !in loaded && it != WG_MODEL_ID }
+        val missing = first.models.map { it.toString() }.filter { it !in loaded && it !in RemoteSettings.current.skippedModelIds }
         if (missing.isEmpty()) return@coroutineScope first
         val others = missing.map { modelId ->
             async {
@@ -59,7 +56,7 @@ class WindguruRepository(private val service: WindguruService) {
 
     suspend fun getWForecast(
         spotId: String,
-        modelId: String? = "3",
+        modelId: String? = RemoteSettings.current.defaultModelId,
         username: String?,
         password: String?
     ): SpotForecast {
@@ -74,7 +71,7 @@ class WindguruRepository(private val service: WindguruService) {
     suspend fun getWForecastLatLon(
         latitude: Double,
         longitude: Double,
-        modelId: String? = "3",
+        modelId: String? = RemoteSettings.current.defaultModelId,
         username: String?,
         password: String?
     ): SpotForecast {

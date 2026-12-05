@@ -355,4 +355,8 @@
     <string name="widget_cond_clear">Klar</string>
     <string name="widget_gusts">Böen</string>
     <string name="widget_updated">Aktualisiert %1$s</string>
+    <string name="remote_update_title">Ventus aktualisieren</string>
+    <string name="remote_update_message">Diese Version von Ventus wird nicht mehr unterstützt. Installiere die neueste Version, um weiterhin Vorhersagen zu erhalten.</string>
+    <string name="remote_update_action">Aktualisieren</string>
+    <string name="remote_banner_more">Mehr Infos</string>
 </resources>

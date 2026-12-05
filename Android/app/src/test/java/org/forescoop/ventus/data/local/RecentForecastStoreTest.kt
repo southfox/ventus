@@ -1,5 +1,6 @@
 package org.forescoop.ventus.data.local
 
+import org.forescoop.ventus.data.remote.RemoteSettings
 import org.forescoop.ventus.data.model.Forecast
 import org.forescoop.ventus.data.model.ForecastModel
 import org.forescoop.ventus.data.model.RecentForecastCache
@@ -72,7 +73,7 @@ class RecentForecastStoreTest {
         }
         store.save(RecentForecastCache.spotKey("old"), forecast("old"), fetchedAt - 25 * 60 * minute)
 
-        store.prune(3, RecentForecastCache.STORED_MAX_AGE_MILLIS, fetchedAt + 10 * minute)
+        store.prune(3, RemoteSettings().storedMaxAgeMillis, fetchedAt + 10 * minute)
 
         assertNotNull(store.load(RecentForecastCache.spotKey("4")))
         assertNotNull(store.load(RecentForecastCache.spotKey("3")))

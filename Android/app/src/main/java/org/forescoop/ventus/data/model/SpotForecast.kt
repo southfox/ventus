@@ -1,5 +1,6 @@
 package org.forescoop.ventus.data.model
 
+import org.forescoop.ventus.data.remote.RemoteSettings
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
@@ -325,7 +326,7 @@ class SpotForecastDeserializer : JsonDeserializer<SpotForecast> {
             }
         }
         
-        val defaultModel = "3" // Windguru default
+        val defaultModel = RemoteSettings.current.defaultModelId
         val currentModel = forecasts.find { it.model == defaultModel }?.model ?: forecasts.firstOrNull()?.model
 
         return SpotForecast(
