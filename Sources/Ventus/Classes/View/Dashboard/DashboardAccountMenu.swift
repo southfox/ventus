@@ -33,7 +33,7 @@ struct DashboardAccountMenu: View {
                 Button("Dashboard", systemImage: "rectangle.3.group", action: onShowDashboard)
             }
             if !isShowingGrid {
-                Button("Forecast Grid", systemImage: "tablecells", action: onShowGrid)
+                Button("Grid", systemImage: "tablecells", action: onShowGrid)
             }
             if !isShowingGraph {
                 Button("Graph", systemImage: "chart.xyaxis.line", action: onShowGraph)

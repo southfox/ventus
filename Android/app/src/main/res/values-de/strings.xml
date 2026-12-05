@@ -114,7 +114,7 @@
     <string name="desert">Wüste</string>
 
     <string name="menu_dashboard">Dashboard</string>
-    <string name="menu_grid">Vorhersagetabelle</string>
+    <string name="menu_grid">Tabelle</string>
     <string name="menu_graph">Diagramm</string>
     <string name="menu_settings">Einstellungen</string>
     <string name="menu_help">Hilfe</string>
@@ -213,7 +213,7 @@
     <string name="help_models_mix_detail">Wenn mehrere Quellen ausgewählt sind, zeigt Ventus eine durchgehende Vorhersage, die aus den Daten der ausgewählten Modelle für jede Stunde zusammengestellt wird.</string>
     <string name="help_models_choose_title">Quellen auswählen</string>
     <string name="help_essentials">Die wichtigsten Vorhersagedaten</string>
-    <string name="help_grid_title">Vorhersagetabelle</string>
+    <string name="help_grid_title">Tabelle</string>
     <string name="help_graph_title">Diagramm</string>
     <string name="help_appearance_title">Erscheinungsbild und Design</string>
     <string name="help_icons">Symbole verstehen</string>
@@ -225,7 +225,7 @@
     <string name="help_close">Hilfe schließen</string>
     <string name="help_tagline">Ein praktischer Leitfaden für Windguru-Vorhersagen auf Android.</string>
     <string name="help_step1_detail">Tippe oben im Dashboard auf den Ortsnamen oder auf die Suche, um Windguru-Spots zu finden, einen Favoriten zu wählen oder deinen aktuellen Standort zu verwenden.</string>
-    <string name="help_step2_detail">Wechsle im Menü zwischen Dashboard, Vorhersageraster und Diagramm.</string>
+    <string name="help_step2_detail">Wechsle im Menü zwischen Dashboard, Tabelle und Diagramm.</string>
     <string name="help_step3_detail">Wechsle die Stunde mit den Pfeilen oder per Wischen. Tippe auf eine blaue Beschriftung, um die Einheit zu ändern, und nutze Modelle vergleichen, um die Werte jedes Modells zu sehen.</string>
     <string name="help_models_choose_detail">Tippe auf Vorhersagemodelle, um die Quellen zu wählen: Modelle ankreuzen, Alle auswählen oder Auf Standard zurücksetzen verwenden und dann auf Fertig tippen.</string>
     <string name="help_grid_detail">Scrolle durch die Stunden, um alle Vorhersagewerte nebeneinander zu sehen.</string>

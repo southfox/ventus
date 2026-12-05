@@ -5205,30 +5205,30 @@
         }
       }
     },
-    "Forecast Grid" : {
+    "Grid" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorhersagetabelle"
+            "value" : "Tabelle"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grilla de pronóstico"
+            "value" : "Grilla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grille de prévision"
+            "value" : "Grille"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grade de previsão"
+            "value" : "Grade"
           }
         }
       }
@@ -6661,30 +6661,30 @@
         }
       }
     },
-    "In Forecast Grid, use Compare models to reveal source values row by row, or Compare all to expand every forecast field at once." : {
+    "In Grid, use Compare models to reveal source values row by row, or Compare all to expand every forecast field at once." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwende im Vorhersage-Raster „Modelle vergleichen“, um die Quellwerte zeilenweise anzuzeigen, oder „Alle vergleichen“, um alle Vorhersagefelder gleichzeitig zu erweitern."
+            "value" : "Verwende in der Tabelle „Modelle vergleichen“, um die Quellwerte zeilenweise anzuzeigen, oder „Alle vergleichen“, um alle Vorhersagefelder gleichzeitig zu erweitern."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En la Cuadrícula de pronóstico, usa Comparar modelos para mostrar los valores de las fuentes fila por fila, o Comparar todo para expandir todos los campos de pronóstico a la vez."
+            "value" : "En la Grilla, usa Comparar modelos para mostrar los valores de las fuentes fila por fila, o Comparar todo para expandir todos los campos de pronóstico a la vez."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dans la Grille des prévisions, utilisez Comparer les modèles pour afficher les valeurs des sources ligne par ligne, ou Tout comparer pour développer tous les champs de prévision à la fois."
+            "value" : "Dans la Grille, utilisez Comparer les modèles pour afficher les valeurs des sources ligne par ligne, ou Tout comparer pour développer tous les champs de prévision à la fois."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na Grade de previsão, use Comparar modelos para exibir os valores das fontes linha por linha, ou Comparar tudo para expandir todos os campos de previsão de uma vez."
+            "value" : "Na Grade, use Comparar modelos para exibir os valores das fontes linha por linha, ou Comparar tudo para expandir todos os campos de previsão de uma vez."
           }
         }
       }
@@ -13592,30 +13592,30 @@
         }
       }
     },
-    "Switch between Dashboard, Forecast Grid, Graph, or Overview from the menu or Settings." : {
+    "Switch between Dashboard, Grid, Graph, or Overview from the menu or Settings." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wechsle im Menü oder in den Einstellungen zwischen Dashboard, Vorhersagetabelle, Diagramm oder Übersicht."
+            "value" : "Wechsle im Menü oder in den Einstellungen zwischen Dashboard, Tabelle, Diagramm oder Übersicht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambia entre Panel, Grilla de pronóstico, Gráfico o Resumen desde el menú o los ajustes."
+            "value" : "Cambia entre Panel, Grilla, Gráfico o Resumen desde el menú o los ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basculez entre Tableau de bord, Grille de prévision, Graphique ou Aperçu depuis le menu ou les réglages."
+            "value" : "Basculez entre Tableau de bord, Grille, Graphique ou Aperçu depuis le menu ou les réglages."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alterne entre Painel, Grade de previsão, Gráfico ou Visão geral pelo menu ou nos Ajustes."
+            "value" : "Alterne entre Painel, Grade, Gráfico ou Visão geral pelo menu ou nos Ajustes."
           }
         }
       }
@@ -13818,30 +13818,30 @@
         }
       }
     },
-    "Tap the location name at the top of Dashboard, Forecast Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one." : {
+    "Tap the location name at the top of Dashboard, Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippe oben in Dashboard, Vorhersagetabelle oder Diagramm auf den Ortsnamen, um Windguru-Spots und Orte zu suchen, einen gespeicherten Ort zu wählen oder deinen aktuellen Standort zu nutzen. Tippe auf Fertig, um ihn zu übernehmen, oder auf Abbrechen, um den aktuellen zu behalten."
+            "value" : "Tippe oben in Dashboard, Tabelle oder Diagramm auf den Ortsnamen, um Windguru-Spots und Orte zu suchen, einen gespeicherten Ort zu wählen oder deinen aktuellen Standort zu nutzen. Tippe auf Fertig, um ihn zu übernehmen, oder auf Abbrechen, um den aktuellen zu behalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca el nombre de la ubicación arriba en Panel, Grilla de pronóstico o Gráfico para buscar spots de Windguru y lugares, elegir una ubicación guardada o usar tu ubicación actual. Toca Listo para aplicarla o Cancelar para mantener la actual."
+            "value" : "Toca el nombre de la ubicación arriba en Panel, Grilla o Gráfico para buscar spots de Windguru y lugares, elegir una ubicación guardada o usar tu ubicación actual. Toca Listo para aplicarla o Cancelar para mantener la actual."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez le nom du lieu en haut du Tableau de bord, de la Grille de prévision ou du Graphique pour rechercher des spots Windguru et des lieux, choisir un lieu enregistré ou utiliser votre position. Touchez Terminé pour l’appliquer ou Annuler pour garder le lieu actuel."
+            "value" : "Touchez le nom du lieu en haut du Tableau de bord, de la Grille ou du Graphique pour rechercher des spots Windguru et des lieux, choisir un lieu enregistré ou utiliser votre position. Touchez Terminé pour l’appliquer ou Annuler pour garder le lieu actuel."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque no nome do local no topo do Painel, da Grade de previsão ou do Gráfico para buscar spots do Windguru e lugares, escolher um local salvo ou usar sua localização atual. Toque em Concluído para aplicar ou em Cancelar para manter o atual."
+            "value" : "Toque no nome do local no topo do Painel, da Grade ou do Gráfico para buscar spots do Windguru e lugares, escolher um local salvo ou usar sua localização atual. Toque em Concluído para aplicar ou em Cancelar para manter o atual."
           }
         }
       }
@@ -14189,30 +14189,30 @@
         }
       }
     },
-    "The menu opens Dashboard, Forecast Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync." : {
+    "The menu opens Dashboard, Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Menü öffnet Dashboard, Vorhersagetabelle, Diagramm, Übersicht und Einstellungen. Ort, gewählte Stunde und Einheiten bleiben synchron."
+            "value" : "Das Menü öffnet Dashboard, Tabelle, Diagramm, Übersicht und Einstellungen. Ort, gewählte Stunde und Einheiten bleiben synchron."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El menú abre Panel, Grilla de pronóstico, Gráfico, Resumen y Ajustes. Tu ubicación, la hora seleccionada y las unidades se mantienen sincronizadas."
+            "value" : "El menú abre Panel, Grilla, Gráfico, Resumen y Ajustes. Tu ubicación, la hora seleccionada y las unidades se mantienen sincronizadas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le menu ouvre Tableau de bord, Grille de prévision, Graphique, Aperçu et Réglages. Le lieu, l’heure choisie et les unités restent synchronisés."
+            "value" : "Le menu ouvre Tableau de bord, Grille, Graphique, Aperçu et Réglages. Le lieu, l’heure choisie et les unités restent synchronisés."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O menu abre Painel, Grade de previsão, Gráfico, Visão geral e Ajustes. Seu local, a hora selecionada e as unidades ficam sincronizados."
+            "value" : "O menu abre Painel, Grade, Gráfico, Visão geral e Ajustes. Seu local, a hora selecionada e as unidades ficam sincronizados."
           }
         }
       }

@@ -60,7 +60,7 @@ public struct VentusTutorialView: View {
                         TutorialRow(
                             symbol: "line.3.horizontal",
                             title: "Explore forecast views".localized,
-                            detail: "The menu opens Dashboard, Forecast Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync.".localized
+                            detail: "The menu opens Dashboard, Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync.".localized
                         )
                     }
 

@@ -34,12 +34,12 @@ public struct VentusHelpView: View {
                         HelpStep(
                             number: 1,
                             title: "Choose a location".localized,
-                            detail: "Tap the location name at the top of Dashboard, Forecast Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one.".localized
+                            detail: "Tap the location name at the top of Dashboard, Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one.".localized
                         )
                         HelpStep(
                             number: 2,
                             title: "Pick the forecast view".localized,
-                            detail: "Switch between Dashboard, Forecast Grid, Graph, or Overview from the menu or Settings.".localized
+                            detail: "Switch between Dashboard, Grid, Graph, or Overview from the menu or Settings.".localized
                         )
                         HelpStep(
                             number: 3,
@@ -76,7 +76,7 @@ public struct VentusHelpView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         HelpFeature(symbol: "cpu", title: "Models depend on the location".localized, detail: "Each spot exposes the forecast models that cover it. The available selection can change when you choose another location or sign in to a different account tier.".localized)
                         HelpFeature(symbol: "circle.hexagongrid", title: "Forecast models", detail: "When multiple sources are selected, Ventus presents one continuous forecast assembled from the selected model data available for each hour.".localized)
-                        HelpFeature(symbol: "square.stack.3d.up", title: "Compare before relying on a forecast".localized, detail: "In Forecast Grid, use Compare models to reveal source values row by row, or Compare all to expand every forecast field at once.".localized)
+                        HelpFeature(symbol: "square.stack.3d.up", title: "Compare before relying on a forecast".localized, detail: "In Grid, use Compare models to reveal source values row by row, or Compare all to expand every forecast field at once.".localized)
                         HelpFeature(symbol: "checklist", title: "Choose the sources".localized, detail: "Tap Forecast models to choose the sources: select tiles, use Select all or Reset to defaults, then tap Done. In the grid, the model list below the hours lets you toggle or reset models and compare them.".localized)
                     }
                     .padding(.vertical, 4)
@@ -86,7 +86,7 @@ public struct VentusHelpView: View {
 
                 HelpSection {
                     VStack(alignment: .leading, spacing: 12) {
-                        HelpFeature(symbol: "tablecells", title: "Forecast Grid".localized, detail: "Scroll through hours, tap a column to select it, and use the comparison control to inspect individual or all model sources.".localized)
+                        HelpFeature(symbol: "tablecells", title: "Grid".localized, detail: "Scroll through hours, tap a column to select it, and use the comparison control to inspect individual or all model sources.".localized)
                         HelpFeature(symbol: "chart.xyaxis.line", title: "Graph".localized, detail: "Follow wind, gusts, clouds, temperature, rain and waves over time. Tap a legend item to hide or show it, long press it to show only that layer, and tap the chart to see the values for that hour.".localized)
                         HelpFeature(symbol: "square.grid.2x2", title: "Overview".localized, detail: "Shows the same large layout as the Home Screen widget, with a written analysis of current conditions and the days ahead — flagging strong wind and chill, refreeze or ice risk, extended rain or snow, temperature extremes, and swell when relevant.".localized)
                         HelpFeature(symbol: "cpu", title: "Forecast models".localized, detail: "Ventus combines the selected models into one forecast. Tap Forecast models to change the selected sources.".localized)
@@ -162,13 +162,13 @@ public struct VentusHelpView: View {
                     tvHelpCard("Quick guide", detail: "Choose a location, select a forecast view, and inspect each hour.", symbol: "list.number") {
                         tvHelpPage("Quick guide", items: [
                             ("Choose a location", "Use the location button to search Windguru spots, choose a saved place, or use your current location.", "mappin.and.ellipse"),
-                            ("Pick the forecast view", "Switch between Dashboard, Forecast Grid, Graph, and Overview from the menu or Settings.", "rectangle.3.group"),
+                            ("Pick the forecast view", "Switch between Dashboard, Grid, Graph, and Overview from the menu or Settings.", "rectangle.3.group"),
                             ("Read and compare", "Select a grid hour for the dashboard, adjust units from row labels, and compare forecast models.", "square.stack.3d.up")
                         ])
                     }
                     tvHelpCard("Forecast essentials", detail: "Learn the dashboard, grid, graph, overview, models, and saved locations.", symbol: "book") {
                         tvHelpPage("Forecast essentials", items: [
-                            ("Forecast Grid", "Browse the forecast by hour. Header controls select hours and row labels change available units.", "tablecells"),
+                            ("Grid", "Browse the forecast by hour. Header controls select hours and row labels change available units.", "tablecells"),
                             ("Graph", "Follow wind, temperature, rain and more over time, and show or hide layers from the legend.", "chart.xyaxis.line"),
                             ("Overview", "Review current conditions and the days ahead in the largest forecast presentation.", "square.grid.2x2"),
                             ("Forecast models", "Ventus combines the selected model sources into one forecast. Compare them when conditions matter.", "cpu"),
