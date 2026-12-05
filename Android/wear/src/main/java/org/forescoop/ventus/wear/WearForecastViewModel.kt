@@ -4,18 +4,12 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.forescoop.ventus.data.model.SpotForecast
-import org.forescoop.ventus.data.model.WindguruFineTune
-import org.forescoop.ventus.data.model.withMix
-import org.forescoop.ventus.data.remote.RetrofitClient
-import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.TemperatureUnit
 import org.forescoop.ventus.ui.common.WindSpeedUnit
 
@@ -37,7 +31,6 @@ data class WearUiState(
 
 class WearForecastViewModel(application: Application) : AndroidViewModel(application) {
     private val store = WearStore(application)
-    private val repository = WindguruRepository(RetrofitClient().windguruService)
     private val cache = mutableMapOf<String, SpotForecast>()
     private var loadJob: Job? = null
 
@@ -58,6 +51,7 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
     fun load(force: Boolean = false) {
         val spotId = _state.value.selectedId
         if (!force) cache[spotId]?.let { cached ->
+            WearForecastSource.save(getApplication(), WearSnapshot.from(cached, spotId))
             _state.update { it.copy(forecast = cached, failed = false, loading = false, selectedHour = null) }
             return
         }
@@ -65,10 +59,9 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
         loadJob = viewModelScope.launch {
             _state.update { it.copy(loading = true, failed = false) }
             try {
-                val forecast = withContext(Dispatchers.IO) {
-                    repository.getForecastAllModels(spotId).withMix(WindguruFineTune.load(getApplication()))
-                }
+                val forecast = WearForecastSource.forecast(getApplication(), spotId)
                 cache[spotId] = forecast
+                WearForecastSource.save(getApplication(), WearSnapshot.from(forecast, spotId))
                 rememberName(spotId, forecast.locationDisplayName())
                 _state.update { it.copy(forecast = forecast, loading = false, failed = false, selectedHour = null) }
             } catch (e: CancellationException) {
@@ -107,7 +100,7 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
         viewModelScope.launch {
             _state.update { it.copy(searching = true, searchResults = null) }
             val results = try {
-                withContext(Dispatchers.IO) { repository.searchSpots(text) }.spots
+                WearForecastSource.searchSpots(text).spots
                     .mapNotNull { spot -> spot.idSpot?.takeIf { it.isNotBlank() && it != "0" }?.let { WearSpot(it, listOfNotNull(spot.spotName?.takeIf { n -> n.isNotBlank() }, spot.country?.takeIf { c -> c.isNotBlank() }).joinToString(", ").ifBlank { spot.displayName }) } }
                     .distinctBy { it.id }
             } catch (e: CancellationException) {
@@ -127,12 +120,14 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
         val next = _state.value.windUnit.next()
         store.windUnit = next
         _state.update { it.copy(windUnit = next) }
+        WearSurfaces.requestUpdate(getApplication())
     }
 
     fun cycleTemperatureUnit() {
         val next = _state.value.temperatureUnit.next()
         store.temperatureUnit = next
         _state.update { it.copy(temperatureUnit = next) }
+        WearSurfaces.requestUpdate(getApplication())
     }
 
     private fun rememberName(spotId: String, name: String) {

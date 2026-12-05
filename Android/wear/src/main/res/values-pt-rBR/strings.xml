@@ -15,4 +15,10 @@
     <string name="wear_wind_unit">Unidade de vento</string>
     <string name="wear_temperature_unit">Unidade de temperatura</string>
     <string name="wear_attribution">Previsão do Windguru</string>
+    <string name="wear_tile_label">Ventus vento</string>
+    <string name="wear_tile_empty">Abra o Ventus para carregar a previsão</string>
+    <string name="wear_tile_gust_temperature">Rajadas %1$s · %2$s</string>
+    <string name="wear_complication_wind">Vento</string>
+    <string name="wear_complication_temperature">Temperatura</string>
+    <string name="wear_complication_wind_long">%1$s %2$s %3$s, rajadas %4$s</string>
 </resources>

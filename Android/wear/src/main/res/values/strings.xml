@@ -16,4 +16,10 @@
     <string name="wear_wind_unit">Wind unit</string>
     <string name="wear_temperature_unit">Temperature unit</string>
     <string name="wear_attribution">Forecast by Windguru</string>
+    <string name="wear_tile_label">Ventus wind</string>
+    <string name="wear_tile_empty">Open Ventus to load the forecast</string>
+    <string name="wear_tile_gust_temperature">Gusts %1$s · %2$s</string>
+    <string name="wear_complication_wind">Wind</string>
+    <string name="wear_complication_temperature">Temperature</string>
+    <string name="wear_complication_wind_long">%1$s %2$s %3$s, gusts %4$s</string>
 </resources>

@@ -15,4 +15,10 @@
     <string name="wear_wind_unit">Windeinheit</string>
     <string name="wear_temperature_unit">Temperatureinheit</string>
     <string name="wear_attribution">Vorhersage von Windguru</string>
+    <string name="wear_tile_label">Ventus Wind</string>
+    <string name="wear_tile_empty">Öffne Ventus, um die Vorhersage zu laden</string>
+    <string name="wear_tile_gust_temperature">Böen %1$s · %2$s</string>
+    <string name="wear_complication_wind">Wind</string>
+    <string name="wear_complication_temperature">Temperatur</string>
+    <string name="wear_complication_wind_long">%1$s %2$s %3$s, Böen %4$s</string>
 </resources>

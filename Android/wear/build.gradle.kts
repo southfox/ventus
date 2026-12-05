@@ -62,6 +62,10 @@ dependencies {
     implementation(libs.wear.compose.foundation)
     implementation(libs.wear.compose.navigation)
     implementation(libs.wear.input)
+    implementation(libs.wear.tiles)
+    implementation(libs.wear.protolayout)
+    implementation(libs.wear.complications.data.source.ktx)
+    implementation(libs.androidx.concurrent.futures.ktx)
     implementation(libs.androidx.ui.tooling.preview)
 
     testImplementation(libs.junit)

@@ -32,9 +32,9 @@ fun SpotForecast.upcomingHours(limit: Int = 24): List<WearHour> {
     }
 }
 
-fun SpotForecast.hourLabel(hour: String, locale: Locale = Locale.getDefault()): String {
+fun SpotForecast.hourLabel(hour: String, locale: Locale = Locale.getDefault(), skeleton: String = "EEEjm"): String {
     val date = forecastDate(hour) ?: return hour
-    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEjm")
+    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton)
     return SimpleDateFormat(pattern, locale).apply {
         tz?.let { timeZone = TimeZone.getTimeZone(it) }
     }.format(date)
