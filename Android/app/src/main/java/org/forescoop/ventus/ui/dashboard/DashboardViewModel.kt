@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.data.remote.RemoteSettings
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -69,7 +70,7 @@ class DashboardViewModel(
     private val accountManager = (application as VentusApplication).accountManager
     private val preferenceStore = PreferenceStore(application)
     private val _spotForecast = MutableStateFlow<SpotForecast?>(null)
-    private val fineTune = WindguruFineTune.load(application)
+    private val fineTune get() = WindguruFineTune.load(getApplication())
     private val _selectedHour = MutableStateFlow<String?>(null)
     private val _error = MutableStateFlow<String?>(null)
     private val _loading = MutableStateFlow(true)
@@ -140,7 +141,7 @@ class DashboardViewModel(
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val availableModels: StateFlow<List<ForecastModel>> = _spotForecast
-        .map { forecast -> forecast?.forecasts?.filter { it.model != MIX_MODEL_ID && it.info != null }.orEmpty() }
+        .map { forecast -> forecast?.forecasts?.filter { it.model != MIX_MODEL_ID && it.info != null && it.model !in RemoteSettings.current.hiddenModelIds }.orEmpty() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     fun setModelSelection(ids: Set<String>) {
@@ -381,12 +382,12 @@ class DashboardViewModel(
     private suspend fun showStoredForecast(key: String): Boolean {
         val stored = withContext(Dispatchers.IO) { recentForecastStore.load(key) } ?: return false
         val age = System.currentTimeMillis() - stored.fetchedAtMillis
-        if (age < 0 || age >= RecentForecastCache.STORED_MAX_AGE_MILLIS) return false
+        if (age < 0 || age >= RemoteSettings.current.storedMaxAgeMillis) return false
         val forecast = stored.value.withMix(fineTune)
         _spotForecast.value = forecast
         _lastUpdatedAt.value = stored.fetchedAtMillis
         _error.value = null
-        if (age >= RecentForecastCache.MAX_AGE_MILLIS) return false
+        if (age >= RemoteSettings.current.freshnessMillis) return false
         recentForecasts.store(key, forecast, stored.fetchedAtMillis)
         return true
     }
@@ -401,7 +402,7 @@ class DashboardViewModel(
         recentForecasts.store(key, forecast, now)
         withContext(Dispatchers.IO) {
             recentForecastStore.save(key, forecast, now)
-            recentForecastStore.prune(RecentForecastCache.STORED_LIMIT, RecentForecastCache.STORED_MAX_AGE_MILLIS, now)
+            recentForecastStore.prune(RemoteSettings.current.recentForecastsKept, RemoteSettings.current.storedMaxAgeMillis, now)
         }
         runCatching { org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.refresh(getApplication()) }
     }

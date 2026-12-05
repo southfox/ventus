@@ -23,6 +23,13 @@ class RetrofitClient {
         .create()
 
     private val okHttpClient = OkHttpClient.Builder()
+        .addInterceptor { chain ->
+            val request = chain.request()
+            val url = request.url.newBuilder()
+                .setQueryParameter("client", RemoteSettings.current.windguruClient)
+                .build()
+            chain.proceed(request.newBuilder().url(url).build())
+        }
         .addInterceptor(HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BODY
         })
@@ -30,14 +37,10 @@ class RetrofitClient {
 
     val windguruService: WindguruService by lazy {
         Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(RemoteSettings.current.windguruBaseUrl)
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
             .create(WindguruService::class.java)
-    }
-
-    companion object {
-        private const val BASE_URL = "https://www.windguru.cz/"
     }
 }

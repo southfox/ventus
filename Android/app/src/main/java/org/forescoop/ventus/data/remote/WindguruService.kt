@@ -16,33 +16,33 @@ import retrofit2.http.Query
 
 interface WindguruService {
 
-    @GET("int/jsonapi.php?client=wgapp")
+    @GET("int/jsonapi.php")
     suspend fun getForecast(
         @Query("q") query: String = "forecast",
         @Query("id_spot") spotId: String,
         @Query("id_model") modelId: String? = "3"
     ): SpotForecast
 
-    @GET("int/jsonapi.php?client=wgapp")
+    @GET("int/jsonapi.php")
     suspend fun getSpotInfo(
         @Query("q") query: String = "spot",
         @Query("id_spot") spotId: String
     ): SpotInfo
 
-    @GET("int/jsonapi.php?client=wgapp")
+    @GET("int/jsonapi.php")
     suspend fun searchSpots(
         @Query("q") query: String = "search_spots",
         @Query("search") search: String
     ): SpotResult
 
-    @GET("int/jsonapi.php?client=wgapp")
+    @GET("int/jsonapi.php")
     suspend fun login(
         @Query("q") query: String = "user",
         @Query("username") username: String?,
         @Query("password") password: String?
     ): User
 
-    @GET("int/jsonapi.php?client=wgapp")
+    @GET("int/jsonapi.php")
     suspend fun getWForecast(
         @Query("q") query: String = "wforecast",
         @Query("id_spot") spotId: String,
@@ -52,7 +52,7 @@ interface WindguruService {
         @Query("no_wave") noWave: Int? = null
     ): SpotForecast
 
-    @GET("int/jsonapi.php?client=wgapp")
+    @GET("int/jsonapi.php")
     suspend fun getWForecastLatLon(
         @Query("q") query: String = "wforecast_latlon",
         @Query("lat") latitude: Double,

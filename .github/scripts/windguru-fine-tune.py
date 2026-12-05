@@ -3,6 +3,8 @@ import argparse
 import json
 import math
 import os
+import subprocess
+import tempfile
 import sys
 import time
 import urllib.error
@@ -16,6 +18,8 @@ MIN_WEIGHT = 0.01
 DEFAULT_CUTOFF = 36
 REFERENCE_MODEL = "gfs"
 VERSION = 1
+PROJECT = "ventus-52c5b"
+PARAMETER = "windguru_fine_tune"
 
 
 def get(path, key=None):
@@ -173,6 +177,42 @@ def build(arguments):
     print("age scale", scale, "cutoff", cutoff)
 
 
+def published_version(template):
+    value = template.get("parameters", {}).get(PARAMETER, {}).get("defaultValue", {}).get("value")
+    try:
+        return json.loads(value).get("version", 0) if value else 0
+    except ValueError:
+        return 0
+
+
+def publish(arguments):
+    fine_tune = json.loads(Path(arguments.input).read_text(encoding="utf-8"))
+    if fine_tune.get("version", 0) <= 0 or not fine_tune.get("models"):
+        sys.exit("invalid fine-tune: needs a positive version and models")
+    value = json.dumps(fine_tune, separators=(",", ":"), ensure_ascii=False)
+    if arguments.print:
+        print(value)
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        folder = Path(folder)
+        current = folder / "current.json"
+        subprocess.run(["firebase", "remoteconfig:get", "--project", arguments.project, "-o", str(current)], check=True, stdout=subprocess.DEVNULL)
+        template = json.loads(current.read_text(encoding="utf-8") or "{}")
+        live = published_version(template)
+        if fine_tune["version"] <= live and not arguments.force:
+            sys.exit(f"version {fine_tune['version']} is not newer than the published version {live}")
+        template = {key: template[key] for key in ("conditions", "parameters", "parameterGroups") if key in template}
+        template.setdefault("parameters", {})[PARAMETER] = {
+            "defaultValue": {"value": value},
+            "description": "Windguru WG Mix fine-tune weights (same format as WindguruFineTune.json, newer version wins)",
+            "valueType": "JSON",
+        }
+        (folder / "template.json").write_text(json.dumps(template), encoding="utf-8")
+        (folder / "firebase.json").write_text(json.dumps({"remoteconfig": {"template": "template.json"}}), encoding="utf-8")
+        subprocess.run(["firebase", "deploy", "--only", "remoteconfig", "--project", arguments.project], check=True, cwd=folder)
+    print(f"published {PARAMETER} version {fine_tune['version']} ({len(fine_tune['models'])} models), was {live}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -184,8 +224,13 @@ def main():
     builder.add_argument("--out", required=True)
     builder.add_argument("--version", type=int, default=VERSION)
     builder.add_argument("--scale", type=float)
+    publisher = commands.add_parser("publish")
+    publisher.add_argument("--input", required=True)
+    publisher.add_argument("--project", default=PROJECT)
+    publisher.add_argument("--print", action="store_true")
+    publisher.add_argument("--force", action="store_true")
     arguments = parser.parse_args()
-    {"collect": collect, "build": build}[arguments.command](arguments)
+    {"collect": collect, "build": build, "publish": publish}[arguments.command](arguments)
 
 
 if __name__ == "__main__":

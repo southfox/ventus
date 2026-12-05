@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.data.remote.RemoteSettings
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -200,7 +201,7 @@ fun ForecastModelInfoSheet(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
-                        .clickable(role = Role.Button) { uriHandler.openUri("https://www.windguru.cz/help.php?sec=models") }
+                        .clickable(role = Role.Button) { uriHandler.openUri(RemoteSettings.current.modelsHelpUrl) }
                         .padding(vertical = VentusSpacing.xs)
                 ) {
                     Text(stringResource(R.string.models_default_fine_tune), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)

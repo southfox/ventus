@@ -20,6 +20,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         environment.analytics.configure()
+        environment.syncRemoteConfig()
         let window = NSWindow(contentViewController: NSHostingController(rootView: ForecastDashboardView(environment: environment)))
         window.title = "Ventus"
         window.setContentSize(NSSize(width: 1_180, height: 820))
@@ -144,6 +145,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         environment.analytics.configure()
+        environment.syncRemoteConfig()
 #if os(iOS)
         WatchAccountSync.shared.activate(credentialStore: environment.windguruCredentialStore)
 #endif

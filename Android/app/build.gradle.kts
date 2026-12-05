@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+}
+
 android {
     namespace = "org.forescoop.ventus"
     compileSdk = 35
@@ -55,6 +59,8 @@ android.sourceSets.getByName("main").assets.srcDir(fineTuneAssets)
 tasks.named("preBuild") { dependsOn(copyFineTune) }
 
 dependencies {
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.config)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.runtime.ktx)

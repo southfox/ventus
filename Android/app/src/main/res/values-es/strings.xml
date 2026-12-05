@@ -359,4 +359,8 @@
     <string name="widget_cond_clear">Despejado</string>
     <string name="widget_gusts">Ráfagas</string>
     <string name="widget_updated">Actualizado %1$s</string>
+    <string name="remote_update_title">Actualiza Ventus</string>
+    <string name="remote_update_message">Esta versión de Ventus ya no es compatible. Instala la última versión para seguir recibiendo pronósticos.</string>
+    <string name="remote_update_action">Actualizar</string>
+    <string name="remote_banner_more">Más información</string>
 </resources>

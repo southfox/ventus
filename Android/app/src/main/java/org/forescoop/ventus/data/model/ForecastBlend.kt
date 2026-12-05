@@ -1,5 +1,6 @@
 package org.forescoop.ventus.data.model
 
+import org.forescoop.ventus.data.remote.RemoteSettings
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -76,6 +77,7 @@ fun blendForecasts(sources: List<ForecastModel>, fineTune: WindguruFineTune): Fo
 }
 
 fun SpotForecast.withMix(fineTune: WindguruFineTune): SpotForecast {
+    if (!RemoteSettings.current.ventusMixEnabled) return this
     val sources = forecasts.filter { it.model != MIX_MODEL_ID }
     val mix = blendForecasts(sources, fineTune) ?: return this
     val selected = if (currentModel == null || currentModel == MIX_MODEL_ID || forecasts.none { it.model == MIX_MODEL_ID }) MIX_MODEL_ID else currentModel
