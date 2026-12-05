@@ -196,4 +196,20 @@
     <string name="precipitation_intensity">Precipitation intensity %1$d of 4</string>
     <string name="sleet">Sleet</string>
     <string name="degrees_value">%1$d degrees</string>
+    <string name="models_title">Forecast models</string>
+    <string name="models_choose_hint">Choose the models used in your weather forecast.</string>
+    <string name="models_select_all">Select all</string>
+    <string name="models_deselect_all">Deselect all</string>
+    <string name="models_reset_defaults">Reset to defaults</string>
+    <string name="models_select_one">Select at least one model.</string>
+    <string name="models_tap_done">Tap Done to update the forecast.</string>
+    <string name="models_up_to_date">Your selection is up to date.</string>
+    <string name="models_mix_explanation">Ventus combines the selected models into one forecast with Windguru\'s default fine-tune. Each hour is a weighted average of the models that have a value for that hour. Ventus uses these weights as Windguru sets them and doesn\'t change them.</string>
+    <string name="models_default_fine_tune">Windguru\'s default fine-tune</string>
+    <string name="models_selected_models">Selected models</string>
+    <string name="models_share_footer">The share is each model\'s weight for the newest hours. Hours where a model has no value are shared among the others.</string>
+    <string name="compare_models">Compare models</string>
+    <string name="models_about">About the forecast models</string>
+    <string name="models_selected_count">%1$d of %2$d selected</string>
+    <string name="models_run">Run %1$s</string>
 </resources>

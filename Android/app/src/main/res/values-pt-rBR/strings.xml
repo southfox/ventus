@@ -192,4 +192,20 @@
     <string name="precipitation_intensity">Intensidade da precipitação %1$d de 4</string>
     <string name="sleet">Granizo fino</string>
     <string name="degrees_value">%1$d graus</string>
+    <string name="models_title">Modelos de previsão</string>
+    <string name="models_choose_hint">Escolha os modelos usados na sua previsão.</string>
+    <string name="models_select_all">Selecionar tudo</string>
+    <string name="models_deselect_all">Desmarcar tudo</string>
+    <string name="models_reset_defaults">Restaurar padrões</string>
+    <string name="models_select_one">Selecione pelo menos um modelo.</string>
+    <string name="models_tap_done">Toque em Concluído para atualizar a previsão.</string>
+    <string name="models_up_to_date">Sua seleção está atualizada.</string>
+    <string name="models_mix_explanation">O Ventus combina os modelos selecionados em uma única previsão com o ajuste padrão do Windguru. Cada hora é uma média ponderada dos modelos que têm um valor para essa hora. O Ventus usa esses pesos como o Windguru os define e não os altera.</string>
+    <string name="models_default_fine_tune">Ajuste padrão do Windguru</string>
+    <string name="models_selected_models">Modelos selecionados</string>
+    <string name="models_share_footer">A participação é o peso de cada modelo nas horas mais próximas. As horas em que um modelo não tem valor são divididas entre os demais.</string>
+    <string name="compare_models">Comparar modelos</string>
+    <string name="models_about">Sobre os modelos de previsão</string>
+    <string name="models_selected_count">%1$d de %2$d selecionados</string>
+    <string name="models_run">Rodada %1$s</string>
 </resources>

@@ -97,6 +97,8 @@ fun DashboardScreen(
     val uiState by viewModel.uiState.collectAsState()
     val gridHourStep by viewModel.gridHourStep.collectAsState()
     val lastUpdatedAt by viewModel.lastUpdatedAt.collectAsState()
+    val availableModels by viewModel.availableModels.collectAsState()
+    val selectedModelIds by viewModel.selectedModelIds.collectAsState()
     val locationPermissionState = rememberPermissionState(
         android.Manifest.permission.ACCESS_COARSE_LOCATION
     )
@@ -122,6 +124,28 @@ fun DashboardScreen(
                 }
             }
             is DashboardUiState.Success -> {
+                var showModelPicker by rememberSaveable { mutableStateOf(false) }
+                var showModelInfo by rememberSaveable { mutableStateOf(false) }
+                var isComparing by rememberSaveable { mutableStateOf(false) }
+                val comparisonSources = state.spotForecast.forecasts.filter { it.model != MIX_MODEL_ID && it.info != null }
+                if (showModelPicker) {
+                    ForecastModelPickerSheet(
+                        models = availableModels,
+                        selectedIds = selectedModelIds,
+                        onDone = {
+                            viewModel.setModelSelection(it)
+                            showModelPicker = false
+                        },
+                        onDismiss = { showModelPicker = false }
+                    )
+                }
+                if (showModelInfo) {
+                    ForecastModelInfoSheet(
+                        models = comparisonSources,
+                        shares = viewModel.modelShares(state.spotForecast),
+                        onDismiss = { showModelInfo = false }
+                    )
+                }
                 Box(modifier = Modifier
                     .fillMaxSize()
                     .forecastAccessibilityContainer(
@@ -273,7 +297,10 @@ fun DashboardScreen(
                                             selectedHour = state.selectedHour,
                                             tempUnit = state.tempUnit,
                                             onNavigateToSearch = onNavigateToSearch,
-                                            onSelectModel = { viewModel.selectModel(it) },
+                                            onOpenModelPicker = { showModelPicker = true },
+                                            onOpenModelInfo = { showModelInfo = true },
+                                            isComparing = isComparing,
+                                            onToggleCompare = { isComparing = !isComparing },
                                             onNextHour = { viewModel.nextHour() },
                                             onPreviousHour = { viewModel.previousHour() },
                                             onSelectTempUnit = viewModel::setTempUnit
@@ -283,13 +310,15 @@ fun DashboardScreen(
                                         ForecastDetailCard {
                                         WindDetailsSection(
                                             state.spotForecast, state.selectedHour, state.windUnit, state.tempUnit,
-                                            viewModel::setWindUnit, viewModel::setTempUnit
+                                            viewModel::setWindUnit, viewModel::setTempUnit,
+                                            comparisonSources = if (isComparing) comparisonSources else emptyList()
                                         )
                                         WeatherDetailsSection(
                                             state.spotForecast, state.selectedHour, state.precipitationUnit,
                                             state.pressureUnit, state.freezingLevelUnit, state.waveHeightUnit,
                                             viewModel::setPrecipUnit, viewModel::setPressureUnit,
-                                            viewModel::setFreezingLevelUnit, viewModel::setWaveUnit
+                                            viewModel::setFreezingLevelUnit, viewModel::setWaveUnit,
+                                            comparisonSources = if (isComparing) comparisonSources else emptyList()
                                         )
                                         }
                                     }
@@ -300,7 +329,10 @@ fun DashboardScreen(
                                     selectedHour = state.selectedHour,
                                     tempUnit = state.tempUnit,
                                     onNavigateToSearch = onNavigateToSearch,
-                                    onSelectModel = { viewModel.selectModel(it) },
+                                    onOpenModelPicker = { showModelPicker = true },
+                                    onOpenModelInfo = { showModelInfo = true },
+                                    isComparing = isComparing,
+                                    onToggleCompare = { isComparing = !isComparing },
                                     onNextHour = { viewModel.nextHour() },
                                     onPreviousHour = { viewModel.previousHour() },
                                     onSelectTempUnit = viewModel::setTempUnit
@@ -313,7 +345,8 @@ fun DashboardScreen(
                                     windUnit = state.windUnit,
                                     tempUnit = state.tempUnit,
                                     onSelectWindUnit = viewModel::setWindUnit,
-                                    onSelectTempUnit = viewModel::setTempUnit
+                                    onSelectTempUnit = viewModel::setTempUnit,
+                                    comparisonSources = if (isComparing) comparisonSources else emptyList()
                                 )
 
                                 WeatherDetailsSection(
@@ -326,7 +359,8 @@ fun DashboardScreen(
                                     onSelectPrecipUnit = viewModel::setPrecipUnit,
                                     onSelectPressureUnit = viewModel::setPressureUnit,
                                     onSelectFreezingLevelUnit = viewModel::setFreezingLevelUnit,
-                                    onSelectWaveUnit = viewModel::setWaveUnit
+                                    onSelectWaveUnit = viewModel::setWaveUnit,
+                                    comparisonSources = if (isComparing) comparisonSources else emptyList()
                                 )
                                 }
                             }
@@ -385,10 +419,13 @@ fun DashboardContent(
     selectedHour: String?,
     tempUnit: TemperatureUnit,
     onNavigateToSearch: () -> Unit,
-    onSelectModel: (String) -> Unit,
     onNextHour: () -> Unit,
     onPreviousHour: () -> Unit,
-    onSelectTempUnit: (TemperatureUnit) -> Unit
+    onSelectTempUnit: (TemperatureUnit) -> Unit,
+    onOpenModelPicker: () -> Unit = {},
+    onOpenModelInfo: () -> Unit = {},
+    isComparing: Boolean = false,
+    onToggleCompare: () -> Unit = {}
 ) {
     val forecast = spotForecast.forecast
     val hour = selectedHour ?: spotForecast.currentForecastHour
@@ -415,11 +452,9 @@ fun DashboardContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Model Summary
-        val availableModels = spotForecast.forecasts.filter { it.model != null && it.info != null }
-        var modelMenuExpanded by remember { mutableStateOf(false) }
-        val mixCount = spotForecast.forecasts.count { it.model != MIX_MODEL_ID && it.info != null }
-        val mixTitle = stringResource(R.string.forecast_models_count, mixCount)
+        val comparisonSources = spotForecast.forecasts.filter { it.model != MIX_MODEL_ID && it.info != null }
+        val baseStamp = forecast?.initStamp ?: 0L
+        val mixTitle = stringResource(R.string.forecast_models_count, comparisonSources.size)
         val modelTitle = if (spotForecast.forecastModel?.model == MIX_MODEL_ID) mixTitle
             else forecast?.modelName ?: spotForecast.forecastModel?.model ?: stringResource(R.string.forecast_model)
         Row(
@@ -427,55 +462,43 @@ fun DashboardContent(
             horizontalArrangement = Arrangement.Center,
             modifier = Modifier.padding(top = 2.dp)
         ) {
-            Box {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = if (availableModels.size > 1) Modifier.clickable { modelMenuExpanded = true } else Modifier
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Memory,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = modelTitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    if (availableModels.size > 1) {
-                        Icon(
-                            imageVector = Icons.Outlined.ArrowDropDown,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                            tint = contentColor.copy(alpha = 0.8f)
-                        )
-                    }
-                }
-                DropdownMenu(expanded = modelMenuExpanded, onDismissRequest = { modelMenuExpanded = false }) {
-                    availableModels.forEach { source ->
-                        DropdownMenuItem(
-                            text = { Text(if (source.model == MIX_MODEL_ID) mixTitle else source.info?.modelName ?: source.model.orEmpty()) },
-                            onClick = {
-                                modelMenuExpanded = false
-                                source.model?.let(onSelectModel)
-                            }
-                        )
-                    }
-                }
-            }
-            IconButton(
-                onClick = { uriHandler.openUri("https://www.windguru.cz/help.php?sec=models") },
-                modifier = Modifier.size(28.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenModelPicker)
+                    .padding(vertical = 6.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Info,
-                    contentDescription = stringResource(R.string.about_models),
-                    modifier = Modifier.size(15.dp),
-                    tint = contentColor.copy(alpha = 0.7f)
+                    imageVector = Icons.Outlined.Memory,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.primary
                 )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = modelTitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+            IconButton(onClick = onOpenModelInfo, modifier = Modifier.size(32.dp)) {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    contentDescription = stringResource(R.string.models_about),
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            if (comparisonSources.size > 1) {
+                IconButton(onClick = onToggleCompare, modifier = Modifier.size(32.dp)) {
+                    Icon(
+                        imageVector = Icons.Outlined.Layers,
+                        contentDescription = stringResource(R.string.compare_models),
+                        modifier = Modifier.size(18.dp),
+                        tint = if (isComparing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    )
+                }
             }
             forecast?.let {
                 val stepCount = spotForecast.availableForecastHours.size
@@ -496,7 +519,6 @@ fun DashboardContent(
                 )
             }
         }
-
         Spacer(modifier = Modifier.height(16.dp))
 
         val rawTemp = forecast?.temperature(hour) ?: forecast?.temperatureReal(hour)
@@ -566,6 +588,15 @@ fun DashboardContent(
                         Spacer(modifier = Modifier.width(2.dp))
                         Text(text = text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal, color = secondary)
                     }
+                }
+            }
+        }
+
+        if (isComparing) {
+            Box(modifier = Modifier.widthIn(max = 360.dp).padding(top = 8.dp)) {
+                ForecastModelSourceRows(comparisonSources, enabled = true) { source ->
+                    (source.info?.temperature(source.alignedHour(hour, baseStamp)) ?: source.info?.temperatureReal(source.alignedHour(hour, baseStamp)))
+                        ?.let { "${Temperature(it).value(tempUnit).roundToInt()}${tempUnit.label}" } ?: "—"
                 }
             }
         }
@@ -687,10 +718,12 @@ fun WindDetailsSection(
     windUnit: WindSpeedUnit,
     tempUnit: TemperatureUnit,
     onSelectWindUnit: (WindSpeedUnit) -> Unit,
-    onSelectTempUnit: (TemperatureUnit) -> Unit
+    onSelectTempUnit: (TemperatureUnit) -> Unit,
+    comparisonSources: List<ForecastModel> = emptyList()
 ) {
     val forecast = spotForecast.forecast ?: return
     val hour = selectedHour ?: spotForecast.currentForecastHour ?: return
+    val baseStamp = forecast.initStamp
     var showDirectionDegrees by rememberSaveable { mutableStateOf(false) }
 
     DetailCard(title = stringResource(R.string.wind_section)) {
@@ -703,6 +736,7 @@ fun WindDetailsSection(
             onSelect = onSelectWindUnit,
             selected = windUnit
         )
+        ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { formatDashboardWindSpeed(it.info?.windSpeed(it.alignedHour(hour, baseStamp)), windUnit) }
         UnitDetailRow(
             icon = Icons.Outlined.WindPower,
             label = stringResource(R.string.wind_gusts),
@@ -712,6 +746,7 @@ fun WindDetailsSection(
             onSelect = onSelectWindUnit,
             selected = windUnit
         )
+        ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { formatDashboardWindSpeed(it.info?.windGustsKnots(it.alignedHour(hour, baseStamp)), windUnit) }
         val direction = forecast.windDirection(hour)
         DetailRow(
             icon = Icons.Outlined.Navigation,
@@ -722,6 +757,7 @@ fun WindDetailsSection(
             valueStyle = if (direction != null && !showDirectionDegrees) MaterialTheme.typography.titleLarge else null,
             valueDescription = direction?.let { stringResource(R.string.degrees_value, it.roundToInt()) }
         )
+        ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { it.info?.windDirection(it.alignedHour(hour, baseStamp))?.let { d -> "${d.roundToInt()}°" } ?: "—" }
         forecast.windChill(hour)?.let { chill ->
             UnitDetailRow(
                 icon = Icons.Outlined.AcUnit,
@@ -732,6 +768,7 @@ fun WindDetailsSection(
                 onSelect = onSelectTempUnit,
                 selected = tempUnit
             )
+            ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { it.info?.windChill(it.alignedHour(hour, baseStamp))?.let { c -> "${Temperature(c).value(tempUnit).roundToInt()}${tempUnit.label}" } ?: "—" }
         }
     }
 }
@@ -747,10 +784,12 @@ fun WeatherDetailsSection(
     onSelectPrecipUnit: (PrecipitationUnit) -> Unit,
     onSelectPressureUnit: (PressureUnit) -> Unit,
     onSelectFreezingLevelUnit: (FreezingLevelUnit) -> Unit,
-    onSelectWaveUnit: (WaveHeightUnit) -> Unit
+    onSelectWaveUnit: (WaveHeightUnit) -> Unit,
+    comparisonSources: List<ForecastModel> = emptyList()
 ) {
     val forecast = spotForecast.forecast ?: return
     val hour = selectedHour ?: spotForecast.currentForecastHour ?: return
+    val baseStamp = forecast.initStamp
     var showCloudBreakdown by rememberSaveable { mutableStateOf(false) }
     val hasCloudLayers = forecast.cloudCoverHigh(hour) != null || forecast.cloudCoverMid(hour) != null || forecast.cloudCoverLow(hour) != null
 
@@ -770,6 +809,7 @@ fun WeatherDetailsSection(
                 }
             } else null
         )
+        ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { it.info?.cloudCoverTotal(it.alignedHour(hour, baseStamp))?.let { v -> "$v%" } ?: "—" }
         val humidity = forecast.relativeHumidity(hour)
         DetailRow(
             icon = Icons.Outlined.WaterDrop,
@@ -786,6 +826,7 @@ fun WeatherDetailsSection(
                 )
             }
         )
+        ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { it.info?.relativeHumidity(it.alignedHour(hour, baseStamp))?.let { v -> "$v%" } ?: "—" }
         forecast.waveHeight(hour)?.let { waveH ->
             UnitDetailRow(
                 icon = Icons.Outlined.Waves,
@@ -836,6 +877,7 @@ fun WeatherDetailsSection(
                 leadingValue = { PrecipitationIndicator(precip ?: 0.0, phase) }
             )
         }
+        ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { source -> (source.info?.precipitation(source.alignedHour(hour, baseStamp)) ?: source.info?.precipitation1(source.alignedHour(hour, baseStamp)))?.let { v -> val c = Precipitation(v).value(precipUnit); "${if (c > 0 && c < 1) String.format(Locale.getDefault(), "%.1f", c) else c.toInt().toString()} ${precipUnit.label}" } ?: "—" }
         UnitDetailRow(
             icon = Icons.Outlined.Straighten,
             label = stringResource(R.string.freezing_level),
@@ -845,6 +887,7 @@ fun WeatherDetailsSection(
             onSelect = onSelectFreezingLevelUnit,
             selected = freezingLevelUnit
         )
+        ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { it.info?.freezingLevelHeightInMeters(it.alignedHour(hour, baseStamp))?.let { v -> "${FreezingLevel(v).value(freezingLevelUnit).toInt()} ${freezingLevelUnit.label}" } ?: "—" }
         UnitDetailRow(
             icon = Icons.Outlined.Speed,
             label = stringResource(R.string.sea_level_pressure),
@@ -860,6 +903,7 @@ fun WeatherDetailsSection(
             selected = pressureUnit,
             showDivider = false
         )
+        ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { it.info?.seaLevelPressure(it.alignedHour(hour, baseStamp))?.let { v -> "${AtmosphericPressure(v).value(pressureUnit).toInt()} ${pressureUnit.label}" } ?: "—" }
     }
 }
 

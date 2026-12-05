@@ -193,4 +193,20 @@
     <string name="precipitation_intensity">Intensidad de precipitación %1$d de 4</string>
     <string name="sleet">Aguanieve</string>
     <string name="degrees_value">%1$d grados</string>
+    <string name="models_title">Modelos de pronóstico</string>
+    <string name="models_choose_hint">Elige los modelos que usa tu pronóstico.</string>
+    <string name="models_select_all">Seleccionar todo</string>
+    <string name="models_deselect_all">Deseleccionar todo</string>
+    <string name="models_reset_defaults">Restablecer valores predeterminados</string>
+    <string name="models_select_one">Selecciona al menos un modelo.</string>
+    <string name="models_tap_done">Toca Listo para actualizar el pronóstico.</string>
+    <string name="models_up_to_date">Tu selección está al día.</string>
+    <string name="models_mix_explanation">Ventus combina los modelos seleccionados en un solo pronóstico con el ajuste predeterminado de Windguru. Cada hora es un promedio ponderado de los modelos que tienen un valor para esa hora. Ventus usa estos pesos tal como los define Windguru y no los modifica.</string>
+    <string name="models_default_fine_tune">Ajuste predeterminado de Windguru</string>
+    <string name="models_selected_models">Modelos seleccionados</string>
+    <string name="models_share_footer">La proporción es el peso de cada modelo en las horas más recientes. Las horas en que un modelo no tiene valor se reparten entre los demás.</string>
+    <string name="compare_models">Comparar modelos</string>
+    <string name="models_about">Acerca de los modelos de pronóstico</string>
+    <string name="models_selected_count">%1$d de %2$d seleccionados</string>
+    <string name="models_run">Corrida %1$s</string>
 </resources>

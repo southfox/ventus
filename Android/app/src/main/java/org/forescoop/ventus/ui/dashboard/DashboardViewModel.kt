@@ -21,6 +21,14 @@ import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.WindguruFineTune
 import org.forescoop.ventus.data.model.withMix
+import org.forescoop.ventus.data.model.ForecastModel
+import org.forescoop.ventus.data.model.MIX_MODEL_ID
+import org.forescoop.ventus.data.model.modelShares
+import org.forescoop.ventus.data.model.restrictedTo
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.forescoop.ventus.data.model.RecentForecastCache
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.*
@@ -117,8 +125,36 @@ class DashboardViewModel(
         .map { if (it == "ft") WaveHeightUnit.FEET else WaveHeightUnit.METERS }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), WaveHeightUnit.METERS)
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val selectedModelIds: StateFlow<Set<String>> = _spotForecast
+        .map { it?.let(::modelSelectionKey) }
+        .distinctUntilChanged()
+        .flatMapLatest { key -> if (key == null) flowOf(null) else preferenceStore.getString(key) }
+        .map { raw -> raw?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty() }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+
+    private val displayedForecast: StateFlow<SpotForecast?> = combine(_spotForecast, selectedModelIds) { forecast, ids ->
+        forecast?.restrictedTo(ids, fineTune)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    val availableModels: StateFlow<List<ForecastModel>> = _spotForecast
+        .map { forecast -> forecast?.forecasts?.filter { it.model != MIX_MODEL_ID && it.info != null }.orEmpty() }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    fun setModelSelection(ids: Set<String>) {
+        val forecast = _spotForecast.value ?: return
+        val all = availableModels.value.mapNotNull { it.model }.toSet()
+        val value = if (ids.isEmpty() || ids.containsAll(all)) "" else ids.sorted().joinToString(",")
+        viewModelScope.launch { preferenceStore.saveString(modelSelectionKey(forecast), value) }
+    }
+
+    fun modelShares(forecast: SpotForecast): Map<String, Double> = forecast.modelShares(fineTune)
+
+    private fun modelSelectionKey(forecast: SpotForecast): String =
+        "selected_models_${forecast.idSpot?.takeIf { it.isNotBlank() && it != "0" } ?: "coordinate"}"
+
     val uiState: StateFlow<DashboardUiState> = combine(
-        _spotForecast, _selectedHour, windUnit, tempUnit, 
+        displayedForecast, _selectedHour, windUnit, tempUnit, 
         precipitationUnit, pressureUnit, freezingLevelUnit, waveHeightUnit,
         favorites, isAuthenticated, _error, _loading
     ) { args ->

@@ -191,4 +191,20 @@
     <string name="precipitation_intensity">Niederschlagsintensität %1$d von 4</string>
     <string name="sleet">Schneeregen</string>
     <string name="degrees_value">%1$d Grad</string>
+    <string name="models_title">Vorhersagemodelle</string>
+    <string name="models_choose_hint">Wähle die Modelle für deine Wettervorhersage.</string>
+    <string name="models_select_all">Alle auswählen</string>
+    <string name="models_deselect_all">Alle abwählen</string>
+    <string name="models_reset_defaults">Auf Standard zurücksetzen</string>
+    <string name="models_select_one">Wähle mindestens ein Modell.</string>
+    <string name="models_tap_done">Tippe auf Fertig, um die Vorhersage zu aktualisieren.</string>
+    <string name="models_up_to_date">Deine Auswahl ist aktuell.</string>
+    <string name="models_mix_explanation">Ventus kombiniert die ausgewählten Modelle mit Windgurus Standard-Feinabstimmung zu einer Vorhersage. Jede Stunde ist ein gewichteter Durchschnitt der Modelle, die für diese Stunde einen Wert haben. Ventus verwendet diese Gewichte so, wie Windguru sie festlegt, und ändert sie nicht.</string>
+    <string name="models_default_fine_tune">Windgurus Standard-Feinabstimmung</string>
+    <string name="models_selected_models">Ausgewählte Modelle</string>
+    <string name="models_share_footer">Der Anteil ist das Gewicht jedes Modells für die neuesten Stunden. Stunden, in denen ein Modell keinen Wert hat, werden auf die anderen verteilt.</string>
+    <string name="compare_models">Modelle vergleichen</string>
+    <string name="models_about">Über die Vorhersagemodelle</string>
+    <string name="models_selected_count">%1$d von %2$d ausgewählt</string>
+    <string name="models_run">Lauf %1$s</string>
 </resources>

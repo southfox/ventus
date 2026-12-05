@@ -110,3 +110,39 @@ private fun circularMean(samples: List<Pair<Double, Double>>): Double {
 
 private fun compassName(degrees: Double): String =
     compassNames[(((degrees % 360) + 360) % 360 / 22.5).roundToInt() % 16]
+
+fun SpotForecast.restrictedTo(modelIds: Set<String>, fineTune: WindguruFineTune): SpotForecast {
+    val sources = forecasts.filter { it.model != MIX_MODEL_ID }
+    val chosen = sources.filter { it.model in modelIds }
+    if (chosen.isEmpty() || chosen.size == sources.size) return this
+    val current = when {
+        chosen.size == 1 -> chosen.first().model
+        chosen.any { it.model == currentModel } -> currentModel
+        else -> MIX_MODEL_ID
+    }
+    val restricted = SpotForecast(
+        idSpot = idSpot, spotName = spotName, country = country, nickname = nickname,
+        idCountry = idCountry, latitude = latitude, longitude = longitude, altitude = altitude,
+        gmtHourOffset = gmtHourOffset, sunrise = sunrise, sunset = sunset, models = models,
+        tides = tides, tz = tz, currentModel = current, forecasts = chosen
+    )
+    if (chosen.size == 1) return restricted
+    val mixed = restricted.withMix(fineTune)
+    return if (current != null && current != MIX_MODEL_ID) mixed.selectingModel(current) ?: mixed else mixed
+}
+
+fun SpotForecast.modelShares(fineTune: WindguruFineTune): Map<String, Double> {
+    val sources = forecasts.filter { it.model != MIX_MODEL_ID && it.info != null }
+    if (sources.size < 2) return emptyMap()
+    val weights = fineTuneWeights(sources, fineTune)
+    val total = weights.sum()
+    if (total <= 0) return emptyMap()
+    return sources.zip(weights).mapNotNull { (source, weight) -> source.model?.let { it to weight / total } }.toMap()
+}
+
+fun ForecastModel.alignedHour(hour: String?, baseInitStamp: Long): String? {
+    val canonical = hour?.toIntOrNull() ?: return hour
+    val stamp = info?.initStamp ?: return hour
+    if (stamp <= 0 || baseInitStamp <= 0) return hour
+    return ((canonical * 3_600L - (stamp - baseInitStamp)) / 3_600.0).roundToInt().toString()
+}
