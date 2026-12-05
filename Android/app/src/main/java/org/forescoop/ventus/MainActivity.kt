@@ -111,8 +111,24 @@ class MainActivity : AppCompatActivity() {
                         val state by dashboardViewModel.uiState.collectAsState()
                         if (state is DashboardUiState.Success) {
                             val success = state as DashboardUiState.Success
+                            val gridLastUpdated by dashboardViewModel.lastUpdatedAt.collectAsState()
+                            val gridModels by dashboardViewModel.availableModels.collectAsState()
+                            val gridSelectedModels by dashboardViewModel.selectedModelIds.collectAsState()
                             ForecastGridScreen(
                                 spotForecast = success.spotForecast,
+                                lastUpdatedAt = gridLastUpdated,
+                                onRefresh = { dashboardViewModel.retry() },
+                                selectedHour = success.selectedHour,
+                                onSelectHour = { dashboardViewModel.selectHour(it) },
+                                onOpenHourInDashboard = { hour ->
+                                    dashboardViewModel.selectHour(hour)
+                                    navController.navigate("dashboard") {
+                                        popUpTo("dashboard") { inclusive = true }
+                                    }
+                                },
+                                availableModels = gridModels,
+                                selectedModelIds = gridSelectedModels,
+                                onModelSelectionChange = { dashboardViewModel.setModelSelection(it) },
                                 onNavigateToDashboard = {
                                     navController.navigate("dashboard") {
                                         popUpTo("dashboard") { inclusive = true }

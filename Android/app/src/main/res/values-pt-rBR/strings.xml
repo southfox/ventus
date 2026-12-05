@@ -319,4 +319,7 @@
     <string name="favorites_move_down">Mover para baixo</string>
     <string name="favorites_selected">Local selecionado</string>
     <string name="favorites_reset_name">Usar o nome do spot</string>
+    <string name="grid_open_in_dashboard">Abrir no Painel</string>
+    <string name="grid_select_hour">Selecionar hora</string>
+    <string name="grid_column_a11y">%1$s: vento %2$s, rajadas %3$s, temperatura %4$s</string>
 </resources>

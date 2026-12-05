@@ -316,4 +316,7 @@
     <string name="favorites_move_down">Move down</string>
     <string name="favorites_selected">Selected location</string>
     <string name="favorites_reset_name">Use the spot name</string>
+    <string name="grid_open_in_dashboard">Open in Dashboard</string>
+    <string name="grid_select_hour">Select hour</string>
+    <string name="grid_column_a11y">%1$s: wind %2$s, gusts %3$s, temperature %4$s</string>
 </resources>

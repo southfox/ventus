@@ -315,4 +315,7 @@
     <string name="favorites_move_down">Nach unten</string>
     <string name="favorites_selected">Ausgewählter Ort</string>
     <string name="favorites_reset_name">Spotnamen verwenden</string>
+    <string name="grid_open_in_dashboard">Im Dashboard öffnen</string>
+    <string name="grid_select_hour">Stunde auswählen</string>
+    <string name="grid_column_a11y">%1$s: Wind %2$s, Böen %3$s, Temperatur %4$s</string>
 </resources>

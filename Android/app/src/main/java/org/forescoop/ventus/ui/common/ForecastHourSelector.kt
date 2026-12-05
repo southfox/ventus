@@ -42,7 +42,7 @@ fun ForecastHourSelector(
     val context = LocalContext.current
     val current = forecast.currentForecastHour
     val hours = forecast.dashboardHours(step)
-    val selection = selectedHour?.takeIf { it in hours } ?: current?.takeIf { it in hours } ?: hours.firstOrNull()
+    val selection = nearestHour(selectedHour, hours) ?: current?.takeIf { it in hours } ?: hours.firstOrNull()
     val index = hours.indexOf(selection)
     var expanded by remember { mutableStateOf(false) }
     val accent = MaterialTheme.colorScheme.primary
@@ -146,4 +146,11 @@ private fun hourText(date: Date, timeZone: String?, is24Hour: Boolean, suffix: S
     val formatter = SimpleDateFormat(pattern, locale).apply { this.timeZone = tz }
     val text = formatter.format(date)
     return if (is24Hour && !text.any { !it.isDigit() }) text + suffix else text
+}
+
+internal fun nearestHour(hour: String?, hours: List<String>): String? {
+    if (hour == null) return null
+    if (hour in hours) return hour
+    val target = hour.toIntOrNull() ?: return null
+    return hours.minByOrNull { candidate -> candidate.toIntOrNull()?.let { kotlin.math.abs(it - target) } ?: Int.MAX_VALUE }
 }
