@@ -208,4 +208,9 @@
     <string name="models_about">À propos des modèles de prévision</string>
     <string name="models_selected_count">%1$d sur %2$d sélectionnés</string>
     <string name="models_run">Run %1$s</string>
+    <string name="forecast_updating_a11y">La prévision est en cours de mise à jour</string>
+    <string name="forecast_update_unavailable_a11y">Mise à jour de la prévision indisponible. %1$s</string>
+    <string name="current_location_unavailable">Impossible d’obtenir la position actuelle</string>
+    <string name="current_location_pro_only">Les prévisions pour la position actuelle sont réservées aux utilisateurs PRO. Connectez-vous.</string>
+    <string name="forecast_load_failed">Impossible de charger la prévision. Réessayez.</string>
 </resources>

@@ -209,4 +209,9 @@
     <string name="models_about">Acerca de los modelos de pronóstico</string>
     <string name="models_selected_count">%1$d de %2$d seleccionados</string>
     <string name="models_run">Corrida %1$s</string>
+    <string name="forecast_updating_a11y">El pronóstico se está actualizando</string>
+    <string name="forecast_update_unavailable_a11y">No se pudo actualizar el pronóstico. %1$s</string>
+    <string name="current_location_unavailable">No se pudo obtener la ubicación actual</string>
+    <string name="current_location_pro_only">Los pronósticos para la ubicación actual solo están disponibles para usuarios PRO. Inicia sesión.</string>
+    <string name="forecast_load_failed">No se pudo cargar el pronóstico. Inténtalo de nuevo.</string>
 </resources>

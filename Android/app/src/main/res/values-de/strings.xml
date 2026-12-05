@@ -207,4 +207,9 @@
     <string name="models_about">Über die Vorhersagemodelle</string>
     <string name="models_selected_count">%1$d von %2$d ausgewählt</string>
     <string name="models_run">Lauf %1$s</string>
+    <string name="forecast_updating_a11y">Die Vorhersage wird aktualisiert</string>
+    <string name="forecast_update_unavailable_a11y">Vorhersage-Aktualisierung nicht verfügbar. %1$s</string>
+    <string name="current_location_unavailable">Der aktuelle Standort konnte nicht ermittelt werden</string>
+    <string name="current_location_pro_only">Vorhersagen für den aktuellen Standort gibt es nur für PRO-Nutzer. Bitte melde dich an.</string>
+    <string name="forecast_load_failed">Die Vorhersage konnte nicht geladen werden. Versuche es erneut.</string>
 </resources>

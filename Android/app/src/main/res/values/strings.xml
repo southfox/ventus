@@ -212,4 +212,9 @@
     <string name="models_about">About the forecast models</string>
     <string name="models_selected_count">%1$d of %2$d selected</string>
     <string name="models_run">Run %1$s</string>
+    <string name="forecast_updating_a11y">Forecast is updating</string>
+    <string name="forecast_update_unavailable_a11y">Forecast update unavailable. %1$s</string>
+    <string name="current_location_unavailable">Could not retrieve current location</string>
+    <string name="current_location_pro_only">Current location forecasts are only available for PRO users. Please log in.</string>
+    <string name="forecast_load_failed">The forecast couldn’t be loaded. Try again.</string>
 </resources>

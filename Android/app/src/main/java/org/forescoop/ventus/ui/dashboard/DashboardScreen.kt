@@ -12,6 +12,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import org.forescoop.ventus.ui.theme.VentusSpacing
+import org.forescoop.ventus.ui.theme.VentusShapes
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -120,6 +121,9 @@ fun DashboardScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        TextButton(onClick = { viewModel.cancelForecastLoad() }) {
+                            Text(stringResource(R.string.stop))
+                        }
                     }
                 }
             }
@@ -200,12 +204,14 @@ fun DashboardScreen(
 
                         // Status banner
                         if (state.isRefreshing) {
+                            val updatingLabel = stringResource(R.string.forecast_updating_a11y)
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f)
+                                    .padding(horizontal = 16.dp, vertical = 4.dp)
+                                    .semantics(mergeDescendants = true) { contentDescription = updatingLabel },
+                                shape = VentusShapes.small,
+                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -219,7 +225,7 @@ fun DashboardScreen(
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
                                         text = stringResource(R.string.updating_forecast),
-                                        style = MaterialTheme.typography.bodySmall,
+                                        style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Spacer(modifier = Modifier.weight(1f))
@@ -236,12 +242,14 @@ fun DashboardScreen(
                                 }
                             }
                         } else if (state.refreshError != null) {
+                            val errorLabel = stringResource(R.string.forecast_update_unavailable_a11y, state.refreshError)
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.9f)
+                                    .padding(horizontal = 16.dp, vertical = 4.dp)
+                                    .semantics(mergeDescendants = true) { contentDescription = errorLabel },
+                                shape = VentusShapes.small,
+                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -251,13 +259,13 @@ fun DashboardScreen(
                                         Icons.Outlined.WifiOff,
                                         contentDescription = null,
                                         modifier = Modifier.size(18.dp),
-                                        tint = MaterialTheme.colorScheme.onErrorContainer
+                                        tint = MaterialTheme.colorScheme.onSurface
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
                                         text = state.refreshError,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onErrorContainer,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
                                         modifier = Modifier.weight(1f),
                                         maxLines = 2
                                     )
@@ -269,7 +277,7 @@ fun DashboardScreen(
                                             Icons.Outlined.Close,
                                             contentDescription = stringResource(R.string.dismiss),
                                             modifier = Modifier.size(16.dp),
-                                            tint = MaterialTheme.colorScheme.onErrorContainer
+                                            tint = MaterialTheme.colorScheme.onSurface
                                         )
                                     }
                                 }
@@ -395,6 +403,11 @@ fun DashboardScreen(
                     }
                 }
             }
+            is DashboardUiState.Empty -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    ForecastUnavailable(onRetry = viewModel::retry, onSearch = onNavigateToSearch)
+                }
+            }
             is DashboardUiState.Error -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     ForecastUnavailable(message = state.message, onRetry = viewModel::retry, onSearch = onNavigateToSearch)
@@ -407,7 +420,8 @@ fun DashboardScreen(
 @Composable
 internal fun ForecastUnavailable(message: String? = null, onRetry: () -> Unit, onSearch: () -> Unit) {
     if (message != null) {
-        ForecastOfflineView(onRetry = onRetry, onSearch = onSearch, errorMessage = message)
+        val networkMessage = "${stringResource(R.string.cant_reach_windguru)}. ${stringResource(R.string.check_connection_try_again)}"
+        ForecastOfflineView(onRetry = onRetry, onSearch = onSearch, errorMessage = message.takeIf { it != networkMessage })
     } else {
         ForecastEmptyView(onRetry = onRetry, onSearch = onSearch, message = message)
     }
