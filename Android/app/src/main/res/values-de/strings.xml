@@ -183,4 +183,12 @@
     <string name="feels_like">Gefühlt</string>
     <string name="daily_low_high">Tagestief %1$s, Tageshoch %2$s</string>
     <string name="precipitation_agreement">%1$d%% der Modelle erwarten Regen</string>
+    <string name="relative_humidity">Relative Luftfeuchtigkeit</string>
+    <string name="sea_level_pressure">Luftdruck auf Meereshöhe</string>
+    <string name="cloud_high_short">Hoch</string>
+    <string name="cloud_mid_short">Mittel</string>
+    <string name="cloud_low_short">Tief</string>
+    <string name="precipitation_intensity">Niederschlagsintensität %1$d von 4</string>
+    <string name="sleet">Schneeregen</string>
+    <string name="degrees_value">%1$d Grad</string>
 </resources>

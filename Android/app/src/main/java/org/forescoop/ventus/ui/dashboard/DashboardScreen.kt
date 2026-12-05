@@ -11,6 +11,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import org.forescoop.ventus.ui.theme.VentusSpacing
+import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.draw.rotate
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
@@ -274,6 +280,7 @@ fun DashboardScreen(
                                         )
                                     }
                                     Column(modifier = Modifier.weight(1f)) {
+                                        ForecastDetailCard {
                                         WindDetailsSection(
                                             state.spotForecast, state.selectedHour, state.windUnit, state.tempUnit,
                                             viewModel::setWindUnit, viewModel::setTempUnit
@@ -284,6 +291,7 @@ fun DashboardScreen(
                                             viewModel::setPrecipUnit, viewModel::setPressureUnit,
                                             viewModel::setFreezingLevelUnit, viewModel::setWaveUnit
                                         )
+                                        }
                                     }
                                 }
                             } else {
@@ -298,6 +306,7 @@ fun DashboardScreen(
                                     onSelectTempUnit = viewModel::setTempUnit
                                 )
 
+                                ForecastDetailCard {
                                 WindDetailsSection(
                                     spotForecast = state.spotForecast,
                                     selectedHour = state.selectedHour,
@@ -319,6 +328,7 @@ fun DashboardScreen(
                                     onSelectFreezingLevelUnit = viewModel::setFreezingLevelUnit,
                                     onSelectWaveUnit = viewModel::setWaveUnit
                                 )
+                                }
                             }
                             SummarySection(state.summary)
                         }
@@ -663,9 +673,9 @@ fun SummarySection(summary: String) {
 
 @Composable
 fun WindDetailsSection(
-    spotForecast: SpotForecast, 
-    selectedHour: String?, 
-    windUnit: WindSpeedUnit, 
+    spotForecast: SpotForecast,
+    selectedHour: String?,
+    windUnit: WindSpeedUnit,
     tempUnit: TemperatureUnit,
     onSelectWindUnit: (WindSpeedUnit) -> Unit,
     onSelectTempUnit: (TemperatureUnit) -> Unit
@@ -673,7 +683,7 @@ fun WindDetailsSection(
     val forecast = spotForecast.forecast ?: return
     val hour = selectedHour ?: spotForecast.currentForecastHour ?: return
     var showDirectionDegrees by rememberSaveable { mutableStateOf(false) }
-    
+
     DetailCard(title = stringResource(R.string.wind_section)) {
         UnitDetailRow(
             icon = Icons.Outlined.Air,
@@ -693,11 +703,15 @@ fun WindDetailsSection(
             onSelect = onSelectWindUnit,
             selected = windUnit
         )
+        val direction = forecast.windDirection(hour)
         DetailRow(
-            icon = Icons.Outlined.Explore,
+            icon = Icons.Outlined.Navigation,
             label = stringResource(R.string.wind_direction),
-            value = formatWindDirection(forecast.windDirection(hour), showDirectionDegrees),
-            onClick = if (forecast.windDirection(hour) != null) ({ showDirectionDegrees = !showDirectionDegrees }) else null
+            value = formatWindDirection(direction, showDirectionDegrees),
+            onClick = if (direction != null) ({ showDirectionDegrees = !showDirectionDegrees }) else null,
+            accentLabel = false,
+            valueStyle = if (direction != null && !showDirectionDegrees) MaterialTheme.typography.titleLarge else null,
+            valueDescription = direction?.let { stringResource(R.string.degrees_value, it.roundToInt()) }
         )
         forecast.windChill(hour)?.let { chill ->
             UnitDetailRow(
@@ -715,7 +729,7 @@ fun WindDetailsSection(
 
 @Composable
 fun WeatherDetailsSection(
-    spotForecast: SpotForecast, 
+    spotForecast: SpotForecast,
     selectedHour: String?,
     precipUnit: PrecipitationUnit,
     pressureUnit: PressureUnit,
@@ -728,81 +742,44 @@ fun WeatherDetailsSection(
 ) {
     val forecast = spotForecast.forecast ?: return
     val hour = selectedHour ?: spotForecast.currentForecastHour ?: return
-    val hasWaveData = forecast.waveHeight(hour) != null
     var showCloudBreakdown by rememberSaveable { mutableStateOf(false) }
     val hasCloudLayers = forecast.cloudCoverHigh(hour) != null || forecast.cloudCoverMid(hour) != null || forecast.cloudCoverLow(hour) != null
 
     DetailCard(title = stringResource(R.string.weather_section)) {
         DetailRow(
-            icon = Icons.Outlined.Cloud,
+            icon = Icons.Filled.Cloud,
             label = stringResource(R.string.cloud_cover),
             value = forecast.cloudCoverTotal(hour)?.let { "$it%" } ?: "—",
-            onClick = if (hasCloudLayers) ({ showCloudBreakdown = !showCloudBreakdown }) else null
+            onClick = if (hasCloudLayers) ({ showCloudBreakdown = !showCloudBreakdown }) else null,
+            trailing = if (showCloudBreakdown && hasCloudLayers) {
+                {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.widthIn(max = 180.dp)) {
+                        CloudLayerColumn(stringResource(R.string.cloud_high_short), forecast.cloudCoverHigh(hour))
+                        CloudLayerColumn(stringResource(R.string.cloud_mid_short), forecast.cloudCoverMid(hour))
+                        CloudLayerColumn(stringResource(R.string.cloud_low_short), forecast.cloudCoverLow(hour))
+                    }
+                }
+            } else null
         )
-        if (showCloudBreakdown && hasCloudLayers) {
-            forecast.cloudCoverHigh(hour)?.let { high ->
-                DetailRow(
-                    icon = Icons.Outlined.Cloud,
-                    label = "  " + stringResource(R.string.cloud_high),
-                    value = "$high%"
-                )
-            }
-            forecast.cloudCoverMid(hour)?.let { mid ->
-                DetailRow(
-                    icon = Icons.Outlined.Cloud,
-                    label = "  " + stringResource(R.string.cloud_mid),
-                    value = "$mid%"
-                )
-            }
-            forecast.cloudCoverLow(hour)?.let { low ->
-                DetailRow(
-                    icon = Icons.Outlined.Cloud,
-                    label = "  " + stringResource(R.string.cloud_low),
-                    value = "$low%"
-                )
-            }
-        }
+        val humidity = forecast.relativeHumidity(hour)
         DetailRow(
             icon = Icons.Outlined.WaterDrop,
-            label = stringResource(R.string.humidity),
-            value = forecast.relativeHumidity(hour)?.let { "$it%" } ?: "—"
+            label = stringResource(R.string.relative_humidity),
+            value = humidity?.let { "$it%" } ?: "—",
+            leadingValue = {
+                LinearProgressIndicator(
+                    progress = { ((humidity ?: 0).coerceIn(0, 100)) / 100f },
+                    color = SystemCyan,
+                    trackColor = SystemCyan.copy(alpha = 0.2f),
+                    gapSize = 0.dp,
+                    drawStopIndicator = {},
+                    modifier = Modifier.width(96.dp)
+                )
+            }
         )
-        UnitDetailRow(
-            icon = Icons.Outlined.Compress,
-            label = stringResource(R.string.pressure),
-            value = forecast.seaLevelPressure(hour)?.let { "${AtmosphericPressure(it).value(pressureUnit).toInt()} ${pressureUnit.label}" } ?: "—",
-            options = PressureUnit.entries,
-            unitLabel = { it.label },
-            onSelect = onSelectPressureUnit,
-            selected = pressureUnit
-        )
-        val precip = forecast.precipitation(hour) ?: forecast.precipitation1(hour)
-        val precipVal = precip?.let { Precipitation(it).value(precipUnit) }
-        val precipText = precipVal?.let { if (it < 1 && it > 0) String.format(Locale.getDefault(), "%.1f", it) else it.toInt().toString() }
-        
-        UnitDetailRow(
-            icon = Icons.Outlined.BeachAccess,
-            label = stringResource(R.string.precipitation),
-            value = precipText?.let { "$it ${precipUnit.label}" } ?: "—",
-            options = PrecipitationUnit.entries,
-            unitLabel = { it.label },
-            onSelect = onSelectPrecipUnit,
-            selected = precipUnit
-        )
-        UnitDetailRow(
-            icon = Icons.Outlined.Landscape,
-            label = stringResource(R.string.freezing_level),
-            value = forecast.freezingLevelHeightInMeters(hour)?.let { "${FreezingLevel(it).value(freezingLevelUnit).toInt()} ${freezingLevelUnit.label}" } ?: "—",
-            options = FreezingLevelUnit.entries,
-            unitLabel = { it.label },
-            onSelect = onSelectFreezingLevelUnit,
-            selected = freezingLevelUnit
-        )
-        
-        if (hasWaveData) {
-            val waveH = forecast.waveHeight(hour) ?: 0.0
+        forecast.waveHeight(hour)?.let { waveH ->
             UnitDetailRow(
-                icon = Icons.Outlined.Water,
+                icon = Icons.Outlined.Waves,
                 label = stringResource(R.string.wave_height),
                 value = "${String.format(Locale.getDefault(), "%.1f", WaveHeight(waveH).value(waveUnit))} ${waveUnit.label}",
                 options = WaveHeightUnit.entries,
@@ -810,20 +787,108 @@ fun WeatherDetailsSection(
                 onSelect = onSelectWaveUnit,
                 selected = waveUnit
             )
+        }
+        forecast.wavePeriod(hour)?.let { period ->
             DetailRow(
-                icon = Icons.Outlined.Timer,
+                icon = Icons.Outlined.GraphicEq,
                 label = stringResource(R.string.wave_period),
-                value = "${forecast.wavePeriod(hour)?.let { String.format(Locale.getDefault(), "%.0f", it) } ?: "--"} s"
+                value = "${String.format(Locale.getDefault(), "%.0f", period)} s"
             )
+        }
+        forecast.waveDirection(hour)?.let { direction ->
             DetailRow(
                 icon = Icons.Outlined.Explore,
                 label = stringResource(R.string.wave_direction),
-                value = forecast.waveDirection(hour)?.let { 
-                    val travel = (it + 180.0) % 360.0
-                    val arrows = listOf("↑", "↗", "→", "↘", "↓", "↙", "←", "↖")
-                    arrows[( ((travel + 22.5) / 45.0).toInt() % 8 )]
-                } ?: "--"
+                value = "",
+                valueDescription = stringResource(R.string.degrees_value, direction.roundToInt()),
+                trailing = {
+                    Icon(
+                        Icons.Outlined.ArrowForward,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp).rotate(direction.toFloat())
+                    )
+                }
             )
+        }
+        val precip = forecast.precipitation(hour) ?: forecast.precipitation1(hour)
+        val precipVal = precip?.let { Precipitation(it).value(precipUnit) }
+        val precipText = precipVal?.let { if (it < 1 && it > 0) String.format(Locale.getDefault(), "%.1f", it) else it.toInt().toString() }
+        val phase = PrecipitationPhase.of(
+            forecast.freezingLevelHeightInMeters(hour),
+            spotForecast.altitude.toDouble(),
+            forecast.temperature(hour) ?: forecast.temperatureReal(hour) ?: 10.0
+        )
+        UnitMenu(PrecipitationUnit.entries, { it.label }, onSelectPrecipUnit, selected = precipUnit) { open ->
+            DetailRow(
+                icon = Icons.Outlined.Umbrella,
+                label = stringResource(R.string.precipitation),
+                value = precipText?.let { "$it ${precipUnit.label}" } ?: "—",
+                onClick = open,
+                leadingValue = { PrecipitationIndicator(precip ?: 0.0, phase) }
+            )
+        }
+        UnitDetailRow(
+            icon = Icons.Outlined.Straighten,
+            label = stringResource(R.string.freezing_level),
+            value = forecast.freezingLevelHeightInMeters(hour)?.let { "${FreezingLevel(it).value(freezingLevelUnit).toInt()} ${freezingLevelUnit.label}" } ?: "—",
+            options = FreezingLevelUnit.entries,
+            unitLabel = { it.label },
+            onSelect = onSelectFreezingLevelUnit,
+            selected = freezingLevelUnit
+        )
+        UnitDetailRow(
+            icon = Icons.Outlined.Speed,
+            label = stringResource(R.string.sea_level_pressure),
+            value = forecast.seaLevelPressure(hour)?.let {
+                val converted = AtmosphericPressure(it).value(pressureUnit)
+                val text = if (pressureUnit == PressureUnit.INCHES_OF_MERCURY)
+                    String.format(Locale.getDefault(), "%.2f", converted) else converted.toInt().toString()
+                "$text ${pressureUnit.label}"
+            } ?: "—",
+            options = PressureUnit.entries,
+            unitLabel = { it.label },
+            onSelect = onSelectPressureUnit,
+            selected = pressureUnit,
+            showDivider = false
+        )
+    }
+}
+
+@Composable
+private fun RowScope.CloudLayerColumn(title: String, value: Int?) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
+        Text(title, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(4.dp))
+        val fraction = (value ?: 0).coerceIn(0, 100) / 100f
+        Text(
+            text = value?.let { "$it%" } ?: "—",
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.Gray.copy(alpha = 0.12f + fraction * 0.48f), RoundedCornerShape(4.dp))
+                .padding(vertical = 4.dp)
+        )
+    }
+}
+
+@Composable
+private fun PrecipitationIndicator(millimeters: Double, phase: PrecipitationPhase) {
+    if (millimeters <= 0) return
+    when (phase) {
+        PrecipitationPhase.SNOW -> Icon(Icons.Outlined.AcUnit, contentDescription = stringResource(R.string.snow), tint = SystemCyan, modifier = Modifier.size(18.dp))
+        PrecipitationPhase.SLEET -> Icon(Icons.Outlined.Grain, contentDescription = stringResource(R.string.sleet), tint = SystemCyan, modifier = Modifier.size(18.dp))
+        PrecipitationPhase.RAIN -> {
+            val drops = kotlin.math.ceil(millimeters / 2).toInt().coerceIn(1, 4)
+            val label = stringResource(R.string.precipitation_intensity, drops)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.semantics { contentDescription = label }
+            ) {
+                repeat(drops) {
+                    Icon(Icons.Filled.WaterDrop, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
+                }
+            }
         }
     }
 }
@@ -833,11 +898,23 @@ fun DetailCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 12.dp)
             .semantics { contentDescription = title },
-        verticalArrangement = Arrangement.spacedBy(2.dp),
         content = content
     )
+}
+
+@Composable
+fun ForecastDetailCard(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = VentusSpacing.screenHorizontal, vertical = VentusSpacing.s)
+            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f), RoundedCornerShape(18.dp)),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp), content = content)
+    }
 }
 
 @Composable
@@ -881,56 +958,76 @@ internal fun <T> UnitMenu(
 
 @Composable
 private fun <T> UnitDetailRow(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     label: String,
     value: String,
     options: List<T>,
     unitLabel: (T) -> String,
     onSelect: (T) -> Unit,
-    selected: T
+    selected: T,
+    showDivider: Boolean = true
 ) {
     UnitMenu(options, unitLabel, onSelect, selected = selected) { open ->
-        DetailRow(icon = icon, label = label, value = value, onClick = open)
+        DetailRow(icon = icon, label = label, value = value, onClick = open, showDivider = showDivider)
     }
 }
 
 @Composable
 fun DetailRow(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     label: String,
     value: String,
-    onClick: (() -> Unit)? = null
+    onClick: (() -> Unit)? = null,
+    accentLabel: Boolean = onClick != null,
+    valueStyle: androidx.compose.ui.text.TextStyle? = null,
+    valueDescription: String? = null,
+    showDivider: Boolean = true,
+    leadingValue: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(enabled = onClick != null) { onClick?.invoke() }
-            .padding(vertical = 4.dp)
-            .semantics(mergeDescendants = true) {
-                contentDescription = "$label: $value"
-            },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-                tint = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-            )
-            Spacer(modifier = Modifier.width(12.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
-            )
+    val labelColor = if (accentLabel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+    Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 44.dp)
+                .clickable(enabled = onClick != null) { onClick?.invoke() }
+                .padding(vertical = 10.dp)
+                .semantics(mergeDescendants = true) {
+                    contentDescription = "$label: ${valueDescription ?: value}"
+                },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Box(modifier = Modifier.width(24.dp), contentAlignment = Alignment.Center) {
+                    Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = labelColor)
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = labelColor,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                )
+            }
+            if (trailing != null) {
+                trailing()
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    leadingValue?.invoke()
+                    Text(
+                        text = value,
+                        style = (valueStyle ?: MaterialTheme.typography.bodyLarge).copy(fontFeatureSettings = "tnum"),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
         }
-        Text(
-            text = value, 
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface
-        )
+        if (showDivider) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f), thickness = 0.5.dp)
+        }
     }
 }
 

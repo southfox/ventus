@@ -184,4 +184,12 @@
     <string name="feels_like">Sensação</string>
     <string name="daily_low_high">Mínima do dia %1$s, máxima %2$s</string>
     <string name="precipitation_agreement">%1$d%% dos modelos preveem chuva</string>
+    <string name="relative_humidity">Umidade relativa</string>
+    <string name="sea_level_pressure">Pressão ao nível do mar</string>
+    <string name="cloud_high_short">Altas</string>
+    <string name="cloud_mid_short">Médias</string>
+    <string name="cloud_low_short">Baixas</string>
+    <string name="precipitation_intensity">Intensidade da precipitação %1$d de 4</string>
+    <string name="sleet">Granizo fino</string>
+    <string name="degrees_value">%1$d graus</string>
 </resources>

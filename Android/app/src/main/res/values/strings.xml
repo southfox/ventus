@@ -188,4 +188,12 @@
     <string name="feels_like">Feels like</string>
     <string name="daily_low_high">Daily low %1$s, high %2$s</string>
     <string name="precipitation_agreement">%1$d%% of models expect rain</string>
+    <string name="relative_humidity">Relative humidity</string>
+    <string name="sea_level_pressure">Sea level pressure</string>
+    <string name="cloud_high_short">High</string>
+    <string name="cloud_mid_short">Mid</string>
+    <string name="cloud_low_short">Low</string>
+    <string name="precipitation_intensity">Precipitation intensity %1$d of 4</string>
+    <string name="sleet">Sleet</string>
+    <string name="degrees_value">%1$d degrees</string>
 </resources>

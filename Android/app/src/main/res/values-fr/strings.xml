@@ -184,4 +184,12 @@
     <string name="feels_like">Ressenti</string>
     <string name="daily_low_high">Minimum du jour %1$s, maximum %2$s</string>
     <string name="precipitation_agreement">%1$d%% des modèles prévoient de la pluie</string>
+    <string name="relative_humidity">Humidité relative</string>
+    <string name="sea_level_pressure">Pression au niveau de la mer</string>
+    <string name="cloud_high_short">Hauts</string>
+    <string name="cloud_mid_short">Moyens</string>
+    <string name="cloud_low_short">Bas</string>
+    <string name="precipitation_intensity">Intensité des précipitations %1$d sur 4</string>
+    <string name="sleet">Neige fondue</string>
+    <string name="degrees_value">%1$d degrés</string>
 </resources>
