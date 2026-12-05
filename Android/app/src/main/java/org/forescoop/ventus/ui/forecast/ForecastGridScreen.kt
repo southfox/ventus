@@ -147,6 +147,14 @@ fun ForecastGridScreen(
         val index = hours.indexOfFirst { it is GridHour.Forecast && it.hour == activeHour }
         if (index > 0) listState.scrollToItem(index)
     }
+    LaunchedEffect(activeHour) {
+        val index = hours.indexOfFirst { it is GridHour.Forecast && it.hour == activeHour }
+        if (index < 0) return@LaunchedEffect
+        val layout = listState.layoutInfo
+        val item = layout.visibleItemsInfo.firstOrNull { it.index == index }
+        val fullyVisible = item != null && item.offset >= layout.viewportStartOffset && item.offset + item.size <= layout.viewportEndOffset
+        if (!fullyVisible) listState.animateScrollToItem(maxOf(0, index - 1))
+    }
     val daySegments = remember(hours) {
         val segments = mutableListOf<GridDaySegment>()
         var lastKey: String? = null

@@ -61,6 +61,7 @@ tasks.named("preBuild") { dependsOn(copyFineTune) }
 dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.config)
+    implementation(libs.androidx.window)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.runtime.ktx)
