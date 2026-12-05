@@ -322,4 +322,15 @@
     <string name="grid_open_in_dashboard">Abrir no Painel</string>
     <string name="grid_select_hour">Selecionar hora</string>
     <string name="grid_column_a11y">%1$s: vento %2$s, rajadas %3$s, temperatura %4$s</string>
+    <string name="graph_layer_wind">Vento</string>
+    <string name="graph_layer_gusts">Rajadas</string>
+    <string name="graph_layer_clouds">Nuvens</string>
+    <string name="graph_layer_rain">Chuva</string>
+    <string name="graph_layer_wave">Onda</string>
+    <string name="graph_layer_hidden">Oculto</string>
+    <string name="graph_layer_shown">Visível</string>
+    <string name="graph_layer_toggle">Mostra ou oculta esta camada</string>
+    <string name="graph_layer_show_only">Mostrar só esta camada</string>
+    <string name="graph_series_summary">%1$s de %2$s a %3$s</string>
+    <string name="graph_close_values">Fechar</string>
 </resources>

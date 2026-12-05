@@ -322,4 +322,15 @@
     <string name="grid_open_in_dashboard">Abrir en el Panel</string>
     <string name="grid_select_hour">Seleccionar hora</string>
     <string name="grid_column_a11y">%1$s: viento %2$s, ráfagas %3$s, temperatura %4$s</string>
+    <string name="graph_layer_wind">Viento</string>
+    <string name="graph_layer_gusts">Ráfagas</string>
+    <string name="graph_layer_clouds">Nubes</string>
+    <string name="graph_layer_rain">Lluvia</string>
+    <string name="graph_layer_wave">Ola</string>
+    <string name="graph_layer_hidden">Oculto</string>
+    <string name="graph_layer_shown">Visible</string>
+    <string name="graph_layer_toggle">Muestra u oculta esta capa</string>
+    <string name="graph_layer_show_only">Mostrar solo esta capa</string>
+    <string name="graph_series_summary">%1$s de %2$s a %3$s</string>
+    <string name="graph_close_values">Cerrar</string>
 </resources>

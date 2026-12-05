@@ -318,4 +318,15 @@
     <string name="grid_open_in_dashboard">Im Dashboard öffnen</string>
     <string name="grid_select_hour">Stunde auswählen</string>
     <string name="grid_column_a11y">%1$s: Wind %2$s, Böen %3$s, Temperatur %4$s</string>
+    <string name="graph_layer_wind">Wind</string>
+    <string name="graph_layer_gusts">Böen</string>
+    <string name="graph_layer_clouds">Wolken</string>
+    <string name="graph_layer_rain">Regen</string>
+    <string name="graph_layer_wave">Welle</string>
+    <string name="graph_layer_hidden">Ausgeblendet</string>
+    <string name="graph_layer_shown">Angezeigt</string>
+    <string name="graph_layer_toggle">Blendet diese Ebene ein oder aus</string>
+    <string name="graph_layer_show_only">Nur diese Ebene anzeigen</string>
+    <string name="graph_series_summary">%1$s von %2$s bis %3$s</string>
+    <string name="graph_close_values">Schließen</string>
 </resources>

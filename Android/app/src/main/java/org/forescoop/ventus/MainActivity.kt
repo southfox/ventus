@@ -260,7 +260,10 @@ class MainActivity : AppCompatActivity() {
                             val success = state as DashboardUiState.Success
                             val graphColors by dashboardViewModel.userColors.collectAsState()
                             val graphHourStep by dashboardViewModel.gridHourStep.collectAsState()
+                            val graphLastUpdated by dashboardViewModel.lastUpdatedAt.collectAsState()
                             ForecastGraphScreen(
+                                lastUpdatedAt = graphLastUpdated,
+                                onRefresh = { dashboardViewModel.retry() },
                                 spotForecast = success.spotForecast,
                                 tempUnit = success.tempUnit,
                                 windColors = graphColors["wind"].orEmpty(),

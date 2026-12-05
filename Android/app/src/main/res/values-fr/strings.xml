@@ -322,4 +322,15 @@
     <string name="grid_open_in_dashboard">Ouvrir dans le tableau de bord</string>
     <string name="grid_select_hour">Sélectionner l’heure</string>
     <string name="grid_column_a11y">%1$s : vent %2$s, rafales %3$s, température %4$s</string>
+    <string name="graph_layer_wind">Vent</string>
+    <string name="graph_layer_gusts">Rafales</string>
+    <string name="graph_layer_clouds">Nuages</string>
+    <string name="graph_layer_rain">Pluie</string>
+    <string name="graph_layer_wave">Vague</string>
+    <string name="graph_layer_hidden">Masqué</string>
+    <string name="graph_layer_shown">Affiché</string>
+    <string name="graph_layer_toggle">Affiche ou masque cette couche</string>
+    <string name="graph_layer_show_only">Afficher seulement cette couche</string>
+    <string name="graph_series_summary">%1$s de %2$s à %3$s</string>
+    <string name="graph_close_values">Fermer</string>
 </resources>

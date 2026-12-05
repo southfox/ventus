@@ -319,4 +319,15 @@
     <string name="grid_open_in_dashboard">Open in Dashboard</string>
     <string name="grid_select_hour">Select hour</string>
     <string name="grid_column_a11y">%1$s: wind %2$s, gusts %3$s, temperature %4$s</string>
+    <string name="graph_layer_wind">Wind</string>
+    <string name="graph_layer_gusts">Gusts</string>
+    <string name="graph_layer_clouds">Clouds</string>
+    <string name="graph_layer_rain">Rain</string>
+    <string name="graph_layer_wave">Wave</string>
+    <string name="graph_layer_hidden">Hidden</string>
+    <string name="graph_layer_shown">Shown</string>
+    <string name="graph_layer_toggle">Shows or hides this layer</string>
+    <string name="graph_layer_show_only">Show only this layer</string>
+    <string name="graph_series_summary">%1$s from %2$s to %3$s</string>
+    <string name="graph_close_values">Close</string>
 </resources>
