@@ -36,7 +36,6 @@
 
     <string name="wind_section">Wind</string>
     <string name="weather_section">Weather</string>
-    <string name="forecast_insight">Forecast Insight</string>
 
     <string name="moon_new">New Moon</string>
     <string name="moon_waxing_crescent">Waxing Crescent</string>
@@ -145,7 +144,6 @@
     <string name="accessibility_detail_row_template">%1$s: %2$s</string>
     <string name="forecast_unavailable">Forecast unavailable</string>
     <string name="refresh_forecast">Refresh forecast</string>
-    <string name="forecast_updated_at">Updated at %1$s</string>
     <string name="forecast_hourly">Hourly</string>
     <plurals name="forecast_every_hours">
         <item quantity="one">Every %1$d hour</item>
@@ -153,17 +151,11 @@
     </plurals>
     <string name="cant_reach_windguru">Can’t reach Windguru</string>
     <string name="check_connection_try_again">Check your Wi-Fi or mobile data, then try again.</string>
-    <string name="try_again">Try Again</string>
     <string name="loading_forecast">Loading forecast…</string>
     <string name="updating_forecast">Updating forecast…</string>
-    <string name="about_models">About Windguru forecast models</string>
     <string name="overview">Overview</string>
     <string name="stop">Stop</string>
     <string name="dismiss">Dismiss</string>
-    <string name="cloud_high">High clouds</string>
-    <string name="cloud_mid">Mid clouds</string>
-    <string name="cloud_low">Low clouds</string>
-    <string name="forecast_date_and_hour">Forecast date and hour</string>
     <string name="choose_location">Choose location</string>
     <string name="forecast_model">Forecast model</string>
     <string name="forecast_models_count">Forecast models (%1$d)</string>
@@ -195,7 +187,6 @@
     <string name="cloud_low_short">Low</string>
     <string name="precipitation_intensity">Precipitation intensity %1$d of 4</string>
     <string name="sleet">Sleet</string>
-    <string name="degrees_value">%1$d degrees</string>
     <string name="models_title">Forecast models</string>
     <string name="models_choose_hint">Choose the models used in your weather forecast.</string>
     <string name="models_select_all">Select all</string>
@@ -210,7 +201,6 @@
     <string name="models_share_footer">The share is each model\'s weight for the newest hours. Hours where a model has no value are shared among the others.</string>
     <string name="compare_models">Compare models</string>
     <string name="models_about">About the forecast models</string>
-    <string name="models_selected_count">%1$d of %2$d selected</string>
     <string name="models_run">Run %1$s</string>
     <string name="forecast_updating_a11y">Forecast is updating</string>
     <string name="forecast_update_unavailable_a11y">Forecast update unavailable. %1$s</string>
@@ -257,4 +247,12 @@
     <string name="password">Password</string>
     <string name="login_footer">Logging in allows access to your favorites and Windguru PRO features.</string>
     <string name="change_unit">Change unit</string>
+    <plurals name="degrees_value">
+        <item quantity="one">%1$d degree</item>
+        <item quantity="other">%1$d degrees</item>
+    </plurals>
+    <plurals name="models_selected_count">
+        <item quantity="one">%1$d of %2$d selected</item>
+        <item quantity="other">%1$d of %2$d selected</item>
+    </plurals>
 </resources>

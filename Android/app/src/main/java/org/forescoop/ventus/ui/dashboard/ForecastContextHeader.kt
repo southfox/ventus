@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import kotlinx.coroutines.delay
 import org.forescoop.ventus.R
 import org.forescoop.ventus.data.model.SpotForecast
@@ -125,7 +126,7 @@ fun ForecastContextHeader(
                     Spacer(Modifier.width(VentusSpacing.s))
                     HeaderAction(Icons.Outlined.Map, showOnMap) {
                         val label = Uri.encode(title)
-                        val uri = Uri.parse("geo:${spotForecast.latitude},${spotForecast.longitude}?q=${spotForecast.latitude},${spotForecast.longitude}($label)")
+                        val uri = "geo:${spotForecast.latitude},${spotForecast.longitude}?q=${spotForecast.latitude},${spotForecast.longitude}($label)".toUri()
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
                     }
                 }

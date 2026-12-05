@@ -781,7 +781,7 @@ fun WindDetailsSection(
             onClick = if (direction != null) ({ showDirectionDegrees = !showDirectionDegrees }) else null,
             accentLabel = false,
             valueStyle = if (direction != null && !showDirectionDegrees) MaterialTheme.typography.titleLarge else null,
-            valueDescription = direction?.let { stringResource(R.string.degrees_value, it.roundToInt()) }
+            valueDescription = direction?.let { pluralStringResource(R.plurals.degrees_value, it.roundToInt(), it.roundToInt()) }
         )
         ForecastModelSourceRows(comparisonSources, comparisonSources.isNotEmpty()) { it.info?.windDirection(it.alignedHour(hour, baseStamp))?.let { d -> "${d.roundToInt()}°" } ?: "—" }
         forecast.windChill(hour)?.let { chill ->
@@ -876,7 +876,7 @@ fun WeatherDetailsSection(
                 icon = Icons.Outlined.Explore,
                 label = stringResource(R.string.wave_direction),
                 value = "",
-                valueDescription = stringResource(R.string.degrees_value, direction.roundToInt()),
+                valueDescription = pluralStringResource(R.plurals.degrees_value, direction.roundToInt(), direction.roundToInt()),
                 trailing = {
                     Icon(
                         Icons.Outlined.ArrowForward,

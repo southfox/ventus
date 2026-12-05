@@ -35,7 +35,6 @@
 
     <string name="wind_section">Vent</string>
     <string name="weather_section">Météo</string>
-    <string name="forecast_insight">Analyse des prévisions</string>
 
     <string name="moon_new">Nouvelle lune</string>
     <string name="moon_waxing_crescent">Premier croissant</string>
@@ -140,7 +139,6 @@
     <string name="accessibility_detail_row_template">%1$s: %2$s</string>
     <string name="forecast_unavailable">Prévision indisponible</string>
     <string name="refresh_forecast">Actualiser les prévisions</string>
-    <string name="forecast_updated_at">Mis à jour à %1$s</string>
     <string name="forecast_hourly">Toutes les heures</string>
     <plurals name="forecast_every_hours">
         <item quantity="one">Toutes les %1$d heure</item>
@@ -149,17 +147,11 @@
     </plurals>
     <string name="cant_reach_windguru">Impossible de joindre Windguru</string>
     <string name="check_connection_try_again">Vérifiez votre Wi-Fi ou vos données mobiles, puis réessayez.</string>
-    <string name="try_again">Réessayer</string>
     <string name="loading_forecast">Chargement des prévisions…</string>
     <string name="updating_forecast">Mise à jour des prévisions…</string>
-    <string name="about_models">À propos des modèles de prévision Windguru</string>
     <string name="overview">Aperçu</string>
     <string name="stop">Arrêter</string>
     <string name="dismiss">Fermer</string>
-    <string name="cloud_high">Nuages élevés</string>
-    <string name="cloud_mid">Nuages moyens</string>
-    <string name="cloud_low">Nuages bas</string>
-    <string name="forecast_date_and_hour">Date et heure de prévision</string>
     <string name="choose_location">Choisir un emplacement</string>
     <string name="forecast_model">Modèle de prévision</string>
     <string name="forecast_models_count">Modèles de prévision (%1$d)</string>
@@ -191,7 +183,6 @@
     <string name="cloud_low_short">Bas</string>
     <string name="precipitation_intensity">Intensité des précipitations %1$d sur 4</string>
     <string name="sleet">Neige fondue</string>
-    <string name="degrees_value">%1$d degrés</string>
     <string name="models_title">Modèles de prévision</string>
     <string name="models_choose_hint">Choisissez les modèles utilisés pour votre prévision.</string>
     <string name="models_select_all">Tout sélectionner</string>
@@ -206,7 +197,6 @@
     <string name="models_share_footer">La part est le poids de chaque modèle pour les heures les plus proches. Les heures où un modèle n’a pas de valeur sont réparties entre les autres.</string>
     <string name="compare_models">Comparer les modèles</string>
     <string name="models_about">À propos des modèles de prévision</string>
-    <string name="models_selected_count">%1$d sur %2$d sélectionnés</string>
     <string name="models_run">Run %1$s</string>
     <string name="forecast_updating_a11y">Prévision en cours de mise à jour</string>
     <string name="forecast_update_unavailable_a11y">Mise à jour de la prévision indisponible. %1$s</string>
@@ -257,4 +247,14 @@
     <string name="password">Mot de passe</string>
     <string name="login_footer">La connexion donne accès à vos favoris et aux fonctionnalités Windguru PRO.</string>
     <string name="change_unit">Changer d’unité</string>
+    <plurals name="degrees_value">
+        <item quantity="one">%1$d degré</item>
+        <item quantity="other">%1$d degrés</item>
+        <item quantity="many">%1$d degrés</item>
+    </plurals>
+    <plurals name="models_selected_count">
+        <item quantity="one">%1$d sur %2$d sélectionné</item>
+        <item quantity="other">%1$d sur %2$d sélectionnés</item>
+        <item quantity="many">%1$d sur %2$d sélectionnés</item>
+    </plurals>
 </resources>

@@ -1,8 +1,8 @@
 package org.forescoop.ventus.ui.common
 
-import android.net.Uri
 import android.provider.Settings
 import android.widget.VideoView
+import androidx.core.net.toUri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -132,7 +132,7 @@ private fun LaunchIntro(onFinish: () -> Unit) {
         AndroidView(
             factory = { ctx ->
                 VideoView(ctx).apply {
-                    setVideoURI(Uri.parse("android.resource://${context.packageName}/${R.raw.launch_intro}"))
+                    setVideoURI("android.resource://${context.packageName}/${R.raw.launch_intro}".toUri())
                     setOnPreparedListener { player ->
                         player.setVolume(0f, 0f)
                         player.isLooping = false

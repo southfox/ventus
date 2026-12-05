@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -94,7 +95,7 @@ fun ForecastModelPickerSheet(
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(R.string.models_selected_count, selection.size, allIds.size),
+                    pluralStringResource(R.plurals.models_selected_count, selection.size, selection.size, allIds.size),
                     style = MaterialTheme.typography.titleMedium,
                     color = accent,
                     modifier = Modifier.weight(1f)
