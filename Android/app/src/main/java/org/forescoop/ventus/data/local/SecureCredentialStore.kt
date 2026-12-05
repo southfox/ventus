@@ -18,26 +18,29 @@ import android.content.Context
 import android.content.SharedPreferences
 
 class SecureCredentialStore(context: Context) {
-    private val sharedPreferences: SharedPreferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private val encryptedPreferences: SharedPreferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private val legacyPreferences: SharedPreferences = context.getSharedPreferences(LEGACY_PREFS, Context.MODE_PRIVATE)
 
     fun savePassword(username: String, password: String) {
         val sealed = runCatching { encrypt(password) }.getOrNull()
-        sharedPreferences.edit {
-            if (sealed != null) putString(username, ENCRYPTED_PREFIX + sealed) else remove(username)
+        encryptedPreferences.edit {
+            if (sealed != null) putString(username, sealed) else remove(username)
         }
+        if (sealed != null) legacyPreferences.edit { remove(username) }
     }
 
     fun getPassword(username: String): String? {
-        val stored = sharedPreferences.getString(username, null) ?: return null
-        if (!stored.startsWith(ENCRYPTED_PREFIX)) {
-            savePassword(username, stored)
-            return stored
+        encryptedPreferences.getString(username, null)?.let { sealed ->
+            return runCatching { decrypt(sealed) }.getOrNull()
         }
-        return runCatching { decrypt(stored.removePrefix(ENCRYPTED_PREFIX)) }.getOrNull()
+        val legacy = legacyPreferences.getString(username, null) ?: return null
+        savePassword(username, legacy)
+        return legacy
     }
 
     fun removePassword(username: String) {
-        sharedPreferences.edit { remove(username) }
+        encryptedPreferences.edit { remove(username) }
+        legacyPreferences.edit { remove(username) }
     }
 
     private fun key(): SecretKey {
@@ -69,11 +72,11 @@ class SecureCredentialStore(context: Context) {
     }
 
     companion object {
-        const val PREFS = "secure_prefs_fallback"
+        const val PREFS = "secure_credentials"
+        const val LEGACY_PREFS = "secure_prefs_fallback"
         private const val KEYSTORE = "AndroidKeyStore"
         private const val KEY_ALIAS = "ventus_windguru_credentials"
         private const val TRANSFORMATION = "AES/GCM/NoPadding"
         private const val IV_LENGTH = 12
-        private const val ENCRYPTED_PREFIX = "v1:"
     }
 }
