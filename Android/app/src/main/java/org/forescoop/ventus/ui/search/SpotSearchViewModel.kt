@@ -136,6 +136,19 @@ class SpotSearchViewModel(
         _state.update { it.copy(alsoSaveToFavorites = value) }
     }
 
+    fun toggleFavorite(spot: SearchSpot) {
+        val isFavorite = spot.id in _state.value.favoriteIds
+        viewModelScope.launch {
+            if (isFavorite) preferenceStore.removeFavorite(spot.id) else preferenceStore.addFavorite(spot.id)
+        }
+    }
+
+    fun removeRecent(spot: SearchSpot) {
+        val recents = _state.value.recents.filterNot { it.id == spot.id }
+        _state.update { it.copy(recents = recents) }
+        viewModelScope.launch { preferenceStore.saveString(KEY_RECENTS, gson.toJson(recents)) }
+    }
+
     fun clearRecents() {
         _state.update { it.copy(recents = emptyList()) }
         viewModelScope.launch { preferenceStore.saveString(KEY_RECENTS, "[]") }

@@ -360,4 +360,12 @@
     <string name="remote_update_message">This version of Ventus is no longer supported. Please install the latest version to keep getting forecasts.</string>
     <string name="remote_update_action">Update</string>
     <string name="remote_banner_more">More info</string>
+    <string name="context_open">Open</string>
+    <string name="shortcut_refresh">Refresh</string>
+    <string name="shortcut_search">Search locations</string>
+    <string name="shortcut_toggle_favorite">Add or remove favorite</string>
+    <string name="shortcut_previous_hour">Previous hour</string>
+    <string name="shortcut_next_hour">Next hour</string>
+    <string name="context_add_favorite">Add to Favorites</string>
+    <string name="context_remove_recent">Remove from Recents</string>
 </resources>

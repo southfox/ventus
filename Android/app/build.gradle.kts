@@ -10,21 +10,37 @@ if (file("google-services.json").exists()) {
 
 android {
     namespace = "org.forescoop.ventus"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "org.forescoop.ventus"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 19
-        versionName = "0.1"
+        targetSdk = 36
+        versionCode = providers.environmentVariable("ANDROID_VERSION_CODE").orNull?.toIntOrNull() ?: 19
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val releaseKeystore = providers.environmentVariable("ANDROID_KEYSTORE_PATH").orNull
+        ?.let { file(it) }
+        ?.takeIf { it.exists() }
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").orNull
+                keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").orNull
+                keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").orNull
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -43,6 +59,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     lint {
@@ -61,6 +78,7 @@ tasks.named("preBuild") { dependsOn(copyFineTune) }
 dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.config)
+    implementation(libs.androidx.window)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.runtime.ktx)

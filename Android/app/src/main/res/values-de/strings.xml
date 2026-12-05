@@ -359,4 +359,12 @@
     <string name="remote_update_message">Diese Version von Ventus wird nicht mehr unterstützt. Installiere die neueste Version, um weiterhin Vorhersagen zu erhalten.</string>
     <string name="remote_update_action">Aktualisieren</string>
     <string name="remote_banner_more">Mehr Infos</string>
+    <string name="context_open">Öffnen</string>
+    <string name="shortcut_refresh">Aktualisieren</string>
+    <string name="shortcut_search">Orte suchen</string>
+    <string name="shortcut_toggle_favorite">Favorit hinzufügen oder entfernen</string>
+    <string name="shortcut_previous_hour">Vorherige Stunde</string>
+    <string name="shortcut_next_hour">Nächste Stunde</string>
+    <string name="context_add_favorite">Zu Favoriten hinzufügen</string>
+    <string name="context_remove_recent">Aus Zuletzt verwendet entfernen</string>
 </resources>

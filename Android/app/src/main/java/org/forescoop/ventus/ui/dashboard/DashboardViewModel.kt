@@ -270,23 +270,7 @@ class DashboardViewModel(
                 val username = accountManager.getUsername()
                 val password = accountManager.getPassword()()
                 
-                val loaded = if (!username.isNullOrEmpty() && password != null) {
-                    try {
-                        val result = repository.getWForecast(spotId, username = username, password = password)
-                        // Verify if we actually got forecast data, otherwise fallback
-                        if (result.forecasts.isNotEmpty()) {
-                            result
-                        } else {
-                            repository.getForecastAllModels(spotId)
-                        }
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        repository.getForecastAllModels(spotId)
-                    }
-                } else {
-                    repository.getForecastAllModels(spotId)
-                }
+                val loaded = repository.getForecastAllModels(spotId, username, password)
                 val forecast = loaded.withMix(fineTune)
                 
                 _spotForecast.value = forecast

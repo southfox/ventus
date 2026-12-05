@@ -1,0 +1,116 @@
+name: Android release
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: Google Play track
+        type: choice
+        options: [internal, alpha, beta, production]
+        default: internal
+      status:
+        description: Release status on the track
+        type: choice
+        options: [completed, draft]
+        default: completed
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/android-ci.yml
+    permissions:
+      contents: read
+      pull-requests: write
+
+  bundle:
+    name: Build and upload
+    needs: checks
+    if: needs.checks.outputs.passed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Android
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version code
+        run: echo "ANDROID_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: Android
+
+      - name: Check secrets
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          missing=()
+          [[ -n "$KEYSTORE" ]] || missing+=(ANDROID_KEYSTORE_BASE64)
+          [[ -n "$STORE_PASSWORD" ]] || missing+=(ANDROID_KEYSTORE_PASSWORD)
+          [[ -n "$KEY_ALIAS" ]] || missing+=(ANDROID_KEY_ALIAS)
+          [[ -n "$KEY_PASSWORD" ]] || missing+=(ANDROID_KEY_PASSWORD)
+          [[ -n "$PLAY" ]] || missing+=(PLAY_SERVICE_ACCOUNT_JSON)
+          if (( ${#missing[@]} )); then
+            echo "::error title=Android release::Missing secrets: ${missing[*]} (see Android/docs/play-store.md)"
+            exit 1
+          fi
+
+      - name: Restore signing key and Firebase config
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          if [[ -n "$GOOGLE_SERVICES" ]]; then
+            echo "$GOOGLE_SERVICES" | base64 --decode > app/google-services.json
+          else
+            echo "::warning title=Android release::GOOGLE_SERVICES_JSON_BASE64 is not set; the build runs without Firebase Remote Config."
+          fi
+
+      - name: Build app bundle
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew :app:bundleRelease --no-daemon
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: org.forescoop.ventus
+          releaseFiles: Android/app/build/outputs/bundle/release/app-release.aab
+          mappingFile: Android/app/build/outputs/mapping/release/mapping.txt
+          track: ${{ inputs.track }}
+          status: ${{ inputs.status }}
+
+      - name: Keep the bundle and mapping
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-${{ env.ANDROID_VERSION_CODE }}
+          path: |
+            Android/app/build/outputs/bundle/release/app-release.aab
+            Android/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: ignore
+
+      - name: Summary
+        run: echo "Uploaded versionCode $ANDROID_VERSION_CODE to the ${{ inputs.track }} track (${{ inputs.status }})." >> "$GITHUB_STEP_SUMMARY"

@@ -11,3 +11,6 @@ Build
 /.build
 /.swiftpm
 App/TestFlight/
+
+__pycache__/
+*.pyc

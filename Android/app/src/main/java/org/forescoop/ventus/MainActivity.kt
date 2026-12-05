@@ -10,6 +10,12 @@ package org.forescoop.ventus
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.flow.first
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.KeyboardShortcutGroup
+import android.view.KeyboardShortcutInfo
+import android.view.Menu
+import androidx.navigation.NavHostController
+import org.forescoop.ventus.ui.common.VentusShortcut
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -38,6 +44,65 @@ import org.forescoop.ventus.util.LocationTracker
 
 class MainActivity : AppCompatActivity() {
     private val widgetSpotId = androidx.compose.runtime.mutableStateOf<String?>(null)
+    private var shortcutHandler: ((VentusShortcut) -> Boolean)? = null
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            val shortcut = VentusShortcut.match(
+                event.keyCode,
+                command = event.isCtrlPressed || event.isMetaPressed,
+                shift = event.isShiftPressed,
+                alt = event.isAltPressed
+            )
+            val repeats = shortcut == VentusShortcut.PREVIOUS_HOUR || shortcut == VentusShortcut.NEXT_HOUR
+            if (shortcut != null && (event.repeatCount == 0 || repeats) && shortcutHandler?.invoke(shortcut) == true) return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    override fun onProvideKeyboardShortcuts(data: MutableList<KeyboardShortcutGroup>, menu: Menu?, deviceId: Int) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        data.add(KeyboardShortcutGroup(getString(R.string.app_name), VentusShortcut.entries.map {
+            KeyboardShortcutInfo(getString(it.label), it.keyCode, if (it.needsCommand) VentusShortcut.COMMAND_MODIFIER else 0)
+        } + KeyboardShortcutInfo(getString(R.string.shortcut_refresh), KeyEvent.KEYCODE_F5, 0)))
+    }
+
+    private fun handleShortcut(shortcut: VentusShortcut, navController: NavHostController, viewModel: DashboardViewModel): Boolean {
+        val route = navController.currentDestination?.route
+        if (!VentusShortcut.isAvailable(shortcut, route)) return false
+        fun openForecastView(destination: String) {
+            if (route == destination) return
+            navController.navigate(destination) {
+                popUpTo("dashboard") { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+        when (shortcut) {
+            VentusShortcut.REFRESH -> viewModel.retry()
+            VentusShortcut.SEARCH -> navController.navigate("search") { launchSingleTop = true }
+            VentusShortcut.DASHBOARD -> if (route != "dashboard") {
+                navController.navigate("dashboard") { popUpTo("dashboard") { inclusive = true } }
+            }
+            VentusShortcut.GRID -> openForecastView("grid")
+            VentusShortcut.GRAPH -> openForecastView("graph")
+            VentusShortcut.OVERVIEW -> openForecastView("overview")
+            VentusShortcut.FAVORITES -> navController.navigate("favorites") { launchSingleTop = true }
+            VentusShortcut.SETTINGS -> navController.navigate("settings") { launchSingleTop = true }
+            VentusShortcut.TOGGLE_FAVORITE -> viewModel.toggleFavorite()
+            VentusShortcut.CURRENT_LOCATION -> {
+                val permission = android.Manifest.permission.ACCESS_COARSE_LOCATION
+                if (androidx.core.content.ContextCompat.checkSelfPermission(this, permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    viewModel.loadForecastForCurrentLocation()
+                } else {
+                    requestPermissions(arrayOf(permission), 0)
+                }
+            }
+            VentusShortcut.PREVIOUS_HOUR -> viewModel.previousHour()
+            VentusShortcut.NEXT_HOUR -> viewModel.nextHour()
+        }
+        return true
+    }
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
@@ -69,6 +134,11 @@ class MainActivity : AppCompatActivity() {
                     }
                 )
 
+                androidx.compose.runtime.DisposableEffect(navController, dashboardViewModel) {
+                    shortcutHandler = { handleShortcut(it, navController, dashboardViewModel) }
+                    onDispose { shortcutHandler = null }
+                }
+
                 var appliedDefaultView by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
                 LaunchedEffect(Unit) {
                     if (appliedDefaultView) return@LaunchedEffect
@@ -97,7 +167,27 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
+                val windowLayoutInfo by androidx.compose.runtime.remember {
+                    androidx.window.layout.WindowInfoTracker.getOrCreate(this@MainActivity).windowLayoutInfo(this@MainActivity)
+                }.collectAsState(initial = null)
+                val density = androidx.compose.ui.platform.LocalDensity.current.density
+                val foldLayout = windowLayoutInfo?.displayFeatures
+                    ?.filterIsInstance<androidx.window.layout.FoldingFeature>()
+                    ?.firstOrNull()
+                    ?.let { feature ->
+                        org.forescoop.ventus.ui.common.FoldLayout.from(
+                            isSeparating = feature.isSeparating,
+                            vertical = feature.orientation == androidx.window.layout.FoldingFeature.Orientation.VERTICAL,
+                            halfOpened = feature.state == androidx.window.layout.FoldingFeature.State.HALF_OPENED,
+                            left = feature.bounds.left,
+                            top = feature.bounds.top,
+                            right = feature.bounds.right,
+                            bottom = feature.bounds.bottom,
+                            density = density
+                        )
+                    } ?: org.forescoop.ventus.ui.common.FoldLayout.Flat
                 androidx.compose.runtime.CompositionLocalProvider(
+                    org.forescoop.ventus.ui.common.LocalFoldLayout provides foldLayout,
                     org.forescoop.ventus.ui.common.LocalNavigateToFavorites provides { navController.navigate("favorites") },
                     org.forescoop.ventus.ui.common.LocalNavigateToOverview provides {
                         navController.navigate("overview") {
