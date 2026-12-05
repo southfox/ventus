@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -36,8 +37,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
@@ -46,6 +47,7 @@ import androidx.wear.compose.material3.FilledTonalButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.IconButton
 import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.LocalContentColor
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
@@ -122,10 +124,10 @@ private fun DashboardScreen(
     onSpots: () -> Unit,
     onSettings: () -> Unit
 ) {
-    val listState = rememberScalingLazyListState()
+    val listState = rememberTransformingLazyColumnState()
     val forecast = state.forecast?.takeIf { it.idSpot == state.selectedId }
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        ScalingLazyColumn(state = listState, contentPadding = contentPadding, modifier = Modifier.fillMaxSize()) {
+        TransformingLazyColumn(state = listState, contentPadding = contentPadding, horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxSize()) {
             item {
                 Text(
                     state.title,
@@ -214,7 +216,7 @@ private fun ConditionRow(hour: WearHour, unit: TemperatureUnit) {
 }
 
 @Composable
-private fun DirectionArrow(degrees: Double?, modifier: Modifier = Modifier) {
+private fun DirectionArrow(degrees: Double?, modifier: Modifier = Modifier, tint: Color = MaterialTheme.colorScheme.primary) {
     if (degrees == null) {
         Box(modifier)
         return
@@ -222,7 +224,7 @@ private fun DirectionArrow(degrees: Double?, modifier: Modifier = Modifier) {
     Icon(
         Icons.Filled.Navigation,
         contentDescription = null,
-        tint = MaterialTheme.colorScheme.primary,
+        tint = tint,
         modifier = modifier.rotate((degrees + 180).toFloat())
     )
 }
@@ -231,9 +233,9 @@ private fun DirectionArrow(degrees: Double?, modifier: Modifier = Modifier) {
 private fun HoursScreen(state: WearUiState, onSelect: (String) -> Unit) {
     val forecast = state.forecast ?: return
     val hours = forecast.upcomingHours()
-    val listState = rememberScalingLazyListState()
+    val listState = rememberTransformingLazyColumnState()
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        ScalingLazyColumn(state = listState, contentPadding = contentPadding, modifier = Modifier.fillMaxSize()) {
+        TransformingLazyColumn(state = listState, contentPadding = contentPadding, horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxSize()) {
             item { ListHeader { Text(stringResource(R.string.wear_hours)) } }
             hours.forEach { hour ->
                 item {
@@ -252,19 +254,16 @@ private fun HourButton(forecast: SpotForecast, hour: WearHour, state: WearUiStat
         onClick = { onSelect(hour.hour) },
         colors = colors,
         modifier = Modifier.fillMaxWidth(),
-        icon = { DirectionArrow(hour.directionDegrees, Modifier.size(20.dp)) },
+        icon = { DirectionArrow(hour.directionDegrees, Modifier.size(20.dp), tint = LocalContentColor.current) },
         secondaryLabel = {
             Text(
-                "${temperatureText(hour.temperatureCelsius, state.temperatureUnit)} · ${hour.directionName ?: "--"}",
-                maxLines = 1
+                "${windText(hour.windKnots, state.windUnit)}/${windText(hour.gustKnots, state.windUnit)} ${state.windUnit.label} · " +
+                    "${hour.directionName ?: "--"} · ${temperatureText(hour.temperatureCelsius, state.temperatureUnit)}",
+                maxLines = 2
             )
         }
     ) {
-        Text(
-            "${forecast.hourLabel(hour.hour)}  ${windText(hour.windKnots, state.windUnit)}/${windText(hour.gustKnots, state.windUnit)} ${state.windUnit.label}",
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Text(forecast.hourLabel(hour.hour), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -282,9 +281,9 @@ private fun SpotsScreen(
         val text = result.data?.let { RemoteInput.getResultsFromIntent(it) }?.getCharSequence(SEARCH_KEY)?.toString()
         if (!text.isNullOrBlank()) onSearch(text)
     }
-    val listState = rememberScalingLazyListState()
+    val listState = rememberTransformingLazyColumnState()
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        ScalingLazyColumn(state = listState, contentPadding = contentPadding, modifier = Modifier.fillMaxSize()) {
+        TransformingLazyColumn(state = listState, contentPadding = contentPadding, horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxSize()) {
             item { ListHeader { Text(stringResource(R.string.wear_spots)) } }
             item {
                 FilledTonalButton(
@@ -346,9 +345,9 @@ private fun SpotsScreen(
 
 @Composable
 private fun SettingsScreen(state: WearUiState, onWind: () -> Unit, onTemperature: () -> Unit) {
-    val listState = rememberScalingLazyListState()
+    val listState = rememberTransformingLazyColumnState()
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        ScalingLazyColumn(state = listState, contentPadding = contentPadding, modifier = Modifier.fillMaxSize()) {
+        TransformingLazyColumn(state = listState, contentPadding = contentPadding, horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxSize()) {
             item { ListHeader { Text(stringResource(R.string.wear_settings)) } }
             item {
                 FilledTonalButton(
