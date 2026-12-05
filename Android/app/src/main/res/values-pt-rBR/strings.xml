@@ -114,7 +114,7 @@
     <string name="desert">Deserto</string>
 
     <string name="menu_dashboard">Painel</string>
-    <string name="menu_grid">Grade de previsão</string>
+    <string name="menu_grid">Grade</string>
     <string name="menu_graph">Gráfico</string>
     <string name="menu_settings">Ajustes</string>
     <string name="menu_help">Ajuda</string>
@@ -214,7 +214,7 @@
     <string name="help_models_mix_detail">Quando várias fontes são selecionadas, o Ventus apresenta uma previsão contínua montada a partir dos dados dos modelos selecionados disponíveis para cada hora.</string>
     <string name="help_models_choose_title">Escolha as fontes</string>
     <string name="help_essentials">Dados essenciais da previsão</string>
-    <string name="help_grid_title">Grade de previsão</string>
+    <string name="help_grid_title">Grade</string>
     <string name="help_graph_title">Gráfico</string>
     <string name="help_appearance_title">Aparência e tema</string>
     <string name="help_icons">Como ler os ícones</string>
@@ -226,7 +226,7 @@
     <string name="help_close">Fechar ajuda</string>
     <string name="help_tagline">Um guia prático das previsões do Windguru no Android.</string>
     <string name="help_step1_detail">Toque no nome do local no topo do Painel, ou no botão de busca, para encontrar spots do Windguru, escolher um favorito ou usar sua localização atual.</string>
-    <string name="help_step2_detail">Alterne entre Painel, Grade de previsão e Gráfico pelo menu.</string>
+    <string name="help_step2_detail">Alterne entre Painel, Grade e Gráfico pelo menu.</string>
     <string name="help_step3_detail">Use as setas ou deslize para mudar a hora. Toque em um rótulo azul para mudar a unidade e use Comparar modelos para ver os valores de cada modelo.</string>
     <string name="help_models_choose_detail">Toque em Modelos de previsão para escolher as fontes: marque os modelos, use Selecionar tudo ou Restaurar padrões e toque em OK.</string>
     <string name="help_grid_detail">Role pelas horas para ver todos os campos da previsão lado a lado.</string>

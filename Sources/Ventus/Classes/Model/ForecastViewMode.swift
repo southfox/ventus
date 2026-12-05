@@ -15,7 +15,7 @@ public enum ForecastViewMode: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .dashboard: "Forecast Dashboard"
-        case .grid: "Forecast Grid"
+        case .grid: "Grid"
         case .graph: "Forecast Graph"
         case .overview: "Overview"
         }

@@ -51,16 +51,13 @@ struct WidgetPreviewScreen: View {
                 temperatureUnit: temperatureUnit,
                 showsInlineDailyTemperatureRange: true,
                 usesDailyTable: usesDailyTable,
+                showsLocationHeader: false,
                 onSelectLocation: onSelectLocation,
                 onShowMap: onShowMap
             )
             .frame(minHeight: 420)
             .padding()
         }
-        .navigationTitle(entry.locationName)
-#if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
-#endif
         .forecastAccessibilityContainer(
             "Widget preview",
             hint: "Shows how the largest Ventus widget looks with the current forecast.",

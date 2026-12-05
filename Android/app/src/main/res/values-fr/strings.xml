@@ -114,7 +114,7 @@
     <string name="desert">Désert</string>
 
     <string name="menu_dashboard">Tableau de bord</string>
-    <string name="menu_grid">Grille de prévision</string>
+    <string name="menu_grid">Grille</string>
     <string name="menu_graph">Graphique</string>
     <string name="menu_settings">Réglages</string>
     <string name="menu_help">Aide</string>
@@ -214,7 +214,7 @@
     <string name="help_models_mix_detail">Lorsque plusieurs sources sont sélectionnées, Ventus présente une prévision continue composée des données des modèles sélectionnés disponibles pour chaque heure.</string>
     <string name="help_models_choose_title">Choisir les sources</string>
     <string name="help_essentials">L\'essentiel des prévisions</string>
-    <string name="help_grid_title">Grille de prévision</string>
+    <string name="help_grid_title">Grille</string>
     <string name="help_graph_title">Graphique</string>
     <string name="help_appearance_title">Apparence et thème</string>
     <string name="help_icons">Comprendre les icônes</string>
@@ -226,7 +226,7 @@
     <string name="help_close">Fermer l’aide</string>
     <string name="help_tagline">Un guide pratique des prévisions Windguru sur Android.</string>
     <string name="help_step1_detail">Touchez le nom du lieu en haut du tableau de bord, ou le bouton de recherche, pour trouver des spots Windguru, choisir un favori ou utiliser votre position actuelle.</string>
-    <string name="help_step2_detail">Passez du tableau de bord à la grille de prévisions ou au graphique depuis le menu.</string>
+    <string name="help_step2_detail">Passez du tableau de bord à la grille ou au graphique depuis le menu.</string>
     <string name="help_step3_detail">Utilisez les flèches ou balayez pour changer d’heure. Touchez un libellé bleu pour changer son unité et utilisez Comparer les modèles pour voir les valeurs de chaque modèle.</string>
     <string name="help_models_choose_detail">Touchez Modèles de prévision pour choisir les sources : cochez les modèles, utilisez Tout sélectionner ou Rétablir les valeurs par défaut, puis touchez OK.</string>
     <string name="help_grid_detail">Faites défiler les heures pour voir tous les champs de la prévision côte à côte.</string>

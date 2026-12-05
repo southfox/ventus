@@ -118,7 +118,7 @@
     <string name="desert">Desert</string>
 
     <string name="menu_dashboard">Dashboard</string>
-    <string name="menu_grid">Forecast Grid</string>
+    <string name="menu_grid">Grid</string>
     <string name="menu_graph">Graph</string>
     <string name="menu_settings">Settings</string>
     <string name="menu_help">Help</string>
@@ -218,7 +218,7 @@
     <string name="help_models_mix_detail">When multiple sources are selected, Ventus presents one continuous forecast assembled from the selected model data available for each hour.</string>
     <string name="help_models_choose_title">Choose the sources</string>
     <string name="help_essentials">Forecast essentials</string>
-    <string name="help_grid_title">Forecast Grid</string>
+    <string name="help_grid_title">Grid</string>
     <string name="help_graph_title">Graph</string>
     <string name="help_appearance_title">Appearance and theme</string>
     <string name="help_icons">Reading the icons</string>
@@ -230,7 +230,7 @@
     <string name="help_close">Close help</string>
     <string name="help_tagline">A practical guide to Windguru-powered forecasts on Android.</string>
     <string name="help_step1_detail">Tap the location name at the top of the Dashboard, or the search button, to find Windguru spots, pick a favorite, or use your current location.</string>
-    <string name="help_step2_detail">Switch between Dashboard, Forecast Grid and Graph from the menu.</string>
+    <string name="help_step2_detail">Switch between Dashboard, Grid and Graph from the menu.</string>
     <string name="help_step3_detail">Use the arrows or swipe to change the hour. Tap a blue label to change its unit, and use Compare models to see each model\'s values.</string>
     <string name="help_models_choose_detail">Tap Forecast models to choose the sources: check the models, use Select all or Reset to defaults, then tap Done.</string>
     <string name="help_grid_detail">Scroll through the hours to see every forecast field side by side.</string>

@@ -96,7 +96,9 @@ public struct SettingsView: View {
                     astronomySection
                     appearanceSection
                     languageSection
-                    notificationsSection
+                    if FeatureFlags.severeWeatherAlerts {
+                        notificationsSection
+                    }
                 }
 #endif
             }
@@ -198,8 +200,10 @@ public struct SettingsView: View {
                     macGroup(header: "Language".localized, footer: "System follows the device's language. Choosing a language overrides it for Ventus only.".localized) {
                         languagePicker
                     }
-                    macGroup(header: "Notifications".localized, footer: "Get notified about heavy snow, extreme cold, or extreme heat forecast near your selected location, or set up your own push alerts for specific spots, models, and conditions.".localized) {
-                        notificationsControls
+                    if FeatureFlags.severeWeatherAlerts {
+                        macGroup(header: "Notifications".localized, footer: "Get notified about heavy snow, extreme cold, or extreme heat forecast near your selected location, or set up your own push alerts for specific spots, models, and conditions.".localized) {
+                            notificationsControls
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -313,17 +317,19 @@ public struct SettingsView: View {
                     }
                 }
 
-                tvSettingsSection("Notifications".localized) {
-                    Button {
-                        notificationsEnabled.toggle()
-                    } label: {
-                        tvSettingsRow(
-                            title: "Severe weather alerts".localized,
-                            value: notificationsEnabled ? "On".localized : "Off".localized,
-                            symbol: notificationsEnabled ? "bell.badge.fill" : "bell.slash"
-                        )
+                if FeatureFlags.severeWeatherAlerts {
+                    tvSettingsSection("Notifications".localized) {
+                        Button {
+                            notificationsEnabled.toggle()
+                        } label: {
+                            tvSettingsRow(
+                                title: "Severe weather alerts".localized,
+                                value: notificationsEnabled ? "On".localized : "Off".localized,
+                                symbol: notificationsEnabled ? "bell.badge.fill" : "bell.slash"
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
             .padding(.horizontal, 104)

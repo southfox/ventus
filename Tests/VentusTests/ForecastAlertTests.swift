@@ -180,7 +180,8 @@ final class ForecastAlertTests: XCTestCase {
         ForecastSevereWeatherNotifier(
             notificationsStore: NotificationsStore(isEnabled: notificationsEnabled),
             alertStore: AlertsStore(),
-            scheduler: scheduler
+            scheduler: scheduler,
+            isAvailable: true
         )
     }
 

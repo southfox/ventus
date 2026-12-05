@@ -184,7 +184,7 @@ public struct ForecastDashboardView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     tvMenuButton("Forecast Dashboard", symbol: "rectangle.3.group") { setContent(.dashboard) }
-                    tvMenuButton("Forecast Grid", symbol: "tablecells") { setContent(.grid) }
+                    tvMenuButton("Grid", symbol: "tablecells") { setContent(.grid) }
                     tvMenuButton("Forecast Graph", symbol: "chart.xyaxis.line") { setContent(.graph) }
                     tvMenuButton("Overview", symbol: "square.grid.2x2") { setContent(.overview) }
 
@@ -687,7 +687,7 @@ public struct ForecastDashboardView: View {
 #if os(tvOS)
         false
 #else
-        content != .overview
+        true
 #endif
     }
 

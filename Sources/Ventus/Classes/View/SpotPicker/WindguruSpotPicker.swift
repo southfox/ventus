@@ -1707,8 +1707,11 @@ func resolvePlaceDescription(for location: CLLocation) async throws -> String? {
 final class CurrentLocationProvider: NSObject, @preconcurrency CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     private var continuation: CheckedContinuation<CLLocation, Error>?
+    private var timeoutTask: Task<Void, Never>?
+    private let timeout: Duration
 
-    override init() {
+    init(timeout: Duration = .seconds(15)) {
+        self.timeout = timeout
         super.init()
         manager.delegate = self
     }
@@ -1716,6 +1719,13 @@ final class CurrentLocationProvider: NSObject, @preconcurrency CLLocationManager
     func location() async throws -> CLLocation {
         try await withCheckedThrowingContinuation { continuation in
             self.continuation = continuation
+            let timeout = timeout
+            timeoutTask = Task { [weak self] in
+                try? await Task.sleep(for: timeout)
+                guard !Task.isCancelled else { return }
+                self?.manager.stopUpdatingLocation()
+                self?.finish(with: .failure(DeviceLocationError.locationUnavailable))
+            }
             requestLocationIfAuthorized()
         }
     }
@@ -1749,6 +1759,8 @@ final class CurrentLocationProvider: NSObject, @preconcurrency CLLocationManager
     private func finish(with result: Result<CLLocation, Error>) {
         guard let continuation else { return }
         self.continuation = nil
+        timeoutTask?.cancel()
+        timeoutTask = nil
         continuation.resume(with: result)
     }
 }
@@ -1757,9 +1769,11 @@ enum DeviceLocationError: LocalizedError {
     case permissionDenied
     case noPlacemark
     case noWindguruSpot
+    case locationUnavailable
 
     var errorDescription: String? {
         switch self {
+        case .locationUnavailable: "Ventus couldn't get your current location. Check that Location Services are on for Ventus in System Settings.".localized
         case .permissionDenied: "Allow location access to use the Device's current location."
         case .noPlacemark: "The current coordinate could not be resolved to a city."
         case .noWindguruSpot: "Windguru has no public spot matching this location."

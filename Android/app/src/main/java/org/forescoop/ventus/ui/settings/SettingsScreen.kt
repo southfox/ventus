@@ -37,6 +37,7 @@ import org.forescoop.ventus.ui.common.WindSpeedUnit
 
 
 private const val FORECAST_ALERTS_ENABLED = false
+private const val SEVERE_WEATHER_ALERTS_ENABLED = false
 
 @Composable
 private fun rememberSettingsViewModel(): SettingsViewModel {
@@ -228,7 +229,7 @@ fun SettingsScreen(
             }
 
             // Notifications Section
-            item {
+            if (SEVERE_WEATHER_ALERTS_ENABLED) item {
                 SettingsSection(
                     title = stringResource(R.string.notifications),
                     footer = stringResource(R.string.notifications_footer)
