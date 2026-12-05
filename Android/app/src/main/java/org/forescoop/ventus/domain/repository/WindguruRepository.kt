@@ -5,6 +5,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.CancellationException
+import org.forescoop.ventus.data.model.ForecastModel
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.SpotInfo
 import org.forescoop.ventus.data.model.SpotResult
@@ -17,30 +18,53 @@ class WindguruRepository(private val service: WindguruService) {
         return service.getForecast(spotId = spotId, modelId = modelId)
     }
 
-    suspend fun getForecastAllModels(spotId: String): SpotForecast = coroutineScope {
+    suspend fun getForecastAllModels(
+        spotId: String,
+        username: String? = null,
+        password: String? = null
+    ): SpotForecast = coroutineScope {
         val first = getForecast(spotId)
+        val signedIn = !username.isNullOrEmpty() && password != null
         val loaded = first.forecasts.mapNotNull { it.model }.toSet()
-        val missing = first.models.map { it.toString() }.filter { it !in loaded && it !in RemoteSettings.current.skippedModelIds }
-        if (missing.isEmpty()) return@coroutineScope first
-        val others = missing.map { modelId ->
+        val modelIds = (first.forecasts.mapNotNull { it.model } + first.models.map { it.toString() })
+            .distinct()
+            .filter { it !in RemoteSettings.current.skippedModelIds }
+        val toLoad = if (signedIn) modelIds else modelIds.filter { it !in loaded }
+        if (toLoad.isEmpty()) return@coroutineScope first
+        val others = toLoad.map { modelId ->
             async {
                 try {
-                    getForecast(spotId, modelId).forecasts
+                    val pro = if (signedIn) proForecasts(spotId, modelId, username!!, password!!) else emptyList()
+                    pro.ifEmpty { if (modelId in loaded) emptyList() else getForecast(spotId, modelId).forecasts }
+                        .filter { it.model == modelId }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
                     emptyList()
                 }
             }
-        }.awaitAll().flatten().filter { it.model !in loaded }
+        }.awaitAll().flatten()
+        val byModel = LinkedHashMap<String?, ForecastModel>()
+        first.forecasts.forEach { byModel[it.model] = it }
+        others.forEach { byModel[it.model] = it }
         SpotForecast(
             idSpot = first.idSpot, spotName = first.spotName, country = first.country, nickname = first.nickname,
             idCountry = first.idCountry, latitude = first.latitude, longitude = first.longitude, altitude = first.altitude,
             gmtHourOffset = first.gmtHourOffset, sunrise = first.sunrise, sunset = first.sunset, models = first.models,
             tides = first.tides, tz = first.tz, currentModel = first.currentModel,
-            forecasts = first.forecasts + others.distinctBy { it.model }
+            forecasts = byModel.values.toList()
         )
     }
+
+    private suspend fun proForecasts(spotId: String, modelId: String, username: String, password: String): List<ForecastModel> =
+        try {
+            service.getWForecast(spotId = spotId, modelId = modelId, username = username, password = password)
+                .forecasts.filter { it.info != null }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            emptyList()
+        }
 
     suspend fun getSpotInfo(spotId: String): SpotInfo {
         return service.getSpotInfo(spotId = spotId)

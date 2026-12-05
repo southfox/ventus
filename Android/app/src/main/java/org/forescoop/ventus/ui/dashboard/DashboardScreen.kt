@@ -1,5 +1,8 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.ui.common.FoldLayout
+import org.forescoop.ventus.ui.common.LocalFoldLayout
+import org.forescoop.ventus.ui.common.TabletopLayout
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -165,6 +168,186 @@ fun DashboardScreen(
                         derivedStateOf { dashboardScroll.value > locationTitleThreshold }
                     }
 
+                    val topSection: @Composable () -> Unit = {
+                    VentusTopBar(
+                        currentRoute = "dashboard",
+                        onNavigateToDashboard = onNavigateToDashboard,
+                        onNavigateToGrid = onNavigateToGrid,
+                        onNavigateToGraph = onNavigateToGraph,
+                        onNavigateToSettings = onNavigateToSettings,
+                        onNavigateToSearch = onNavigateToSearch,
+                        onNavigateToLogin = onNavigateToLogin,
+                        onNavigateToProfile = onNavigateToProfile,
+                        onLogout = { viewModel.logout() },
+                        onToggleFavorite = { viewModel.toggleFavorite() },
+                        onCurrentLocationClick = {
+                            if (locationPermissionState.status.isGranted) {
+                                viewModel.loadForecastForCurrentLocation()
+                            } else {
+                                locationPermissionState.launchPermissionRequest()
+                            }
+                        },
+                        isFavorite = state.isFavorite,
+                        isAuthenticated = state.isAuthenticated
+                    )
+
+                    ForecastContextHeader(
+                        spotForecast = state.spotForecast,
+                        lastUpdatedAt = lastUpdatedAt,
+                        onSelectLocation = onNavigateToSearch,
+                        onRefresh = { viewModel.retry() }
+                    )
+
+                    // Status banner
+                    if (state.isRefreshing) {
+                        val updatingLabel = stringResource(R.string.forecast_updating_a11y)
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 4.dp)
+                                .semantics(mergeDescendants = true) { contentDescription = updatingLabel },
+                            shape = VentusShapes.small,
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(16.dp),
+                                    strokeWidth = 2.dp,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Text(
+                                    text = stringResource(R.string.updating_forecast),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.weight(1f))
+                                IconButton(
+                                    onClick = { viewModel.cancelForecastLoad() },
+                                    modifier = Modifier.size(24.dp)
+                                ) {
+                                    Icon(
+                                        Icons.Outlined.Close,
+                                        contentDescription = stringResource(R.string.stop),
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            }
+                        }
+                    } else if (state.refreshError != null) {
+                        val errorLabel = stringResource(R.string.forecast_update_unavailable_a11y, state.refreshError)
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 4.dp)
+                                .semantics(mergeDescendants = true) { contentDescription = errorLabel },
+                            shape = VentusShapes.small,
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    Icons.Outlined.WifiOff,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Text(
+                                    text = state.refreshError,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.weight(1f),
+                                    maxLines = 2
+                                )
+                                IconButton(
+                                    onClick = { viewModel.dismissRefreshError() },
+                                    modifier = Modifier.size(24.dp)
+                                ) {
+                                    Icon(
+                                        Icons.Outlined.Close,
+                                        contentDescription = stringResource(R.string.dismiss),
+                                        modifier = Modifier.size(16.dp),
+                                        tint = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    }
+                    val forecastAvailable = state.spotForecast.forecast != null && state.spotForecast.availableForecastHours.isNotEmpty()
+                    val hourSection: @Composable () -> Unit = {
+                        ForecastHourSelector(
+                            forecast = state.spotForecast,
+                            selectedHour = state.selectedHour,
+                            step = gridHourStep,
+                            onHourSelected = { viewModel.selectHour(it) }
+                        )
+
+                        ForecastDaylightSummary(forecast = state.spotForecast, selectedHour = state.selectedHour)
+                    }
+                    val windowWidth = LocalConfiguration.current.screenWidthDp
+                    val fold = LocalFoldLayout.current
+                    val compactLayout = windowWidth < 360
+                    val hero: @Composable () -> Unit = {
+                    DashboardContent(
+                        spotForecast = state.spotForecast,
+                        selectedHour = state.selectedHour,
+                        tempUnit = state.tempUnit,
+                        onNavigateToSearch = onNavigateToSearch,
+                        onOpenModelPicker = { showModelPicker = true },
+                        onOpenModelInfo = { showModelInfo = true },
+                        isComparing = isComparing,
+                        onToggleCompare = { isComparing = !isComparing },
+                        isCompact = compactLayout,
+                        onNextHour = { viewModel.nextHour() },
+                        onPreviousHour = { viewModel.previousHour() },
+                        onSelectTempUnit = viewModel::setTempUnit
+                    )
+                    }
+                    val details: @Composable () -> Unit = {
+                    ForecastDetailCard {
+                    WindDetailsSection(
+                        spotForecast = state.spotForecast,
+                        selectedHour = state.selectedHour,
+                        windUnit = state.windUnit,
+                        tempUnit = state.tempUnit,
+                        onSelectWindUnit = viewModel::setWindUnit,
+                        onSelectTempUnit = viewModel::setTempUnit,
+                        comparisonSources = if (isComparing) comparisonSources else emptyList()
+                    )
+
+                    WeatherDetailsSection(
+                        spotForecast = state.spotForecast,
+                        selectedHour = state.selectedHour,
+                        precipUnit = state.precipitationUnit,
+                        pressureUnit = state.pressureUnit,
+                        freezingLevelUnit = state.freezingLevelUnit,
+                        waveUnit = state.waveHeightUnit,
+                        onSelectPrecipUnit = viewModel::setPrecipUnit,
+                        onSelectPressureUnit = viewModel::setPressureUnit,
+                        onSelectFreezingLevelUnit = viewModel::setFreezingLevelUnit,
+                        onSelectWaveUnit = viewModel::setWaveUnit,
+                        comparisonSources = if (isComparing) comparisonSources else emptyList()
+                    )
+                    }
+                    }
+
+                    if (fold.kind == FoldLayout.Kind.TABLETOP && forecastAvailable) {
+                        TabletopLayout(fold = fold, modifier = Modifier.widthIn(max = 1100.dp).fillMaxWidth().align(Alignment.TopCenter), top = {
+                            Box(modifier = Modifier.fillMaxWidth().statusBarsPadding()) { hero() }
+                        }, bottom = {
+                            topSection()
+                            hourSection()
+                            details()
+                            SummarySection(state.summary)
+                        })
+                    } else {
                     Column(
                         modifier = Modifier
                             .fillMaxHeight()
@@ -173,215 +356,30 @@ fun DashboardScreen(
                             .align(Alignment.TopCenter)
                             .verticalScroll(dashboardScroll)
                     ) {
-                        VentusTopBar(
-                            currentRoute = "dashboard",
-                            onNavigateToDashboard = onNavigateToDashboard,
-                            onNavigateToGrid = onNavigateToGrid,
-                            onNavigateToGraph = onNavigateToGraph,
-                            onNavigateToSettings = onNavigateToSettings,
-                            onNavigateToSearch = onNavigateToSearch,
-                            onNavigateToLogin = onNavigateToLogin,
-                            onNavigateToProfile = onNavigateToProfile,
-                            onLogout = { viewModel.logout() },
-                            onToggleFavorite = { viewModel.toggleFavorite() },
-                            onCurrentLocationClick = {
-                                if (locationPermissionState.status.isGranted) {
-                                    viewModel.loadForecastForCurrentLocation()
-                                } else {
-                                    locationPermissionState.launchPermissionRequest()
-                                }
-                            },
-                            isFavorite = state.isFavorite,
-                            isAuthenticated = state.isAuthenticated
-                        )
-
-                        ForecastContextHeader(
-                            spotForecast = state.spotForecast,
-                            lastUpdatedAt = lastUpdatedAt,
-                            onSelectLocation = onNavigateToSearch,
-                            onRefresh = { viewModel.retry() }
-                        )
-
-                        // Status banner
-                        if (state.isRefreshing) {
-                            val updatingLabel = stringResource(R.string.forecast_updating_a11y)
-                            Surface(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 4.dp)
-                                    .semantics(mergeDescendants = true) { contentDescription = updatingLabel },
-                                shape = VentusShapes.small,
-                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(16.dp),
-                                        strokeWidth = 2.dp,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Text(
-                                        text = stringResource(R.string.updating_forecast),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Spacer(modifier = Modifier.weight(1f))
-                                    IconButton(
-                                        onClick = { viewModel.cancelForecastLoad() },
-                                        modifier = Modifier.size(24.dp)
-                                    ) {
-                                        Icon(
-                                            Icons.Outlined.Close,
-                                            contentDescription = stringResource(R.string.stop),
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        } else if (state.refreshError != null) {
-                            val errorLabel = stringResource(R.string.forecast_update_unavailable_a11y, state.refreshError)
-                            Surface(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 4.dp)
-                                    .semantics(mergeDescendants = true) { contentDescription = errorLabel },
-                                shape = VentusShapes.small,
-                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        Icons.Outlined.WifiOff,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                        tint = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Text(
-                                        text = state.refreshError,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.weight(1f),
-                                        maxLines = 2
-                                    )
-                                    IconButton(
-                                        onClick = { viewModel.dismissRefreshError() },
-                                        modifier = Modifier.size(24.dp)
-                                    ) {
-                                        Icon(
-                                            Icons.Outlined.Close,
-                                            contentDescription = stringResource(R.string.dismiss),
-                                            modifier = Modifier.size(16.dp),
-                                            tint = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        if (state.spotForecast.forecast == null || state.spotForecast.availableForecastHours.isEmpty()) {
+                        topSection()
+                        if (!forecastAvailable) {
                             ForecastUnavailable(onRetry = viewModel::retry, onSearch = onNavigateToSearch)
                         } else {
-                            ForecastHourSelector(
-                                forecast = state.spotForecast,
-                                selectedHour = state.selectedHour,
-                                step = gridHourStep,
-                                onHourSelected = { viewModel.selectHour(it) }
-                            )
-
-                            ForecastDaylightSummary(forecast = state.spotForecast, selectedHour = state.selectedHour)
-
-                            val windowWidth = LocalConfiguration.current.screenWidthDp
-                            val wideLayout = windowWidth >= 600
-                            val compactLayout = windowWidth < 360
+                            hourSection()
+                            val wideLayout = windowWidth >= 600 || fold.kind == FoldLayout.Kind.BOOK
                             if (wideLayout) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     verticalAlignment = Alignment.Top,
-                                    horizontalArrangement = Arrangement.spacedBy(if (windowWidth >= 840) 24.dp else 8.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(
+                                        if (fold.kind == FoldLayout.Kind.BOOK) maxOf(fold.hingeSize, 24.dp) else if (windowWidth >= 840) 24.dp else 8.dp
+                                    )
                                 ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        DashboardContent(
-                                            spotForecast = state.spotForecast,
-                                            selectedHour = state.selectedHour,
-                                            tempUnit = state.tempUnit,
-                                            onNavigateToSearch = onNavigateToSearch,
-                                            onOpenModelPicker = { showModelPicker = true },
-                                            onOpenModelInfo = { showModelInfo = true },
-                                            isComparing = isComparing,
-                                            onToggleCompare = { isComparing = !isComparing },
-                                            isCompact = compactLayout,
-                                            onNextHour = { viewModel.nextHour() },
-                                            onPreviousHour = { viewModel.previousHour() },
-                                            onSelectTempUnit = viewModel::setTempUnit
-                                        )
-                                    }
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        ForecastDetailCard {
-                                        WindDetailsSection(
-                                            state.spotForecast, state.selectedHour, state.windUnit, state.tempUnit,
-                                            viewModel::setWindUnit, viewModel::setTempUnit,
-                                            comparisonSources = if (isComparing) comparisonSources else emptyList()
-                                        )
-                                        WeatherDetailsSection(
-                                            state.spotForecast, state.selectedHour, state.precipitationUnit,
-                                            state.pressureUnit, state.freezingLevelUnit, state.waveHeightUnit,
-                                            viewModel::setPrecipUnit, viewModel::setPressureUnit,
-                                            viewModel::setFreezingLevelUnit, viewModel::setWaveUnit,
-                                            comparisonSources = if (isComparing) comparisonSources else emptyList()
-                                        )
-                                        }
-                                    }
+                                    Column(modifier = Modifier.weight(1f)) { hero() }
+                                    Column(modifier = Modifier.weight(1f)) { details() }
                                 }
                             } else {
-                                DashboardContent(
-                                    spotForecast = state.spotForecast,
-                                    selectedHour = state.selectedHour,
-                                    tempUnit = state.tempUnit,
-                                    onNavigateToSearch = onNavigateToSearch,
-                                    onOpenModelPicker = { showModelPicker = true },
-                                    onOpenModelInfo = { showModelInfo = true },
-                                    isComparing = isComparing,
-                                    onToggleCompare = { isComparing = !isComparing },
-                                    isCompact = compactLayout,
-                                    onNextHour = { viewModel.nextHour() },
-                                    onPreviousHour = { viewModel.previousHour() },
-                                    onSelectTempUnit = viewModel::setTempUnit
-                                )
-
-                                ForecastDetailCard {
-                                WindDetailsSection(
-                                    spotForecast = state.spotForecast,
-                                    selectedHour = state.selectedHour,
-                                    windUnit = state.windUnit,
-                                    tempUnit = state.tempUnit,
-                                    onSelectWindUnit = viewModel::setWindUnit,
-                                    onSelectTempUnit = viewModel::setTempUnit,
-                                    comparisonSources = if (isComparing) comparisonSources else emptyList()
-                                )
-
-                                WeatherDetailsSection(
-                                    spotForecast = state.spotForecast,
-                                    selectedHour = state.selectedHour,
-                                    precipUnit = state.precipitationUnit,
-                                    pressureUnit = state.pressureUnit,
-                                    freezingLevelUnit = state.freezingLevelUnit,
-                                    waveUnit = state.waveHeightUnit,
-                                    onSelectPrecipUnit = viewModel::setPrecipUnit,
-                                    onSelectPressureUnit = viewModel::setPressureUnit,
-                                    onSelectFreezingLevelUnit = viewModel::setFreezingLevelUnit,
-                                    onSelectWaveUnit = viewModel::setWaveUnit,
-                                    comparisonSources = if (isComparing) comparisonSources else emptyList()
-                                )
-                                }
+                                hero()
+                                details()
                             }
                             SummarySection(state.summary)
                         }
+                    }
                     }
                     AnimatedVisibility(
                         visible = showsLocationTitle,

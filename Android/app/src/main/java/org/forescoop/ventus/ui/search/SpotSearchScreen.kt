@@ -9,6 +9,8 @@
 package org.forescoop.ventus.ui.search
 
 import androidx.compose.foundation.clickable
+import org.forescoop.ventus.ui.common.ContextMenuAction
+import org.forescoop.ventus.ui.common.ContextMenuArea
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
@@ -27,6 +29,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MyLocation
@@ -203,7 +207,10 @@ fun SpotSearchScreen(
                     SearchPhase.RESULTS -> {
                         item { SectionHeader(stringResource(R.string.spots_header)) }
                         items(state.results, key = { "r" + it.id }) { spot ->
-                            SpotRow(spot, isFavorite = spot.id in state.favoriteIds, isSelected = spot.id == activeId, onClick = { pick(spot) })
+                            SpotRow(
+                                spot, isFavorite = spot.id in state.favoriteIds, isSelected = spot.id == activeId, onClick = { pick(spot) },
+                                actions = spotActions(spot, spot.id in state.favoriteIds, { pick(spot) }, { viewModel.toggleFavorite(spot) })
+                            )
                         }
                     }
                     SearchPhase.IDLE -> Unit
@@ -211,7 +218,10 @@ fun SpotSearchScreen(
                 if (state.favorites.isNotEmpty() && state.phase != SearchPhase.RESULTS) {
                     item { SectionHeader(stringResource(R.string.favorites_header)) }
                     items(state.favorites, key = { "f" + it.id }) { spot ->
-                        SpotRow(spot, isFavorite = true, isSelected = spot.id == activeId, onClick = { pick(spot) })
+                        SpotRow(
+                            spot, isFavorite = true, isSelected = spot.id == activeId, onClick = { pick(spot) },
+                            actions = spotActions(spot, true, { pick(spot) }, { viewModel.toggleFavorite(spot) })
+                        )
                     }
                 }
                 val recents = state.recents.filterNot { it.id in state.favoriteIds }
@@ -222,7 +232,12 @@ fun SpotSearchScreen(
                         }
                     }
                     items(recents, key = { "h" + it.id }) { spot ->
-                        SpotRow(spot.name ?: "#${spot.id}", spot.country, Icons.Default.History, MaterialTheme.colorScheme.onSurfaceVariant, spot.id == activeId) { pick(spot) }
+                        SpotRow(
+                            spot.name ?: "#${spot.id}", spot.country, Icons.Default.History, MaterialTheme.colorScheme.onSurfaceVariant, spot.id == activeId,
+                            actions = spotActions(spot, false, { pick(spot) }, { viewModel.toggleFavorite(spot) }) + ContextMenuAction(
+                                stringResource(R.string.context_remove_recent), Icons.Default.Delete, destructive = true
+                            ) { viewModel.removeRecent(spot) }
+                        ) { pick(spot) }
                     }
                 }
                 if (state.phase == SearchPhase.IDLE && state.favorites.isEmpty() && recents.isEmpty()) {
@@ -252,13 +267,24 @@ fun SectionHeader(title: String, trailing: (@Composable () -> Unit)? = null) {
 }
 
 @Composable
-private fun SpotRow(spot: SearchSpot, isFavorite: Boolean, isSelected: Boolean, onClick: () -> Unit) {
+private fun spotActions(spot: SearchSpot, isFavorite: Boolean, onOpen: () -> Unit, onToggleFavorite: () -> Unit): List<ContextMenuAction> = listOf(
+    ContextMenuAction(stringResource(R.string.context_open), Icons.Default.Check, onClick = onOpen),
+    if (isFavorite) {
+        ContextMenuAction(stringResource(R.string.favorites_remove), Icons.Default.StarBorder, destructive = true, onClick = onToggleFavorite)
+    } else {
+        ContextMenuAction(stringResource(R.string.context_add_favorite), Icons.Default.Star, enabled = spot.id.isNotBlank(), onClick = onToggleFavorite)
+    }
+)
+
+@Composable
+private fun SpotRow(spot: SearchSpot, isFavorite: Boolean, isSelected: Boolean, onClick: () -> Unit, actions: List<ContextMenuAction> = emptyList()) {
     SpotRow(
         title = spot.name ?: "#${spot.id}",
         subtitle = listOfNotNull(spot.country, "#${spot.id}").joinToString(" · "),
         icon = if (isFavorite) Icons.Default.Star else Icons.Default.Place,
         iconTint = if (isFavorite) Color(0xFFFFC107) else MaterialTheme.colorScheme.onSurfaceVariant,
         isSelected = isSelected,
+        actions = actions,
         onClick = onClick
     )
 }
@@ -270,9 +296,11 @@ private fun SpotRow(
     icon: ImageVector,
     iconTint: Color,
     isSelected: Boolean,
+    actions: List<ContextMenuAction> = emptyList(),
     onClick: () -> Unit
 ) {
     val selectedLabel = stringResource(R.string.search_selected)
+    ContextMenuArea(actions = actions, onClick = onClick) {
     ListItem(
         headlineContent = { Text(title) },
         supportingContent = subtitle?.let { { Text(it) } },
@@ -281,10 +309,9 @@ private fun SpotRow(
             { Icon(Icons.Default.Check, contentDescription = selectedLabel, tint = MaterialTheme.colorScheme.primary) }
         } else null,
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics { selected = isSelected }
+        modifier = Modifier.semantics { selected = isSelected }
     )
+    }
 }
 
 @Composable

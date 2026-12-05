@@ -1,0 +1,17 @@
+Ventus convierte los pronósticos detallados de Windguru en una imagen clara de las condiciones que vienen, ya sea que planees una salida en bici, a navegar o un día en la montaña.
+
+• Panel: condiciones actuales y el pronóstico de cualquier hora de un vistazo
+• Cuadrícula: viento, ráfagas, dirección, temperatura, nubes, lluvia y presión hora a hora
+• Gráfico: viento, temperatura y precipitación de los próximos días
+• Resumen: los próximos días resumidos
+• Ventus Mix: varios modelos de pronóstico combinados con los pesos predeterminados de Windguru, o compara los modelos lado a lado
+• Favoritos con nombres y orden propios, búsquedas recientes y tu ubicación actual
+• Salida y puesta del sol y fases lunares
+• Widgets de pantalla de inicio en cuatro tamaños
+• Unidades de viento, temperatura, lluvia, presión, nivel de congelación y olas
+• Temas claro y oscuro, texto grande y compatibilidad con TalkBack
+• Atajos de teclado, menús con clic derecho y diseños para plegables en tablets y Chromebooks
+
+Iniciar sesión es opcional. Con una cuenta de Windguru traes tus favoritos de Windguru a Ventus; una cuenta Windguru PRO añade pronósticos para tu ubicación exacta y modelos adicionales cuando Windguru los ofrece.
+
+Datos de pronóstico de Windguru. Ventus no está afiliado a Windguru.

@@ -1,3 +1,9 @@
-# Add project specific ProGuard rules here.
-# Kept empty for now — this is the bare scaffold; rules will grow once the
-# Windguru networking layer (Retrofit/kotlinx.serialization or similar) lands.
+-keepattributes Signature,*Annotation*,InnerClasses,EnclosingMethod
+
+-keep class org.forescoop.ventus.data.model.** { *; }
+-keep class org.forescoop.ventus.ui.search.SearchSpot { *; }
+
+-keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+
+-dontwarn edu.umd.cs.findbugs.annotations.**

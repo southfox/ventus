@@ -1,0 +1,17 @@
+Ventus macht aus detaillierten Windguru-Vorhersagen ein klares Bild der kommenden Bedingungen – ob du eine Ausfahrt, einen Segeltörn oder einen Tag in den Bergen planst.
+
+• Dashboard: aktuelle Bedingungen und die Vorhersage für jede Stunde auf einen Blick
+• Raster: Wind, Böen, Richtung, Temperatur, Wolken, Regen und Luftdruck Stunde für Stunde
+• Grafik: Wind, Temperatur und Niederschlag der nächsten Tage
+• Übersicht: die kommenden Tage zusammengefasst
+• Ventus Mix: mehrere Vorhersagemodelle mit den Standardgewichten von Windguru kombiniert, oder die Modelle nebeneinander vergleichen
+• Favoriten mit eigenen Namen und Reihenfolge, letzte Suchen und dein aktueller Standort
+• Sonnenauf- und -untergang sowie Mondphasen
+• Startbildschirm-Widgets in vier Größen
+• Einheiten für Wind, Temperatur, Regen, Luftdruck, Nullgradgrenze und Wellen
+• Helles und dunkles Design, große Schrift und TalkBack-Unterstützung
+• Tastenkürzel, Rechtsklick-Menüs und Layouts für Foldables auf Tablets und Chromebooks
+
+Die Anmeldung ist optional. Mit einem Windguru-Konto übernimmst du deine Windguru-Favoriten in Ventus; ein Windguru-PRO-Konto ergänzt Vorhersagen für deinen genauen Standort und weitere Modelle, sofern Windguru sie anbietet.
+
+Vorhersagedaten von Windguru. Ventus steht in keiner Verbindung zu Windguru.

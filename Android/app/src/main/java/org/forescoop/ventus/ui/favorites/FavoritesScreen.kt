@@ -1,6 +1,8 @@
 package org.forescoop.ventus.ui.favorites
 
 import androidx.compose.foundation.clickable
+import org.forescoop.ventus.ui.common.ContextMenuAction
+import org.forescoop.ventus.ui.common.ContextMenuArea
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -178,12 +180,19 @@ private fun FavoriteRow(
     onRemove: () -> Unit
 ) {
     val selectedLabel = stringResource(R.string.favorites_selected)
+    val actions = if (managing) emptyList() else listOf(
+        ContextMenuAction(stringResource(R.string.context_open), Icons.Outlined.Check, onClick = onSelect),
+        ContextMenuAction(stringResource(R.string.favorites_rename), Icons.Outlined.Edit, onClick = onRename),
+        ContextMenuAction(stringResource(R.string.favorites_move_up), Icons.Outlined.KeyboardArrowUp, enabled = canMoveUp, onClick = onMoveUp),
+        ContextMenuAction(stringResource(R.string.favorites_move_down), Icons.Outlined.KeyboardArrowDown, enabled = canMoveDown, onClick = onMoveDown),
+        ContextMenuAction(stringResource(R.string.favorites_remove), Icons.Outlined.Delete, destructive = true, onClick = onRemove)
+    )
+    ContextMenuArea(actions = actions, onClick = if (managing) null else onSelect) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .clickable(enabled = !managing, role = Role.Button, onClick = onSelect)
             .semantics { selected = isSelected }
             .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.s)
     ) {
@@ -208,6 +217,7 @@ private fun FavoriteRow(
         } else if (isSelected) {
             Icon(Icons.Outlined.Check, contentDescription = selectedLabel, tint = MaterialTheme.colorScheme.primary)
         }
+    }
     }
 }
 
