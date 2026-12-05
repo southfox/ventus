@@ -75,10 +75,12 @@ struct WatchForecastSettingsView: View {
             }
 
             Section {
-                NavigationLink {
-                    WatchForecastAlertsListView(forecastService: forecastService, environment: environment)
-                } label: {
-                    Label("Forecast Alerts", systemImage: "bell.badge")
+                if FeatureFlags.forecastAlerts {
+                    NavigationLink {
+                        WatchForecastAlertsListView(forecastService: forecastService, environment: environment)
+                    } label: {
+                        Label("Forecast Alerts", systemImage: "bell.badge")
+                    }
                 }
                 NavigationLink {
                     WatchAboutView()

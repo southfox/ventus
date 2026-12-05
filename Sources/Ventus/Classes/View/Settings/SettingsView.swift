@@ -724,10 +724,12 @@ public struct SettingsView: View {
     private var notificationsControls: some View {
         Toggle("Severe weather alerts".localized, isOn: $notificationsEnabled)
 #if !os(watchOS)
-        NavigationLink {
-            ForecastAlertsListView(forecastService: forecastService, account: account, environment: environment)
-        } label: {
-            Label("Forecast Alerts".localized, systemImage: "bell.badge")
+        if FeatureFlags.forecastAlerts {
+            NavigationLink {
+                ForecastAlertsListView(forecastService: forecastService, account: account, environment: environment)
+            } label: {
+                Label("Forecast Alerts".localized, systemImage: "bell.badge")
+            }
         }
 #endif
     }

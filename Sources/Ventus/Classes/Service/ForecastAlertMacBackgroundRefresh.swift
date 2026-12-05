@@ -13,6 +13,7 @@ public enum ForecastAlertMacBackgroundRefresh {
     private static var scheduler: NSBackgroundActivityScheduler?
 
     public static func start() {
+        guard FeatureFlags.forecastAlerts else { return }
         let scheduler = NSBackgroundActivityScheduler(identifier: activityIdentifier)
         scheduler.repeats = true
         scheduler.interval = refreshInterval

@@ -7,6 +7,7 @@ public enum ForecastAlertWatchBackgroundRefresh {
     private static let refreshInterval: TimeInterval = 30 * 60
 
     public static func schedule() {
+        guard FeatureFlags.forecastAlerts else { return }
         WKApplication.shared().scheduleBackgroundRefresh(
             withPreferredDate: Date(timeIntervalSinceNow: refreshInterval),
             userInfo: nil,
