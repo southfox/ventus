@@ -15,7 +15,11 @@ import java.util.concurrent.ConcurrentHashMap
 object ForecastMoonCalendar {
     private val cache = ConcurrentHashMap<String, ForecastMoonInfo>()
 
+    @Volatile
+    var isEnabled: Boolean = true
+
     fun info(forecast: SpotForecast, onDate: Date): ForecastMoonInfo? {
+        if (!isEnabled) return null
         if (forecast.latitude == 0.0 && forecast.longitude == 0.0) return null
         if (forecast.latitude !in -90.0..90.0 || forecast.longitude !in -180.0..180.0) return null
 
@@ -104,7 +108,7 @@ object ForecastMoonCalendar {
     }
 
     fun events(forecast: SpotForecast, start: Date, end: Date): List<Pair<Date, String>> {
-        if (start >= end) return emptyList()
+        if (!isEnabled || start >= end) return emptyList()
         val tz = if (forecast.tz != null) TimeZone.getTimeZone(forecast.tz) else TimeZone.getDefault()
         val calendar = Calendar.getInstance(tz).apply { time = start }
         val events = mutableListOf<Pair<Date, String>>()

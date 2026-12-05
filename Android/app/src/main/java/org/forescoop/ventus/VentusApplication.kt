@@ -38,6 +38,11 @@ class VentusApplication : Application() {
                 else -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
             }
             
+            launch {
+                prefs.getBoolean(PreferenceStore.KEY_MOON_PHASES, true).collect {
+                    org.forescoop.ventus.data.model.ForecastMoonCalendar.isEnabled = it
+                }
+            }
             val lang = prefs.getString(PreferenceStore.KEY_LANGUAGE_CODE).first()
             if (lang != null && lang != "System") {
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang))

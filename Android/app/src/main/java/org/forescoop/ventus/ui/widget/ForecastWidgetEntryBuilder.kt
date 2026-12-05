@@ -1,114 +1,97 @@
 package org.forescoop.ventus.ui.widget
 
 import android.content.Context
+import java.util.Locale
+import org.forescoop.ventus.R
 import org.forescoop.ventus.data.model.ForecastWidgetDay
-import org.forescoop.ventus.data.model.conditionIcon
 import org.forescoop.ventus.data.model.ForecastWidgetEntry
 import org.forescoop.ventus.data.model.ForecastWidgetHour
 import org.forescoop.ventus.data.model.SpotForecast
+import org.forescoop.ventus.ui.common.ForecastDateFormatter
 import org.forescoop.ventus.ui.common.ForecastIntelligence
 import org.forescoop.ventus.ui.common.ForecastUnitPreferences
 import org.forescoop.ventus.ui.common.Knots
 import org.forescoop.ventus.ui.common.Temperature
-import java.text.SimpleDateFormat
-import java.util.Locale
+import org.forescoop.ventus.ui.overview.overviewDays
+import org.forescoop.ventus.ui.overview.overviewHours
+
+object WidgetCondition {
+    fun labelRes(symbols: List<String>): Int = when {
+        symbols.any { it.contains("snow") } -> R.string.widget_cond_snow
+        symbols.any { it.contains("rain") || it.contains("drizzle") } -> R.string.widget_cond_rain
+        symbols.any { it.contains("fog") } -> R.string.widget_cond_fog
+        "cloud.fill" in symbols -> R.string.widget_cond_overcast
+        symbols.any { it.startsWith("cloud.sun") || it.startsWith("cloud.moon") } -> R.string.widget_cond_partly
+        "cloud" in symbols -> R.string.widget_cond_cloudy
+        symbols.any { it.startsWith("wind") || it.startsWith("tornado") || it.startsWith("tropicalstorm") || it.startsWith("hurricane") } -> R.string.widget_cond_windy
+        else -> R.string.widget_cond_clear
+    }
+}
 
 object ForecastWidgetEntryBuilder {
 
     fun build(
         context: Context,
         forecast: SpotForecast,
-        prefs: ForecastUnitPreferences
+        prefs: ForecastUnitPreferences,
+        updatedAtMillis: Long = System.currentTimeMillis()
     ): ForecastWidgetEntry {
-        val hour = forecast.currentForecastHour ?: "0"
+        val hour = forecast.currentForecastHour ?: forecast.availableForecastHours.firstOrNull() ?: "0"
         val weather = forecast.forecast
         val locale = Locale.getDefault()
-        
+        val tempUnit = prefs.temperatureUnit
+        fun degrees(celsius: Double) = String.format(locale, "%.0f°", Temperature(celsius).value(tempUnit))
+
         val tempValue = weather?.temperatureReal(hour) ?: weather?.temperature(hour) ?: 0.0
-        val temperature = String.format(locale, "%.0f%s", Temperature(tempValue).value(prefs.temperatureUnit), prefs.temperatureUnit.label)
-        
         val windValue = weather?.windSpeed(hour) ?: 0.0
-        val wind = String.format(locale, "%.0f %s", Knots(windValue).value(prefs.windSpeedUnit), prefs.windSpeedUnit.label)
-        
         val gustValue = weather?.windGustsKnots(hour) ?: 0.0
-        val gust = String.format(locale, "%.0f %s", Knots(gustValue).value(prefs.windSpeedUnit), prefs.windSpeedUnit.label)
-        
         val rainValue = weather?.precipitation(hour) ?: weather?.precipitation1(hour) ?: 0.0
-        val rain = String.format(locale, "%.1f mm", rainValue)
-        
-        val cloud = weather?.cloudCoverTotal(hour) ?: 0
-        val cloudCover = "$cloud%"
-        
-        val hum = weather?.relativeHumidity(hour) ?: 0
-        val humidity = "$hum%"
-        
-        val press = weather?.seaLevelPressure(hour) ?: 1013.0
-        val pressure = String.format(locale, "%.0f hPa", press)
-
         val range = forecast.dailyTemperatureRange(hour)
-        val high = range?.let { String.format(locale, "%.0f°", Temperature(it.second).value(prefs.temperatureUnit)) } ?: "--"
-        val low = range?.let { String.format(locale, "%.0f°", Temperature(it.first).value(prefs.temperatureUnit)) } ?: "--"
 
-        // Hourly
-        val currentOffset = hour.toIntOrNull() ?: 0
-        val hourly = forecast.availableForecastHours
-            .mapNotNull { it.toIntOrNull()?.let { offset -> it to offset } }
-            .filter { it.second > currentOffset }
-            .take(6)
-            .map { (h, _) ->
-                val t = weather?.temperatureReal(h) ?: weather?.temperature(h) ?: 0.0
-                ForecastWidgetHour(
-                    label = String.format(locale, "%02d:00", h.toInt() % 24),
-                    symbolName = forecast.weatherSymbolName(h),
-                    temperature = String.format(locale, "%.0f°", Temperature(t).value(prefs.temperatureUnit))
-                )
-            }
+        val hourly = forecast.overviewHours(limit = 7).drop(1).map { h ->
+            val t = weather?.temperatureReal(h) ?: weather?.temperature(h) ?: 0.0
+            ForecastWidgetHour(
+                label = ForecastDateFormatter.formatHour(context, forecast.forecastDate(h), forecast.tz),
+                symbolName = forecast.weatherSymbolName(h),
+                temperature = degrees(t),
+                temperatureCelsius = t
+            )
+        }
 
-        // Daily (simulated from available hours since Windguru response is hourly)
-        // We'll take same hour in next days
-        val daily = mutableListOf<ForecastWidgetDay>()
-        val dayCalendar = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(forecast.tz ?: "UTC"))
-        val dayKey = { h: String ->
-            forecast.forecastDate(h)?.let { dayCalendar.time = it; dayCalendar.get(java.util.Calendar.YEAR) * 1000 + dayCalendar.get(java.util.Calendar.DAY_OF_YEAR) }
+        val daily = forecast.overviewDays(context.getString(R.string.today), locale, maxDays = 5).map { day ->
+            ForecastWidgetDay(
+                label = day.label,
+                symbolName = day.symbolName,
+                low = degrees(day.low),
+                high = degrees(day.high),
+                lowValue = day.low,
+                highValue = day.high
+            )
         }
-        val baseHour = currentOffset % 24
-        for (day in 1..4) {
-            val targetHour = (day * 24 + baseHour).toString()
-            if (forecast.availableForecastHours.contains(targetHour)) {
-                val t = weather?.temperatureReal(targetHour) ?: weather?.temperature(targetHour) ?: 0.0
-                val date = forecast.forecastDate(targetHour) ?: java.util.Date()
-                val dayIcon = forecast.conditionIcon(forecast.availableForecastHours.filter { dayKey(it) == dayKey(targetHour) })
-                daily.add(ForecastWidgetDay(
-                    label = SimpleDateFormat("EEE", locale).format(date),
-                    symbolName = dayIcon.symbolName,
-                    showsWindBadge = dayIcon.showsWindBadge,
-                    low = "--", // Simplified for now
-                    high = String.format(locale, "%.0f°", Temperature(t).value(prefs.temperatureUnit)),
-                    lowValue = 0.0,
-                    highValue = t
-                ))
-            }
-        }
+
+        val updated = ForecastDateFormatter.formatHour(context, java.util.Date(updatedAtMillis), null)
 
         return ForecastWidgetEntry(
             locationName = forecast.displayName,
-            temperature = temperature,
+            temperature = String.format(locale, "%.0f%s", Temperature(tempValue).value(tempUnit), tempUnit.label),
             temperatureCelsius = tempValue,
-            wind = wind,
-            gust = gust,
+            wind = String.format(locale, "%.0f %s", Knots(windValue).value(prefs.windSpeedUnit), prefs.windSpeedUnit.label),
+            gust = String.format(locale, "%.0f %s", Knots(gustValue).value(prefs.windSpeedUnit), prefs.windSpeedUnit.label),
             windDirection = weather?.windDirectionName(hour) ?: "--",
             windDirectionDegrees = weather?.windDirection(hour) ?: 0.0,
-            rain = rain,
-            humidity = humidity,
-            cloudCover = cloudCover,
-            pressure = pressure,
+            rain = String.format(locale, "%.1f mm", rainValue),
+            humidity = "${weather?.relativeHumidity(hour) ?: 0}%",
+            cloudCover = "${weather?.cloudCoverTotal(hour) ?: 0}%",
+            pressure = String.format(locale, "%.0f hPa", weather?.seaLevelPressure(hour) ?: 1013.0),
             symbolName = forecast.weatherSymbolName(hour),
-            condition = forecast.weatherSymbolName(hour), // Or a mapping to a string description
-            high = high,
-            low = low,
+            condition = context.getString(WidgetCondition.labelRes(forecast.weatherSymbolNames(hour))),
+            high = range?.let { degrees(it.second) } ?: "--",
+            low = range?.let { degrees(it.first) } ?: "--",
             insight = ForecastIntelligence.summary(context, forecast, hour, prefs, locale),
             hourly = hourly,
-            daily = daily
+            daily = daily,
+            spotId = forecast.idSpot,
+            updated = context.getString(R.string.widget_updated, updated)
         )
     }
 }

@@ -1,5 +1,10 @@
 package org.forescoop.ventus.ui.forecast
 
+import org.forescoop.ventus.data.model.alignedHour
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -95,7 +100,15 @@ fun ForecastGridScreen(
     onCurrentLocationClick: () -> Unit,
     isFavorite: Boolean,
     isAuthenticated: Boolean,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    lastUpdatedAt: Long? = null,
+    onRefresh: () -> Unit = {},
+    selectedHour: String? = null,
+    onSelectHour: (String) -> Unit = {},
+    onOpenHourInDashboard: (String) -> Unit = {},
+    availableModels: List<org.forescoop.ventus.data.model.ForecastModel> = emptyList(),
+    selectedModelIds: Set<String> = emptySet(),
+    onModelSelectionChange: (Set<String>) -> Unit = {}
 ) {
     val locationPermissionState = rememberPermissionState(
         android.Manifest.permission.ACCESS_COARSE_LOCATION
@@ -123,7 +136,17 @@ fun ForecastGridScreen(
     val waveUnit by viewModel.waveHeightUnit.collectAsState()
     val isLabelsExpanded by viewModel.isLabelsExpanded.collectAsState()
     val listState = rememberLazyListState()
-    var selectedHour by rememberSaveable(spotForecast.idSpot) { mutableStateOf(spotForecast.currentForecastHour) }
+    val activeHour = selectedHour ?: spotForecast.currentForecastHour
+    val columnWidth = GridColumnWidth * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.7f)
+    var isComparing by rememberSaveable { mutableStateOf(false) }
+    val comparisonSources = remember(spotForecast) {
+        spotForecast.forecasts.filter { it.model != org.forescoop.ventus.data.model.MIX_MODEL_ID && it.info != null }
+    }
+    val comparing = isComparing && comparisonSources.size > 1
+    LaunchedEffect(spotForecast.idSpot, hours.size) {
+        val index = hours.indexOfFirst { it is GridHour.Forecast && it.hour == activeHour }
+        if (index > 0) listState.scrollToItem(index)
+    }
     val daySegments = remember(hours) {
         val segments = mutableListOf<GridDaySegment>()
         var lastKey: String? = null
@@ -158,7 +181,7 @@ fun ForecastGridScreen(
             ),
         color = MaterialTheme.colorScheme.background
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
             VentusTopBar(
                 currentRoute = "grid",
                 onNavigateToDashboard = onNavigateToDashboard,
@@ -181,21 +204,20 @@ fun ForecastGridScreen(
                 isAuthenticated = isAuthenticated
             )
             
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                Text(
-                    text = spotForecast.displayName,
-                    style = MaterialTheme.typography.titleLarge
-                )
-                if (!spotForecast.spot.isNullOrEmpty()) {
-                    Text(
-                        text = spotForecast.spot!!,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
+            org.forescoop.ventus.ui.dashboard.ForecastContextHeader(
+                spotForecast = spotForecast,
+                lastUpdatedAt = lastUpdatedAt,
+                onSelectLocation = onNavigateToSearch,
+                onRefresh = onRefresh
+            )
+            GridModelBar(
+                models = availableModels,
+                selectedIds = selectedModelIds,
+                isComparing = comparing,
+                canCompare = comparisonSources.size > 1,
+                onSelectionChange = onModelSelectionChange,
+                onToggleCompare = { isComparing = !isComparing }
+            )
 
             val isTablet = LocalConfiguration.current.smallestScreenWidthDp >= 600
             val labelColumnWidth by animateDpAsState(
@@ -219,9 +241,12 @@ fun ForecastGridScreen(
                         onToggleExpand = { viewModel.toggleLabelsExpanded() }
                     )
                     GridLabel(stringResource(R.string.wind_speed), icon = Icons.Outlined.Air, unit = windUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.toggleWindUnit() })
+                    if (comparing) GridSourceLabels(comparisonSources, isLabelsExpanded)
                     GridLabel(stringResource(R.string.wind_gusts), icon = Icons.Outlined.WindPower, unit = windUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.toggleWindUnit() })
+                    if (comparing) GridSourceLabels(comparisonSources, isLabelsExpanded)
                     GridLabel(stringResource(R.string.wind_direction), icon = Icons.Outlined.Explore, isExpanded = isLabelsExpanded)
                     GridLabel(stringResource(R.string.temperature), icon = Icons.Outlined.DeviceThermostat, unit = tempUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.toggleTempUnit() })
+                    if (comparing) GridSourceLabels(comparisonSources, isLabelsExpanded)
                     GridLabel(stringResource(R.string.real_temperature), icon = Icons.Outlined.DeviceThermostat, unit = tempUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.toggleTempUnit() })
                     GridLabel(stringResource(R.string.wind_chill), icon = Icons.Outlined.AcUnit, unit = tempUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.toggleTempUnit() })
                     GridLabel(stringResource(R.string.freezing_level), icon = Icons.Outlined.Landscape, unit = freezingLevelUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.toggleFreezingLevelUnit() })
@@ -238,18 +263,21 @@ fun ForecastGridScreen(
 
                 // Forecast Data (LazyRow)
                 Column(modifier = Modifier.weight(1f)) {
-                    GridDayBand(listState, daySegments, GridColumnWidth, spotForecast.tz)
+                    GridDayBand(listState, daySegments, columnWidth, spotForecast.tz)
                     LazyRow(state = listState) {
                         items(hours, key = { it.id }) { hour ->
                             ForecastColumn(
                                 hour, spotForecast, windUnit, tempUnit, precipUnit, pressureUnit, freezingLevelUnit, waveUnit,
-                                isSelected = hour is GridHour.Forecast && hour.hour == selectedHour,
+                                isSelected = hour is GridHour.Forecast && hour.hour == activeHour,
                                 isFirstOfDay = hour.id in firstHoursOfDay,
+                                comparisonSources = if (comparing) comparisonSources else emptyList(),
+                                columnWidth = columnWidth,
                                 onSelect = {
-                                    selectedHour = when (hour) {
+                                    val target = when (hour) {
                                         is GridHour.Forecast -> hour.hour
                                         is GridHour.SunEvent -> hour.previousHour
                                     }
+                                    if (target == activeHour) onOpenHourInDashboard(target) else onSelectHour(target)
                                 }
                             )
                         }
@@ -387,6 +415,8 @@ fun ForecastColumn(
     waveUnit: WaveHeightUnit,
     isSelected: Boolean = false,
     isFirstOfDay: Boolean = false,
+    comparisonSources: List<org.forescoop.ventus.data.model.ForecastModel> = emptyList(),
+    columnWidth: Dp = GridColumnWidth,
     onSelect: () -> Unit = {}
 ) {
     val forecast = spotForecast.forecast ?: return
@@ -406,10 +436,39 @@ fun ForecastColumn(
 
     val separatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
     CompositionLocalProvider(LocalGridColumnSelected provides isSelected) {
+    val accent = MaterialTheme.colorScheme.primary
+    val context = LocalContext.current
+    val a11yHour = (gridHour as? GridHour.Forecast)?.hour
+    val columnDescription = a11yHour?.let { h ->
+        context.getString(
+            R.string.grid_column_a11y,
+            hourLabel,
+            forecast.windSpeed(h)?.let { "${Knots(it).value(windUnit).toInt()} ${windUnit.label}" } ?: "--",
+            forecast.windGustsKnots(h)?.let { "${Knots(it).value(windUnit).toInt()} ${windUnit.label}" } ?: "--",
+            (forecast.temperature(h) ?: forecast.temperatureReal(h))?.let { "${Temperature(it).value(tempUnit).toInt()}${tempUnit.label}" } ?: "--"
+        )
+    }
+    val openLabel = stringResource(if (isSelected) R.string.grid_open_in_dashboard else R.string.grid_select_hour)
     Column(
         modifier = Modifier
-            .width(GridColumnWidth)
+            .width(columnWidth)
             .drawWithSeparator(isFirstOfDay, separatorColor)
+            .drawWithContent {
+                drawContent()
+                if (isSelected) {
+                    drawRect(accent.copy(alpha = 0.10f))
+                    drawRect(accent, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx()))
+                }
+            }
+            .then(
+                if (columnDescription != null) Modifier
+                    .clickable(onClickLabel = openLabel, role = androidx.compose.ui.semantics.Role.Button, onClick = onSelect)
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = columnDescription
+                        selected = isSelected
+                    }
+                else Modifier.clickable(onClick = onSelect)
+            )
     ) {
         val symbols = mutableListOf<String>()
         when (gridHour) {
@@ -440,6 +499,7 @@ fun ForecastColumn(
             text = rawWind?.let { Knots(it).value(windUnit).toInt().toString() } ?: "--",
             backgroundColor = rawWind?.let { WeatherColorScale.windColor(it) } ?: Color.Transparent
         )
+        SourceCells(comparisonSources, gridHour, spotForecast) { model, h -> model.windSpeed(h)?.let { Knots(it).value(windUnit).toInt().toString() } }
         
         // Wind gusts
         val rawGust = when(gridHour) {
@@ -454,6 +514,7 @@ fun ForecastColumn(
             text = rawGust?.let { Knots(it).value(windUnit).toInt().toString() } ?: "--",
             backgroundColor = rawGust?.let { WeatherColorScale.gustColor(it) } ?: Color.Transparent
         )
+        SourceCells(comparisonSources, gridHour, spotForecast) { model, h -> model.windGustsKnots(h)?.let { Knots(it).value(windUnit).toInt().toString() } }
         
         // Wind direction
         val dirDegrees = when(gridHour) {
@@ -487,6 +548,7 @@ fun ForecastColumn(
             text = rawTemp?.let { Temperature(it).value(tempUnit).toInt().toString() } ?: "--",
             backgroundColor = rawTemp?.let { WeatherColorScale.temperatureColor(it) } ?: Color.Transparent
         )
+        SourceCells(comparisonSources, gridHour, spotForecast) { model, h -> model.temperature(h)?.let { Temperature(it).value(tempUnit).toInt().toString() } }
 
         // Real Temperature
         val rawTempReal = when(gridHour) {
@@ -762,5 +824,108 @@ fun DataCell(
             fontWeight = if (isHeader || isDirection || LocalGridColumnSelected.current) FontWeight.Bold else FontWeight.Normal,
             color = if (isHeader) MaterialTheme.colorScheme.onSecondaryContainer else textColor
         )
+    }
+}
+
+@Composable
+private fun SourceCells(
+    sources: List<org.forescoop.ventus.data.model.ForecastModel>,
+    gridHour: GridHour,
+    spotForecast: SpotForecast,
+    value: (org.forescoop.ventus.data.model.Forecast, String) -> String?
+) {
+    if (sources.isEmpty()) return
+    val hour = when (gridHour) {
+        is GridHour.Forecast -> gridHour.hour
+        is GridHour.SunEvent -> gridHour.previousHour
+    }
+    val baseStamp = spotForecast.forecast?.initStamp ?: 0L
+    sources.forEach { source ->
+        val forecast = source.info
+        val aligned = forecast?.let { source.alignedHour(hour, baseStamp) }
+        val text = if (forecast != null && aligned != null) value(forecast, aligned) else null
+        Box(
+            modifier = Modifier
+                .height(GridSourceRowHeight)
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(text ?: "--", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+fun GridSourceLabels(sources: List<org.forescoop.ventus.data.model.ForecastModel>, isExpanded: Boolean) {
+    sources.forEach { source ->
+        val name = source.info?.modelName ?: source.model.orEmpty()
+        Box(
+            modifier = Modifier
+                .height(GridSourceRowHeight)
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                .padding(horizontal = 4.dp),
+            contentAlignment = if (isExpanded) Alignment.CenterStart else Alignment.Center
+        ) {
+            Text(
+                if (isExpanded) name else name.take(4),
+                fontSize = 9.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+private val GridSourceRowHeight = 20.dp
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun GridModelBar(
+    models: List<org.forescoop.ventus.data.model.ForecastModel>,
+    selectedIds: Set<String>,
+    isComparing: Boolean,
+    canCompare: Boolean,
+    onSelectionChange: (Set<String>) -> Unit,
+    onToggleCompare: () -> Unit
+) {
+    if (models.size < 2) return
+    val allIds = models.mapNotNull { it.model }.toSet()
+    val effective = if (selectedIds.isEmpty()) allIds else selectedIds.intersect(allIds).ifEmpty { allIds }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (canCompare) {
+            androidx.compose.material3.FilterChip(
+                selected = isComparing,
+                onClick = onToggleCompare,
+                label = { Text(stringResource(R.string.compare_models)) },
+                leadingIcon = { Icon(Icons.Outlined.Layers, contentDescription = null, modifier = Modifier.size(18.dp)) }
+            )
+        }
+        models.forEach { model ->
+            val id = model.model ?: return@forEach
+            val isOn = id in effective
+            androidx.compose.material3.FilterChip(
+                selected = isOn,
+                onClick = {
+                    val next = if (isOn) effective - id else effective + id
+                    if (next.isNotEmpty()) onSelectionChange(next)
+                },
+                label = { Text(model.info?.modelName ?: id, maxLines = 1) }
+            )
+        }
+        if (effective != allIds) {
+            androidx.compose.material3.TextButton(onClick = { onSelectionChange(allIds) }) {
+                Text(stringResource(R.string.models_reset_defaults))
+            }
+        }
     }
 }

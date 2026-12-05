@@ -8,6 +8,20 @@
 
 package org.forescoop.ventus.ui.settings
 
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.automirrored.outlined.ShowChart
+import androidx.compose.material.icons.outlined.TableChart
+import androidx.compose.material.icons.automirrored.outlined.ViewQuilt
+import org.forescoop.ventus.ui.theme.VentusSpacing
+import kotlin.math.roundToInt
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -59,6 +73,8 @@ fun SettingsScreen(
     val themeType by viewModel.themeType.collectAsState()
     val languageCode by viewModel.languageCode.collectAsState()
     val severeWeatherAlerts by viewModel.severeWeatherAlerts.collectAsState()
+    val moonPhases by viewModel.moonPhases.collectAsState()
+    val forecastView by viewModel.forecastView.collectAsState()
 
     Scaffold(
         topBar = {
@@ -81,48 +97,73 @@ fun SettingsScreen(
                 .padding(innerPadding)
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+            contentPadding = PaddingValues(VentusSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(VentusSpacing.xl)
         ) {
-            // Forecast Hours Section
+            item {
+                SettingsSection(
+                    title = stringResource(R.string.settings_layout),
+                    footer = stringResource(R.string.settings_layout_footer)
+                ) {
+                    listOf(
+                        Triple("dashboard", R.string.menu_dashboard, Icons.AutoMirrored.Outlined.ViewQuilt),
+                        Triple("grid", R.string.menu_grid, Icons.Outlined.TableChart),
+                        Triple("graph", R.string.menu_graph, Icons.AutoMirrored.Outlined.ShowChart),
+                        Triple("overview", R.string.menu_overview, Icons.Outlined.GridView)
+                    ).forEach { (mode, label, icon) ->
+                        SettingsOptionRow(
+                            title = stringResource(label),
+                            icon = icon,
+                            isSelected = forecastView == mode,
+                            onClick = { viewModel.setForecastView(mode) }
+                        )
+                    }
+                }
+            }
+
             item {
                 SettingsSection(
                     title = stringResource(R.string.forecast_hours),
                     footer = stringResource(R.string.forecast_hours_footer)
                 ) {
+                    val stepLabel = if (gridHourStep == 1) stringResource(R.string.settings_hourly) else stringResource(R.string.every_x_hours, gridHourStep)
+                    val stepTitle = stringResource(R.string.settings_forecast_hour_step)
                     Text(
-                        stringResource(R.string.every_x_hours, gridHourStep),
+                        stepLabel,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.s)
                     )
                     Slider(
                         value = gridHourStep.toFloat(),
-                        onValueChange = { viewModel.setGridHourStep(it.toInt()) },
+                        onValueChange = { viewModel.setGridHourStep(it.roundToInt()) },
                         valueRange = 1f..6f,
                         steps = 4,
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier
+                            .padding(horizontal = VentusSpacing.l)
+                            .semantics { contentDescription = stepTitle; stateDescription = stepLabel }
                     )
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.xs),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("1", fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                        Text("6", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text("1", style = MaterialTheme.typography.labelLarge, modifier = Modifier.clearAndSetSemantics { })
+                        Text("6", style = MaterialTheme.typography.labelLarge, modifier = Modifier.clearAndSetSemantics { })
                     }
                 }
             }
 
-            // Animations Section
             item {
-                SettingsSection(title = stringResource(R.string.animations)) {
+                SettingsSection(
+                    title = stringResource(R.string.animations),
+                    footer = stringResource(R.string.settings_animations_footer)
+                ) {
                     Text(
                         stringResource(R.string.weather_background),
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                        modifier = Modifier.padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.m)
                     )
-                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                    
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = VentusSpacing.l))
                     val backgrounds = listOf(
                         "None" to R.string.none,
                         "Native" to R.string.native_anim,
@@ -132,7 +173,7 @@ fun SettingsScreen(
                         "Lottie - Asad" to null
                     )
                     backgrounds.forEach { (type, resId) ->
-                        val icon = when(type) {
+                        val icon = when (type) {
                             "None" -> Icons.Outlined.Block
                             "Native" -> Icons.Outlined.AutoAwesome
                             "Metal" -> Icons.Outlined.Memory
@@ -140,7 +181,7 @@ fun SettingsScreen(
                             else -> Icons.Outlined.PlayCircle
                         }
                         SettingsOptionRow(
-                            title = if (resId != null) stringResource(resId) else type,
+                            title = if (resId != null) stringResource(resId) else type.replace(" - ", " – "),
                             icon = icon,
                             isSelected = weatherBackgroundType == type,
                             onClick = { viewModel.setWeatherBackgroundType(type) }
@@ -149,19 +190,17 @@ fun SettingsScreen(
                 }
             }
 
-            // Appearance Section
             item {
                 SettingsSection(
-                    title = stringResource(R.string.appearance),
+                    title = stringResource(R.string.settings_display),
                     footer = stringResource(R.string.appearance_footer)
                 ) {
-                    val modes = listOf(
+                    listOf(
                         "System" to R.string.system,
                         "Light" to R.string.light,
                         "Dark" to R.string.dark
-                    )
-                    modes.forEach { (mode, resId) ->
-                        val icon = when(mode) {
+                    ).forEach { (mode, resId) ->
+                        val icon = when (mode) {
                             "System" -> Icons.Outlined.Contrast
                             "Light" -> Icons.Outlined.WbSunny
                             else -> Icons.Outlined.Nightlight
@@ -176,13 +215,25 @@ fun SettingsScreen(
                 }
             }
 
-            // Theme Section
             item {
                 SettingsSection(
-                    title = stringResource(R.string.theme),
+                    title = stringResource(R.string.settings_astronomy),
+                    footer = stringResource(R.string.settings_astronomy_footer)
+                ) {
+                    SettingsToggleRow(
+                        title = stringResource(R.string.settings_moon_phases),
+                        checked = moonPhases,
+                        onCheckedChange = { viewModel.setMoonPhases(it) }
+                    )
+                }
+            }
+
+            item {
+                SettingsSection(
+                    title = stringResource(R.string.appearance),
                     footer = stringResource(R.string.theme_footer)
                 ) {
-                    val themes = listOf(
+                    listOf(
                         "System" to R.string.system,
                         "Liquid Glass" to R.string.liquid_glass,
                         "Ocean" to R.string.ocean,
@@ -191,8 +242,7 @@ fun SettingsScreen(
                         "Arctic" to R.string.arctic,
                         "Lavender" to R.string.lavender,
                         "Desert" to R.string.desert
-                    )
-                    themes.forEach { (theme, resId) ->
+                    ).forEach { (theme, resId) ->
                         SettingsOptionRow(
                             title = stringResource(resId),
                             icon = Icons.Outlined.Palette,
@@ -203,7 +253,6 @@ fun SettingsScreen(
                 }
             }
 
-            // Language Section
             item {
                 SettingsSection(
                     title = stringResource(R.string.language),
@@ -228,7 +277,6 @@ fun SettingsScreen(
                 }
             }
 
-            // Notifications Section
             if (SEVERE_WEATHER_ALERTS_ENABLED) item {
                 SettingsSection(
                     title = stringResource(R.string.notifications),
@@ -249,13 +297,12 @@ fun SettingsScreen(
                 }
             }
             
-            // Units Section
             item {
                 SettingsSection(title = stringResource(R.string.units)) {
                     Text(
                         stringResource(R.string.wind_speed),
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        modifier = Modifier.padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.s)
                     )
                     WindSpeedUnit.entries.forEach { unit ->
                         SettingsOptionRow(
@@ -269,7 +316,7 @@ fun SettingsScreen(
                     Text(
                         stringResource(R.string.temperature),
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        modifier = Modifier.padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.s)
                     )
                     TemperatureUnit.entries.forEach { unit ->
                         SettingsOptionRow(
@@ -329,9 +376,9 @@ fun SettingsOptionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(56.dp)
-            .clickable { onClick() }
-            .padding(horizontal = 16.dp),
+            .heightIn(min = 56.dp)
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.xs),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -348,7 +395,7 @@ fun SettingsOptionRow(
         if (isSelected) {
             Icon(
                 imageVector = Icons.Default.Check,
-                contentDescription = stringResource(R.string.a11y_selected),
+                contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp)
             )
@@ -365,18 +412,20 @@ fun SettingsToggleRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(56.dp)
-            .padding(horizontal = 16.dp),
+            .heightIn(min = 56.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.weight(1f)
         )
         Switch(
             checked = checked,
-            onCheckedChange = onCheckedChange
+            onCheckedChange = null
         )
     }
 }

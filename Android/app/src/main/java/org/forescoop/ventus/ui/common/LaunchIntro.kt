@@ -41,7 +41,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.delay
 import org.forescoop.ventus.R
 
-private object LaunchIntroSession {
+internal object LaunchIntroSession {
     var hasPlayed = false
 }
 
@@ -53,7 +53,7 @@ fun LaunchIntroOverlay() {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     }
     var playId by rememberSaveable { mutableIntStateOf(if (!LaunchIntroSession.hasPlayed && !animationsOff) 1 else 0) }
-    var visible by remember { mutableStateOf(playId > 0) }
+    var visible by rememberSaveable { mutableStateOf(playId > 0) }
     LaunchedEffect(Unit) { LaunchIntroSession.hasPlayed = true }
     DisposableEffect(lifecycleOwner) {
         var wasStopped = false

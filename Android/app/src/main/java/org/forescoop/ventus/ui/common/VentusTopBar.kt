@@ -24,6 +24,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.forescoop.ventus.R
 
+val LocalNavigateToOverview = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
+val LocalNavigateToFavorites = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
+
 @Composable
 fun VentusTopBar(
     currentRoute: String,
@@ -43,6 +46,10 @@ fun VentusTopBar(
     var showMenu by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     var showHelp by remember { mutableStateOf(false) }
+    var showTutorial by remember { mutableStateOf(false) }
+    if (showTutorial) {
+        VentusTutorial(onLogin = onNavigateToLogin, onDismiss = { showTutorial = false })
+    }
     if (showAbout) {
         AboutDialog(onDismiss = { showAbout = false })
     }
@@ -91,11 +98,25 @@ fun VentusTopBar(
                             leadingIcon = { Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null) }
                         )
                     }
+                    val navigateToOverview = LocalNavigateToOverview.current
+                    val navigateToFavorites = LocalNavigateToFavorites.current
+                    if (currentRoute != "overview" && navigateToOverview != null) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.menu_overview)) },
+                            onClick = { showMenu = false; navigateToOverview() },
+                            leadingIcon = { Icon(Icons.Default.GridView, contentDescription = null) }
+                        )
+                    }
                     HorizontalDivider()
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_settings)) },
                         onClick = { showMenu = false; onNavigateToSettings() },
                         leadingIcon = { Icon(Icons.Default.Settings, contentDescription = null) }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.menu_tutorial)) },
+                        onClick = { showMenu = false; showTutorial = true },
+                        leadingIcon = { Icon(Icons.Default.School, contentDescription = null) }
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_help)) },
@@ -110,7 +131,7 @@ fun VentusTopBar(
                     HorizontalDivider()
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_favorites)) },
-                        onClick = { showMenu = false; onNavigateToSearch() },
+                        onClick = { showMenu = false; (navigateToFavorites ?: onNavigateToSearch)() },
                         leadingIcon = { Icon(Icons.Default.StarBorder, contentDescription = null) }
                     )
                     if (isAuthenticated) {
