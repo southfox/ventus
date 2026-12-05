@@ -158,7 +158,7 @@ fun ForecastGridScreen(
             ),
         color = MaterialTheme.colorScheme.background
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
             VentusTopBar(
                 currentRoute = "grid",
                 onNavigateToDashboard = onNavigateToDashboard,
