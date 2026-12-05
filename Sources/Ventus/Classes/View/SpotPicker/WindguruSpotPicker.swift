@@ -124,12 +124,6 @@ public struct WindguruSpotPicker: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
-                if purpose == .chooseLocation {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Done", action: commit)
-                            .disabled(isApplying)
-                    }
-                }
             }
             .sheet(isPresented: $showsManage, onDismiss: { Task { await loadFavorites() } }) {
                 manageSheet
@@ -462,6 +456,9 @@ public struct WindguruSpotPicker: View {
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
+#if !os(tvOS)
+                .keyboardShortcut(.defaultAction)
+#endif
                 .disabled(isApplying)
             }
             if let saveOption {

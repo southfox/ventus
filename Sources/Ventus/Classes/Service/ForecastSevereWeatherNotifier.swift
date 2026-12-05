@@ -82,7 +82,7 @@ final class ForecastSevereWeatherNotifier {
 
     nonisolated func evaluateCustomAlerts(_ spotForecast: SpotForecast) {
 #if canImport(UserNotifications) && !os(tvOS)
-        guard notificationsStore.load(), let spotID = spotForecast.identifier else { return }
+        guard FeatureFlags.forecastAlerts, notificationsStore.load(), let spotID = spotForecast.identifier else { return }
         let alerts = alertStore.load().filter { $0.isActive && $0.pushNotificationEnabled && $0.spotID == spotID }
         guard !alerts.isEmpty else { return }
 

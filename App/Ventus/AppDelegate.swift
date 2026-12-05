@@ -144,6 +144,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         environment.analytics.configure()
+#if os(iOS)
+        WatchAccountSync.shared.activate(credentialStore: environment.windguruCredentialStore)
+#endif
         ForecastAlertBackgroundRefresh.register()
         ForecastAlertBackgroundRefresh.schedule()
         return true

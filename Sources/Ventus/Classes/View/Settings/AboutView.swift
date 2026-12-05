@@ -27,10 +27,10 @@ public struct AboutView: View {
 
                 LabeledContent("Created by", value: "Javier Fuchs")
                 LabeledContent("Version", value: versionDescription)
-                Link(destination: URL(string: "mailto:javier.fuchs@gmail.com")!) {
+                CreditLink(destination: URL(string: "mailto:javier.fuchs@gmail.com")!) {
                     Label("javier.fuchs@gmail.com", systemImage: "envelope")
                 }
-                Link(destination: URL(string: "https://github.com/southfox/ventus")!) {
+                CreditLink(destination: URL(string: "https://github.com/southfox/ventus")!) {
                     Label("Ventus on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
             }
@@ -44,7 +44,7 @@ public struct AboutView: View {
             }
 
             Section("External libraries") {
-                Link(destination: URL(string: "https://github.com/airbnb/lottie-spm")!) {
+                CreditLink(destination: URL(string: "https://github.com/airbnb/lottie-spm")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Lottie")
@@ -59,7 +59,7 @@ public struct AboutView: View {
             }
 
             Section("Forecast data") {
-                Link(destination: URL(string: "https://www.windguru.cz")!) {
+                CreditLink(destination: URL(string: "https://www.windguru.cz")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Windguru API")
@@ -77,7 +77,7 @@ public struct AboutView: View {
             }
 
             Section("Animation artwork") {
-                Link(destination: URL(string: "https://lottiefiles.com/d264bhmrid6j0w1s")!) {
+                CreditLink(destination: URL(string: "https://lottiefiles.com/d264bhmrid6j0w1s")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Lottie – Adriana")
@@ -93,7 +93,7 @@ public struct AboutView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 
-                Link(destination: URL(string: "https://lottiefiles.com/asadawan")!) {
+                CreditLink(destination: URL(string: "https://lottiefiles.com/asadawan")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Lottie – Asad")
@@ -111,7 +111,7 @@ public struct AboutView: View {
             }
 
             Section("Launch video") {
-                Link(destination: URL(string: "https://www.pexels.com/video/dramatic-storm-clouds-over-torres-del-paine-37271731/")!) {
+                CreditLink(destination: URL(string: "https://www.pexels.com/video/dramatic-storm-clouds-over-torres-del-paine-37271731/")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Storm clouds over Torres del Paine")
@@ -123,7 +123,7 @@ public struct AboutView: View {
                         Image(systemName: "film")
                     }
                 }
-                Link(destination: URL(string: "https://www.pexels.com/@marek-piwnicki-3907296/")!) {
+                CreditLink(destination: URL(string: "https://www.pexels.com/@marek-piwnicki-3907296/")!) {
                     Label("Marek Piwnicki on Pexels", systemImage: "person.crop.circle")
                 }
                 Text("Thank you to Marek Piwnicki for sharing this free video of Patagonia.")

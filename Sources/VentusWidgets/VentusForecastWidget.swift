@@ -24,7 +24,7 @@ public struct VentusForecastWidget: Widget {
 
     private var supportedFamilies: [WidgetFamily] {
 #if os(watchOS)
-        [.accessoryCircular, .accessoryRectangular, .accessoryInline]
+        [.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner]
 #elseif os(iOS)
         [
             .systemSmall,

@@ -1,258 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Tap the location name at the top of the screen to search spots and places or pick a saved location, then tap Done. Viewing a new place doesn’t save it." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippe oben auf den Ortsnamen, um Spots und Orte zu suchen oder einen gespeicherten Ort zu wählen, und tippe dann auf Fertig. Das Ansehen eines neuen Ortes speichert ihn nicht."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca el nombre de la ubicación en la parte superior para buscar spots y lugares o elegir una ubicación guardada, y luego toca Listo. Ver un lugar nuevo no lo guarda."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touchez le nom du lieu en haut de l’écran pour rechercher des spots et des lieux ou choisir un lieu enregistré, puis touchez Terminé. Consulter un nouveau lieu ne l’enregistre pas."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toque no nome do local no topo da tela para buscar spots e lugares ou escolher um local salvo e depois toque em Concluído. Ver um lugar novo não o salva."
-          }
-        }
-      }
-    },
-    "The menu opens Dashboard, Forecast Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Menü öffnet Dashboard, Vorhersagetabelle, Diagramm, Übersicht und Einstellungen. Ort, gewählte Stunde und Einheiten bleiben synchron."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El menú abre Panel, Grilla de pronóstico, Gráfico, Resumen y Ajustes. Tu ubicación, la hora seleccionada y las unidades se mantienen sincronizadas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le menu ouvre Tableau de bord, Grille de prévision, Graphique, Aperçu et Réglages. Le lieu, l’heure choisie et les unités restent synchronisés."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O menu abre Painel, Grade de previsão, Gráfico, Visão geral e Ajustes. Seu local, a hora selecionada e as unidades ficam sincronizados."
-          }
-        }
-      }
-    },
-    "Tap the location name at the top of Dashboard, Forecast Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippe oben in Dashboard, Vorhersagetabelle oder Diagramm auf den Ortsnamen, um Windguru-Spots und Orte zu suchen, einen gespeicherten Ort zu wählen oder deinen aktuellen Standort zu nutzen. Tippe auf Fertig, um ihn zu übernehmen, oder auf Abbrechen, um den aktuellen zu behalten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca el nombre de la ubicación arriba en Panel, Grilla de pronóstico o Gráfico para buscar spots de Windguru y lugares, elegir una ubicación guardada o usar tu ubicación actual. Toca Listo para aplicarla o Cancelar para mantener la actual."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touchez le nom du lieu en haut du Tableau de bord, de la Grille de prévision ou du Graphique pour rechercher des spots Windguru et des lieux, choisir un lieu enregistré ou utiliser votre position. Touchez Terminé pour l’appliquer ou Annuler pour garder le lieu actuel."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toque no nome do local no topo do Painel, da Grade de previsão ou do Gráfico para buscar spots do Windguru e lugares, escolher um local salvo ou usar sua localização atual. Toque em Concluído para aplicar ou em Cancelar para manter o atual."
-          }
-        }
-      }
-    },
-    "Tap a grid hour to inspect it in the dashboard. Select units from their blue-tinted labels, and compare forecast models in the grid when available." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippe auf eine Stunde in der Tabelle, um sie im Dashboard zu prüfen. Wähle Einheiten über die blau getönten Beschriftungen und vergleiche Vorhersagemodelle in der Tabelle, wenn verfügbar."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca una hora de la grilla para verla en el panel. Elige las unidades desde las etiquetas en azul y compara los modelos de pronóstico en la grilla cuando estén disponibles."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touchez une heure de la grille pour l’examiner dans le tableau de bord. Choisissez les unités depuis les libellés bleutés et comparez les modèles de prévision dans la grille si disponibles."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toque em uma hora da grade para vê-la no painel. Escolha as unidades pelos rótulos em azul e compare os modelos de previsão na grade quando disponíveis."
-          }
-        }
-      }
-    },
-    "Tap Forecast models to choose the sources: select tiles, use Select all or Reset to defaults, then tap Done. In the grid, the model list below the hours lets you toggle or reset models and compare them." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippe auf Vorhersagemodelle, um die Quellen zu wählen: Kacheln auswählen, Alle auswählen oder Auf Standard zurücksetzen nutzen und dann auf Fertig tippen. In der Tabelle kannst du Modelle in der Liste unter den Stunden ein- und ausschalten, zurücksetzen und vergleichen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca Modelos de pronóstico para elegir las fuentes: selecciona los mosaicos, usa Seleccionar todo o Restablecer valores predeterminados y luego toca Listo. En la grilla, la lista de modelos bajo las horas permite activarlos, restablecerlos y compararlos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touchez Modèles de prévision pour choisir les sources : sélectionnez les tuiles, utilisez Tout sélectionner ou Rétablir les valeurs par défaut, puis touchez Terminé. Dans la grille, la liste des modèles sous les heures permet de les activer, de les réinitialiser et de les comparer."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toque em Modelos de previsão para escolher as fontes: selecione os blocos, use Selecionar tudo ou Restaurar padrões e toque em Concluído. Na grade, a lista de modelos abaixo das horas permite ativar, restaurar e comparar modelos."
-          }
-        }
-      }
-    },
-    "Follow wind, gusts, clouds, temperature, rain and waves over time. Tap a legend item to hide or show it, long press it to show only that layer, and tap the chart to see the values for that hour." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verfolge Wind, Böen, Wolken, Temperatur, Regen und Wellen im Zeitverlauf. Tippe auf einen Legendeneintrag, um ihn ein- oder auszublenden, halte ihn gedrückt, um nur diese Ebene zu zeigen, und tippe auf das Diagramm, um die Werte dieser Stunde zu sehen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sigue el viento, las ráfagas, las nubes, la temperatura, la lluvia y las olas a lo largo del tiempo. Toca un elemento de la leyenda para ocultarlo o mostrarlo, mantenlo presionado para ver solo esa capa y toca el gráfico para ver los valores de esa hora."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suivez le vent, les rafales, les nuages, la température, la pluie et les vagues dans le temps. Touchez un élément de la légende pour le masquer ou l’afficher, maintenez-le pour n’afficher que cette couche et touchez le graphique pour voir les valeurs de cette heure."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acompanhe vento, rajadas, nuvens, temperatura, chuva e ondas ao longo do tempo. Toque em um item da legenda para ocultá-lo ou mostrá-lo, mantenha pressionado para ver só essa camada e toque no gráfico para ver os valores dessa hora."
-          }
-        }
-      }
-    },
-    "Ventus combines the selected models into one forecast. Tap Forecast models to change the selected sources." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus kombiniert die gewählten Modelle zu einer Vorhersage. Tippe auf Vorhersagemodelle, um die Quellen zu ändern."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus combina los modelos seleccionados en un solo pronóstico. Toca Modelos de pronóstico para cambiar las fuentes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus combine les modèles sélectionnés en une seule prévision. Touchez Modèles de prévision pour changer les sources."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Ventus combina os modelos selecionados em uma única previsão. Toque em Modelos de previsão para mudar as fontes."
-          }
-        }
-      }
-    },
-    "Search spots and places, or use Discover to find new forecasts. Viewing a location doesn’t save it: turn on Also save to Favorites or Also save to Map locations to keep it. Use Manage to rename, reorder or delete. A star marks a favorite and a checkmark the selected location." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suche Spots und Orte oder nutze Entdecken, um neue Vorhersagen zu finden. Das Ansehen eines Ortes speichert ihn nicht: Aktiviere Auch zu Favoriten hinzufügen oder Auch in Kartenorten speichern, um ihn zu behalten. Mit Verwalten kannst du umbenennen, sortieren oder löschen. Ein Stern markiert einen Favoriten, ein Häkchen den ausgewählten Ort."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busca spots y lugares, o usa Descubrir para encontrar nuevos pronósticos. Ver una ubicación no la guarda: activa Guardar también en Favoritos o Guardar también en ubicaciones del mapa para conservarla. Usa Gestionar para renombrar, reordenar o eliminar. Una estrella marca un favorito y una marca de verificación la ubicación seleccionada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherchez des spots et des lieux, ou utilisez Découvrir pour trouver de nouvelles prévisions. Consulter un lieu ne l’enregistre pas : activez Ajouter aussi aux favoris ou Enregistrer aussi dans les lieux de la carte pour le garder. Utilisez Gérer pour renommer, réordonner ou supprimer. Une étoile indique un favori et une coche le lieu sélectionné."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busque spots e lugares ou use Descobrir para encontrar novas previsões. Ver um local não o salva: ative Salvar também nos Favoritos ou Salvar também nos locais do mapa para mantê-lo. Use Gerenciar para renomear, reordenar ou excluir. Uma estrela marca um favorito e uma marca de seleção o local selecionado."
-          }
-        }
-      }
-    },
-    "Learn the dashboard, grid, graph, overview, models, and saved locations." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lerne Dashboard, Tabelle, Diagramm, Übersicht, Modelle und gespeicherte Orte kennen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conoce el panel, la grilla, el gráfico, el resumen, los modelos y las ubicaciones guardadas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Découvrez le tableau de bord, la grille, le graphique, l’aperçu, les modèles et les lieux enregistrés."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conheça o painel, a grade, o gráfico, a visão geral, os modelos e os locais salvos."
-          }
-        }
-      }
-    },
     "" : {
       "shouldTranslate" : false
     },
@@ -330,6 +78,18 @@
       },
       "shouldTranslate" : false
     },
+    "%@ · %@ %@" : {
+      "comment" : "A label displaying the temperature and wind information.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ %3$@"
+          }
+        }
+      }
+    },
     "%@ · %@: %@" : {
       "comment" : "Forecast insight header: location name, forecast hour label, then the summary sentence.",
       "extractionState" : "manual",
@@ -356,6 +116,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · %@: %@"
+          }
+        }
+      }
+    },
+    "%@ %@ · %@" : {
+      "comment" : "A label displaying the wind speed and temperature.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ · %3$@"
           }
         }
       }
@@ -5036,6 +4808,34 @@
         }
       }
     },
+    "Follow wind, gusts, clouds, temperature, rain and waves over time. Tap a legend item to hide or show it, long press it to show only that layer, and tap the chart to see the values for that hour." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfolge Wind, Böen, Wolken, Temperatur, Regen und Wellen im Zeitverlauf. Tippe auf einen Legendeneintrag, um ihn ein- oder auszublenden, halte ihn gedrückt, um nur diese Ebene zu zeigen, und tippe auf das Diagramm, um die Werte dieser Stunde zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue el viento, las ráfagas, las nubes, la temperatura, la lluvia y las olas a lo largo del tiempo. Toca un elemento de la leyenda para ocultarlo o mostrarlo, mantenlo presionado para ver solo esa capa y toca el gráfico para ver los valores de esa hora."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez le vent, les rafales, les nuages, la température, la pluie et les vagues dans le temps. Touchez un élément de la légende pour le masquer ou l’afficher, maintenez-le pour n’afficher que cette couche et touchez le graphique pour voir les valeurs de cette heure."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhe vento, rajadas, nuvens, temperatura, chuva e ondas ao longo do tempo. Toque em um item da legenda para ocultá-lo ou mostrá-lo, mantenha pressionado para ver só essa camada e toque no gráfico para ver os valores dessa hora."
+          }
+        }
+      }
+    },
     "For %@, expect %@." : {
       "localizations" : {
         "de" : {
@@ -5917,6 +5717,34 @@
         }
       }
     },
+    "Free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kostenlos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratuit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grátis"
+          }
+        }
+      }
+    },
     "Free and PRO" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6117,6 +5945,10 @@
           }
         }
       }
+    },
+    "G %@" : {
+      "comment" : "A label that reads \"G\" followed by the wind gust value.",
+      "isCommentAutoGenerated" : true
     },
     "Geographic place" : {
       "localizations" : {
@@ -7276,6 +7108,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Layout"
+          }
+        }
+      }
+    },
+    "Learn the dashboard, grid, graph, overview, models, and saved locations." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lerne Dashboard, Tabelle, Diagramm, Übersicht, Modelle und gespeicherte Orte kennen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conoce el panel, la grilla, el gráfico, el resumen, los modelos y las ubicaciones guardadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Découvrez le tableau de bord, la grille, le graphique, l’aperçu, les modèles et les lieux enregistrés."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conheça o painel, a grade, o gráfico, a visão geral, os modelos e os locais salvos."
           }
         }
       }
@@ -10048,6 +9908,34 @@
         }
       }
     },
+    "Plan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarif"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formule"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano"
+          }
+        }
+      }
+    },
     "Precip. (%@)" : {
       "localizations" : {
         "de" : {
@@ -11835,6 +11723,34 @@
         }
       }
     },
+    "Search spots and places, or use Discover to find new forecasts. Viewing a location doesn’t save it: turn on Also save to Favorites or Also save to Map locations to keep it. Use Manage to rename, reorder or delete. A star marks a favorite and a checkmark the selected location." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche Spots und Orte oder nutze Entdecken, um neue Vorhersagen zu finden. Das Ansehen eines Ortes speichert ihn nicht: Aktiviere Auch zu Favoriten hinzufügen oder Auch in Kartenorten speichern, um ihn zu behalten. Mit Verwalten kannst du umbenennen, sortieren oder löschen. Ein Stern markiert einen Favoriten, ein Häkchen den ausgewählten Ort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca spots y lugares, o usa Descubrir para encontrar nuevos pronósticos. Ver una ubicación no la guarda: activa Guardar también en Favoritos o Guardar también en ubicaciones del mapa para conservarla. Usa Gestionar para renombrar, reordenar o eliminar. Una estrella marca un favorito y una marca de verificación la ubicación seleccionada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherchez des spots et des lieux, ou utilisez Découvrir pour trouver de nouvelles prévisions. Consulter un lieu ne l’enregistre pas : activez Ajouter aussi aux favoris ou Enregistrer aussi dans les lieux de la carte pour le garder. Utilisez Gérer pour renommer, réordonner ou supprimer. Une étoile indique un favori et une coche le lieu sélectionné."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busque spots e lugares ou use Descobrir para encontrar novas previsões. Ver um local não o salva: ative Salvar também nos Favoritos ou Salvar também nos locais do mapa para mantê-lo. Use Gerenciar para renomear, reordenar ou excluir. Uma estrela marca um favorito e uma marca de seleção o local selecionado."
+          }
+        }
+      }
+    },
     "Search Windguru" : {
       "localizations" : {
         "de" : {
@@ -12853,6 +12769,34 @@
         }
       }
     },
+    "Sign in on your iPhone to use your Windguru account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich auf deinem iPhone an, um dein Windguru-Konto zu nutzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia sesión en tu iPhone para usar tu cuenta de Windguru."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous sur votre iPhone pour utiliser votre compte Windguru."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre no seu iPhone para usar sua conta do Windguru."
+          }
+        }
+      }
+    },
     "Sign in to bring your Windguru account and favorites into Ventus." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12907,6 +12851,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entrar no Windguru"
+          }
+        }
+      }
+    },
+    "Signed in as" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angemeldet als"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesión iniciada como"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté en tant que"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado como"
           }
         }
       }
@@ -13762,6 +13734,34 @@
         }
       }
     },
+    "Tap a grid hour to inspect it in the dashboard. Select units from their blue-tinted labels, and compare forecast models in the grid when available." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf eine Stunde in der Tabelle, um sie im Dashboard zu prüfen. Wähle Einheiten über die blau getönten Beschriftungen und vergleiche Vorhersagemodelle in der Tabelle, wenn verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca una hora de la grilla para verla en el panel. Elige las unidades desde las etiquetas en azul y compara los modelos de pronóstico en la grilla cuando estén disponibles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez une heure de la grille pour l’examiner dans le tableau de bord. Choisissez les unités depuis les libellés bleutés et comparez les modèles de prévision dans la grille si disponibles."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque em uma hora da grade para vê-la no painel. Escolha as unidades pelos rótulos em azul e compare os modelos de previsão na grade quando disponíveis."
+          }
+        }
+      }
+    },
     "Tap Done to update the forecast." : {
       "localizations" : {
         "de" : {
@@ -13786,6 +13786,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toque em Concluído para atualizar a previsão."
+          }
+        }
+      }
+    },
+    "Tap Forecast models to choose the sources: select tiles, use Select all or Reset to defaults, then tap Done. In the grid, the model list below the hours lets you toggle or reset models and compare them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf Vorhersagemodelle, um die Quellen zu wählen: Kacheln auswählen, Alle auswählen oder Auf Standard zurücksetzen nutzen und dann auf Fertig tippen. In der Tabelle kannst du Modelle in der Liste unter den Stunden ein- und ausschalten, zurücksetzen und vergleichen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca Modelos de pronóstico para elegir las fuentes: selecciona los mosaicos, usa Seleccionar todo o Restablecer valores predeterminados y luego toca Listo. En la grilla, la lista de modelos bajo las horas permite activarlos, restablecerlos y compararlos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez Modèles de prévision pour choisir les sources : sélectionnez les tuiles, utilisez Tout sélectionner ou Rétablir les valeurs par défaut, puis touchez Terminé. Dans la grille, la liste des modèles sous les heures permet de les activer, de les réinitialiser et de les comparer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque em Modelos de previsão para escolher as fontes: selecione os blocos, use Selecionar tudo ou Restaurar padrões e toque em Concluído. Na grade, a lista de modelos abaixo das horas permite ativar, restaurar e comparar modelos."
+          }
+        }
+      }
+    },
+    "Tap the location name at the top of Dashboard, Forecast Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe oben in Dashboard, Vorhersagetabelle oder Diagramm auf den Ortsnamen, um Windguru-Spots und Orte zu suchen, einen gespeicherten Ort zu wählen oder deinen aktuellen Standort zu nutzen. Tippe auf Fertig, um ihn zu übernehmen, oder auf Abbrechen, um den aktuellen zu behalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el nombre de la ubicación arriba en Panel, Grilla de pronóstico o Gráfico para buscar spots de Windguru y lugares, elegir una ubicación guardada o usar tu ubicación actual. Toca Listo para aplicarla o Cancelar para mantener la actual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez le nom du lieu en haut du Tableau de bord, de la Grille de prévision ou du Graphique pour rechercher des spots Windguru et des lieux, choisir un lieu enregistré ou utiliser votre position. Touchez Terminé pour l’appliquer ou Annuler pour garder le lieu actuel."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no nome do local no topo do Painel, da Grade de previsão ou do Gráfico para buscar spots do Windguru e lugares, escolher um local salvo ou usar sua localização atual. Toque em Concluído para aplicar ou em Cancelar para manter o atual."
+          }
+        }
+      }
+    },
+    "Tap the location name at the top of the screen to search spots and places or pick a saved location, then tap Done. Viewing a new place doesn’t save it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe oben auf den Ortsnamen, um Spots und Orte zu suchen oder einen gespeicherten Ort zu wählen, und tippe dann auf Fertig. Das Ansehen eines neuen Ortes speichert ihn nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el nombre de la ubicación en la parte superior para buscar spots y lugares o elegir una ubicación guardada, y luego toca Listo. Ver un lugar nuevo no lo guarda."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez le nom du lieu en haut de l’écran pour rechercher des spots et des lieux ou choisir un lieu enregistré, puis touchez Terminé. Consulter un nouveau lieu ne l’enregistre pas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no nome do local no topo da tela para buscar spots e lugares ou escolher um local salvo e depois toque em Concluído. Ver um lugar novo não o salva."
           }
         }
       }
@@ -14101,6 +14185,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O ícone mostra a condição do céu — sol, nuvem ou lua — enquanto o vento permanecer calmo a moderado. Quando o maior valor entre o vento sustentado e as rajadas atinge força de brisa forte (Beaufort 6) ou mais, um ícone de vento dedicado assume o lugar: de wind a wind.circle.fill para brisas fortes, símbolos de tornado para temporais, símbolos de tempestade tropical para força de tempestade, e símbolos de furacão no topo da escala."
+          }
+        }
+      }
+    },
+    "The menu opens Dashboard, Forecast Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Menü öffnet Dashboard, Vorhersagetabelle, Diagramm, Übersicht und Einstellungen. Ort, gewählte Stunde und Einheiten bleiben synchron."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El menú abre Panel, Grilla de pronóstico, Gráfico, Resumen y Ajustes. Tu ubicación, la hora seleccionada y las unidades se mantienen sincronizadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le menu ouvre Tableau de bord, Grille de prévision, Graphique, Aperçu et Réglages. Le lieu, l’heure choisie et les unités restent synchronisés."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O menu abre Painel, Grade de previsão, Gráfico, Visão geral e Ajustes. Seu local, a hora selecionada e as unidades ficam sincronizados."
           }
         }
       }
@@ -15234,6 +15346,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Ventus combina os modelos selecionados em uma única previsão com o ajuste padrão do Windguru. Cada hora é uma média ponderada dos modelos que têm um valor para essa hora. O Ventus usa esses pesos como o Windguru os define e não os altera."
+          }
+        }
+      }
+    },
+    "Ventus combines the selected models into one forecast. Tap Forecast models to change the selected sources." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus kombiniert die gewählten Modelle zu einer Vorhersage. Tippe auf Vorhersagemodelle, um die Quellen zu ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus combina los modelos seleccionados en un solo pronóstico. Toca Modelos de pronóstico para cambiar las fuentes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus combine les modèles sélectionnés en une seule prévision. Touchez Modèles de prévision pour changer les sources."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Ventus combina os modelos selecionados em uma única previsão. Toque em Modelos de previsão para mudar as fontes."
           }
         }
       }

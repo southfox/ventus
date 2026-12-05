@@ -8,6 +8,7 @@ import Foundation
 public enum ForecastAlertSweep {
     @MainActor
     public static func run() async {
+        guard FeatureFlags.forecastAlerts else { return }
         let environment = AppEnvironment()
         guard environment.forecastSevereWeatherNotificationsStore.load() else { return }
         let alerts = environment.forecastAlertStore.load().filter { $0.isActive && $0.pushNotificationEnabled }

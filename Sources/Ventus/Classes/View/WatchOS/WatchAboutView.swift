@@ -23,7 +23,7 @@ struct WatchAboutView: View {
                 .frame(maxWidth: .infinity)
 
                 LabeledContent("Version", value: versionDescription)
-                Link(destination: URL(string: "https://github.com/southfox/ventus")!) {
+                CreditLink(destination: URL(string: "https://github.com/southfox/ventus")!) {
                     Label("Ventus on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
             }

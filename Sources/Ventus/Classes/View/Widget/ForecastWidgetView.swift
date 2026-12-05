@@ -69,45 +69,15 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
     @ViewBuilder private var normalContent: some View {
 #if os(watchOS)
         switch displayedFamily {
-        case .accessoryCircular:
-            Image(systemName: entry.symbolName)
-                .font(.title2)
-                .widgetAccentable()
-        case .accessoryInline:
-            Text("\(entry.temperature) · \(entry.wind)")
-                .lineLimit(0)
-        case .accessoryRectangular:
-            HStack {
-                Image(systemName: entry.symbolName).widgetAccentable()
-                VStack(alignment: .leading) {
-                    Text(entry.locationName)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                    Text("\(entry.temperature) · \(entry.wind)").font(.caption)
-                }
-            }
+        case .accessoryCircular, .accessoryInline, .accessoryRectangular, .accessoryCorner:
+            ForecastAccessoryWidgetView(entry: entry, family: displayedFamily)
         default:
             mediumWidgetContent
         }
 #elseif os(iOS)
         switch displayedFamily {
-        case .accessoryCircular:
-            Image(systemName: entry.symbolName)
-                .font(.title2)
-                .widgetAccentable()
-        case .accessoryInline:
-            Text("\(entry.temperature) · \(entry.wind)")
-                .lineLimit(0)
-        case .accessoryRectangular:
-            HStack {
-                Image(systemName: entry.symbolName).widgetAccentable()
-                VStack(alignment: .leading) {
-                    Text(entry.locationName)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                    Text("\(entry.temperature) · \(entry.wind)").font(.caption)
-                }
-            }
+        case .accessoryCircular, .accessoryInline, .accessoryRectangular:
+            ForecastAccessoryWidgetView(entry: entry, family: displayedFamily)
         case .systemSmall:
             smallWidgetContent
         case .systemMedium:

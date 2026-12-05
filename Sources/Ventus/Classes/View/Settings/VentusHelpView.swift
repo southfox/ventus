@@ -110,10 +110,10 @@ public struct VentusHelpView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Link(destination: windguruHelpURL) {
+                    CreditLink(destination: windguruHelpURL) {
                         Label("Open Windguru introductory help".localized, systemImage: "safari")
                     }
-                    Link(destination: windguruModelsURL) {
+                    CreditLink(destination: windguruModelsURL) {
                         Label("Open Windguru forecast model help".localized, systemImage: "safari")
                     }
                 }

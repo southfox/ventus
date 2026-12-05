@@ -35,6 +35,9 @@ import org.forescoop.ventus.ui.common.LambdaViewModelFactory
 import org.forescoop.ventus.ui.common.TemperatureUnit
 import org.forescoop.ventus.ui.common.WindSpeedUnit
 
+
+private const val FORECAST_ALERTS_ENABLED = false
+
 @Composable
 private fun rememberSettingsViewModel(): SettingsViewModel {
     val application = LocalContext.current.applicationContext as VentusApplication
@@ -235,11 +238,13 @@ fun SettingsScreen(
                         checked = severeWeatherAlerts,
                         onCheckedChange = { viewModel.setSevereWeatherAlerts(it) }
                     )
-                    SettingsNavItemRow(
-                        title = stringResource(R.string.forecast_alerts),
-                        icon = Icons.Outlined.Notifications,
-                        onClick = { /* Navigate to alerts */ }
-                    )
+                    if (FORECAST_ALERTS_ENABLED) {
+                        SettingsNavItemRow(
+                            title = stringResource(R.string.forecast_alerts),
+                            icon = Icons.Outlined.Notifications,
+                            onClick = { }
+                        )
+                    }
                 }
             }
             

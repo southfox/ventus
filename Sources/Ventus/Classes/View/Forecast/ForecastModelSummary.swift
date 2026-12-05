@@ -143,7 +143,7 @@ struct ForecastMixInfoView: View {
                 }
 
                 Section {
-                    Link(destination: modelInfoURL) {
+                    CreditLink(destination: modelInfoURL) {
                         Label("About each model on windguru.cz", systemImage: "safari")
                     }
                 }

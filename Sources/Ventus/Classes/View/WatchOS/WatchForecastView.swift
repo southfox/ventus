@@ -72,11 +72,16 @@ public struct WatchForecastView: View {
                 }
             }
         }
+        .environment(\.appEnvironment, environment)
         .modifier(VentusThemeModifier(theme: theme))
         .preferredReadingSize(preferredReadingSize)
         .appLanguage(appLanguage)
         .task { await loadForecast() }
         .onChange(of: selectedSpotID) { _, _ in Task { await loadForecast() } }
+        .onChange(of: widgetUnits) { _, _ in updateWidget() }
+        .onReceive(NotificationCenter.default.publisher(for: WatchAccountSync.didChangeNotification)) { _ in
+            Task { await loadForecast(forceRefresh: true) }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 theme = environment.ventusThemeStore.load()
@@ -239,10 +244,13 @@ public struct WatchForecastView: View {
         }
         do {
             errorMessage = nil
-            forecast = try await forecastService.bestForecast(bySpotId: selectedSpotID, model: nil)
+            let username = environment.windguruCredentialStore.activeUsername()
+            let password = username.flatMap(environment.windguruCredentialStore.password(for:))
+            forecast = try await forecastService.bestForecast(bySpotId: selectedSpotID, model: nil, username: username, password: password)
             selectedHour = forecast?.currentForecastHour
             selectedModelID = forecast?.model
             if let forecast {
+                updateWidget()
                 recentForecasts.store(forecast, for: key)
                 environment.forecastCacheStore.saveRecent(StoredRecentForecast(
                     forecast: forecast,
@@ -270,6 +278,31 @@ public struct WatchForecastView: View {
         forecast = cached
         selectedHour = cached.currentForecastHour
         selectedModelID = cached.model
+        updateWidget()
+    }
+
+    private var widgetUnits: ForecastUnitPreferences {
+        ForecastUnitPreferences(
+            temperatureUnit: temperatureUnit,
+            windSpeedUnit: windSpeedUnit,
+            waveHeightUnit: waveHeightUnit,
+            pressureUnit: pressureUnit,
+            precipitationUnit: precipitationUnit,
+            freezingLevelUnit: freezingLevelUnit
+        )
+    }
+
+    private func updateWidget() {
+        if environment.selectedSpotStore.load() != selectedSpotID {
+            environment.selectedSpotStore.save(selectedSpotID)
+        }
+        environment.ventusForecastUnitStore.save(widgetUnits)
+        guard let forecast, forecast.id_spot == selectedSpotID else { return }
+        environment.sharedForecastSnapshotStore.save(.make(
+            from: forecast,
+            units: widgetUnits,
+            gridHourStepStore: environment.gridHourStepStore
+        ))
     }
 
     private var selectedLocation: WatchLocation? { locations.first { $0.spotID == selectedSpotID } }

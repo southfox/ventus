@@ -37,12 +37,18 @@ public final class WindguruAccount: ObservableObject {
         self.isProUser = isProUser
         try? credentialStore.saveActiveUsername(username)
         try? credentialStore.saveActiveProUser(isProUser)
+#if canImport(WatchConnectivity) && os(iOS)
+        WatchAccountSync.shared.sendAccount()
+#endif
     }
 
     public func update(profile: User) {
         self.profile = profile
         isProUser = profile.isPro
         try? credentialStore.saveActiveProUser(profile.isPro)
+#if canImport(WatchConnectivity) && os(iOS)
+        WatchAccountSync.shared.sendAccount()
+#endif
     }
 
     public func signOut() {
@@ -52,5 +58,8 @@ public final class WindguruAccount: ObservableObject {
         profile = nil
         credentialStore.removeActiveUsername()
         credentialStore.removeActiveProUser()
+#if canImport(WatchConnectivity) && os(iOS)
+        WatchAccountSync.shared.sendAccount()
+#endif
     }
 }
