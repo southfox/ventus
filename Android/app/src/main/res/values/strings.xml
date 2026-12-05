@@ -131,7 +131,6 @@
     <string name="favorites_header">Favorites</string>
     <string name="spots_header">Spots</string>
     <string name="no_spots_found">No spots found</string>
-    <string name="enter_city_or_spot">Enter a city or spot</string>
     <string name="current_location">Current location</string>
     <string name="favorite">Favorite</string>
     <string name="menu">Menu</string>
@@ -330,4 +329,14 @@
     <string name="graph_layer_show_only">Show only this layer</string>
     <string name="graph_series_summary">%1$s from %2$s to %3$s</string>
     <string name="graph_close_values">Close</string>
+    <string name="search_also_favorite">Also save to Favorites</string>
+    <string name="search_choose_location">Choose location</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_searching">Searching spots…</string>
+    <string name="search_hint">Search a city, a Windguru spot or its ID. Viewing a forecast doesn’t save the location.</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_min_chars">Type at least 3 characters</string>
+    <string name="search_failed">Couldn’t search Windguru. Check your connection and try again.</string>
+    <string name="search_no_results_hint">Try another search or filter.</string>
+    <string name="search_selected">Selected</string>
 </resources>

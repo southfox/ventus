@@ -182,7 +182,13 @@ class MainActivity : AppCompatActivity() {
                         )
                     }
                     composable("search") {
+                        val searchState by dashboardViewModel.uiState.collectAsState()
                         SpotSearchScreen(
+                            currentSpotId = (searchState as? DashboardUiState.Success)?.spotForecast?.idSpot,
+                            onCurrentLocation = {
+                                dashboardViewModel.loadForecastForCurrentLocation()
+                                navController.popBackStack()
+                            },
                             onSpotSelected = { spotId ->
                                 dashboardViewModel.loadForecast(spotId)
                                 navController.popBackStack()

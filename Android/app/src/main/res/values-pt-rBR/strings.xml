@@ -127,7 +127,6 @@
     <string name="favorites_header">Favoritos</string>
     <string name="spots_header">Locais</string>
     <string name="no_spots_found">Nenhum local encontrado</string>
-    <string name="enter_city_or_spot">Digite uma cidade ou local</string>
     <string name="favorite">Favorito</string>
     <string name="menu">Menu</string>
     <string name="previous_hour">Hora anterior</string>
@@ -333,4 +332,14 @@
     <string name="graph_layer_show_only">Mostrar só esta camada</string>
     <string name="graph_series_summary">%1$s de %2$s a %3$s</string>
     <string name="graph_close_values">Fechar</string>
+    <string name="search_also_favorite">Salvar também nos Favoritos</string>
+    <string name="search_choose_location">Escolher localização</string>
+    <string name="search_clear">Limpo</string>
+    <string name="search_searching">Buscando spots…</string>
+    <string name="search_hint">Busque uma cidade, um spot do Windguru ou o ID. Ver uma previsão não salva o local.</string>
+    <string name="search_recent">Buscas recentes</string>
+    <string name="search_min_chars">Digite pelo menos 3 caracteres</string>
+    <string name="search_failed">Não foi possível buscar no Windguru. Verifique sua conexão e tente novamente.</string>
+    <string name="search_no_results_hint">Tente outra busca ou outro filtro.</string>
+    <string name="search_selected">Selecionado</string>
 </resources>
