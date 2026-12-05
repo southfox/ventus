@@ -72,6 +72,7 @@ public struct WatchForecastView: View {
                 }
             }
         }
+        .environment(\.appEnvironment, environment)
         .modifier(VentusThemeModifier(theme: theme))
         .preferredReadingSize(preferredReadingSize)
         .appLanguage(appLanguage)
