@@ -37,8 +37,18 @@ import org.forescoop.ventus.ui.common.LambdaViewModelFactory
 import org.forescoop.ventus.util.LocationTracker
 
 class MainActivity : AppCompatActivity() {
+    private val widgetSpotId = androidx.compose.runtime.mutableStateOf<String?>(null)
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra(org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.EXTRA_SPOT_ID)?.let { widgetSpotId.value = it }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            widgetSpotId.value = intent.getStringExtra(org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.EXTRA_SPOT_ID)
+        }
         val app = application as VentusApplication
         val analytics = app.analytics
         val locationTracker = LocationTracker(app)
@@ -71,6 +81,13 @@ class MainActivity : AppCompatActivity() {
                             launchSingleTop = true
                         }
                     }
+                }
+
+                val widgetSpot by widgetSpotId
+                LaunchedEffect(widgetSpot) {
+                    val spot = widgetSpot ?: return@LaunchedEffect
+                    widgetSpotId.value = null
+                    dashboardViewModel.loadForecast(spot)
                 }
 
                 LaunchedEffect(navController) {

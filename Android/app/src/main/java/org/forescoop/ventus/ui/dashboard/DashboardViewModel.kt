@@ -252,7 +252,7 @@ class DashboardViewModel(
         if (!forceRefresh) {
             recentForecasts.fresh(recentKey)?.let { entry ->
                 showRecentForecast(entry)
-                viewModelScope.launch { preferenceStore.saveString("last_spot_id", spotId) }
+                viewModelScope.launch { saveLastSpot(spotId) }
                 return
             }
         }
@@ -261,7 +261,7 @@ class DashboardViewModel(
             _error.value = null
             _selectedHour.value = null // Reset selected hour for new spot
             if (!forceRefresh && showStoredForecast(recentKey)) {
-                preferenceStore.saveString("last_spot_id", spotId)
+                saveLastSpot(spotId)
                 if (generation == loadGeneration) _loading.value = false
                 return@launch
             }
@@ -291,7 +291,7 @@ class DashboardViewModel(
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
                 rememberForecast(recentKey, forecast)
-                preferenceStore.saveString("last_spot_id", spotId)
+                saveLastSpot(spotId)
                 analytics.log(AnalyticsEvent.ForecastLoadSucceeded(spotId))
             } catch (e: CancellationException) {
                 throw e
@@ -391,6 +391,11 @@ class DashboardViewModel(
         return true
     }
 
+    private suspend fun saveLastSpot(spotId: String) {
+        preferenceStore.saveString("last_spot_id", spotId)
+        runCatching { org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.refresh(getApplication()) }
+    }
+
     private suspend fun rememberForecast(key: String, forecast: SpotForecast) {
         val now = System.currentTimeMillis()
         recentForecasts.store(key, forecast, now)
@@ -398,6 +403,7 @@ class DashboardViewModel(
             recentForecastStore.save(key, forecast, now)
             recentForecastStore.prune(RecentForecastCache.STORED_LIMIT, RecentForecastCache.STORED_MAX_AGE_MILLIS, now)
         }
+        runCatching { org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.refresh(getApplication()) }
     }
 
     private fun showRecentForecast(entry: RecentForecastCache.Entry<SpotForecast>) {

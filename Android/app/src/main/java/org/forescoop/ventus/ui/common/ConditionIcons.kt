@@ -42,3 +42,25 @@ fun conditionImageVector(symbolName: String): ImageVector = when {
     symbolName.startsWith("wind") -> Icons.Outlined.Air
     else -> Icons.Outlined.WbSunny
 }
+
+fun conditionDrawable(symbolName: String): Int = when {
+    symbolName == "sun.max.fill" -> org.forescoop.ventus.R.drawable.ic_cond_sun
+    symbolName == "sun.haze.fill" || symbolName == "sun.haze" -> org.forescoop.ventus.R.drawable.ic_cond_haze
+    symbolName == "moon.stars.fill" -> org.forescoop.ventus.R.drawable.ic_cond_moon
+    symbolName == "sparkles" -> org.forescoop.ventus.R.drawable.ic_cond_stars
+    symbolName == "cloud.sun.fill" -> org.forescoop.ventus.R.drawable.ic_cond_cloud_sun
+    symbolName == "cloud.moon.fill" -> org.forescoop.ventus.R.drawable.ic_cond_cloud_moon
+    symbolName == "cloud.fill" -> org.forescoop.ventus.R.drawable.ic_cond_cloud_fill
+    symbolName == "cloud" -> org.forescoop.ventus.R.drawable.ic_cond_cloud
+    symbolName == "cloud.fog.fill" -> org.forescoop.ventus.R.drawable.ic_cond_fog
+    symbolName == "cloud.drizzle.fill" -> org.forescoop.ventus.R.drawable.ic_cond_drizzle
+    symbolName == "cloud.heavyrain.fill" -> org.forescoop.ventus.R.drawable.ic_cond_heavy_rain
+    symbolName.contains("rain") -> org.forescoop.ventus.R.drawable.ic_cond_rain
+    symbolName == "cloud.sleet.fill" -> org.forescoop.ventus.R.drawable.ic_cond_sleet
+    symbolName.contains("snow") -> org.forescoop.ventus.R.drawable.ic_cond_snow
+    symbolName.startsWith("hurricane") -> org.forescoop.ventus.R.drawable.ic_cond_hurricane
+    symbolName.startsWith("tropicalstorm") -> org.forescoop.ventus.R.drawable.ic_cond_storm
+    symbolName.startsWith("tornado") -> org.forescoop.ventus.R.drawable.ic_cond_tornado
+    symbolName.startsWith("wind") -> org.forescoop.ventus.R.drawable.ic_cond_wind
+    else -> org.forescoop.ventus.R.drawable.ic_cond_sun
+}

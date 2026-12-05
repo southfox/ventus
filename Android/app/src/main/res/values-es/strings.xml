@@ -349,4 +349,14 @@
     <string name="settings_astronomy_footer">Mostrar fases lunares, iluminación, salida y puesta de la luna en los pronósticos.</string>
     <string name="settings_moon_phases">Fases lunares</string>
     <string name="settings_forecast_hour_step">Intervalo horario del pronóstico</string>
+    <string name="widget_cond_snow">Nieve</string>
+    <string name="widget_cond_rain">Lluvia</string>
+    <string name="widget_cond_fog">Niebla</string>
+    <string name="widget_cond_overcast">Cubierto</string>
+    <string name="widget_cond_partly">Parcialmente nublado</string>
+    <string name="widget_cond_cloudy">Nublado</string>
+    <string name="widget_cond_windy">Ventoso</string>
+    <string name="widget_cond_clear">Despejado</string>
+    <string name="widget_gusts">Ráfagas</string>
+    <string name="widget_updated">Actualizado %1$s</string>
 </resources>

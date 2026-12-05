@@ -349,4 +349,14 @@
     <string name="settings_astronomy_footer">Afficher les phases de la lune, l’illumination, le lever et le coucher de la lune dans les prévisions.</string>
     <string name="settings_moon_phases">Phases de la lune</string>
     <string name="settings_forecast_hour_step">Intervalle horaire des prévisions</string>
+    <string name="widget_cond_snow">Neige</string>
+    <string name="widget_cond_rain">Pluie</string>
+    <string name="widget_cond_fog">Brouillard</string>
+    <string name="widget_cond_overcast">Couvert</string>
+    <string name="widget_cond_partly">Partiellement nuageux</string>
+    <string name="widget_cond_cloudy">Nuageux</string>
+    <string name="widget_cond_windy">Venteux</string>
+    <string name="widget_cond_clear">Dégagé</string>
+    <string name="widget_gusts">Rafales</string>
+    <string name="widget_updated">Mis à jour %1$s</string>
 </resources>

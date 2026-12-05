@@ -346,4 +346,14 @@
     <string name="settings_astronomy_footer">Show moon phases, illumination, moonrise, and moonset across forecasts.</string>
     <string name="settings_moon_phases">Moon phases</string>
     <string name="settings_forecast_hour_step">Forecast hour step</string>
+    <string name="widget_cond_snow">Snow</string>
+    <string name="widget_cond_rain">Rain</string>
+    <string name="widget_cond_fog">Foggy</string>
+    <string name="widget_cond_overcast">Overcast</string>
+    <string name="widget_cond_partly">Partly cloudy</string>
+    <string name="widget_cond_cloudy">Cloudy</string>
+    <string name="widget_cond_windy">Windy</string>
+    <string name="widget_cond_clear">Clear</string>
+    <string name="widget_gusts">Gusts</string>
+    <string name="widget_updated">Updated %1$s</string>
 </resources>

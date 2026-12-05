@@ -19,7 +19,9 @@ data class ForecastWidgetEntry(
     val insight: String,
     val hourly: List<ForecastWidgetHour> = emptyList(),
     val daily: List<ForecastWidgetDay> = emptyList(),
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val spotId: String? = null,
+    val updated: String? = null
 ) {
     companion object {
         val placeholder = ForecastWidgetEntry(
@@ -46,7 +48,8 @@ data class ForecastWidgetEntry(
 data class ForecastWidgetHour(
     val label: String,
     val symbolName: String,
-    val temperature: String
+    val temperature: String,
+    val temperatureCelsius: Double = 0.0
 )
 
 data class ForecastWidgetDay(

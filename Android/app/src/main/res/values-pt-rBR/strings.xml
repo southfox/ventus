@@ -349,4 +349,14 @@
     <string name="settings_astronomy_footer">Mostrar fases da lua, iluminação, nascer e pôr da lua nas previsões.</string>
     <string name="settings_moon_phases">Fases da lua</string>
     <string name="settings_forecast_hour_step">Intervalo de horas da previsão</string>
+    <string name="widget_cond_snow">Neve</string>
+    <string name="widget_cond_rain">Chuva</string>
+    <string name="widget_cond_fog">Névoa</string>
+    <string name="widget_cond_overcast">Encoberto</string>
+    <string name="widget_cond_partly">Parcialmente nublado</string>
+    <string name="widget_cond_cloudy">Nublado</string>
+    <string name="widget_cond_windy">Ventoso</string>
+    <string name="widget_cond_clear">Limpo</string>
+    <string name="widget_gusts">Rajadas</string>
+    <string name="widget_updated">Atualizado %1$s</string>
 </resources>
