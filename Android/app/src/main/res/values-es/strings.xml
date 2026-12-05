@@ -35,14 +35,6 @@
     <string name="wind_section">Viento</string>
     <string name="weather_section">Tiempo</string>
 
-    <string name="moon_new">Luna nueva</string>
-    <string name="moon_waxing_crescent">Luna creciente</string>
-    <string name="moon_first_quarter">Cuarto creciente</string>
-    <string name="moon_waxing_gibbous">Gibosa creciente</string>
-    <string name="moon_full">Luna llena</string>
-    <string name="moon_waning_gibbous">Gibosa menguante</string>
-    <string name="moon_last_quarter">Cuarto Menguante</string>
-    <string name="moon_waning_crescent">Luna menguante</string>
 
     <string name="summary_real_temp">lectura real, corregida por altitud</string>
     <string name="summary_model_temp">lectura del modelo, sin corrección de altitud disponible</string>

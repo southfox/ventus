@@ -1,6 +1,6 @@
 package org.forescoop.ventus.data.model
 
-import org.forescoop.ventus.R
+import org.forescoop.ventus.core.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

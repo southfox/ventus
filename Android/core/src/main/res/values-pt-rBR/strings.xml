@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="moon_new">Lua nova</string>
+    <string name="moon_waxing_crescent">Lua crescente</string>
+    <string name="moon_first_quarter">Quarto crescente</string>
+    <string name="moon_waxing_gibbous">Lua gibosa crescente</string>
+    <string name="moon_full">Lua cheia</string>
+    <string name="moon_waning_gibbous">Lua gibosa minguante</string>
+    <string name="moon_last_quarter">Quarto Minguante</string>
+    <string name="moon_waning_crescent">Lua minguante</string>
+</resources>

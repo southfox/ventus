@@ -5,7 +5,7 @@
 
 package org.forescoop.ventus.data.model
 
-import org.forescoop.ventus.R
+import org.forescoop.ventus.core.R
 import org.shredzone.commons.suncalc.MoonIllumination
 import org.shredzone.commons.suncalc.MoonTimes
 import java.time.ZonedDateTime

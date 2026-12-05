@@ -11,7 +11,7 @@ import com.google.gson.GsonBuilder
 import okhttp3.OkHttpClient
 import okhttp3.internal.platform.Platform
 import okhttp3.logging.HttpLoggingInterceptor
-import org.forescoop.ventus.BuildConfig
+import org.forescoop.ventus.core.BuildConfig
 import org.forescoop.ventus.data.model.*
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory

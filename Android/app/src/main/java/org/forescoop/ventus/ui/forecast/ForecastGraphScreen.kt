@@ -730,7 +730,7 @@ private fun createPoints(source: SpotForecast, tempUnit: TemperatureUnit = Tempe
                 date = eventDate,
                 wind = (prev.wind + next.wind) / 2,
                 gust = (prev.gust + next.gust) / 2,
-                direction = if (prev.direction != null && next.direction != null) (prev.direction + next.direction) / 2 else prev.direction ?: next.direction,
+                direction = prev.direction?.let { p -> next.direction?.let { n -> (p + n) / 2 } } ?: prev.direction ?: next.direction,
                 cloudCover = (prev.cloudCover + next.cloudCover) / 2,
                 humidity = (prev.humidity + next.humidity) / 2,
                 pressure = (prev.pressure + next.pressure) / 2,
