@@ -1,0 +1,182 @@
+package org.forescoop.ventus.ui.common
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ShowChart
+import androidx.compose.material.icons.outlined.Air
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Contrast
+import androidx.compose.material.icons.outlined.FormatListNumbered
+import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.TableChart
+import androidx.compose.material.icons.outlined.Thermostat
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import org.forescoop.ventus.R
+import org.forescoop.ventus.ui.theme.VentusShapes
+import org.forescoop.ventus.ui.theme.VentusSpacing
+
+@Composable
+fun VentusHelpDialog(onDismiss: () -> Unit) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Box(modifier = Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+                VentusHelpContent(modifier = Modifier.widthIn(max = 760.dp))
+                IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(VentusSpacing.s)) {
+                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.help_close))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun VentusHelpContent(modifier: Modifier = Modifier) {
+    val uriHandler = LocalUriHandler.current
+    val accent = MaterialTheme.colorScheme.primary
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(VentusSpacing.xl)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.s), modifier = Modifier.padding(end = 40.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.Air, contentDescription = null, tint = accent, modifier = Modifier.size(30.dp))
+                Spacer(Modifier.width(VentusSpacing.s))
+                Text(
+                    stringResource(R.string.help_welcome),
+                    style = MaterialTheme.typography.headlineLarge,
+                    modifier = Modifier.semantics { heading() }
+                )
+            }
+            Text(stringResource(R.string.help_tagline), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+
+        HelpSection(Icons.Outlined.FormatListNumbered, stringResource(R.string.help_quick_guide)) {
+            HelpStep(1, stringResource(R.string.help_step1_title), stringResource(R.string.help_step1_detail))
+            HelpStep(2, stringResource(R.string.help_step2_title), stringResource(R.string.help_step2_detail))
+            HelpStep(3, stringResource(R.string.help_step3_title), stringResource(R.string.help_step3_detail))
+        }
+
+        HelpSection(Icons.Outlined.Memory, stringResource(R.string.help_models_title)) {
+            HelpFeature(Icons.Outlined.Memory, stringResource(R.string.help_models_location_title), stringResource(R.string.help_models_location_detail))
+            HelpFeature(Icons.Outlined.Hub, stringResource(R.string.models_title), stringResource(R.string.help_models_mix_detail))
+            HelpFeature(Icons.Outlined.Checklist, stringResource(R.string.help_models_choose_title), stringResource(R.string.help_models_choose_detail))
+        }
+
+        HelpSection(Icons.Outlined.AutoStories, stringResource(R.string.help_essentials)) {
+            HelpFeature(Icons.Outlined.TableChart, stringResource(R.string.help_grid_title), stringResource(R.string.help_grid_detail))
+            HelpFeature(Icons.AutoMirrored.Filled.ShowChart, stringResource(R.string.help_graph_title), stringResource(R.string.help_graph_detail))
+            HelpFeature(Icons.Outlined.Contrast, stringResource(R.string.help_appearance_title), stringResource(R.string.help_appearance_detail))
+        }
+
+        HelpSection(Icons.Outlined.Visibility, stringResource(R.string.help_icons)) {
+            HelpFeature(Icons.Outlined.Thermostat, stringResource(R.string.help_real_temp_title), stringResource(R.string.help_real_temp_detail))
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.s)) {
+            HelpLink(stringResource(R.string.help_open_intro)) { uriHandler.openUri("https://www.windguru.cz/help.php") }
+            HelpLink(stringResource(R.string.help_open_models)) { uriHandler.openUri("https://www.windguru.cz/help.php?sec=models") }
+        }
+    }
+}
+
+@Composable
+private fun HelpSection(icon: ImageVector, title: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.s)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics(mergeDescendants = true) { heading() }) {
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(VentusSpacing.s))
+            Text(title, style = MaterialTheme.typography.titleMedium)
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surface, VentusShapes.card)
+                .padding(VentusSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(VentusSpacing.l)
+        ) { content() }
+    }
+}
+
+@Composable
+private fun HelpStep(number: Int, title: String, detail: String) {
+    Row(modifier = Modifier.semantics(mergeDescendants = true) {}) {
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .background(MaterialTheme.colorScheme.primary, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("$number", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.width(VentusSpacing.m))
+        Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.xxs)) {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun HelpFeature(icon: ImageVector, title: String, detail: String) {
+    Row(modifier = Modifier.semantics(mergeDescendants = true) {}) {
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp).padding(top = 2.dp))
+        Spacer(Modifier.width(VentusSpacing.m))
+        Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.xxs)) {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun HelpLink(title: String, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.clickable(role = Role.Button, onClick = onClick).padding(vertical = VentusSpacing.xs)
+    ) {
+        Icon(Icons.Outlined.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(VentusSpacing.s))
+        Text(title, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+    }
+}
