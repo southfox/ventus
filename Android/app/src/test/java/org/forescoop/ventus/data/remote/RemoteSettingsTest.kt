@@ -58,6 +58,25 @@ class RemoteSettingsTest {
     }
 
     @Test
+    fun malformedUrlsKeepDefaults() {
+        listOf("https:///", "https://example.com:bad/", "https://exa mple.com/", "https://", "ftp://example.com/").forEach { url ->
+            val settings = RemoteSettings.parse(mapOf(
+                RemoteSettings.KEY_WINDGURU_API to """{"baseUrl":"$url"}""",
+                RemoteSettings.KEY_LINKS to """{"help":"$url","models":"$url","playStore":"$url"}""",
+                RemoteSettings.KEY_MESSAGE_BANNER to """{"title":"Hi","link":"$url"}"""
+            ))
+            assertEquals(url, defaults.windguruBaseUrl, settings.windguruBaseUrl)
+            assertEquals(url, defaults.helpUrl, settings.helpUrl)
+            assertEquals(url, defaults.modelsHelpUrl, settings.modelsHelpUrl)
+            assertEquals(url, defaults.storeUrl, settings.storeUrl)
+            assertNull(url, settings.banner?.link)
+        }
+        assertEquals("https://example.com:8443/api/", RemoteSettings.parse(mapOf(
+            RemoteSettings.KEY_WINDGURU_API to """{"baseUrl":"https://example.com:8443/api"}"""
+        )).windguruBaseUrl)
+    }
+
+    @Test
     fun versionComparison() {
         assertEquals(0, RemoteSettings.compareVersions("1.1", "1.1.0"))
         assertTrue(RemoteSettings.compareVersions("1.10", "1.9") > 0)

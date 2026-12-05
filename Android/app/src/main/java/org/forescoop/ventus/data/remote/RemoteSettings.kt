@@ -7,6 +7,7 @@ import com.google.gson.JsonParser
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 data class RemoteBanner(
     val id: String,
@@ -165,6 +166,7 @@ data class RemoteSettings(
 
         private fun isModelId(value: String) = value.matches(Regex("[0-9]{1,5}"))
         private fun isVersion(value: String) = value.matches(Regex("[0-9]+(\\.[0-9]+){0,3}"))
-        private fun isHttps(value: String) = value.startsWith("https://") && value.length > 8 && ' ' !in value
+        private fun isHttps(value: String) =
+            value.startsWith("https://") && value.toHttpUrlOrNull()?.let { it.isHttps && it.host.isNotEmpty() } == true
     }
 }
