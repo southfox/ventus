@@ -8,7 +8,6 @@
     <string name="weather_background">Arrière-plan météo</string>
     <string name="appearance">Apparence</string>
     <string name="appearance_footer">Système suit le réglage d\'apparence claire ou sombre de cet appareil.</string>
-    <string name="theme">Thème</string>
     <string name="theme_footer">Les thèmes changent les couleurs et la typographie sans modifier la taille du texte. « Système par défaut » suit l\'apparence actuelle de l\'appareil.</string>
     <string name="language">Langue</string>
     <string name="language_footer">« Système » suit la langue de l\'appareil. Choisir une langue la remplace uniquement pour Ventus.</string>
@@ -235,7 +234,6 @@
     <string name="metal">Metal</string>
     <string name="spritekit">SpriteKit</string>
     <string name="current_location">Position actuelle</string>
-    <string name="a11y_selected">Sélectionné</string>
     <string name="graph_unavailable">Graphique indisponible</string>
     <string name="toggle_labels">Afficher ou masquer les libellés</string>
     <string name="clear_search">Effacer la recherche</string>
@@ -342,4 +340,13 @@
     <string name="search_failed">Impossible de rechercher sur Windguru. Vérifiez votre connexion et réessayez.</string>
     <string name="search_no_results_hint">Essayez une autre recherche ou un autre filtre.</string>
     <string name="search_selected">Sélectionné</string>
+    <string name="settings_layout">Disposition</string>
+    <string name="settings_layout_footer">Choisissez la présentation par défaut des prévisions sur cet appareil.</string>
+    <string name="settings_hourly">Toutes les heures</string>
+    <string name="settings_animations_footer">L\'animation sélectionnée est utilisée comme arrière-plan de prévision sur cet appareil.</string>
+    <string name="settings_display">Affichage</string>
+    <string name="settings_astronomy">Astronomie</string>
+    <string name="settings_astronomy_footer">Afficher les phases de la lune, l’illumination, le lever et le coucher de la lune dans les prévisions.</string>
+    <string name="settings_moon_phases">Phases de la lune</string>
+    <string name="settings_forecast_hour_step">Intervalle horaire des prévisions</string>
 </resources>

@@ -7,6 +7,8 @@
 //
 package org.forescoop.ventus
 
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.flow.first
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -56,6 +58,20 @@ class MainActivity : AppCompatActivity() {
                         ) 
                     }
                 )
+
+                var appliedDefaultView by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    if (appliedDefaultView) return@LaunchedEffect
+                    appliedDefaultView = true
+                    val mode = org.forescoop.ventus.data.local.PreferenceStore(applicationContext)
+                        .getString(org.forescoop.ventus.data.local.PreferenceStore.KEY_FORECAST_VIEW).first()
+                    if (mode in setOf("grid", "graph", "overview")) {
+                        navController.navigate(mode!!) {
+                            popUpTo("dashboard") { saveState = true }
+                            launchSingleTop = true
+                        }
+                    }
+                }
 
                 LaunchedEffect(navController) {
                     navController.currentBackStackEntryFlow.collect { entry ->

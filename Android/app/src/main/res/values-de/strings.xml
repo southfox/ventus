@@ -8,7 +8,6 @@
     <string name="weather_background">Wetterhintergrund</string>
     <string name="appearance">Erscheinungsbild</string>
     <string name="appearance_footer">System folgt der Hell/Dunkel-Einstellung dieses Geräts.</string>
-    <string name="theme">Thema</string>
     <string name="theme_footer">Themen ändern Farben und Schriftdesign, ohne die Textgröße zu ändern. \"Systemstandard\" folgt dem aktuellen Erscheinungsbild des Geräts.</string>
     <string name="language">Sprache</string>
     <string name="language_footer">\"System\" folgt der Gerätesprache. Die Wahl einer Sprache setzt sie nur für Ventus außer Kraft.</string>
@@ -234,7 +233,6 @@
     <string name="metal">Metal</string>
     <string name="spritekit">SpriteKit</string>
     <string name="current_location">Aktueller Standort</string>
-    <string name="a11y_selected">Ausgewählt</string>
     <string name="graph_unavailable">Diagramm nicht verfügbar</string>
     <string name="toggle_labels">Beschriftungen ein- oder ausblenden</string>
     <string name="clear_search">Suche löschen</string>
@@ -338,4 +336,13 @@
     <string name="search_failed">Die Windguru-Suche ist fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="search_no_results_hint">Versuche eine andere Suche oder einen anderen Filter.</string>
     <string name="search_selected">Ausgewählt</string>
+    <string name="settings_layout">Layout</string>
+    <string name="settings_layout_footer">Wähle die Standarddarstellung für Vorhersagen auf diesem Gerät.</string>
+    <string name="settings_hourly">Stündlich</string>
+    <string name="settings_animations_footer">Die ausgewählte Animation wird auf diesem Gerät als Vorhersagehintergrund verwendet.</string>
+    <string name="settings_display">Anzeige</string>
+    <string name="settings_astronomy">Astronomie</string>
+    <string name="settings_astronomy_footer">Mondphasen, Beleuchtung, Mondaufgang und Monduntergang in allen Vorhersagen anzeigen.</string>
+    <string name="settings_moon_phases">Mondphasen</string>
+    <string name="settings_forecast_hour_step">Stundenschritt der Vorhersage</string>
 </resources>

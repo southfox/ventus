@@ -123,6 +123,8 @@ class PreferenceStore(private val context: Context) {
         const val KEY_TUTORIAL_AUTOMATIC = "tutorial_automatically_shows"
         const val KEY_LANGUAGE_CODE = "language_code"
         const val KEY_SEVERE_WEATHER_ALERTS = "severe_weather_alerts"
+        const val KEY_MOON_PHASES = "forecast_moon_phases_enabled"
+        const val KEY_FORECAST_VIEW = "forecast_view_mode"
         const val KEY_EXPAND_LABELS = "expand_labels"
     }
 }

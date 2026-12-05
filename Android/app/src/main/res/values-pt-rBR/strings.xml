@@ -8,7 +8,6 @@
     <string name="weather_background">Plano de fundo do clima</string>
     <string name="appearance">Aparência</string>
     <string name="appearance_footer">Sistema segue a configuração de aparência clara ou escura deste dispositivo.</string>
-    <string name="theme">Tema</string>
     <string name="theme_footer">Os temas mudam as cores e o design da fonte sem alterar o tamanho do texto. \"Padrão do sistema\" segue a aparência atual do dispositivo.</string>
     <string name="language">Idioma</string>
     <string name="language_footer">\"Sistema\" segue o idioma do dispositivo. Escolher um idioma o substitui apenas para o Ventus.</string>
@@ -235,7 +234,6 @@
     <string name="metal">Metal</string>
     <string name="spritekit">SpriteKit</string>
     <string name="current_location">Localização atual</string>
-    <string name="a11y_selected">Selecionado</string>
     <string name="graph_unavailable">Gráfico indisponível</string>
     <string name="toggle_labels">Mostrar ou ocultar rótulos</string>
     <string name="clear_search">Limpar busca</string>
@@ -342,4 +340,13 @@
     <string name="search_failed">Não foi possível buscar no Windguru. Verifique sua conexão e tente novamente.</string>
     <string name="search_no_results_hint">Tente outra busca ou outro filtro.</string>
     <string name="search_selected">Selecionado</string>
+    <string name="settings_layout">Layout</string>
+    <string name="settings_layout_footer">Escolha a apresentação padrão das previsões neste dispositivo.</string>
+    <string name="settings_hourly">A cada hora</string>
+    <string name="settings_animations_footer">A animação selecionada é usada como plano de fundo da previsão neste dispositivo.</string>
+    <string name="settings_display">Tela</string>
+    <string name="settings_astronomy">Astronomia</string>
+    <string name="settings_astronomy_footer">Mostrar fases da lua, iluminação, nascer e pôr da lua nas previsões.</string>
+    <string name="settings_moon_phases">Fases da lua</string>
+    <string name="settings_forecast_hour_step">Intervalo de horas da previsão</string>
 </resources>

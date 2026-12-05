@@ -9,7 +9,6 @@
     <string name="weather_background">Weather background</string>
     <string name="appearance">Appearance</string>
     <string name="appearance_footer">System follows this device\'s Light or Dark appearance setting.</string>
-    <string name="theme">Theme</string>
     <string name="theme_footer">Themes change colors and font design without changing text sizes. System Default follows the current device appearance.</string>
     <string name="language">Language</string>
     <string name="language_footer">System follows the device\'s language. Choosing a language overrides it for Ventus only.</string>
@@ -235,7 +234,6 @@
     <string name="help_grid_detail">Scroll through the hours to see every forecast field side by side.</string>
     <string name="help_graph_detail">Follow wind, gusts, clouds, temperature, rain and waves over time.</string>
     <string name="help_appearance_detail">Choose System, Light or Dark in Settings, plus a color theme that changes the palette and font.</string>
-    <string name="a11y_selected">Selected</string>
     <string name="graph_unavailable">Graph unavailable</string>
     <string name="toggle_labels">Show or hide labels</string>
     <string name="clear_search">Clear search</string>
@@ -339,4 +337,13 @@
     <string name="search_failed">Couldn’t search Windguru. Check your connection and try again.</string>
     <string name="search_no_results_hint">Try another search or filter.</string>
     <string name="search_selected">Selected</string>
+    <string name="settings_layout">Layout</string>
+    <string name="settings_layout_footer">Choose the default presentation for forecasts on this device.</string>
+    <string name="settings_hourly">Hourly</string>
+    <string name="settings_animations_footer">The selected animation is used as the forecast background on this device.</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_astronomy">Astronomy</string>
+    <string name="settings_astronomy_footer">Show moon phases, illumination, moonrise, and moonset across forecasts.</string>
+    <string name="settings_moon_phases">Moon phases</string>
+    <string name="settings_forecast_hour_step">Forecast hour step</string>
 </resources>

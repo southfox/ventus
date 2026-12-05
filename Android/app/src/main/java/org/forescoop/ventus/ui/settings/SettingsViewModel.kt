@@ -57,6 +57,22 @@ class SettingsViewModel(application: Application, private val analytics: Analyti
     val severeWeatherAlerts: StateFlow<Boolean> = preferenceStore.getBoolean(PreferenceStore.KEY_SEVERE_WEATHER_ALERTS, true)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
+    val moonPhases: StateFlow<Boolean> = preferenceStore.getBoolean(PreferenceStore.KEY_MOON_PHASES, true)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
+    val forecastView: StateFlow<String> = preferenceStore.getString(PreferenceStore.KEY_FORECAST_VIEW)
+        .map { it ?: "dashboard" }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "dashboard")
+
+    fun setMoonPhases(enabled: Boolean) {
+        org.forescoop.ventus.data.model.ForecastMoonCalendar.isEnabled = enabled
+        viewModelScope.launch { preferenceStore.saveBoolean(PreferenceStore.KEY_MOON_PHASES, enabled) }
+    }
+
+    fun setForecastView(mode: String) {
+        viewModelScope.launch { preferenceStore.saveString(PreferenceStore.KEY_FORECAST_VIEW, mode) }
+    }
+
     fun setWindUnit(unit: WindSpeedUnit) {
         viewModelScope.launch {
             preferenceStore.saveString(PreferenceStore.KEY_WIND_UNIT, unit.name.lowercase())
