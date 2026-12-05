@@ -3,6 +3,10 @@ package org.forescoop.ventus.ui.common
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -55,9 +59,11 @@ import org.forescoop.ventus.ui.theme.VentusSpacing
 
 @Composable
 fun VentusHelpDialog(onDismiss: () -> Unit) {
+    val navigationBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
+        WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Box(modifier = Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+            Box(modifier = Modifier.safeDrawingPadding().padding(bottom = navigationBottom), contentAlignment = Alignment.TopCenter) {
                 VentusHelpContent(modifier = Modifier.widthIn(max = 760.dp))
                 IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(VentusSpacing.s)) {
                     Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.help_close))

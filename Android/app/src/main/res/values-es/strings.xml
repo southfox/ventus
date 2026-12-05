@@ -257,4 +257,27 @@
         <item quantity="other">%1$d de %2$d seleccionados</item>
         <item quantity="many">%1$d de %2$d seleccionados</item>
     </plurals>
+    <string name="tutorial_title">Tutorial</string>
+    <string name="tutorial_tagline">Pronósticos de Windguru, organizados para que decidas rápido antes de salir.</string>
+    <string name="tutorial_start_here">Empezá acá</string>
+    <string name="tutorial_choose_location">Elige una ubicación</string>
+    <string name="tutorial_choose_location_detail">Toca el nombre del lugar arriba, o el botón de búsqueda, para encontrar spots y lugares o elegir un favorito.</string>
+    <string name="tutorial_read_dashboard">Leé el panel</string>
+    <string name="tutorial_read_dashboard_detail">Mirá las condiciones actuales y el pronóstico de un vistazo, y después elegí una hora para ver más detalles.</string>
+    <string name="tutorial_explore_views">Explorá las vistas del pronóstico</string>
+    <string name="tutorial_explore_views_detail">El menú abre Panel, Grilla, Gráfico, Resumen y Ajustes. Tu ubicación, la hora seleccionada y las unidades se mantienen sincronizadas.</string>
+    <string name="tutorial_account">Cuenta de Windguru</string>
+    <string name="tutorial_account_detail">Iniciar sesión es opcional. Usá tu nombre de usuario y contraseña de Windguru para acceder a las funciones de la cuenta, incluidos tus favoritos de Windguru.</string>
+    <string name="tutorial_sign_in">Iniciar sesión en Windguru</string>
+    <string name="tutorial_free_pro">Gratis y PRO</string>
+    <string name="tutorial_without_account">Sin cuenta</string>
+    <string name="tutorial_without_account_detail">Explorá ubicaciones y usá el Panel, la Grilla, el Gráfico, el Resumen, los detalles del tiempo, las unidades y las ubicaciones guardadas en el dispositivo de Ventus.</string>
+    <string name="tutorial_regular_account">Cuenta común de Windguru</string>
+    <string name="tutorial_regular_account_detail">Iniciá sesión para traer tu cuenta y tus favoritos de Windguru a Ventus.</string>
+    <string name="tutorial_pro_account">Cuenta Windguru PRO</string>
+    <string name="tutorial_pro_account_detail">Suma pronósticos para una coordenada exacta del mapa o tu ubicación actual, además de modelos de pronóstico adicionales cuando Windguru los ofrece.</string>
+    <string name="tutorial_dont_show">No volver a mostrar este tutorial automáticamente</string>
+    <string name="tutorial_start_exploring">Empezá a explorar</string>
+    <string name="menu_tutorial">Tutorial</string>
+    <string name="tutorial_close">Cerrar</string>
 </resources>

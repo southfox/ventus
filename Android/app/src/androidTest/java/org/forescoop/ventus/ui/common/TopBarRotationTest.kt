@@ -20,6 +20,7 @@ import org.junit.Test
 class TopBarRotationTest {
     init {
         LaunchIntroSession.hasPlayed = true
+        TutorialSession.hasShown = true
     }
 
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()

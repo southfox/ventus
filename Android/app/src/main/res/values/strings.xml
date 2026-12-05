@@ -255,4 +255,27 @@
         <item quantity="one">%1$d of %2$d selected</item>
         <item quantity="other">%1$d of %2$d selected</item>
     </plurals>
+    <string name="tutorial_title">Tutorial</string>
+    <string name="tutorial_tagline">Windguru-powered forecasts, organized for a quick decision before you head out.</string>
+    <string name="tutorial_start_here">Start here</string>
+    <string name="tutorial_choose_location">Choose a location</string>
+    <string name="tutorial_choose_location_detail">Tap the location name at the top of the screen, or the search button, to find spots and places or pick a favorite.</string>
+    <string name="tutorial_read_dashboard">Read the dashboard</string>
+    <string name="tutorial_read_dashboard_detail">See current conditions and the forecast at a glance, then choose an hour for more detail.</string>
+    <string name="tutorial_explore_views">Explore forecast views</string>
+    <string name="tutorial_explore_views_detail">The menu opens Dashboard, Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync.</string>
+    <string name="tutorial_account">Windguru account</string>
+    <string name="tutorial_account_detail">Signing in is optional. Use your existing Windguru username and password to access account-based features, including your Windguru favorites.</string>
+    <string name="tutorial_sign_in">Sign in to Windguru</string>
+    <string name="tutorial_free_pro">Free and PRO</string>
+    <string name="tutorial_without_account">Without an account</string>
+    <string name="tutorial_without_account_detail">Browse locations and use Ventus’s Dashboard, Grid, Graph, Overview, weather details, units, and saved on-device locations.</string>
+    <string name="tutorial_regular_account">Windguru regular account</string>
+    <string name="tutorial_regular_account_detail">Sign in to bring your Windguru account and favorites into Ventus.</string>
+    <string name="tutorial_pro_account">Windguru PRO account</string>
+    <string name="tutorial_pro_account_detail">Adds forecasts for an exact map coordinate or your current location, plus additional forecast model sources where Windguru makes them available.</string>
+    <string name="tutorial_dont_show">Don’t show this tutorial automatically again</string>
+    <string name="tutorial_start_exploring">Start exploring</string>
+    <string name="menu_tutorial">Tutorial</string>
+    <string name="tutorial_close">Close</string>
 </resources>

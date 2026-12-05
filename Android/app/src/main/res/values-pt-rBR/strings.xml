@@ -257,4 +257,27 @@
         <item quantity="other">%1$d de %2$d selecionados</item>
         <item quantity="many">%1$d de %2$d selecionados</item>
     </plurals>
+    <string name="tutorial_title">Tutorial</string>
+    <string name="tutorial_tagline">Previsões do Windguru, organizadas para você decidir rápido antes de sair.</string>
+    <string name="tutorial_start_here">Comece aqui</string>
+    <string name="tutorial_choose_location">Escolha um local</string>
+    <string name="tutorial_choose_location_detail">Toque no nome do local no topo da tela, ou no botão de busca, para encontrar spots e lugares ou escolher um favorito.</string>
+    <string name="tutorial_read_dashboard">Leia o painel</string>
+    <string name="tutorial_read_dashboard_detail">Veja as condições atuais e a previsão de relance e escolha uma hora para mais detalhes.</string>
+    <string name="tutorial_explore_views">Explore as visualizações da previsão</string>
+    <string name="tutorial_explore_views_detail">O menu abre Painel, Grade, Gráfico, Visão geral e Ajustes. Seu local, a hora selecionada e as unidades ficam sincronizados.</string>
+    <string name="tutorial_account">Conta do Windguru</string>
+    <string name="tutorial_account_detail">Entrar é opcional. Use seu nome de usuário e senha do Windguru para acessar recursos da conta, incluindo seus favoritos do Windguru.</string>
+    <string name="tutorial_sign_in">Entrar no Windguru</string>
+    <string name="tutorial_free_pro">Grátis e PRO</string>
+    <string name="tutorial_without_account">Sem conta</string>
+    <string name="tutorial_without_account_detail">Navegue por localizações e use o Painel, a Grade, o Gráfico, a Visão geral, os detalhes do tempo, as unidades e as localizações salvas no dispositivo do Ventus.</string>
+    <string name="tutorial_regular_account">Conta comum do Windguru</string>
+    <string name="tutorial_regular_account_detail">Entre para trazer sua conta e seus favoritos do Windguru para o Ventus.</string>
+    <string name="tutorial_pro_account">Conta Windguru PRO</string>
+    <string name="tutorial_pro_account_detail">Adiciona previsões para uma coordenada exata do mapa ou sua localização atual, além de modelos de previsão adicionais quando o Windguru os disponibiliza.</string>
+    <string name="tutorial_dont_show">Não mostrar este tutorial automaticamente de novo</string>
+    <string name="tutorial_start_exploring">Começar a explorar</string>
+    <string name="menu_tutorial">Tutorial</string>
+    <string name="tutorial_close">Fechar</string>
 </resources>

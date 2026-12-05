@@ -220,6 +220,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 }
+                org.forescoop.ventus.ui.common.AutomaticTutorial(onLogin = { navController.navigate("login") })
                 org.forescoop.ventus.ui.common.LaunchIntroOverlay()
                 }
             }

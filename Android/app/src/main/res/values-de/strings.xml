@@ -254,4 +254,27 @@
         <item quantity="one">%1$d von %2$d ausgewählt</item>
         <item quantity="other">%1$d von %2$d ausgewählt</item>
     </plurals>
+    <string name="tutorial_title">Tutorial</string>
+    <string name="tutorial_tagline">Vorhersagen von Windguru, übersichtlich aufbereitet für eine schnelle Entscheidung, bevor du losziehst.</string>
+    <string name="tutorial_start_here">Hier beginnen</string>
+    <string name="tutorial_choose_location">Ort auswählen</string>
+    <string name="tutorial_choose_location_detail">Tippe oben auf den Ortsnamen oder auf die Suche, um Spots und Orte zu finden oder einen Favoriten zu wählen.</string>
+    <string name="tutorial_read_dashboard">Dashboard lesen</string>
+    <string name="tutorial_read_dashboard_detail">Sieh dir die aktuellen Bedingungen und die Vorhersage auf einen Blick an und wähle dann eine Stunde für mehr Details.</string>
+    <string name="tutorial_explore_views">Vorhersageansichten entdecken</string>
+    <string name="tutorial_explore_views_detail">Das Menü öffnet Dashboard, Tabelle, Diagramm, Übersicht und Einstellungen. Ort, gewählte Stunde und Einheiten bleiben synchron.</string>
+    <string name="tutorial_account">Windguru-Konto</string>
+    <string name="tutorial_account_detail">Die Anmeldung ist optional. Verwende deinen bestehenden Windguru-Benutzernamen und dein Passwort, um kontobasierte Funktionen zu nutzen, darunter deine Windguru-Favoriten.</string>
+    <string name="tutorial_sign_in">Bei Windguru anmelden</string>
+    <string name="tutorial_free_pro">Kostenlos und PRO</string>
+    <string name="tutorial_without_account">Ohne Konto</string>
+    <string name="tutorial_without_account_detail">Durchsuche Standorte und nutze in Ventus Dashboard, Tabelle, Diagramm, Übersicht, Wetterdetails, Einheiten und auf dem Gerät gespeicherte Standorte.</string>
+    <string name="tutorial_regular_account">Normales Windguru-Konto</string>
+    <string name="tutorial_regular_account_detail">Melde dich an, um dein Windguru-Konto und deine Favoriten in Ventus zu nutzen.</string>
+    <string name="tutorial_pro_account">Windguru-PRO-Konto</string>
+    <string name="tutorial_pro_account_detail">Ergänzt Vorhersagen für eine genaue Kartenkoordinate oder deinen aktuellen Standort sowie zusätzliche Vorhersagemodelle, sofern Windguru sie anbietet.</string>
+    <string name="tutorial_dont_show">Dieses Tutorial nicht mehr automatisch anzeigen</string>
+    <string name="tutorial_start_exploring">Los geht’s</string>
+    <string name="menu_tutorial">Tutorial</string>
+    <string name="tutorial_close">Schließen</string>
 </resources>

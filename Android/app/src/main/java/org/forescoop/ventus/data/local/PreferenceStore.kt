@@ -99,6 +99,7 @@ class PreferenceStore(private val context: Context) {
         const val KEY_WEATHER_BACKGROUND_TYPE = "weather_background_type"
         const val KEY_APPEARANCE_MODE = "appearance_mode"
         const val KEY_THEME_TYPE = "theme_type"
+        const val KEY_TUTORIAL_AUTOMATIC = "tutorial_automatically_shows"
         const val KEY_LANGUAGE_CODE = "language_code"
         const val KEY_SEVERE_WEATHER_ALERTS = "severe_weather_alerts"
         const val KEY_EXPAND_LABELS = "expand_labels"

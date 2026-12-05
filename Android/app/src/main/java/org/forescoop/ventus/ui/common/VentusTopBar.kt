@@ -43,6 +43,10 @@ fun VentusTopBar(
     var showMenu by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     var showHelp by remember { mutableStateOf(false) }
+    var showTutorial by remember { mutableStateOf(false) }
+    if (showTutorial) {
+        VentusTutorial(onLogin = onNavigateToLogin, onDismiss = { showTutorial = false })
+    }
     if (showAbout) {
         AboutDialog(onDismiss = { showAbout = false })
     }
@@ -96,6 +100,11 @@ fun VentusTopBar(
                         text = { Text(stringResource(R.string.menu_settings)) },
                         onClick = { showMenu = false; onNavigateToSettings() },
                         leadingIcon = { Icon(Icons.Default.Settings, contentDescription = null) }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.menu_tutorial)) },
+                        onClick = { showMenu = false; showTutorial = true },
+                        leadingIcon = { Icon(Icons.Default.School, contentDescription = null) }
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_help)) },
