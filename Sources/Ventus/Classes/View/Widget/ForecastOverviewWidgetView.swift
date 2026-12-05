@@ -17,6 +17,7 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
     var temperatureUnit: Binding<TemperatureUnit> = .constant(.celsius)
     var showsInlineDailyTemperatureRange = false
     var usesDailyTable = false
+    var showsLocationHeader = true
     var onSelectLocation: () -> Void = {}
     var onShowMap: () -> Void = {}
 
@@ -186,13 +187,15 @@ struct ForecastOverviewWidgetView: View, ForecastConditionsCard {
     private var weatherHeader: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 4) {
-                ForecastLocationHeader(
-                    locationName: entry.locationName,
-                    onSelectLocation: onSelectLocation,
-                    onShowMap: onShowMap
-                )
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                if showsLocationHeader {
+                    ForecastLocationHeader(
+                        locationName: entry.locationName,
+                        onSelectLocation: onSelectLocation,
+                        onShowMap: onShowMap
+                    )
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                }
                 if !showsInlineDailyTemperatureRange, entry.low != entry.high {
                     HStack(spacing: 10) {
                         Label(entry.low, systemImage: "thermometer.low")

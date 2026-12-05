@@ -687,7 +687,7 @@ public struct ForecastDashboardView: View {
 #if os(tvOS)
         false
 #else
-        content != .overview
+        true
 #endif
     }
 
