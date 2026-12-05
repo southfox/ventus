@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,6 +48,7 @@ import org.forescoop.ventus.ui.theme.VentusSpacing
 import java.util.Locale
 import java.util.TimeZone
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun ForecastContextHeader(
     spotForecast: SpotForecast,
@@ -130,8 +132,8 @@ fun ForecastContextHeader(
             }
             val zone = localTimeZoneName(spotForecast)
             if (lastUpdatedAt != null || zone != null) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (lastUpdatedAt != null) {
+                FlowRow(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                    if (lastUpdatedAt != null) Row(verticalAlignment = Alignment.CenterVertically) {
                         var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
                         LaunchedEffect(lastUpdatedAt) {
                             while (true) {
@@ -155,7 +157,6 @@ fun ForecastContextHeader(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Spacer(Modifier.weight(1f))
                     zone?.let {
                         Text(
                             text = stringResource(R.string.header_local_time, it),

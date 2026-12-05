@@ -255,4 +255,5 @@
     <string name="username">Benutzername</string>
     <string name="password">Passwort</string>
     <string name="login_footer">Mit der Anmeldung erhältst du Zugriff auf deine Favoriten und die Windguru-PRO-Funktionen.</string>
+    <string name="change_unit">Einheit ändern</string>
 </resources>

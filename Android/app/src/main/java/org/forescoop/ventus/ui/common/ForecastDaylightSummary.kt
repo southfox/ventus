@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -33,6 +34,44 @@ fun ForecastDaylightSummary(forecast: SpotForecast, selectedHour: String? = null
     val sunset = forecast.sunset ?: return
     val accent = MaterialTheme.colorScheme.primary
     val moon = ForecastMoonCalendar.info(forecast, forecast.forecastDate(selectedHour) ?: Date())
+
+    if (LocalDensity.current.fontScale >= 1.3f) {
+        val rows = buildList {
+            add(Triple(R.drawable.ic_sunrise, stringResource(R.string.sunrise), sunrise))
+            add(Triple(R.drawable.ic_sunset, stringResource(R.string.sunset), sunset))
+            if (moon != null) {
+                add(Triple(moonPhaseIcon(moon.symbolName), stringResource(moon.phaseNameResId), moon.illuminationText))
+                moon.moonrise?.let { add(Triple(R.drawable.ic_moonrise, stringResource(R.string.moonrise), ForecastDateFormatter.formatHour(context, it, forecast.tz))) }
+                moon.moonset?.let { add(Triple(R.drawable.ic_moonset, stringResource(R.string.moonset), ForecastDateFormatter.formatHour(context, it, forecast.tz))) }
+            }
+        }
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = VentusSpacing.screenHorizontal, vertical = VentusSpacing.s)
+                .background(accent.copy(alpha = 0.10f), VentusShapes.card)
+                .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.s)
+                .semantics { testTag = "forecast.daylight" }
+        ) {
+            rows.forEachIndexed { index, (icon, caption, value) ->
+                if (index > 0) HorizontalDivider(color = accent.copy(alpha = 0.25f))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = VentusSpacing.s)
+                        .semantics(mergeDescendants = true) {}
+                ) {
+                    Icon(painterResource(icon), contentDescription = null, tint = accent, modifier = Modifier.size(24.dp))
+                    Spacer(Modifier.width(VentusSpacing.m))
+                    Text(caption, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    Spacer(Modifier.width(VentusSpacing.s))
+                    Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End)
+                }
+            }
+        }
+        return
+    }
 
     Row(
         modifier = modifier

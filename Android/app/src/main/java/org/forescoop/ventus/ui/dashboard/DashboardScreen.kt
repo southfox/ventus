@@ -404,7 +404,7 @@ fun DashboardScreen(
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable { onNavigateToSearch() }
+                                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = stringResource(R.string.choose_location)) { onNavigateToSearch() }
                                     .padding(horizontal = 16.dp, vertical = 12.dp)
                             )
                         }
@@ -435,6 +435,7 @@ internal fun ForecastUnavailable(message: String? = null, onRetry: () -> Unit, o
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun DashboardContent(
     spotForecast: SpotForecast,
@@ -480,14 +481,14 @@ fun DashboardContent(
         val mixTitle = stringResource(R.string.forecast_models_count, comparisonSources.size)
         val modelTitle = if (spotForecast.forecastModel?.model == MIX_MODEL_ID) mixTitle
             else forecast?.modelName ?: spotForecast.forecastModel?.model ?: stringResource(R.string.forecast_model)
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+        FlowRow(
             horizontalArrangement = Arrangement.Center,
             modifier = Modifier.padding(top = 2.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
+                    .align(Alignment.CenterVertically)
                     .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenModelPicker)
                     .padding(vertical = 6.dp)
             ) {
@@ -505,7 +506,7 @@ fun DashboardContent(
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            IconButton(onClick = onOpenModelInfo, modifier = Modifier.size(32.dp)) {
+            IconButton(onClick = onOpenModelInfo, modifier = Modifier.align(Alignment.CenterVertically)) {
                 Icon(
                     imageVector = Icons.Outlined.Info,
                     contentDescription = stringResource(R.string.models_about),
@@ -514,7 +515,7 @@ fun DashboardContent(
                 )
             }
             if (comparisonSources.size > 1) {
-                IconButton(onClick = onToggleCompare, modifier = Modifier.size(32.dp)) {
+                IconButton(onClick = onToggleCompare, modifier = Modifier.align(Alignment.CenterVertically).semantics { selected = isComparing }) {
                     Icon(
                         imageVector = Icons.Outlined.Layers,
                         contentDescription = stringResource(R.string.compare_models),
@@ -525,21 +526,23 @@ fun DashboardContent(
             }
             forecast?.let {
                 val stepCount = spotForecast.availableForecastHours.size
-                Text(
-                    text = "|",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.padding(horizontal = 6.dp)
-                )
-                Text(
-                    text = when {
-                        stepCount <= 1 -> stringResource(R.string.forecast_single_time)
-                        it.stepIntervalHours == 1 -> stringResource(R.string.forecast_hourly)
-                        else -> pluralStringResource(R.plurals.forecast_every_hours, it.stepIntervalHours, it.stepIntervalHours)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.align(Alignment.CenterVertically)) {
+                    Text(
+                        text = "|",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.outline,
+                        modifier = Modifier.padding(horizontal = 6.dp)
+                    )
+                    Text(
+                        text = when {
+                            stepCount <= 1 -> stringResource(R.string.forecast_single_time)
+                            it.stepIntervalHours == 1 -> stringResource(R.string.forecast_hourly)
+                            else -> pluralStringResource(R.plurals.forecast_every_hours, it.stepIntervalHours, it.stepIntervalHours)
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -574,7 +577,7 @@ fun DashboardContent(
             UnitMenu(TemperatureUnit.entries, { it.label }, onSelectTempUnit, selected = tempUnit) { open ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable(onClick = open)
+                    modifier = Modifier.clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = stringResource(R.string.change_unit), onClick = open)
                 ) {
                     Icon(
                         imageVector = thermalImageVector(celsius),
@@ -1067,7 +1070,7 @@ fun DetailRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 44.dp)
-                .clickable(enabled = onClick != null) { onClick?.invoke() }
+                .clickable(enabled = onClick != null, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = if (onClick != null) stringResource(R.string.change_unit) else null) { onClick?.invoke() }
                 .padding(vertical = 10.dp)
                 .semantics(mergeDescendants = true) {
                     contentDescription = "$label: ${valueDescription ?: value}"
@@ -1084,7 +1087,7 @@ fun DetailRow(
                     text = label,
                     style = MaterialTheme.typography.bodyLarge,
                     color = labelColor,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
             }

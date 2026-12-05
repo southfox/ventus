@@ -256,4 +256,5 @@
     <string name="username">Username</string>
     <string name="password">Password</string>
     <string name="login_footer">Logging in allows access to your favorites and Windguru PRO features.</string>
+    <string name="change_unit">Change unit</string>
 </resources>
