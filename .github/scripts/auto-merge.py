@@ -52,7 +52,34 @@ def changed_paths(api, repo, number):
         page += 1
 
 
-def decide(pull, check_runs, own_ok, bases):
+def is_codex(user):
+    login = (user or {}).get("login", "").lower()
+    return "codex" in login and ((user or {}).get("type") == "Bot" or login.endswith("[bot]"))
+
+
+def codex_feedback(items):
+    return sum(1 for item in items if is_codex(item.get("user")))
+
+
+def paged(api, path):
+    items, page = [], 1
+    while True:
+        batch = api.request("GET", f"{path}?per_page=100&page={page}") or []
+        items += batch
+        if len(batch) < 100:
+            return items
+        page += 1
+
+
+def codex_comments(api, repo, number):
+    return codex_feedback(
+        paged(api, f"/repos/{repo}/issues/{number}/comments")
+        + paged(api, f"/repos/{repo}/pulls/{number}/reviews")
+        + paged(api, f"/repos/{repo}/pulls/{number}/comments")
+    )
+
+
+def decide(pull, check_runs, own_ok, bases, codex=0):
     if not own_ok:
         return "skip", "this workflow did not pass"
     if pull.get("merged"):
@@ -67,6 +94,8 @@ def decide(pull, check_runs, own_ok, bases):
         return "skip", "pull request comes from a fork"
     if any(label.get("name") == OPT_OUT_LABEL for label in pull.get("labels", [])):
         return "skip", f"labelled {OPT_OUT_LABEL}"
+    if codex:
+        return "blocked", f"Codex left {codex} review comment{'s' if codex != 1 else ''}; review {'them' if codex != 1 else 'it'} and merge by hand"
     pending, failed = blocking_checks(check_runs)
     if failed:
         return "blocked", "checks did not pass: " + ", ".join(failed)
@@ -166,7 +195,7 @@ def main():
     api = helpers()
     pull = load_pull(api, args.repo, args.pr)
     runs = check_runs_for(api, args.repo, pull["head"]["sha"])
-    action, reason = decide(pull, runs, args.own_result == "success", bases)
+    action, reason = decide(pull, runs, args.own_result == "success", bases, codex_comments(api, args.repo, args.pr))
     print(f"#{args.pr}: {action} ({reason})")
 
     if action == "blocked":
