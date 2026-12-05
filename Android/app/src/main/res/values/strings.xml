@@ -185,4 +185,7 @@
     <string name="sunrise">Sunrise</string>
     <string name="moonrise">Moonrise</string>
     <string name="moonset">Moonset</string>
+    <string name="feels_like">Feels like</string>
+    <string name="daily_low_high">Daily low %1$s, high %2$s</string>
+    <string name="precipitation_agreement">%1$d%% of models expect rain</string>
 </resources>

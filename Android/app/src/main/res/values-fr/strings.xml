@@ -181,4 +181,7 @@
     <string name="sunrise">Lever du soleil</string>
     <string name="moonrise">Lever de lune</string>
     <string name="moonset">Coucher de lune</string>
+    <string name="feels_like">Ressenti</string>
+    <string name="daily_low_high">Minimum du jour %1$s, maximum %2$s</string>
+    <string name="precipitation_agreement">%1$d%% des modèles prévoient de la pluie</string>
 </resources>

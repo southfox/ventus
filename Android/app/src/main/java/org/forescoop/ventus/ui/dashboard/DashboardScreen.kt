@@ -10,6 +10,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
@@ -56,6 +57,7 @@ import org.forescoop.ventus.data.model.*
 import org.forescoop.ventus.data.model.precipitationAgreement
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.*
+import org.forescoop.ventus.ui.theme.SystemCyan
 import org.forescoop.ventus.util.LocationTracker
 import java.util.Date
 import java.util.Locale
@@ -487,128 +489,135 @@ fun DashboardContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Weather Icon
-        val icon = conditionImageVector(spotForecast.weatherSymbolName(hour))
-        Box(contentAlignment = Alignment.BottomEnd) {
-            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(42.dp), tint = contentColor)
-            if (spotForecast.weatherSymbolNames(hour).drop(1).contains("wind")) {
-                Icon(
-                    imageVector = Icons.Outlined.Air,
-                    contentDescription = stringResource(R.string.condition_windy),
-                    modifier = Modifier.size(18.dp).offset(x = 8.dp, y = 4.dp),
-                    tint = contentColor
-                )
-            }
-        }
-
-        // Precipitation Agreement
-        spotForecast.forecasts.precipitationAgreement(hour)?.let { agreement ->
-            if (agreement.percentage > 0) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.padding(top = 4.dp)
-                ) {
-                    Icon(Icons.Outlined.WaterDrop, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.Cyan)
-                    Text("${agreement.percentage}%", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = Color.Cyan)
-                }
-            }
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Temperature with ThermalLabel
         val rawTemp = forecast?.temperature(hour) ?: forecast?.temperatureReal(hour)
         val celsius = rawTemp ?: 0.0
-        val tempColor = WeatherColorScale.temperatureColor(celsius)
         val displayTemp = rawTemp?.let { Temperature(it).value(tempUnit).roundToInt() }
-        val thermalIcon = when {
-            celsius < 0 -> Icons.Outlined.AcUnit
-            celsius < 18 -> Icons.Outlined.DeviceThermostat
-            else -> Icons.Outlined.WbSunny
-        }
+        val accent = MaterialTheme.colorScheme.primary
+        val secondary = MaterialTheme.colorScheme.onSurfaceVariant
 
-        UnitMenu(TemperatureUnit.entries, { it.label }, onSelectTempUnit, selected = tempUnit) { open ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable(onClick = open)
-            ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Box(contentAlignment = Alignment.BottomEnd) {
                 Icon(
-                    imageVector = thermalIcon,
+                    imageVector = conditionImageVector(spotForecast.weatherSymbolName(hour)),
                     contentDescription = null,
-                    tint = tempColor,
-                    modifier = Modifier.size(34.dp)
+                    modifier = Modifier.size(48.dp),
+                    tint = contentColor
                 )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = "${displayTemp ?: "—"}${tempUnit.label}",
-                    style = MaterialTheme.typography.displayMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = tempColor
-                )
+                if (spotForecast.weatherSymbolNames(hour).drop(1).contains("wind")) {
+                    Icon(
+                        imageVector = Icons.Outlined.Air,
+                        contentDescription = stringResource(R.string.condition_windy),
+                        modifier = Modifier.size(18.dp).offset(x = 8.dp, y = 4.dp),
+                        tint = contentColor
+                    )
+                }
+            }
+            HeroSeparator(56.dp)
+            UnitMenu(TemperatureUnit.entries, { it.label }, onSelectTempUnit, selected = tempUnit) { open ->
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.clickable(onClick = open)
+                ) {
+                    Icon(
+                        imageVector = thermalImageVector(celsius),
+                        contentDescription = null,
+                        tint = WeatherColorScale.temperatureColor(celsius),
+                        modifier = Modifier.size(40.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = "${displayTemp ?: "—"}${tempUnit.label}",
+                        style = MaterialTheme.typography.displayMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = accent,
+                        maxLines = 1
+                    )
+                }
             }
         }
 
-        // Daily Temperature Range
         spotForecast.dailyTemperatureRange(hour)?.let { (low, high) ->
+            val lowText = "${Temperature(low).value(tempUnit).roundToInt()}°"
+            val highText = "${Temperature(high).value(tempUnit).roundToInt()}°"
+            val rangeLabel = stringResource(R.string.daily_low_high, lowText, highText)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.padding(top = 4.dp)
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .semantics(mergeDescendants = true) { contentDescription = rangeLabel }
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Outlined.ArrowDownward,
-                        contentDescription = "Daily low",
-                        modifier = Modifier.size(14.dp),
-                        tint = contentColor.copy(alpha = 0.7f)
-                    )
-                    Spacer(modifier = Modifier.width(2.dp))
-                    Text(
-                        text = "${Temperature(low).value(tempUnit).roundToInt()}°",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = contentColor.copy(alpha = 0.8f)
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Outlined.ArrowUpward,
-                        contentDescription = "Daily high",
-                        modifier = Modifier.size(14.dp),
-                        tint = contentColor.copy(alpha = 0.7f)
-                    )
-                    Spacer(modifier = Modifier.width(2.dp))
-                    Text(
-                        text = "${Temperature(high).value(tempUnit).roundToInt()}°",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = contentColor.copy(alpha = 0.8f)
-                    )
+                listOf(R.drawable.ic_thermometer_low to lowText, R.drawable.ic_thermometer_high to highText).forEach { (icon, text) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(22.dp), tint = secondary)
+                        Spacer(modifier = Modifier.width(2.dp))
+                        Text(text = text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal, color = secondary)
+                    }
                 }
             }
         }
 
-        // Real Temperature
-        forecast?.temperatureReal(hour)?.let { real ->
-            val realTempColor = WeatherColorScale.temperatureColor(real)
+        val agreement = spotForecast.forecasts.precipitationAgreement(hour)?.takeIf { it.percentage > 0 }
+        val real = forecast?.temperatureReal(hour)
+        if (agreement != null || real != null) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 4.dp)
+                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                modifier = Modifier.padding(top = 10.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Outlined.Thermostat,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = realTempColor
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = "${stringResource(R.string.real_temperature)}: ${Temperature(real).value(tempUnit).roundToInt()}${tempUnit.label}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.primary
-                )
+                if (agreement != null) {
+                    val rainColor = SystemCyan.copy(alpha = if (agreement.isLow) 0.7f else 1f)
+                    val rainLabel = stringResource(R.string.precipitation_agreement, agreement.percentage)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = rainLabel }
+                    ) {
+                        Icon(Icons.Outlined.WaterDrop, contentDescription = null, modifier = Modifier.size(22.dp), tint = rainColor)
+                        Text("${agreement.percentage}%", style = MaterialTheme.typography.titleLarge, color = rainColor)
+                    }
+                }
+                if (agreement != null && real != null) HeroSeparator(28.dp)
+                if (real != null) {
+                    val realText = "${Temperature(real).value(tempUnit).roundToInt()}${tempUnit.label}"
+                    val realLabel = "${stringResource(R.string.real_temperature)} $realText"
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = realLabel }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Accessibility,
+                            contentDescription = null,
+                            modifier = Modifier.size(22.dp),
+                            tint = WeatherColorScale.temperatureColor(real)
+                        )
+                        Text(stringResource(R.string.feels_like), style = MaterialTheme.typography.bodyMedium, color = secondary)
+                        Text(realText, style = MaterialTheme.typography.titleLarge, color = accent)
+                    }
+                }
             }
         }
     }
+}
+
+@Composable
+private fun HeroSeparator(height: androidx.compose.ui.unit.Dp) {
+    Box(
+        modifier = Modifier
+            .width(1.dp)
+            .height(height)
+            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f))
+    )
+}
+
+private fun thermalImageVector(celsius: Double) = when {
+    celsius < 0 -> Icons.Outlined.AcUnit
+    celsius < 18 -> Icons.Outlined.Thermostat
+    else -> Icons.Outlined.WbSunny
 }
 
 @Composable

@@ -181,4 +181,7 @@
     <string name="sunrise">Nascer do sol</string>
     <string name="moonrise">Nascer da lua</string>
     <string name="moonset">Pôr da lua</string>
+    <string name="feels_like">Sensação</string>
+    <string name="daily_low_high">Mínima do dia %1$s, máxima %2$s</string>
+    <string name="precipitation_agreement">%1$d%% dos modelos preveem chuva</string>
 </resources>

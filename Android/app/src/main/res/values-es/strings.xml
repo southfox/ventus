@@ -182,4 +182,7 @@
     <string name="sunrise">Amanecer</string>
     <string name="moonrise">Salida de la luna</string>
     <string name="moonset">Puesta de la luna</string>
+    <string name="feels_like">Sensación</string>
+    <string name="daily_low_high">Mínima del día %1$s, máxima %2$s</string>
+    <string name="precipitation_agreement">El %1$d%% de los modelos prevé lluvia</string>
 </resources>

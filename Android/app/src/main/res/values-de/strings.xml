@@ -180,4 +180,7 @@
     <string name="sunrise">Sonnenaufgang</string>
     <string name="moonrise">Mondaufgang</string>
     <string name="moonset">Monduntergang</string>
+    <string name="feels_like">Gefühlt</string>
+    <string name="daily_low_high">Tagestief %1$s, Tageshoch %2$s</string>
+    <string name="precipitation_agreement">%1$d%% der Modelle erwarten Regen</string>
 </resources>
