@@ -169,4 +169,9 @@
     <string name="about_launch_video_title">Sturmwolken über Torres del Paine</string>
     <string name="about_launch_video_author">Video von Marek Piwnicki auf Pexels</string>
     <string name="about_launch_video_thanks">Danke an Marek Piwnicki für dieses kostenlose Video aus Patagonien.</string>
+    <string name="header_updated">Aktualisiert %1$s</string>
+    <string name="header_just_now">gerade eben</string>
+    <string name="header_local_time">Ortszeit · %1$s</string>
+    <string name="header_show_on_map">%1$s auf der Karte zeigen</string>
+    <string name="forecast_single_time">Ein Vorhersagezeitpunkt</string>
 </resources>

@@ -171,4 +171,9 @@
     <string name="about_launch_video_title">Nubes de tormenta sobre Torres del Paine</string>
     <string name="about_launch_video_author">Video de Marek Piwnicki en Pexels</string>
     <string name="about_launch_video_thanks">Gracias a Marek Piwnicki por compartir este video gratuito de la Patagonia.</string>
+    <string name="header_updated">Actualizado %1$s</string>
+    <string name="header_just_now">ahora mismo</string>
+    <string name="header_local_time">Hora local · %1$s</string>
+    <string name="header_show_on_map">Mostrar %1$s en el mapa</string>
+    <string name="forecast_single_time">Un solo horario de pronóstico</string>
 </resources>

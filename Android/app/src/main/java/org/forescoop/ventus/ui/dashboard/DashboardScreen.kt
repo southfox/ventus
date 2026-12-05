@@ -159,20 +159,12 @@ fun DashboardScreen(
                             isAuthenticated = state.isAuthenticated
                         )
 
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(start = 24.dp, end = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Spacer(modifier = Modifier.weight(1f))
-                            IconButton(onClick = { viewModel.retry() }) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Refresh,
-                                    contentDescription = stringResource(R.string.refresh_forecast)
-                                )
-                            }
-                        }
+                        ForecastContextHeader(
+                            spotForecast = state.spotForecast,
+                            lastUpdatedAt = lastUpdatedAt,
+                            onSelectLocation = onNavigateToSearch,
+                            onRefresh = { viewModel.retry() }
+                        )
 
                         // Status banner
                         if (state.isRefreshing) {
@@ -248,28 +240,6 @@ fun DashboardScreen(
                                             tint = MaterialTheme.colorScheme.onErrorContainer
                                         )
                                     }
-                                }
-                            }
-                        } else {
-                            lastUpdatedAt?.let { updated ->
-                                val context = LocalContext.current
-                                val time = android.text.format.DateFormat.getTimeFormat(context).format(Date(updated))
-                                Row(
-                                    modifier = Modifier.padding(start = 24.dp, bottom = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        Icons.Outlined.Schedule,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(14.dp),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = stringResource(R.string.forecast_updated_at, time),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                                    )
                                 }
                             }
                         }
@@ -433,36 +403,6 @@ fun DashboardContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Location Header
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier
-                .clickable { onNavigateToSearch() }
-                .padding(horizontal = 8.dp, vertical = 4.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Place,
-                contentDescription = stringResource(R.string.choose_location),
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = spotForecast.locationDisplayName(),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = contentColor
-            )
-        }
-        if (spotForecast.isCoordinateLocation) {
-            Text(
-                text = spotForecast.coordinateSummary,
-                style = MaterialTheme.typography.bodySmall,
-                color = contentColor.copy(alpha = 0.75f)
-            )
-        }
-
         // Model Summary
         val availableModels = spotForecast.forecasts.filter { it.model != null && it.info != null }
         var modelMenuExpanded by remember { mutableStateOf(false) }
@@ -484,14 +424,14 @@ fun DashboardContent(
                         imageVector = Icons.Outlined.Memory,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = contentColor.copy(alpha = 0.8f)
+                        tint = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = modelTitle,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
-                        color = contentColor.copy(alpha = 0.85f)
+                        color = MaterialTheme.colorScheme.primary
                     )
                     if (availableModels.size > 1) {
                         Icon(
@@ -525,17 +465,26 @@ fun DashboardContent(
                     tint = contentColor.copy(alpha = 0.7f)
                 )
             }
+            forecast?.let {
+                val stepCount = spotForecast.availableForecastHours.size
+                Text(
+                    text = "|",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.outline,
+                    modifier = Modifier.padding(horizontal = 6.dp)
+                )
+                Text(
+                    text = when {
+                        stepCount <= 1 -> stringResource(R.string.forecast_single_time)
+                        it.stepIntervalHours == 1 -> stringResource(R.string.forecast_hourly)
+                        else -> pluralStringResource(R.plurals.forecast_every_hours, it.stepIntervalHours, it.stepIntervalHours)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
 
-        // Cadence
-        forecast?.let {
-            Text(
-                text = if (it.stepIntervalHours == 1) stringResource(R.string.forecast_hourly)
-                    else pluralStringResource(R.plurals.forecast_every_hours, it.stepIntervalHours, it.stepIntervalHours),
-                style = MaterialTheme.typography.bodySmall,
-                color = contentColor.copy(alpha = 0.75f)
-            )
-        }
         Spacer(modifier = Modifier.height(16.dp))
 
         // Weather Icon

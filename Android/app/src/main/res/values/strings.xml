@@ -174,4 +174,9 @@
     <string name="about_launch_video_title">Storm clouds over Torres del Paine</string>
     <string name="about_launch_video_author">Video by Marek Piwnicki on Pexels</string>
     <string name="about_launch_video_thanks">Thank you to Marek Piwnicki for sharing this free video of Patagonia.</string>
+    <string name="header_updated">Updated %1$s</string>
+    <string name="header_just_now">just now</string>
+    <string name="header_local_time">Local time · %1$s</string>
+    <string name="header_show_on_map">Show %1$s on the map</string>
+    <string name="forecast_single_time">One forecast time</string>
 </resources>
