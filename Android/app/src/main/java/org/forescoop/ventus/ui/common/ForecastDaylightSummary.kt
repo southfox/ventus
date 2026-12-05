@@ -110,7 +110,7 @@ private fun RowScope.DaylightItem(iconId: Int, value: String, caption: String) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            maxLines = 1
+            maxLines = 2
         )
     }
 }

@@ -3,27 +3,27 @@
     <string name="done">Fertig</string>
     <string name="forecast_hours">Vorhersagestunden</string>
     <string name="every_x_hours">Alle %1$d Stunden</string>
-    <string name="forecast_hours_footer">Wie weit Vorhersagespalten und Stundenausähler in der App und auf anderen Geräten voneinander entfernt sind.</string>
+    <string name="forecast_hours_footer">Wie viele Stunden zwischen Vorhersagespalten und Stundenauswahl liegen, in der ganzen App und auf anderen Geräten.</string>
     <string name="animations">Animationen</string>
     <string name="weather_background">Wetterhintergrund</string>
     <string name="appearance">Erscheinungsbild</string>
-    <string name="appearance_footer">Das System folgt der Hell- oder Dunkel-Einstellung dieses Geräts.</string>
-    <string name="theme">Design</string>
-    <string name="theme_footer">Designs ändern Farben und Schriftart, ohne die Textgröße zu ändern. Die Systemvorgabe folgt dem aktuellen Erscheinungsbild des Geräts.</string>
+    <string name="appearance_footer">System folgt der Hell/Dunkel-Einstellung dieses Geräts.</string>
+    <string name="theme">Thema</string>
+    <string name="theme_footer">Themen ändern Farben und Schriftdesign, ohne die Textgröße zu ändern. \"Systemstandard\" folgt dem aktuellen Erscheinungsbild des Geräts.</string>
     <string name="language">Sprache</string>
-    <string name="language_footer">Das System folgt der Sprache des Geräts. Die Auswahl einer Sprache überschreibt diese nur für Ventus.</string>
+    <string name="language_footer">\"System\" folgt der Gerätesprache. Die Wahl einer Sprache setzt sie nur für Ventus außer Kraft.</string>
     <string name="notifications">Benachrichtigungen</string>
-    <string name="severe_weather_alerts">Unwetterwarnungen</string>
+    <string name="severe_weather_alerts">Warnungen vor schwerem Wetter</string>
     <string name="forecast_alerts">Vorhersagewarnungen</string>
-    <string name="notifications_footer">Lassen Sie sich über starken Schneefall, extreme Kälte oder extreme Hitze in der Nähe Ihres ausgewählten Standorts benachrichtigen oder richten Sie Ihre eigenen Push-Benachrichtigungen für bestimmte Orte, Modelle und Bedingungen ein.</string>
+    <string name="notifications_footer">Lass dich über starken Schneefall, extreme Kälte oder extreme Hitze in der Nähe deines ausgewählten Standorts benachrichtigen, oder richte eigene Push-Warnungen für bestimmte Spots, Modelle und Bedingungen ein.</string>
     <string name="units">Einheiten</string>
-    <string name="wind_speed">Windgeschwindigkeit</string>
+    <string name="wind_speed">Windstärke</string>
     <string name="wind_gusts">Windböen</string>
     <string name="wind_direction">Windrichtung</string>
     <string name="temperature">Temperatur</string>
-    <string name="real_temperature">Gefühlte Temperatur</string>
+    <string name="real_temperature">Reale Temperatur</string>
     <string name="wind_chill">Windchill</string>
-    <string name="freezing_level">Nullgradgrenze</string>
+    <string name="freezing_level">0° Isotherm</string>
     <string name="cloud_cover">Bewölkung</string>
     <string name="precipitation">Niederschlag</string>
     <string name="pressure">Luftdruck</string>
@@ -35,19 +35,19 @@
 
     <string name="wind_section">Wind</string>
     <string name="weather_section">Wetter</string>
-    <string name="forecast_insight">Vorhersage-Einblick</string>
+    <string name="forecast_insight">Vorhersageanalyse</string>
 
     <string name="moon_new">Neumond</string>
-    <string name="moon_waxing_crescent">Zunehmender Sichelmond</string>
+    <string name="moon_waxing_crescent">Zunehmende Mondsichel</string>
     <string name="moon_first_quarter">Erstes Viertel</string>
     <string name="moon_waxing_gibbous">Zunehmender Dreiviertelmond</string>
     <string name="moon_full">Vollmond</string>
     <string name="moon_waning_gibbous">Abnehmender Dreiviertelmond</string>
     <string name="moon_last_quarter">Letztes Viertel</string>
-    <string name="moon_waning_crescent">Abnehmender Sichelmond</string>
+    <string name="moon_waning_crescent">Abnehmende Mondsichel</string>
 
-    <string name="summary_real_temp">echte, höhenkorrigierte Messung</string>
-    <string name="summary_model_temp">Modellmessung, keine Höhenkorrektur verfügbar</string>
+    <string name="summary_real_temp">reale, höhenkorrigierte Messung</string>
+    <string name="summary_model_temp">Modellwert, keine Höhenkorrektur verfügbar</string>
     <string name="summary_gusting">Böen bis zu %1$s</string>
     <string name="summary_cloud_cover">%1$d%% Bewölkung</string>
     <string name="summary_humidity">%1$d%% Luftfeuchtigkeit</string>
@@ -65,15 +65,15 @@
     <string name="summary_large_swell">hohe Dünung erwartet, bis zu %1$s gegen %2$s</string>
     <string name="summary_no_hazards">Keine nennenswerten Gefahren voraus — eine allgemein ruhige Zeit: %1$s.</string>
 
-    <string name="wind_and_chill_title">Wind &amp; Chill</string>
-    <string name="sea_and_swell_title">See &amp; Dünung</string>
+    <string name="wind_and_chill_title">Wind &amp; Kältegefühl</string>
+    <string name="sea_and_swell_title">Meer &amp; Dünung</string>
     <string name="ice_hazard_title">Eisgefahr</string>
     <string name="unsettled_outlook_title">Unbeständige Aussichten</string>
     <string name="cold_snap_title">Kälteeinbruch</string>
     <string name="heat_title">Hitze</string>
     <string name="key_trends_title">Wichtige Trends &amp; Auswirkungen</string>
 
-    <string name="chill_note">Winde dieser Stärke können dazu führen, dass es sich spürbar kälter anfühlt, als es die Lufttemperatur allein vermuten lässt.</string>
+    <string name="chill_note">Wind dieser Stärke kann sich deutlich kälter anfühlen, als es die Lufttemperatur allein vermuten lässt.</string>
     <string name="ice_risk_body">Vom Regen nasse Oberflächen können in Kombination mit einem Tiefstwert von %1$s gegen %2$s über Nacht auf exponierten Wegen und Straßen zu Eis gefrieren.</string>
     <string name="unsettled_body">%1$d der nächsten %2$d Tage bringen %3$s, erwarten Sie also eine nasse, wechselhafte Zeit statt eines einzelnen vorbeiziehenden Systems.</string>
     <string name="cold_snap_body">Die nächtlichen Tiefstwerte sinken auf etwa %1$s am %2$s — ziehen Sie sich für eine starke Abkühlung nach Einbruch der Dunkelheit warm an.</string>
@@ -84,11 +84,11 @@
     <string name="snow">Schnee</string>
     <string name="rain_or_snow">Regen oder Schnee</string>
     <string name="overcast">bedeckt</string>
-    <string name="partly_cloudy">teils bewölkt</string>
+    <string name="partly_cloudy">teilweise bewölkt</string>
     <string name="clear">klar</string>
     <string name="fog">Nebel</string>
 
-    <string name="profile_title">Windguru Profil</string>
+    <string name="profile_title">Windguru-Profil</string>
     <string name="cancel">Abbrechen</string>
     <string name="retry">Wiederholen</string>
     <string name="account">Konto</string>
@@ -96,9 +96,9 @@
     <string name="pro_member">Windguru PRO</string>
     <string name="public_member">Öffentlich</string>
     <string name="ad_free_account">Werbefreies Konto</string>
-    <string name="forecast_preferences">Vorhersage-Einstellungen</string>
+    <string name="forecast_preferences">Vorhersageeinstellungen</string>
     <string name="visible_hours">Sichtbare Stunden</string>
-    <string name="wind_ratings">Windbewertungen</string>
+    <string name="wind_ratings">Windbewertung</string>
 
     <string name="system">System</string>
     <string name="light">Hell</string>
@@ -106,7 +106,7 @@
 
     <string name="none">Keine</string>
     <string name="native_anim">Nativ</string>
-    <string name="liquid_glass">Flüssigglas</string>
+    <string name="liquid_glass">Liquid Glass</string>
     <string name="ocean">Ozean</string>
     <string name="forest">Wald</string>
     <string name="sunset">Sonnenuntergang</string>
@@ -115,11 +115,11 @@
     <string name="desert">Wüste</string>
 
     <string name="menu_dashboard">Dashboard</string>
-    <string name="menu_grid">Vorhersage-Gitter</string>
+    <string name="menu_grid">Vorhersagetabelle</string>
     <string name="menu_graph">Diagramm</string>
     <string name="menu_settings">Einstellungen</string>
     <string name="menu_help">Hilfe</string>
-    <string name="menu_about">Über</string>
+    <string name="menu_about">Info</string>
     <string name="menu_profile">Profil</string>
     <string name="menu_logout">Abmelden</string>
     <string name="menu_login">Anmelden</string>
@@ -151,15 +151,15 @@
     <string name="try_again">Erneut versuchen</string>
     <string name="loading_forecast">Vorhersage wird geladen…</string>
     <string name="updating_forecast">Vorhersage wird aktualisiert…</string>
-    <string name="about_models">Über Windguru-Vorhersagemodelle</string>
+    <string name="about_models">Über die Vorhersagemodelle von Windguru</string>
     <string name="overview">Übersicht</string>
-    <string name="stop">Stoppen</string>
+    <string name="stop">Stopp</string>
     <string name="dismiss">Schließen</string>
     <string name="cloud_high">Hohe Wolken</string>
     <string name="cloud_mid">Mittlere Wolken</string>
     <string name="cloud_low">Tiefe Wolken</string>
-    <string name="forecast_date_and_hour">Datum und Uhrzeit der Vorhersage</string>
-    <string name="choose_location">Ort auswählen</string>
+    <string name="forecast_date_and_hour">Vorhersagedatum und -stunde</string>
+    <string name="choose_location">Standort wählen</string>
     <string name="forecast_model">Vorhersagemodell</string>
     <string name="forecast_models_count">Vorhersagemodelle (%1$d)</string>
     <string name="condition_windy">Windig</string>
@@ -174,7 +174,7 @@
     <string name="header_local_time">Ortszeit · %1$s</string>
     <string name="header_show_on_map">%1$s auf der Karte zeigen</string>
     <string name="forecast_single_time">Ein Vorhersagezeitpunkt</string>
-    <string name="forecast_date_hour">Vorhersagedatum und -uhrzeit</string>
+    <string name="forecast_date_hour">Vorhersagedatum und -stunde</string>
     <string name="forecast_date_hour_hint">Nutze Zurück und Weiter oder öffne die Liste, um eine Vorhersagestunde zu wählen.</string>
     <string name="hours_suffix">" Uhr"</string>
     <string name="sunrise">Sonnenaufgang</string>
@@ -183,8 +183,8 @@
     <string name="feels_like">Gefühlt</string>
     <string name="daily_low_high">Tagestief %1$s, Tageshoch %2$s</string>
     <string name="precipitation_agreement">%1$d%% der Modelle erwarten Regen</string>
-    <string name="relative_humidity">Relative Luftfeuchtigkeit</string>
-    <string name="sea_level_pressure">Luftdruck auf Meereshöhe</string>
+    <string name="relative_humidity">Luftfeuchtigkeit</string>
+    <string name="sea_level_pressure">Druck</string>
     <string name="cloud_high_short">Hoch</string>
     <string name="cloud_mid_short">Mittel</string>
     <string name="cloud_low_short">Tief</string>
@@ -207,7 +207,7 @@
     <string name="models_about">Über die Vorhersagemodelle</string>
     <string name="models_selected_count">%1$d von %2$d ausgewählt</string>
     <string name="models_run">Lauf %1$s</string>
-    <string name="forecast_updating_a11y">Die Vorhersage wird aktualisiert</string>
+    <string name="forecast_updating_a11y">Vorhersage wird aktualisiert</string>
     <string name="forecast_update_unavailable_a11y">Vorhersage-Aktualisierung nicht verfügbar. %1$s</string>
     <string name="current_location_unavailable">Der aktuelle Standort konnte nicht ermittelt werden</string>
     <string name="current_location_pro_only">Vorhersagen für den aktuellen Standort gibt es nur für PRO-Nutzer. Bitte melde dich an.</string>
@@ -241,4 +241,18 @@
     <string name="help_grid_detail">Scrolle durch die Stunden, um alle Vorhersagewerte nebeneinander zu sehen.</string>
     <string name="help_graph_detail">Verfolge Wind, Böen, Wolken, Temperatur, Regen und Wellen im Zeitverlauf.</string>
     <string name="help_appearance_detail">Wähle in den Einstellungen System, Hell oder Dunkel sowie ein Farbthema, das Palette und Schrift ändert.</string>
+    <string name="app_name">Ventus</string>
+    <string name="metal">Metal</string>
+    <string name="spritekit">SpriteKit</string>
+    <string name="current_location">Aktueller Standort</string>
+    <string name="a11y_selected">Ausgewählt</string>
+    <string name="graph_unavailable">Diagramm nicht verfügbar</string>
+    <string name="toggle_labels">Beschriftungen ein- oder ausblenden</string>
+    <string name="clear_search">Suche löschen</string>
+    <string name="pro_account">PRO-Konto</string>
+    <string name="windguru_login">Windguru-Anmeldung</string>
+    <string name="back">Zurück</string>
+    <string name="username">Benutzername</string>
+    <string name="password">Passwort</string>
+    <string name="login_footer">Mit der Anmeldung erhältst du Zugriff auf deine Favoriten und die Windguru-PRO-Funktionen.</string>
 </resources>

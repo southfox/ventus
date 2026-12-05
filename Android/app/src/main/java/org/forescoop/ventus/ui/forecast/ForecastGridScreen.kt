@@ -333,7 +333,7 @@ fun GridLabel(
             if (isHeader) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.ViewSidebar,
-                    contentDescription = "Toggle labels",
+                    contentDescription = stringResource(R.string.toggle_labels),
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.primary
                 )

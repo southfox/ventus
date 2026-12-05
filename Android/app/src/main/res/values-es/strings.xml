@@ -1,53 +1,53 @@
 <resources>
     <string name="settings_title">Ajustes</string>
-    <string name="done">Hecho</string>
-    <string name="forecast_hours">Horas de pronóstico</string>
+    <string name="done">Listo</string>
+    <string name="forecast_hours">Horas del pronóstico</string>
     <string name="every_x_hours">Cada %1$d horas</string>
-    <string name="forecast_hours_footer">Qué tan separadas están las columnas de pronóstico y los selectores de hora, en toda la aplicación y otros dispositivos.</string>
+    <string name="forecast_hours_footer">Cuántas horas hay entre las columnas del pronóstico y los selectores de hora, en toda la app y en otros dispositivos.</string>
     <string name="animations">Animaciones</string>
     <string name="weather_background">Fondo del clima</string>
     <string name="appearance">Apariencia</string>
-    <string name="appearance_footer">El sistema sigue la configuración de apariencia Clara u Oscura de este dispositivo.</string>
+    <string name="appearance_footer">Sistema sigue el ajuste de apariencia clara u oscura de este dispositivo.</string>
     <string name="theme">Tema</string>
-    <string name="theme_footer">Los temas cambian los colores y el diseño de la fuente sin cambiar el tamaño del texto. El valor predeterminado del sistema sigue la apariencia actual del dispositivo.</string>
+    <string name="theme_footer">Los temas cambian los colores y el diseño de tipografía sin cambiar el tamaño del texto. \"Predeterminado del sistema\" sigue la apariencia actual del dispositivo.</string>
     <string name="language">Idioma</string>
-    <string name="language_footer">El sistema sigue el idioma del dispositivo. Elegir un idioma lo anula solo para Ventus.</string>
+    <string name="language_footer">Sistema sigue el idioma del dispositivo. Elegir un idioma lo anula solo para Ventus.</string>
     <string name="notifications">Notificaciones</string>
     <string name="severe_weather_alerts">Alertas de clima severo</string>
     <string name="forecast_alerts">Alertas de pronóstico</string>
-    <string name="notifications_footer">Recibe notificaciones sobre pronósticos de nieve intensa, frío extremo o calor extremo cerca de tu ubicación seleccionada, o configura tus propias alertas push para lugares, modelos y condiciones específicos.</string>
+    <string name="notifications_footer">Recibí notificaciones sobre nevadas intensas, frío extremo o calor extremo pronosticado cerca de tu ubicación seleccionada, o configurá tus propias alertas push para spots, modelos y condiciones específicos.</string>
     <string name="units">Unidades</string>
     <string name="wind_speed">Velocidad del viento</string>
-    <string name="wind_gusts">Ráfagas de viento</string>
+    <string name="wind_gusts">Rachas</string>
     <string name="wind_direction">Dirección del viento</string>
     <string name="temperature">Temperatura</string>
     <string name="real_temperature">Temperatura real</string>
     <string name="wind_chill">Sensación térmica</string>
-    <string name="freezing_level">Nivel de congelación</string>
+    <string name="freezing_level">Isoterma 0°C</string>
     <string name="cloud_cover">Nubosidad</string>
     <string name="precipitation">Precipitación</string>
     <string name="pressure">Presión</string>
     <string name="humidity">Humedad</string>
     <string name="wave_height">Altura de ola</string>
-    <string name="wave_period">Periodo de ola</string>
-    <string name="wave_direction">Dirección de ola</string>
+    <string name="wave_period">Período de ola</string>
+    <string name="wave_direction">Dirección del oleaje</string>
     <string name="hour">Hora</string>
 
     <string name="wind_section">Viento</string>
-    <string name="weather_section">Clima</string>
-    <string name="forecast_insight">Resumen del Pronóstico</string>
+    <string name="weather_section">Tiempo</string>
+    <string name="forecast_insight">Análisis del pronóstico</string>
 
-    <string name="moon_new">Luna Nueva</string>
-    <string name="moon_waxing_crescent">Luna Creciente</string>
-    <string name="moon_first_quarter">Cuarto Creciente</string>
-    <string name="moon_waxing_gibbous">Luna Gibosa Creciente</string>
-    <string name="moon_full">Luna Llena</string>
-    <string name="moon_waning_gibbous">Luna Gibosa Menguante</string>
+    <string name="moon_new">Luna nueva</string>
+    <string name="moon_waxing_crescent">Luna creciente</string>
+    <string name="moon_first_quarter">Cuarto creciente</string>
+    <string name="moon_waxing_gibbous">Gibosa creciente</string>
+    <string name="moon_full">Luna llena</string>
+    <string name="moon_waning_gibbous">Gibosa menguante</string>
     <string name="moon_last_quarter">Cuarto Menguante</string>
-    <string name="moon_waning_crescent">Luna Menguante</string>
+    <string name="moon_waning_crescent">Luna menguante</string>
 
     <string name="summary_real_temp">lectura real, corregida por altitud</string>
-    <string name="summary_model_temp">lectura de modelo, corrección de altitud no disponible</string>
+    <string name="summary_model_temp">lectura del modelo, sin corrección de altitud disponible</string>
     <string name="summary_gusting">ráfagas de hasta %1$s</string>
     <string name="summary_cloud_cover">%1$d%% de nubosidad</string>
     <string name="summary_humidity">%1$d%% de humedad</string>
@@ -65,15 +65,15 @@
     <string name="summary_large_swell">se espera fuerte marejada, de hasta %1$s alrededor de %2$s</string>
     <string name="summary_no_hazards">No hay peligros notables por delante — un tramo generalmente tranquilo: %1$s.</string>
 
-    <string name="wind_and_chill_title">Viento y Sensación Térmica</string>
-    <string name="sea_and_swell_title">Mar y Marejada</string>
-    <string name="ice_hazard_title">Peligro de Hielo</string>
-    <string name="unsettled_outlook_title">Pronóstico Inestable</string>
-    <string name="cold_snap_title">Ola de Frío</string>
+    <string name="wind_and_chill_title">Viento y sensación térmica</string>
+    <string name="sea_and_swell_title">Mar y oleaje</string>
+    <string name="ice_hazard_title">Riesgo de hielo</string>
+    <string name="unsettled_outlook_title">Panorama inestable</string>
+    <string name="cold_snap_title">Ola de frío</string>
     <string name="heat_title">Calor</string>
-    <string name="key_trends_title">Tendencias Clave e Impacto</string>
+    <string name="key_trends_title">Tendencias clave e impacto</string>
 
-    <string name="chill_note">Los vientos con esa fuerza pueden hacer que se sienta notablemente más frío de lo que sugiere la temperatura del aire por sí sola.</string>
+    <string name="chill_note">Un viento de esa intensidad puede hacer que se sienta notablemente más frío de lo que sugiere solo la temperatura del aire.</string>
     <string name="ice_risk_body">Las superficies mojadas por la lluvia, combinadas con una mínima de %1$s alrededor de %2$s, pueden volver a congelarse en hielo en caminos y carreteras expuestos durante la noche.</string>
     <string name="unsettled_body">%1$d de los próximos %2$d días traen %3$s, por lo que se espera un tramo húmedo y cambiante en lugar de un solo sistema pasajero.</string>
     <string name="cold_snap_body">Las mínimas nocturnas caen a alrededor de %1$s el %2$s — vístete para un frío intenso después del anochecer.</string>
@@ -98,15 +98,15 @@
     <string name="ad_free_account">Cuenta sin anuncios</string>
     <string name="forecast_preferences">Preferencias de pronóstico</string>
     <string name="visible_hours">Horas visibles</string>
-    <string name="wind_ratings">Calificaciones de viento</string>
+    <string name="wind_ratings">Clasificación del viento</string>
 
     <string name="system">Sistema</string>
     <string name="light">Claro</string>
     <string name="dark">Oscuro</string>
 
-    <string name="none">Ninguno</string>
+    <string name="none">Ninguna</string>
     <string name="native_anim">Nativo</string>
-    <string name="liquid_glass">Vidrio líquido</string>
+    <string name="liquid_glass">Liquid Glass</string>
     <string name="ocean">Océano</string>
     <string name="forest">Bosque</string>
     <string name="sunset">Atardecer</string>
@@ -115,7 +115,7 @@
     <string name="desert">Desierto</string>
 
     <string name="menu_dashboard">Panel</string>
-    <string name="menu_grid">Cuadrícula de Pronóstico</string>
+    <string name="menu_grid">Grilla de pronóstico</string>
     <string name="menu_graph">Gráfico</string>
     <string name="menu_settings">Ajustes</string>
     <string name="menu_help">Ayuda</string>
@@ -185,8 +185,8 @@
     <string name="feels_like">Sensación</string>
     <string name="daily_low_high">Mínima del día %1$s, máxima %2$s</string>
     <string name="precipitation_agreement">El %1$d%% de los modelos prevé lluvia</string>
-    <string name="relative_humidity">Humedad relativa</string>
-    <string name="sea_level_pressure">Presión a nivel del mar</string>
+    <string name="relative_humidity">Humedad</string>
+    <string name="sea_level_pressure">Presión</string>
     <string name="cloud_high_short">Altas</string>
     <string name="cloud_mid_short">Medias</string>
     <string name="cloud_low_short">Bajas</string>
@@ -243,4 +243,17 @@
     <string name="help_grid_detail">Desplázate por las horas para ver todos los campos del pronóstico uno al lado del otro.</string>
     <string name="help_graph_detail">Sigue el viento, las ráfagas, las nubes, la temperatura, la lluvia y las olas a lo largo del tiempo.</string>
     <string name="help_appearance_detail">Elige Sistema, Claro u Oscuro en Ajustes, además de un tema de color que cambia la paleta y la fuente.</string>
+    <string name="app_name">Ventus</string>
+    <string name="metal">Metal</string>
+    <string name="spritekit">SpriteKit</string>
+    <string name="a11y_selected">Seleccionado</string>
+    <string name="graph_unavailable">Gráfico no disponible</string>
+    <string name="toggle_labels">Mostrar u ocultar etiquetas</string>
+    <string name="clear_search">Borrar búsqueda</string>
+    <string name="pro_account">Cuenta PRO</string>
+    <string name="windguru_login">Inicio de sesión de Windguru</string>
+    <string name="back">Atrás</string>
+    <string name="username">Nombre de usuario</string>
+    <string name="password">Contraseña</string>
+    <string name="login_footer">Al iniciar sesión accedes a tus favoritos y a las funciones de Windguru PRO.</string>
 </resources>
