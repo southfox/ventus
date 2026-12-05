@@ -69,6 +69,7 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":ui"))
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.config)
     implementation(libs.androidx.window)

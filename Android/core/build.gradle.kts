@@ -46,9 +46,6 @@ dependencies {
     api(libs.gson)
     api(libs.okhttp.logging)
     api(libs.suncalc)
-    api(platform(libs.androidx.compose.bom))
-    api(libs.androidx.ui.graphics)
-    api(libs.androidx.material.icons.extended)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.config)
 

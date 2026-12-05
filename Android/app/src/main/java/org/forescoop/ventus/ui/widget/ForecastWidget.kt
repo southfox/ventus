@@ -155,7 +155,7 @@ private fun ErrorWidget(entry: ForecastWidgetEntry, colors: WidgetColors) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Image(ImageProvider(org.forescoop.ventus.core.R.drawable.ic_cond_cloud), null, GlanceModifier.size(28.dp), colorFilter = ColorFilter.tint(colors.secondary))
+        Image(ImageProvider(org.forescoop.ventus.ui.R.drawable.ic_cond_cloud), null, GlanceModifier.size(28.dp), colorFilter = ColorFilter.tint(colors.secondary))
         Text(entry.errorMessage.orEmpty(), style = TextStyle(fontSize = 12.sp, color = colors.secondary))
     }
 }

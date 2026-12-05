@@ -36,7 +36,7 @@ object ComplicationContent {
         val description = plain(
             snapshot.spotName + ". " + context.getString(R.string.wear_wind_description, wind, unit.label, gust, direction)
         )
-        val image = MonochromaticImage.Builder(Icon.createWithResource(context, org.forescoop.ventus.core.R.drawable.ic_cond_wind)).build()
+        val image = MonochromaticImage.Builder(Icon.createWithResource(context, org.forescoop.ventus.ui.R.drawable.ic_cond_wind)).build()
         val tap = WearSurfaces.openApp(context)
         return when (type) {
             ComplicationType.SHORT_TEXT -> ShortTextComplicationData.Builder(plain(wind), description)
