@@ -1,0 +1,17 @@
+Ventus turns detailed Windguru forecasts into a clear picture of the conditions ahead, whether you're planning a ride, a sail or a day in the mountains.
+
+• Dashboard: current conditions and the forecast for any hour at a glance
+• Grid: hour-by-hour wind, gusts, direction, temperature, clouds, rain and pressure
+• Graph: wind, temperature and precipitation over the coming days
+• Overview: the days ahead summarised
+• Ventus Mix: several forecast models combined with Windguru's default weights, or compare the models side by side
+• Favorites with custom names and order, recent searches and your current location
+• Sunrise, sunset and moon phases
+• Home-screen widgets in four sizes
+• Units for wind, temperature, rain, pressure, freezing level and waves
+• Light and dark themes, large text and TalkBack support
+• Keyboard shortcuts, mouse right-click menus and foldable layouts on tablets and Chromebooks
+
+Signing in is optional. With a Windguru account you bring your Windguru favorites into Ventus; a Windguru PRO account adds forecasts for your exact location and additional models where Windguru offers them.
+
+Forecast data by Windguru. Ventus is not affiliated with Windguru.

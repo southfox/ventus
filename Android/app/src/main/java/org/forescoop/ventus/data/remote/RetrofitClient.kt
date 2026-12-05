@@ -9,7 +9,9 @@ package org.forescoop.ventus.data.remote
 
 import com.google.gson.GsonBuilder
 import okhttp3.OkHttpClient
+import okhttp3.internal.platform.Platform
 import okhttp3.logging.HttpLoggingInterceptor
+import org.forescoop.ventus.BuildConfig
 import org.forescoop.ventus.data.model.*
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -30,8 +32,10 @@ class RetrofitClient {
                 .build()
             chain.proceed(request.newBuilder().url(url).build())
         }
-        .addInterceptor(HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
+        .addInterceptor(HttpLoggingInterceptor { message ->
+            Platform.get().log(redactCredentials(message))
+        }.apply {
+            level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
         })
         .build()
 
@@ -44,3 +48,7 @@ class RetrofitClient {
             .create(WindguruService::class.java)
     }
 }
+
+private val credentialPattern = Regex("""(password|username)=[^&\s"]*""")
+
+fun redactCredentials(message: String): String = credentialPattern.replace(message) { "${it.groupValues[1]}=██" }
