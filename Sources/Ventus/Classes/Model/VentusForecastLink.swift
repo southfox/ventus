@@ -33,6 +33,19 @@ public struct VentusForecastLink: Equatable, Sendable {
         self.spotId = String(digits)
     }
 
+    public static var handoffStore: UserDefaults { UserDefaults(suiteName: "group.org.forescoop.shared") ?? .standard }
+    static let handoffKey = "appClipHandoffSpotId"
+
+    public func saveForFullApp(in defaults: UserDefaults = Self.handoffStore) {
+        defaults.set(spotId, forKey: Self.handoffKey)
+    }
+
+    public static func takeFromAppClip(in defaults: UserDefaults = Self.handoffStore) -> VentusForecastLink? {
+        guard let spotId = defaults.string(forKey: handoffKey) else { return nil }
+        defaults.removeObject(forKey: handoffKey)
+        return VentusForecastLink(spotId: spotId)
+    }
+
     public func url(host: String = "ventus.ar") -> URL {
         URL(string: "https://\(host)/forecast/\(spotId)")!
     }

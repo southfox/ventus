@@ -204,6 +204,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let environment = (UIApplication.shared.delegate as? AppDelegate)?.environment ?? AppEnvironment()
+        if let handoff = VentusForecastLink.takeFromAppClip() {
+            environment.selectedSpotStore.save(handoff.spotId)
+        }
         openForecast(
             from: connectionOptions.userActivities.first(where: { $0.activityType == NSUserActivityTypeBrowsingWeb })?.webpageURL,
             in: environment

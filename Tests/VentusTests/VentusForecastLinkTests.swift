@@ -30,6 +30,15 @@ final class VentusForecastLinkTests: XCTestCase {
         XCTAssertNil(VentusForecastLink(url: nil))
     }
 
+    func testHandoffIsTakenOnce() {
+        let defaults = UserDefaults(suiteName: "VentusForecastLinkTests")!
+        defaults.removePersistentDomain(forName: "VentusForecastLinkTests")
+        XCTAssertNil(VentusForecastLink.takeFromAppClip(in: defaults))
+        VentusForecastLink(spotId: "208").saveForFullApp(in: defaults)
+        XCTAssertEqual(VentusForecastLink.takeFromAppClip(in: defaults)?.spotId, "208")
+        XCTAssertNil(VentusForecastLink.takeFromAppClip(in: defaults))
+    }
+
     func testBuildsShareLink() {
         XCTAssertEqual(VentusForecastLink(spotId: "208").url().absoluteString, "https://ventus.ar/forecast/208")
     }

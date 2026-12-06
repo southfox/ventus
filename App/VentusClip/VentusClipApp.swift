@@ -61,6 +61,7 @@ private struct VentusClipView: View {
             SKOverlay.AppClipConfiguration(position: .bottom)
         }
         .task(id: link.spotId) {
+            link.saveForFullApp()
             await viewModel.load(spotId: link.spotId)
         }
     }
