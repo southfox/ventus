@@ -9,6 +9,7 @@ struct ForecastContextHeader: View {
     var isCompact = false
     let onSelectLocation: () -> Void
     let onShowMap: () -> Void
+    var guideChapter: VentusGuideChapter? = nil
 
     @Environment(\.ventusTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -55,6 +56,15 @@ struct ForecastContextHeader: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("Show \(title) on the map"))
+                if let guideChapter {
+                    VentusGuideButton(guideChapter)
+                        .labelStyle(.iconOnly)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(accent)
+                        .frame(width: 40, height: 40)
+                        .background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .buttonStyle(.plain)
+                }
 #endif
             }
             if !isCompact, lastUpdatedAt != nil || timeZone != nil {

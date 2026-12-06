@@ -21,6 +21,7 @@ struct DashboardAccountMenu: View {
     let onShowOverview: () -> Void
     let onShowSettings: () -> Void
     let onShowTutorial: () -> Void
+    let onShowGuide: () -> Void
     let onShowHelp: () -> Void
     let onShowAbout: () -> Void
     let onShowAccount: () -> Void
@@ -46,6 +47,7 @@ struct DashboardAccountMenu: View {
 
             Button("Settings", systemImage: "gearshape", action: onShowSettings)
             Button("Tutorial", systemImage: "graduationcap", action: onShowTutorial)
+            Button("Ventus Guide", systemImage: "book", action: onShowGuide)
             Button("Help", systemImage: "questionmark.circle", action: onShowHelp)
             Button("About", systemImage: "info.circle", action: onShowAbout)
 
@@ -81,6 +83,7 @@ struct DashboardAccountMenu: View {
         onShowOverview: {},
         onShowSettings: {},
         onShowTutorial: {},
+        onShowGuide: {},
         onShowHelp: {},
         onShowAbout: {},
         onShowAccount: {},

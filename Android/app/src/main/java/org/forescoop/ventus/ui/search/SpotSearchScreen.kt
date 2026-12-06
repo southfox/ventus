@@ -212,6 +212,9 @@ fun SpotSearchScreen(
                 title = { Text(stringResource(R.string.picker_choose_location)) },
                 navigationIcon = {
                     TextButton(onClick = onNavigateBack) { Text(stringResource(R.string.picker_cancel)) }
+                },
+                actions = {
+                    org.forescoop.ventus.ui.guide.GuideButton(org.forescoop.ventus.ui.guide.GuideChapter.LOCATIONS)
                 }
             )
         },

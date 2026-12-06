@@ -10,6 +10,7 @@ import SwiftUI
 
 public struct VentusHelpView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var showsGuide = false
     private let windguruHelpURL = URL(string: "https://www.windguru.cz/help.php?sec=intro")!
     private let windguruModelsURL = URL(string: "https://www.windguru.cz/help.php?sec=models")!
 
@@ -27,6 +28,13 @@ public struct VentusHelpView: View {
                         .foregroundStyle(.tint)
                     Text("A practical guide to Windguru-powered forecasts across your Apple devices.".localized)
                         .foregroundStyle(.secondary)
+                    Button {
+                        showsGuide = true
+                    } label: {
+                        Label("Open the Ventus Guide".localized, systemImage: "book")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .padding(.top, 4)
                 }
 
                 HelpSection {
@@ -122,6 +130,19 @@ public struct VentusHelpView: View {
                     Label("Reading the icons".localized, systemImage: "eye")
                 }
 
+                ForEach([VentusGuideChapter.rain, .widgets, .mac].filter { VentusGuideChapter.available.contains($0) }) { chapter in
+                    HelpSection {
+                        VStack(alignment: .leading, spacing: 12) {
+                            ForEach(chapter.pages) { page in
+                                HelpFeature(symbol: page.symbol, title: page.title.localized, detail: page.detail.localized)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    } label: {
+                        Label(chapter.title.localized, systemImage: chapter.symbol)
+                    }
+                }
+
                 VStack(alignment: .leading, spacing: 10) {
                     CreditLink(destination: VentusStoreLinks.website) {
                         Label("Open the Ventus website".localized, systemImage: "globe")
@@ -139,6 +160,9 @@ public struct VentusHelpView: View {
             .padding()
         }
         .navigationTitle("Help".localized)
+        .sheet(isPresented: $showsGuide) {
+            VentusGuideView()
+        }
 #if os(macOS)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -177,7 +201,7 @@ public struct VentusHelpView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 24), GridItem(.flexible(), spacing: 24)], spacing: 24) {
                     tvHelpCard("Quick guide", detail: "Choose a location, select a forecast view, and inspect each hour.", symbol: "list.number") {
                         tvHelpPage("Quick guide", items: [
-                            ("Choose a location", "Use the location button to search Windguru spots, choose a saved place, or use your current location.", "mappin.and.ellipse"),
+                            ("Choose a location", "Select the location name to search spots and places or pick a saved location, then choose Done. Viewing a new place doesn’t save it.", "mappin.and.ellipse"),
                             ("Pick the forecast view", "Switch between Dashboard, Grid, Graph, and Overview from the menu or Settings.", "rectangle.3.group"),
                             ("Read and compare", "Select a grid hour for the dashboard, adjust units from row labels, and compare forecast models.", "square.stack.3d.up")
                         ])
@@ -185,10 +209,10 @@ public struct VentusHelpView: View {
                     tvHelpCard("Forecast essentials", detail: "Learn the dashboard, grid, graph, overview, models, and saved locations.", symbol: "book") {
                         tvHelpPage("Forecast essentials", items: [
                             ("Grid", "Browse the forecast by hour. Header controls select hours and row labels change available units.", "tablecells"),
-                            ("Graph", "Follow wind, temperature, rain and more over time, and show or hide layers from the legend.", "chart.xyaxis.line"),
+                            ("Graph", "Follow wind, temperature, rain and more over time. Select a legend item to show or hide it, and select the chart to see the values for that hour.", "chart.xyaxis.line"),
                             ("Overview", "Review current conditions and the days ahead in the largest forecast presentation.", "square.grid.2x2"),
                             ("Forecast models", "Ventus combines the selected model sources into one forecast. Compare them when conditions matter.", "cpu"),
-                            ("Maps and locations", "Keep locations locally and access Windguru favorites when signed in.", "map")
+                            ("Maps and locations", "Search, filter with All, Favorites, Map locations or Discover, and turn on Also save to keep a location. Sign in to use your Windguru favorites.", "map")
                         ])
                     }
                     tvHelpCard("Understanding models", detail: "See how forecast models and source comparison work for a location.", symbol: "cpu") {
@@ -197,6 +221,9 @@ public struct VentusHelpView: View {
                             ("Forecast models", "Ventus builds one continuous forecast from the selected sources available at each hour.", "circle.hexagongrid"),
                             ("Compare before relying", "Use Compare models in the grid to reveal source values row by row.", "square.stack.3d.up")
                         ])
+                    }
+                    tvHelpCard("Rain", detail: "Amounts, missing data and model agreement.", symbol: "cloud.rain") {
+                        tvHelpPage("Rain", items: VentusGuideChapter.rain.pages.map { ($0.title.localized, $0.detail.localized, $0.symbol) })
                     }
                     tvHelpCard("Reading the icons", detail: "Understand real temperature, weather conditions, and wind symbols.", symbol: "eye") {
                         tvHelpPage("Reading the icons", items: [

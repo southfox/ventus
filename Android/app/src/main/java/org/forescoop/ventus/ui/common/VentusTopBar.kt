@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.automirrored.filled.ViewQuilt
 import androidx.compose.material.icons.filled.*
@@ -50,6 +51,11 @@ fun VentusTopBar(
     var showAbout by remember { mutableStateOf(false) }
     var showHelp by remember { mutableStateOf(false) }
     var showTutorial by remember { mutableStateOf(false) }
+    var guideChapter by remember { mutableStateOf<org.forescoop.ventus.ui.guide.GuideChapter?>(null) }
+    var showGuide by remember { mutableStateOf(false) }
+    if (showGuide) {
+        org.forescoop.ventus.ui.guide.VentusGuideDialog(initialChapter = guideChapter, onDismiss = { showGuide = false })
+    }
     if (showTutorial) {
         VentusTutorial(onLogin = onNavigateToLogin, onDismiss = { showTutorial = false })
     }
@@ -122,6 +128,11 @@ fun VentusTopBar(
                         leadingIcon = { Icon(Icons.Default.School, contentDescription = null) }
                     )
                     DropdownMenuItem(
+                        text = { Text(stringResource(R.string.guide_title)) },
+                        onClick = { showMenu = false; guideChapter = null; showGuide = true },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null) }
+                    )
+                    DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_help)) },
                         onClick = { showMenu = false; showHelp = true },
                         leadingIcon = { Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null) }
@@ -181,6 +192,23 @@ fun VentusTopBar(
                     imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
                     contentDescription = stringResource(R.string.favorite),
                     tint = if (isFavorite) org.forescoop.ventus.ui.theme.SystemYellow else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            val routeChapter = when (currentRoute) {
+                "grid" -> org.forescoop.ventus.ui.guide.GuideChapter.GRID
+                "graph" -> org.forescoop.ventus.ui.guide.GuideChapter.GRAPH
+                "overview" -> org.forescoop.ventus.ui.guide.GuideChapter.OVERVIEW
+                else -> org.forescoop.ventus.ui.guide.GuideChapter.DASHBOARD
+            }
+            IconButton(
+                onClick = { guideChapter = routeChapter; showGuide = true },
+                colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f))
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                    contentDescription = stringResource(R.string.guide_open_chapter, stringResource(routeChapter.title)),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

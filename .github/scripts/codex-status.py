@@ -1,0 +1,80 @@
+import argparse
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+CONTEXT = "Codex review"
+STATE = re.compile(r"codex-review-state:v1 (\{.*?\})\s*(?:-->|$)", re.MULTILINE)
+
+
+def helpers():
+    path = Path(__file__).with_name("post-comments.py")
+    spec = importlib.util.spec_from_file_location("post_comments", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def is_codex(user):
+    login = ((user or {}).get("login") or "").lower()
+    return "codex" in login and ((user or {}).get("type") == "Bot" or login.endswith("[bot]"))
+
+
+def review_states(comments):
+    states = []
+    for comment in comments:
+        if not is_codex(comment.get("user")):
+            continue
+        for raw in STATE.findall(comment.get("body") or ""):
+            try:
+                review = json.loads(raw).get("code_review") or {}
+            except json.JSONDecodeError:
+                continue
+            if review.get("commit_sha"):
+                states.append(review)
+    return states
+
+
+def decide(head_sha, comments):
+    short = head_sha[:7]
+    for review in reversed(review_states(comments)):
+        if review.get("commit_sha") != head_sha or review.get("status") != "completed":
+            continue
+        if review.get("has_any_findings"):
+            return "failure", f"Codex has findings on {short}; see its review comments"
+        return "success", f"No major issues found in {short}"
+    return "pending", f"Waiting for Codex to review {short}"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", required=True)
+    parser.add_argument("--pr", required=True, type=int)
+    args = parser.parse_args()
+    api = helpers()
+    pull = api.request("GET", f"/repos/{args.repo}/pulls/{args.pr}")
+    if pull.get("state") != "open":
+        print(f"#{args.pr}: not open")
+        return
+    head = pull["head"]["sha"]
+    comments = []
+    page = 1
+    while True:
+        batch = api.request("GET", f"/repos/{args.repo}/issues/{args.pr}/comments?per_page=100&page={page}") or []
+        comments += batch
+        if len(batch) < 100:
+            break
+        page += 1
+    state, description = decide(head, comments)
+    api.request("POST", f"/repos/{args.repo}/statuses/{head}", {
+        "state": state,
+        "context": CONTEXT,
+        "description": description[:140],
+        "target_url": pull.get("html_url"),
+    })
+    print(f"#{args.pr} {head[:7]}: {state} - {description}")
+
+
+if __name__ == "__main__":
+    main()

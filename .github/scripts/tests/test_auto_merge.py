@@ -39,29 +39,47 @@ def run(name, status="completed", conclusion="success"):
     return {"name": name, "status": status, "conclusion": conclusion if status == "completed" else None}
 
 
-GREEN = [run("Tests / Package tests"), run("Build iOS"), run("Build macOS"), run("Result", status="in_progress")]
+GREEN = [run("Tests / Package tests"), run("Build iOS"), run("Build macOS"), run("Result"), run("Auto-merge", status="in_progress")]
 
 
 class DecideTests(unittest.TestCase):
-    def decide(self, pr=None, runs=None, own_ok=True, bases=("dev",), codex=0):
-        return auto_merge.decide(pr or pull(), GREEN if runs is None else runs, own_ok, set(bases), codex)
+    def decide(self, pr=None, runs=None, own_ok=True, bases=("dev",), codex=("success", "ok"), blockers=()):
+        return auto_merge.decide(pr or pull(), GREEN if runs is None else runs, own_ok, set(bases), codex, blockers)
 
-    def test_blocks_when_codex_commented(self):
-        action, reason = self.decide(codex=2)
+    def test_blocks_when_codex_has_findings_on_the_head(self):
+        action, reason = self.decide(codex=("failure", "Codex has findings on abc1234"))
         self.assertEqual(action, "blocked")
-        self.assertIn("Codex left 2 review comments", reason)
-        self.assertIn("Codex left 1 review comment;", self.decide(codex=1)[1])
+        self.assertIn("Codex has findings", reason)
 
-    def test_counts_only_codex_bot_feedback(self):
-        items = [
-            {"user": {"login": "chatgpt-codex-connector[bot]", "type": "Bot"}},
-            {"user": {"login": "chatgpt-codex-connector", "type": "Bot"}},
-            {"user": {"login": "southfox", "type": "User"}, "body": "@codex review"},
-            {"user": {"login": "codexfan", "type": "User"}},
-            {"user": {"login": "github-actions[bot]", "type": "Bot"}},
-            {"user": None},
+    def test_waits_for_codex_to_review_the_head(self):
+        self.assertEqual(self.decide(codex=("pending", "Waiting for Codex to review abc1234")), ("wait", "Waiting for Codex to review abc1234"))
+
+    def test_failed_checks_win_over_waiting_for_codex(self):
+        action, _ = self.decide(runs=GREEN + [run("Build iOS", conclusion="failure")], codex=("pending", "x"))
+        self.assertEqual(action, "blocked")
+
+    def test_waits_for_the_pr_result_job(self):
+        runs = [r for r in GREEN if r["name"] != "Result"] + [run("Result", status="in_progress")]
+        self.assertEqual(self.decide(runs=runs), ("wait", "waiting for: Result"))
+
+    def test_blocks_when_the_pr_result_job_failed(self):
+        runs = [r for r in GREEN if r["name"] != "Result"] + [run("Result", conclusion="failure")]
+        action, reason = self.decide(runs=runs)
+        self.assertEqual(action, "blocked")
+        self.assertIn("Result", reason)
+
+    def test_blocks_on_changes_requested(self):
+        self.assertEqual(self.decide(blockers=["southfox"]), ("blocked", "changes requested by southfox"))
+
+    def test_latest_review_per_person_counts(self):
+        reviews = [
+            {"user": {"login": "a"}, "state": "CHANGES_REQUESTED"},
+            {"user": {"login": "a"}, "state": "APPROVED"},
+            {"user": {"login": "b"}, "state": "CHANGES_REQUESTED"},
+            {"user": {"login": "b"}, "state": "COMMENTED"},
+            {"user": {"login": "chatgpt-codex-connector[bot]"}, "state": "COMMENTED"},
         ]
-        self.assertEqual(auto_merge.codex_feedback(items), 2)
+        self.assertEqual(auto_merge.changes_requested(reviews), ["b"])
 
     def test_merges_when_everything_passed(self):
         self.assertEqual(self.decide()[0], "merge")

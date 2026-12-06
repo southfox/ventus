@@ -380,6 +380,17 @@ private fun SettingsScreen(state: WearUiState, onWind: () -> Unit, onTemperature
                     }
                 ) { Text(stringResource(R.string.wear_account)) }
             }
+            item { ListHeader { Text(stringResource(R.string.wear_tips)) } }
+            listOf(R.string.wear_tip_spots, R.string.wear_tip_hours, R.string.wear_tip_tile, R.string.wear_tip_account).forEach { tip ->
+                item {
+                    Text(
+                        stringResource(tip),
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
             item {
                 Text(
                     RemoteSettings.current.websiteUrl.removePrefix("https://").trimEnd('/'),

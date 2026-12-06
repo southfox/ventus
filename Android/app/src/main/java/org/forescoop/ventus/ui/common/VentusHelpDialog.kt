@@ -24,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.Air
@@ -48,6 +49,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -106,6 +109,15 @@ fun VentusHelpContent(modifier: Modifier = Modifier, scrollState: ScrollState = 
                 )
             }
             Text(stringResource(R.string.help_tagline), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            var showsGuide by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+            androidx.compose.material3.Button(onClick = { showsGuide = true }) {
+                Icon(Icons.AutoMirrored.Outlined.MenuBook, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(VentusSpacing.s))
+                Text(stringResource(R.string.guide_open))
+            }
+            if (showsGuide) {
+                org.forescoop.ventus.ui.guide.VentusGuideDialog(onDismiss = { showsGuide = false })
+            }
         }
 
         HelpSection(Icons.Outlined.FormatListNumbered, stringResource(R.string.help_quick_guide)) {
@@ -140,6 +152,13 @@ fun VentusHelpContent(modifier: Modifier = Modifier, scrollState: ScrollState = 
             HelpFeature(Icons.Outlined.Air, stringResource(R.string.help_wind_icon_title), stringResource(R.string.help_wind_icon_detail))
         }
 
+        listOf(org.forescoop.ventus.ui.guide.GuideChapter.RAIN, org.forescoop.ventus.ui.guide.GuideChapter.WIDGETS).forEach { chapter ->
+            HelpSection(chapter.icon, stringResource(chapter.title)) {
+                chapter.pages.forEach { page ->
+                    HelpFeature(chapter.icon, stringResource(page.title), stringResource(page.detail))
+                }
+            }
+        }
         HelpSection(Icons.Outlined.Devices, stringResource(R.string.help_also_apple_title)) {
             Text(
                 stringResource(R.string.help_also_apple_detail),

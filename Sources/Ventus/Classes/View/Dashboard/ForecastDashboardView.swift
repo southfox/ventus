@@ -16,6 +16,7 @@ public struct ForecastDashboardView: View {
         case forecastMap
         case weatherBackgroundSettings
         case tutorial
+        case guide
         case help
         case about
 
@@ -170,6 +171,7 @@ public struct ForecastDashboardView: View {
             onShowOverview: { setContent(.overview) },
             onShowSettings: { activeSheet = .weatherBackgroundSettings },
             onShowTutorial: { activeSheet = .tutorial },
+            onShowGuide: { activeSheet = .guide },
             onShowHelp: { activeSheet = .help },
             onShowAbout: { activeSheet = .about },
             onShowAccount: { activeSheet = .login },
@@ -183,15 +185,16 @@ public struct ForecastDashboardView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    tvMenuButton("Forecast Dashboard", symbol: "rectangle.3.group") { setContent(.dashboard) }
+                    tvMenuButton("Dashboard", symbol: "rectangle.3.group") { setContent(.dashboard) }
                     tvMenuButton("Grid", symbol: "tablecells") { setContent(.grid) }
-                    tvMenuButton("Forecast Graph", symbol: "chart.xyaxis.line") { setContent(.graph) }
+                    tvMenuButton("Graph", symbol: "chart.xyaxis.line") { setContent(.graph) }
                     tvMenuButton("Overview", symbol: "square.grid.2x2") { setContent(.overview) }
 
                     Divider()
 
                     tvMenuButton("Settings", symbol: "gearshape") { presentTVMenuSheet(.weatherBackgroundSettings) }
                     tvMenuButton("Tutorial", symbol: "graduationcap") { presentTVMenuSheet(.tutorial) }
+                    tvMenuButton("Ventus Guide", symbol: "book") { presentTVMenuSheet(.guide) }
                     tvMenuButton("Help", symbol: "questionmark.circle") { presentTVMenuSheet(.help) }
                     tvMenuButton("About", symbol: "info.circle") { presentTVMenuSheet(.about) }
 
@@ -556,6 +559,13 @@ public struct ForecastDashboardView: View {
                 .presentationSizing(.page)
 #endif
             }
+            .sheet(isPresented: sheetBinding(.guide)) {
+                VentusGuideView()
+                    .preferredReadingSize(preferredReadingSize)
+#if os(tvOS)
+                    .presentationSizing(.page)
+#endif
+            }
             .sheet(isPresented: sheetBinding(.help)) {
                 NavigationStack {
                     VentusHelpView()
@@ -707,7 +717,8 @@ public struct ForecastDashboardView: View {
             timeZone: forecast.timezone,
             isCompact: isCompactHeight,
             onSelectLocation: { activeSheet = .spotPicker },
-            onShowMap: { activeSheet = .forecastMap }
+            onShowMap: { activeSheet = .forecastMap },
+            guideChapter: VentusGuideChapter(viewMode: content)
         )
         .padding(.horizontal, usesWideLayout ? 20 : 12)
         .padding(.top, 4)
