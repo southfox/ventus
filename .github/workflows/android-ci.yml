@@ -45,7 +45,7 @@ jobs:
         id: tests
         run: |
           set +e
-          ./gradlew :app:testDebugUnitTest --no-daemon
+          ./gradlew testDebugUnitTest --no-daemon
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Build test report
@@ -54,7 +54,9 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          python3 ../.github/scripts/test-report.py app/build/test-results/testDebugUnitTest "${{ steps.tests.outputs.exit_code }}" "Android unit tests" > test-report.md
+          mkdir -p build/all-test-results
+          cp */build/test-results/testDebugUnitTest/*.xml build/all-test-results/ 2>/dev/null || true
+          python3 ../.github/scripts/test-report.py build/all-test-results "${{ steps.tests.outputs.exit_code }}" "Android unit tests" > test-report.md
           cat test-report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Comment test report on PR
@@ -67,7 +69,7 @@ jobs:
       - name: Run lint
         id: lint
         if: always()
-        run: ./gradlew :app:lintDebug --no-daemon
+        run: ./gradlew lintDebug --no-daemon
 
       - name: Upload test and lint reports
         if: always()
@@ -75,9 +77,9 @@ jobs:
         with:
           name: android-reports
           path: |
-            Android/app/build/reports/tests/
-            Android/app/build/test-results/
-            Android/app/build/reports/lint-results-debug.*
+            Android/*/build/reports/tests/
+            Android/*/build/test-results/
+            Android/*/build/reports/lint-results-debug.*
           if-no-files-found: ignore
           retention-days: 14
 

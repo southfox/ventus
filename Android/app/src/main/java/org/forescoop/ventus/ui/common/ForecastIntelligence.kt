@@ -8,6 +8,7 @@
 
 package org.forescoop.ventus.ui.common
 
+import org.forescoop.ventus.ui.R as UiR
 import android.content.Context
 import org.forescoop.ventus.R
 import org.forescoop.ventus.data.model.SpotForecast
@@ -276,7 +277,7 @@ object ForecastIntelligence {
                 val dayCal = Calendar.getInstance(spotTimeZone(forecast)).apply { time = dayDate }
                 val label = if (now.get(Calendar.YEAR) == dayCal.get(Calendar.YEAR) &&
                     now.get(Calendar.DAY_OF_YEAR) == dayCal.get(Calendar.DAY_OF_YEAR)) {
-                    context.getString(R.string.today)
+                    context.getString(UiR.string.today)
                 } else {
                     SimpleDateFormat("EEE d", locale).apply { timeZone = spotTimeZone(forecast) }.format(dayDate)
                 }
@@ -436,7 +437,7 @@ object ForecastIntelligence {
             val isToday = now.get(Calendar.YEAR) == forecastCal.get(Calendar.YEAR) &&
                     now.get(Calendar.DAY_OF_YEAR) == forecastCal.get(Calendar.DAY_OF_YEAR)
 
-            val dayPart = if (isToday) context.getString(R.string.today)
+            val dayPart = if (isToday) context.getString(UiR.string.today)
                 else SimpleDateFormat("EEE d", locale).apply { timeZone = zone }.format(date)
             val skeleton = if (android.text.format.DateFormat.is24HourFormat(context)) "Hm" else "hm"
             val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton)

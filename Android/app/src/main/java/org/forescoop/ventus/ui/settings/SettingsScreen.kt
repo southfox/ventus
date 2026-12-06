@@ -8,6 +8,7 @@
 
 package org.forescoop.ventus.ui.settings
 
+import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.outlined.TableChart
@@ -314,7 +315,7 @@ fun SettingsScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        stringResource(R.string.temperature),
+                        stringResource(UiR.string.temperature),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.s)
                     )

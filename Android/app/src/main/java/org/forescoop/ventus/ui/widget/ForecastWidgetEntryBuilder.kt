@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.widget
 
+import org.forescoop.ventus.ui.R as UiR
 import android.content.Context
 import java.util.Locale
 import org.forescoop.ventus.R
@@ -58,7 +59,7 @@ object ForecastWidgetEntryBuilder {
             )
         }
 
-        val daily = forecast.overviewDays(context.getString(R.string.today), locale, maxDays = 5).map { day ->
+        val daily = forecast.overviewDays(context.getString(UiR.string.today), locale, maxDays = 5).map { day ->
             ForecastWidgetDay(
                 label = day.label,
                 symbolName = day.symbolName,

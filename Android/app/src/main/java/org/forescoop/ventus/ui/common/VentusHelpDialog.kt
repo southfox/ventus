@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.common
 
+import androidx.compose.foundation.ScrollState
 import org.forescoop.ventus.data.remote.RemoteSettings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,6 +33,10 @@ import androidx.compose.material.icons.outlined.Contrast
 import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.TableChart
 import androidx.compose.material.icons.outlined.Thermostat
@@ -64,8 +69,12 @@ fun VentusHelpDialog(onDismiss: () -> Unit) {
         WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Box(modifier = Modifier.safeDrawingPadding().padding(bottom = navigationBottom), contentAlignment = Alignment.TopCenter) {
-                VentusHelpContent(modifier = Modifier.widthIn(max = 760.dp))
+            val scrollState = rememberScrollState()
+            Box(
+                modifier = Modifier.safeDrawingPadding().padding(bottom = navigationBottom).dpadScroll(scrollState),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                VentusHelpContent(modifier = Modifier.widthIn(max = 760.dp), scrollState = scrollState)
                 IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(VentusSpacing.s)) {
                     Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.help_close))
                 }
@@ -75,13 +84,13 @@ fun VentusHelpDialog(onDismiss: () -> Unit) {
 }
 
 @Composable
-fun VentusHelpContent(modifier: Modifier = Modifier) {
+fun VentusHelpContent(modifier: Modifier = Modifier, scrollState: ScrollState = rememberScrollState()) {
     val uriHandler = LocalUriHandler.current
     val accent = MaterialTheme.colorScheme.primary
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .padding(horizontal = VentusSpacing.l, vertical = VentusSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(VentusSpacing.xl)
     ) {
@@ -107,17 +116,27 @@ fun VentusHelpContent(modifier: Modifier = Modifier) {
         HelpSection(Icons.Outlined.Memory, stringResource(R.string.help_models_title)) {
             HelpFeature(Icons.Outlined.Memory, stringResource(R.string.help_models_location_title), stringResource(R.string.help_models_location_detail))
             HelpFeature(Icons.Outlined.Hub, stringResource(R.string.models_title), stringResource(R.string.help_models_mix_detail))
-            HelpFeature(Icons.Outlined.Checklist, stringResource(R.string.help_models_choose_title), stringResource(R.string.help_models_choose_detail))
+            HelpFeature(Icons.Outlined.Layers, stringResource(R.string.help_compare_title), stringResource(R.string.help_compare_detail))
+            HelpFeature(
+                Icons.Outlined.Checklist,
+                stringResource(R.string.help_models_choose_title),
+                stringResource(R.string.help_models_choose_detail) + " " + stringResource(R.string.help_models_choose_grid)
+            )
         }
 
         HelpSection(Icons.Outlined.AutoStories, stringResource(R.string.help_essentials)) {
             HelpFeature(Icons.Outlined.TableChart, stringResource(R.string.help_grid_title), stringResource(R.string.help_grid_detail))
             HelpFeature(Icons.AutoMirrored.Filled.ShowChart, stringResource(R.string.help_graph_title), stringResource(R.string.help_graph_detail))
+            HelpFeature(Icons.Outlined.GridView, stringResource(R.string.overview), stringResource(R.string.help_overview_detail))
+            HelpFeature(Icons.Outlined.Memory, stringResource(R.string.models_title), stringResource(R.string.help_forecast_models_detail))
+            HelpFeature(Icons.Outlined.Map, stringResource(R.string.help_maps_title), stringResource(R.string.help_maps_detail))
             HelpFeature(Icons.Outlined.Contrast, stringResource(R.string.help_appearance_title), stringResource(R.string.help_appearance_detail))
         }
 
         HelpSection(Icons.Outlined.Visibility, stringResource(R.string.help_icons)) {
             HelpFeature(Icons.Outlined.Thermostat, stringResource(R.string.help_real_temp_title), stringResource(R.string.help_real_temp_detail))
+            HelpFeature(Icons.Outlined.WbSunny, stringResource(R.string.help_thermo_title), stringResource(R.string.help_thermo_detail))
+            HelpFeature(Icons.Outlined.Air, stringResource(R.string.help_wind_icon_title), stringResource(R.string.help_wind_icon_detail))
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.s)) {

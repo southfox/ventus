@@ -16,3 +16,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Ventus"
 include(":app")
+include(":core")
+include(":ui")
+include(":wear")

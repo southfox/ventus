@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_hours">Horas</string>
+    <string name="wear_spots">Spots</string>
+    <string name="wear_refresh">Atualizar previsão</string>
+    <string name="wear_settings">Ajustes</string>
+    <string name="wear_unavailable">Previsão indisponível. Verifique a conexão e atualize.</string>
+    <string name="wear_gust_direction">Rajadas %1$s · %2$s</string>
+    <string name="wear_wind_description">Vento %1$s %2$s, rajadas %3$s, de %4$s</string>
+    <string name="wear_search">Buscar spots</string>
+    <string name="wear_no_results">Nenhum spot encontrado</string>
+    <string name="wear_clear_search">Voltar aos spots salvos</string>
+    <string name="wear_remove">Remover spot</string>
+    <string name="wear_long_press_remove">Toque longo para remover</string>
+    <string name="wear_wind_unit">Unidade de vento</string>
+    <string name="wear_temperature_unit">Unidade de temperatura</string>
+    <string name="wear_attribution">Previsão do Windguru</string>
+    <string name="wear_tile_label">Ventus vento</string>
+    <string name="wear_tile_empty">Abra o Ventus para carregar a previsão</string>
+    <string name="wear_tile_gust_temperature">Rajadas %1$s · %2$s</string>
+    <string name="wear_complication_wind">Vento</string>
+    <string name="wear_complication_temperature">Temperatura</string>
+    <string name="wear_complication_wind_long">%1$s %2$s %3$s, rajadas %4$s</string>
+    <string name="wear_account">Conta do Windguru</string>
+    <string name="wear_account_signed_out">Entre no seu telefone</string>
+</resources>

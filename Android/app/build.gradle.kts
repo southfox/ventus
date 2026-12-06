@@ -67,15 +67,9 @@ android {
     }
 }
 
-val fineTuneAssets = layout.buildDirectory.dir("generated/fineTuneAssets").get().asFile
-val copyFineTune by tasks.registering(Copy::class) {
-    from(rootProject.file("../Sources/Ventus/Resources/WindguruFineTune.json"))
-    into(fineTuneAssets)
-}
-android.sourceSets.getByName("main").assets.srcDir(fineTuneAssets)
-tasks.named("preBuild") { dependsOn(copyFineTune) }
-
 dependencies {
+    implementation(project(":core"))
+    implementation(project(":ui"))
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.config)
     implementation(libs.androidx.window)
@@ -101,6 +95,7 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.suncalc)
     implementation(libs.play.services.location)
+    implementation(libs.play.services.wearable)
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.accompanist.permissions)
 

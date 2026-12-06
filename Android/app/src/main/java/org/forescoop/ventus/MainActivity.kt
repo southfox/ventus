@@ -7,6 +7,8 @@
 //
 package org.forescoop.ventus
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.flow.first
 import android.os.Bundle
@@ -40,6 +42,7 @@ import org.forescoop.ventus.ui.profile.ProfileScreen
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import androidx.appcompat.app.AppCompatActivity
 import org.forescoop.ventus.ui.common.LambdaViewModelFactory
+import org.forescoop.ventus.ui.search.PickerResult
 import org.forescoop.ventus.util.LocationTracker
 
 class MainActivity : AppCompatActivity() {
@@ -197,7 +200,18 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 ) {
-                NavHost(navController = navController, startDestination = "dashboard") {
+                val isTelevision = androidx.compose.runtime.remember {
+                    packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+                }
+                NavHost(
+                    navController = navController,
+                    startDestination = "dashboard",
+                    modifier = if (isTelevision) {
+                        androidx.compose.ui.Modifier.padding(horizontal = 48.dp, vertical = 27.dp)
+                    } else {
+                        androidx.compose.ui.Modifier
+                    }
+                ) {
                     composable("dashboard") {
                         DashboardScreen(
                             viewModel = dashboardViewModel,
@@ -307,13 +321,13 @@ class MainActivity : AppCompatActivity() {
                     composable("search") {
                         val searchState by dashboardViewModel.uiState.collectAsState()
                         SpotSearchScreen(
-                            currentSpotId = (searchState as? DashboardUiState.Success)?.spotForecast?.idSpot,
-                            onCurrentLocation = {
-                                dashboardViewModel.loadForecastForCurrentLocation()
-                                navController.popBackStack()
-                            },
-                            onSpotSelected = { spotId ->
-                                dashboardViewModel.loadForecast(spotId)
+                            currentForecast = (searchState as? DashboardUiState.Success)?.spotForecast,
+                            onResult = { result ->
+                                when (result) {
+                                    is PickerResult.Spot -> dashboardViewModel.loadForecast(result.spotId)
+                                    is PickerResult.Coordinate -> dashboardViewModel.loadForecastForCoordinate(result.latitude, result.longitude, result.name)
+                                    PickerResult.CurrentLocation -> dashboardViewModel.loadForecastForCurrentLocation()
+                                }
                                 navController.popBackStack()
                             },
                             onNavigateBack = {
