@@ -245,14 +245,22 @@ class DashboardViewModel(
                 }
                 val lastCoordinate = preferenceStore.getString(KEY_LAST_COORDINATE).first()
                     ?.let { runCatching { com.google.gson.Gson().fromJson(it, SelectedCoordinate::class.java) }.getOrNull() }
-                if (lastCoordinate != null && user != null) {
+                val requested = requestedSpotId.takeUnless { isAccountChange }
+                requestedSpotId = null
+                if (requested == null && lastCoordinate != null && user != null) {
                     loadForecastForCoordinate(lastCoordinate.latitude, lastCoordinate.longitude, lastCoordinate.name, forceRefresh = isAccountChange)
                 } else {
-                    val lastId = preferenceStore.getString("last_spot_id").first()
+                    val lastId = requested ?: preferenceStore.getString("last_spot_id").first()
                     loadForecast(lastId ?: "64141", forceRefresh = isAccountChange)
                 }
             }
         }
+    }
+
+    private var requestedSpotId: String? = null
+
+    fun openSpot(spotId: String) {
+        if (hasLoadedInitialUser) loadForecast(spotId) else requestedSpotId = spotId
     }
 
     fun loadForecast(spotId: String, forceRefresh: Boolean = false) {

@@ -227,16 +227,17 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func openForecast(from url: URL?, in environment: AppEnvironment) {
         guard let url,
-              ["ventus.ar", "www.ventus.ar", "ventus-52c5b.web.app", "ventus-52c5b.firebaseapp.com"].contains(url.host) else { return }
+              let host = url.host?.lowercased(),
+              VentusForecastLink.hosts.contains(host) else { return }
 
         if let demoSession = AppClipDemoSession(invocationURL: url) {
             demoSession.save()
             return
         }
 
-        guard url.path == "/forecast/bariloche-dina-huapi" else { return }
+        guard let link = VentusForecastLink(url: url) else { return }
 
-        environment.selectedSpotStore.save("64141")
+        environment.selectedSpotStore.save(link.spotId)
     }
 
     private func presentDemoSessionIfNeeded() {

@@ -109,13 +109,18 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
-        intent.getStringExtra(org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.EXTRA_SPOT_ID)?.let { widgetSpotId.value = it }
+        spotIdFrom(intent)?.let { widgetSpotId.value = it }
     }
+
+    private fun spotIdFrom(intent: android.content.Intent?): String? =
+        intent?.getStringExtra(org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.EXTRA_SPOT_ID)
+            ?: intent?.takeIf { it.action == android.content.Intent.ACTION_VIEW }
+                ?.let { org.forescoop.ventus.domain.link.VentusForecastLink.parse(it.dataString)?.spotId }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
-            widgetSpotId.value = intent.getStringExtra(org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.EXTRA_SPOT_ID)
+            widgetSpotId.value = spotIdFrom(intent)
         }
         val app = application as VentusApplication
         val analytics = app.analytics
@@ -160,7 +165,7 @@ class MainActivity : AppCompatActivity() {
                 LaunchedEffect(widgetSpot) {
                     val spot = widgetSpot ?: return@LaunchedEffect
                     widgetSpotId.value = null
-                    dashboardViewModel.loadForecast(spot)
+                    dashboardViewModel.openSpot(spot)
                 }
 
                 LaunchedEffect(navController) {
