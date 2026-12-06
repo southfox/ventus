@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
+import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.Air
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Checklist
@@ -137,6 +138,15 @@ fun VentusHelpContent(modifier: Modifier = Modifier, scrollState: ScrollState = 
             HelpFeature(Icons.Outlined.Thermostat, stringResource(R.string.help_real_temp_title), stringResource(R.string.help_real_temp_detail))
             HelpFeature(Icons.Outlined.WbSunny, stringResource(R.string.help_thermo_title), stringResource(R.string.help_thermo_detail))
             HelpFeature(Icons.Outlined.Air, stringResource(R.string.help_wind_icon_title), stringResource(R.string.help_wind_icon_detail))
+        }
+
+        HelpSection(Icons.Outlined.Devices, stringResource(R.string.help_also_apple_title)) {
+            Text(
+                stringResource(R.string.help_also_apple_detail),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            HelpLink(stringResource(R.string.store_app_store)) { uriHandler.openUri(RemoteSettings.current.appStoreUrl) }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.s)) {

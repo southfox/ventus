@@ -44,6 +44,16 @@ class RemoteSettingsTest {
     }
 
     @Test
+    fun appStoreLinkOnlyAcceptsTheAppStore() {
+        val valid = RemoteSettings.parse(mapOf(RemoteSettings.KEY_LINKS to """{"appStore":"https://apps.apple.com/app/id123"}"""))
+        assertEquals("https://apps.apple.com/app/id123", valid.appStoreUrl)
+        listOf("https://example.com/app", "http://apps.apple.com/app/id1", "https://apps.apple.com.example.com/x").forEach { url ->
+            val settings = RemoteSettings.parse(mapOf(RemoteSettings.KEY_LINKS to """{"appStore":"$url"}"""))
+            assertEquals(url, defaults.appStoreUrl, settings.appStoreUrl)
+        }
+    }
+
+    @Test
     fun invalidValuesAreIgnored() {
         val settings = RemoteSettings.parse(mapOf(
             RemoteSettings.KEY_MINIMUM_VERSION to """{"android":"latest"}""",

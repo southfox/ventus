@@ -111,9 +111,13 @@ public final class AppEnvironment: Sendable {
     }
 
     public func syncRemoteConfig() {
-        guard let provider = analytics as? RemoteConfigProviding, let fineTuneStore else { return }
+        guard let provider = analytics as? RemoteConfigProviding else { return }
+        let fineTuneStore = fineTuneStore
         Task.detached(priority: .utility) {
-            fineTuneStore.applyRemote(await provider.fetchValue(forKey: "windguru_fine_tune"))
+            if let fineTuneStore {
+                fineTuneStore.applyRemote(await provider.fetchValue(forKey: "windguru_fine_tune"))
+            }
+            VentusStoreLinks.applyRemoteLinks(await provider.fetchValue(forKey: "links"))
         }
     }
 

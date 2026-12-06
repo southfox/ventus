@@ -387,4 +387,8 @@
     <string name="settings_rain_mix_fine_tune">Ajuste fino do Windguru</string>
     <string name="settings_rain_footer">A concordância dos modelos sobre chuva é a parcela dos modelos selecionados que preveem pelo menos 0,1 mm naquela hora. Não é uma probabilidade oficial de chuva. A mediana ignora a chuva prevista por apenas um ou dois modelos; o ajuste fino do Windguru pondera cada modelo como o resto da combinação. ≤ indica chuva prevista por apenas alguns modelos.</string>
     <string name="precipitation_agreement_short">%1$d%% dos modelos</string>
+    <string name="help_also_apple_title">Também em dispositivos Apple</string>
+    <string name="help_also_apple_detail">O Ventus também está disponível para iPhone, iPad, Mac e Apple Watch, com as mesmas visualizações de previsão.</string>
+    <string name="about_also_apple">iPhone, iPad, Mac e Apple Watch.</string>
+    <string name="store_app_store">Baixar na App Store</string>
 </resources>

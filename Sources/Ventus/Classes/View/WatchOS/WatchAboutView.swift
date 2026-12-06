@@ -27,6 +27,11 @@ struct WatchAboutView: View {
                     Label("Ventus on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
             }
+            Section {
+                Text("Also on Android phones, tablets and Wear OS watches.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
         .navigationTitle("About")
     }
