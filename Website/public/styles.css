@@ -61,6 +61,7 @@ dd { margin: 0; font-weight: 750; white-space: nowrap; }
 .download-list p { flex: 1; margin: 0 0 .8rem; color: var(--muted); line-height: 1.5; }
 .button.disabled { color: var(--muted); border-style: dashed; cursor: default; }
 footer { padding: 2rem 1.25rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; text-align: center; }
+.footer-note { max-width: 40rem; margin: .75rem auto 0; font-size: .75rem; line-height: 1.5; }
 footer a, .legal-page a { color: var(--aqua); text-underline-offset: .25em; }
 .legal-page { min-height: 100vh; max-width: 48rem; }
 .legal-page h1 { max-width: none; margin: 4rem 0 1.25rem; font-size: clamp(3rem, 8vw, 5rem); }

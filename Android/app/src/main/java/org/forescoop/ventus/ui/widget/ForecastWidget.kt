@@ -272,7 +272,20 @@ private fun LargeWidget(entry: ForecastWidgetEntry, colors: WidgetColors) {
         Spacer(GlanceModifier.height(6.dp))
         DailyRows(entry.daily.take(4), colors)
         Spacer(GlanceModifier.height(4.dp))
-        Text(entry.insight, maxLines = 3, style = TextStyle(fontSize = 10.sp, color = colors.secondary))
+        Text(entry.insight, maxLines = 2, style = TextStyle(fontSize = 10.sp, color = colors.secondary))
+        Spacer(GlanceModifier.defaultWeight())
+        Attribution(colors)
+    }
+}
+
+@Composable
+private fun Attribution(colors: WidgetColors) {
+    Row(modifier = GlanceModifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+        Text(
+            LocalContext.current.getString(R.string.about_powered_by),
+            maxLines = 1,
+            style = TextStyle(fontSize = 9.sp, color = colors.secondary)
+        )
     }
 }
 
@@ -297,6 +310,8 @@ private fun ExtraLargeWidget(entry: ForecastWidgetEntry, colors: WidgetColors) {
                 Text(entry.insight, maxLines = 4, style = TextStyle(fontSize = 10.sp, color = colors.secondary))
             }
         }
+        Spacer(GlanceModifier.defaultWeight())
+        Attribution(colors)
     }
 }
 

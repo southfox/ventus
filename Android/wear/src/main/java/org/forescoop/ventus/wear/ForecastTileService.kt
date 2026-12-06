@@ -84,6 +84,8 @@ class ForecastTileService : TileService() {
                     )
                 }
                 column.addContent(next.build())
+                column.addContent(spacer(4f))
+                column.addContent(text(context.getString(R.string.wear_attribution), 10f, SECONDARY))
             }
             val open = ActionBuilders.LaunchAction.Builder()
                 .setAndroidActivity(

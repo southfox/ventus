@@ -178,6 +178,16 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
         }
     }
 
+    private var attribution: some View {
+        Text("Powered by Windguru".localized)
+            .font(.system(size: 9, weight: .medium))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .accessibilityHidden(true)
+    }
+
     private var largeWidgetContent: some View {
         VStack(alignment: .leading, spacing: 8) {
             weatherHeader
@@ -194,6 +204,8 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
                 windMetricSpacing: 2,
                 windValueColumnWidth: 14
             )
+            Spacer(minLength: 0)
+            attribution
         }
     }
 
@@ -238,6 +250,8 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            Spacer(minLength: 0)
+            attribution
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
@@ -262,6 +276,7 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
 
                 expandedConditions(compact: true, rowSpacing: 4, valueSpacing: 4)
             }
+            attribution
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
