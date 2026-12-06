@@ -204,19 +204,19 @@ private final class VentusClipForecastViewModel: ObservableObject {
     @Published private(set) var state: State = .loading
     @Published private(set) var title: String?
     private let forecastService = ForecastWindguruService()
+    private var generation = 0
 
     func load(spotId: String) async {
+        generation += 1
+        let request = generation
         state = .loading
-        do {
-            guard let forecast = try await forecastService.bestForecast(bySpotId: spotId),
-                  !forecast.availableForecastHours.isEmpty else {
-                state = .failed
-                return
-            }
-            title = forecast.locationDisplayName()
-            state = .loaded(forecast)
-        } catch {
+        let forecast = try? await forecastService.bestForecast(bySpotId: spotId)
+        guard request == generation else { return }
+        guard let forecast, !forecast.availableForecastHours.isEmpty else {
             state = .failed
+            return
         }
+        title = forecast.locationDisplayName()
+        state = .loaded(forecast)
     }
 }
