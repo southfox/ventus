@@ -2,7 +2,7 @@ import Foundation
 
 public enum VentusStoreLinks {
     public static let appStore = URL(string: "https://apps.apple.com/app/id6799129931")!
-    public static let defaultWebsite = URL(string: "https://ventus-52c5b.web.app")!
+    public static let defaultWebsite = URL(string: "https://ventus.ar")!
     static let googlePlayKey = "ventusGooglePlayURL"
     static let websiteKey = "ventusWebsiteURL"
 

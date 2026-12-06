@@ -31,7 +31,7 @@ It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B` (a Fireba
    firebase deploy --only hosting --project ventus-weather
    ```
 
-Firebase publishes this project at `https://ventus-52c5b.web.app`, and at `https://ventus.ar` once the custom domain below is connected.
+The website is at `https://ventus.ar` (and `https://www.ventus.ar`). Firebase also keeps serving it at `https://ventus-52c5b.web.app`.
 
 ## Custom domain: ventus.ar (#284)
 
@@ -44,7 +44,7 @@ Firebase publishes this project at `https://ventus-52c5b.web.app`, and at `https
 5. Keep `ventus-52c5b.web.app` and `ventus-52c5b.firebaseapp.com` working: installed apps and links already shared use them.
 6. Remote Config: set `links.website` to `https://ventus.ar`. The apps pick it up at the next launch.
 7. App Store Connect: add the App Clip experience `https://ventus.ar/account/autologin`, and use `https://ventus.ar` for the marketing URL, `https://ventus.ar/support/` for support and `https://ventus.ar/privacy/` for privacy. Google Play: the same website and privacy policy URLs.
-8. Replace `ventus-52c5b.web.app` in the README, these docs and `Android/docs/play-store.md`.
+8. The README, these docs, `Android/docs/play-store.md` and the apps' built-in website link use `https://ventus.ar`.
 
 The iOS app and App Clip already list `ventus.ar` (and `www.ventus.ar` for universal links) in their Associated Domains, and the app accepts links on those hosts, so builds made from now on work with the domain as soon as it is connected.
 

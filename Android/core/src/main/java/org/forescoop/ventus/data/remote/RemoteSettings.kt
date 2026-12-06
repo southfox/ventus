@@ -45,7 +45,7 @@ data class RemoteSettings(
     val modelsHelpUrl: String = "https://www.windguru.cz/help.php?sec=models",
     val storeUrl: String = "https://play.google.com/store/apps/details?id=org.forescoop.ventus",
     val appStoreUrl: String = "https://apps.apple.com/app/id6799129931",
-    val websiteUrl: String = "https://ventus-52c5b.web.app"
+    val websiteUrl: String = "https://ventus.ar"
 ) {
     val freshnessMillis: Long get() = forecastFreshnessMinutes * 60_000L
     val storedMaxAgeMillis: Long get() = storedMaxAgeHours * 3_600_000L
