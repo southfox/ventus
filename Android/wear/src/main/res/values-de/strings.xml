@@ -21,4 +21,6 @@
     <string name="wear_complication_wind">Wind</string>
     <string name="wear_complication_temperature">Temperatur</string>
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, Böen %4$s</string>
+    <string name="wear_account">Windguru-Konto</string>
+    <string name="wear_account_signed_out">Melde dich auf deinem Telefon an</string>
 </resources>

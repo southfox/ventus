@@ -29,6 +29,7 @@ class VentusApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         RemoteConfigSync.start(this)
+        org.forescoop.ventus.sync.WearAccountSync.start(this)
         
         // Apply settings on startup
         val prefs = PreferenceStore(this)

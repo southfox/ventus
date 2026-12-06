@@ -21,4 +21,6 @@
     <string name="wear_complication_wind">Viento</string>
     <string name="wear_complication_temperature">Temperatura</string>
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, ráfagas %4$s</string>
+    <string name="wear_account">Cuenta de Windguru</string>
+    <string name="wear_account_signed_out">Inicia sesión en tu teléfono</string>
 </resources>

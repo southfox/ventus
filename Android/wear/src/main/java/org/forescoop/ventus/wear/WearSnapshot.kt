@@ -64,7 +64,13 @@ object WearForecastSource {
     private val repository by lazy { WindguruRepository(RetrofitClient().windguruService) }
 
     suspend fun forecast(context: Context, spotId: String): SpotForecast = withContext(Dispatchers.IO) {
-        repository.getForecastAllModels(spotId).withMix(WindguruFineTune.load(context.applicationContext))
+        val account = WearAccount.credentials(context)
+        repository.getForecastAllModels(spotId, account?.first, account?.second).withMix(WindguruFineTune.load(context.applicationContext))
+    }
+
+    fun clear(context: Context) {
+        context.getSharedPreferences(WearStore.PREFS, Context.MODE_PRIVATE).edit { remove(KEY_SNAPSHOT) }
+        WearSurfaces.requestUpdate(context)
     }
 
     suspend fun searchSpots(query: String) = withContext(Dispatchers.IO) { repository.searchSpots(query) }

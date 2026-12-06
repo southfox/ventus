@@ -23,7 +23,8 @@ data class WearUiState(
     val windUnit: WindSpeedUnit = WindSpeedUnit.KNOTS,
     val temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
     val searchResults: List<WearSpot>? = null,
-    val searching: Boolean = false
+    val searching: Boolean = false,
+    val account: WearAccountInfo? = null
 ) {
     val selectedSpot: WearSpot? get() = spots.firstOrNull { it.id == selectedId }
     val title: String get() = forecast?.locationDisplayName()?.takeIf { forecast.idSpot == selectedId && it.isNotBlank() } ?: selectedSpot?.name?.takeIf { it.isNotBlank() } ?: "#$selectedId"
@@ -45,7 +46,22 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
     val state: StateFlow<WearUiState> = _state
 
     init {
-        load()
+        WearAccount.load(application)
+        viewModelScope.launch {
+            var first = true
+            WearAccount.account.collect { account ->
+                _state.update { it.copy(account = account) }
+                if (first) {
+                    first = false
+                    load()
+                } else {
+                    cache.clear()
+                    _state.update { it.copy(forecast = null) }
+                    load(force = true)
+                }
+            }
+        }
+        viewModelScope.launch { WearAccount.sync(application) }
     }
 
     fun load(force: Boolean = false) {
