@@ -19,6 +19,11 @@ def state(sha, findings, status="completed"):
     return {"user": BOT, "body": f"<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {json.dumps(payload)} -->\nSummary"}
 
 
+def receipt(sha, clean=True):
+    verdict = "Didn't find any major issues. Chef's kiss." if clean else "Here are some automated review suggestions."
+    return {"user": BOT, "body": f"<!-- codex-review-receipt:v1 -->\nCodex Review: {verdict}\n\n**Reviewed commit:** `{sha[:10]}`"}
+
+
 class DecideTests(unittest.TestCase):
     def test_green_when_head_has_no_findings(self):
         self.assertEqual(codex_status.decide(HEAD, [state(HEAD, False)])[0], "success")
@@ -47,3 +52,20 @@ class DecideTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReceiptTests(unittest.TestCase):
+    def test_clean_receipt_for_head_wins_over_pr_wide_findings(self):
+        comments = [state(HEAD, True), receipt(HEAD)]
+        self.assertEqual(codex_status.decide(HEAD, comments)[0], "success")
+
+    def test_clean_receipt_for_an_older_commit_does_not_count(self):
+        comments = [receipt(OLD), state(HEAD, True)]
+        self.assertEqual(codex_status.decide(HEAD, comments)[0], "failure")
+
+    def test_receipt_with_suggestions_is_not_clean(self):
+        self.assertEqual(codex_status.decide(HEAD, [receipt(HEAD, clean=False)])[0], "pending")
+
+    def test_receipt_written_by_a_person_is_ignored(self):
+        fake = dict(receipt(HEAD), user={"login": "someone", "type": "User"})
+        self.assertEqual(codex_status.decide(HEAD, [state(HEAD, True), fake])[0], "failure")

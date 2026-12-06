@@ -6,6 +6,9 @@ from pathlib import Path
 
 CONTEXT = "Codex review"
 STATE = re.compile(r"codex-review-state:v1 (\{.*?\})\s*(?:-->|$)", re.MULTILINE)
+RECEIPT = "codex-review-receipt:v1"
+RECEIPT_COMMIT = re.compile(r"Reviewed commit:\**\s*`([0-9a-f]{7,40})`")
+CLEAN = "Didn't find any major issues"
 
 
 def helpers():
@@ -36,8 +39,21 @@ def review_states(comments):
     return states
 
 
+def clean_receipt(head_sha, comments):
+    for comment in comments:
+        body = comment.get("body") or ""
+        if not is_codex(comment.get("user")) or RECEIPT not in body or CLEAN not in body:
+            continue
+        match = RECEIPT_COMMIT.search(body)
+        if match and head_sha.startswith(match.group(1)):
+            return True
+    return False
+
+
 def decide(head_sha, comments):
     short = head_sha[:7]
+    if clean_receipt(head_sha, comments):
+        return "success", f"No major issues found in {short}"
     for review in reversed(review_states(comments)):
         if review.get("commit_sha") != head_sha or review.get("status") != "completed":
             continue
