@@ -78,6 +78,7 @@ class DashboardViewModel(
     private val _lastUpdatedAt = MutableStateFlow<Long?>(null)
     val lastUpdatedAt: StateFlow<Long?> = _lastUpdatedAt
     private var retryCurrentLocation = false
+    private var retryCoordinate: SelectedCoordinate? = null
     private val recentForecasts = RecentForecastCache<SpotForecast>()
     private var loadGeneration = 0
     private val recentForecastStore = RecentForecastStore(File(application.filesDir, "recent_forecasts"))
@@ -239,8 +240,14 @@ class DashboardViewModel(
                     recentForecasts.clear()
                     withContext(Dispatchers.IO) { recentForecastStore.clear() }
                 }
-                val lastId = preferenceStore.getString("last_spot_id").first()
-                loadForecast(lastId ?: "64141", forceRefresh = isAccountChange)
+                val lastCoordinate = preferenceStore.getString(KEY_LAST_COORDINATE).first()
+                    ?.let { runCatching { com.google.gson.Gson().fromJson(it, SelectedCoordinate::class.java) }.getOrNull() }
+                if (lastCoordinate != null && user != null) {
+                    loadForecastForCoordinate(lastCoordinate.latitude, lastCoordinate.longitude, lastCoordinate.name, forceRefresh = isAccountChange)
+                } else {
+                    val lastId = preferenceStore.getString("last_spot_id").first()
+                    loadForecast(lastId ?: "64141", forceRefresh = isAccountChange)
+                }
             }
         }
     }
@@ -248,6 +255,7 @@ class DashboardViewModel(
     fun loadForecast(spotId: String, forceRefresh: Boolean = false) {
         retrySpotId = spotId
         retryCurrentLocation = false
+        retryCoordinate = null
         loadJob?.cancel()
         val generation = ++loadGeneration
         val recentKey = RecentForecastCache.spotKey(spotId)
@@ -293,11 +301,63 @@ class DashboardViewModel(
         }
     }
 
-    fun loadForecastForCurrentLocation(forceRefresh: Boolean = false) {
-        retryCurrentLocation = true
+    fun loadForecastForCoordinate(latitude: Double, longitude: Double, name: String?, forceRefresh: Boolean = false) {
+        val selection = SelectedCoordinate(latitude, longitude, name)
+        retryCoordinate = selection
+        retryCurrentLocation = false
         loadJob?.cancel()
         val generation = ++loadGeneration
         loadJob = viewModelScope.launch {
+            _loading.value = true
+            _error.value = null
+            _selectedHour.value = null
+            try {
+                val username = accountManager.getUsername()
+                val password = accountManager.getPassword()()
+                if (username.isNullOrEmpty() || password == null) {
+                    _error.value = string(R.string.current_location_pro_only)
+                    return@launch
+                }
+                preferenceStore.saveString(KEY_LAST_COORDINATE, com.google.gson.Gson().toJson(selection))
+                val recentKey = RecentForecastCache.coordinateKey(latitude, longitude)
+                if (!forceRefresh) {
+                    recentForecasts.fresh(recentKey)?.let { entry ->
+                        showRecentForecast(entry)
+                        return@launch
+                    }
+                    if (showStoredForecast(recentKey)) return@launch
+                }
+                val forecast = repository.getWForecastLatLon(
+                    latitude = latitude,
+                    longitude = longitude,
+                    username = username,
+                    password = password
+                ).named(name).withMix(fineTune)
+                _spotForecast.value = forecast
+                _lastUpdatedAt.value = System.currentTimeMillis()
+                rememberForecast(recentKey, forecast)
+                analytics.log(AnalyticsEvent.ForecastLoadSucceeded("coordinate"))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _error.value = loadErrorMessage(e)
+                analytics.log(AnalyticsEvent.ForecastLoadFailed("coordinate", e.message ?: e.toString()))
+                analytics.recordException(e)
+            } finally {
+                if (generation == loadGeneration) {
+                    _loading.value = false
+                }
+            }
+        }
+    }
+
+    fun loadForecastForCurrentLocation(forceRefresh: Boolean = false) {
+        retryCurrentLocation = true
+        retryCoordinate = null
+        loadJob?.cancel()
+        val generation = ++loadGeneration
+        loadJob = viewModelScope.launch {
+            preferenceStore.remove(KEY_LAST_COORDINATE)
             _loading.value = true
             _error.value = null
             _selectedHour.value = null
@@ -357,8 +417,11 @@ class DashboardViewModel(
     }
 
     fun retry() {
+        val coordinate = retryCoordinate
         if (retryCurrentLocation) {
             loadForecastForCurrentLocation(forceRefresh = true)
+        } else if (coordinate != null) {
+            loadForecastForCoordinate(coordinate.latitude, coordinate.longitude, coordinate.name, forceRefresh = true)
         } else {
             retrySpotId?.let { loadForecast(it, forceRefresh = true) }
         }
@@ -379,6 +442,7 @@ class DashboardViewModel(
 
     private suspend fun saveLastSpot(spotId: String) {
         preferenceStore.saveString("last_spot_id", spotId)
+        preferenceStore.remove(KEY_LAST_COORDINATE)
         runCatching { org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.refresh(getApplication()) }
     }
 
@@ -506,3 +570,7 @@ class DashboardViewModel(
         }
     }
 }
+
+data class SelectedCoordinate(val latitude: Double, val longitude: Double, val name: String?)
+
+private const val KEY_LAST_COORDINATE = "last_coordinate"

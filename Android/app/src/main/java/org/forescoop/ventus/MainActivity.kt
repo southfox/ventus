@@ -42,6 +42,7 @@ import org.forescoop.ventus.ui.profile.ProfileScreen
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import androidx.appcompat.app.AppCompatActivity
 import org.forescoop.ventus.ui.common.LambdaViewModelFactory
+import org.forescoop.ventus.ui.search.PickerResult
 import org.forescoop.ventus.util.LocationTracker
 
 class MainActivity : AppCompatActivity() {
@@ -320,13 +321,13 @@ class MainActivity : AppCompatActivity() {
                     composable("search") {
                         val searchState by dashboardViewModel.uiState.collectAsState()
                         SpotSearchScreen(
-                            currentSpotId = (searchState as? DashboardUiState.Success)?.spotForecast?.idSpot,
-                            onCurrentLocation = {
-                                dashboardViewModel.loadForecastForCurrentLocation()
-                                navController.popBackStack()
-                            },
-                            onSpotSelected = { spotId ->
-                                dashboardViewModel.loadForecast(spotId)
+                            currentForecast = (searchState as? DashboardUiState.Success)?.spotForecast,
+                            onResult = { result ->
+                                when (result) {
+                                    is PickerResult.Spot -> dashboardViewModel.loadForecast(result.spotId)
+                                    is PickerResult.Coordinate -> dashboardViewModel.loadForecastForCoordinate(result.latitude, result.longitude, result.name)
+                                    PickerResult.CurrentLocation -> dashboardViewModel.loadForecastForCurrentLocation()
+                                }
                                 navController.popBackStack()
                             },
                             onNavigateBack = {

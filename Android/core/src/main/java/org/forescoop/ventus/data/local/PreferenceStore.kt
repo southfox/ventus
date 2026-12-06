@@ -35,6 +35,13 @@ class PreferenceStore(private val context: Context) {
         }
     }
 
+    suspend fun remove(key: String) {
+        val prefKey = stringPreferencesKey(key)
+        context.dataStore.edit { preferences ->
+            preferences.remove(prefKey)
+        }
+    }
+
     fun getInt(key: String, defaultValue: Int): Flow<Int> {
         val prefKey = intPreferencesKey(key)
         return context.dataStore.data.map { preferences ->

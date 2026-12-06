@@ -57,6 +57,16 @@ class SpotForecast(
         )
     }
 
+    fun named(name: String?): SpotForecast {
+        if (name.isNullOrBlank()) return this
+        return SpotForecast(
+            idSpot = idSpot, spotName = name, country = country, nickname = nickname,
+            idCountry = idCountry, latitude = latitude, longitude = longitude, altitude = altitude,
+            gmtHourOffset = gmtHourOffset, sunrise = sunrise, sunset = sunset, models = models,
+            tides = tides, tz = tz, currentModel = currentModel, forecasts = forecasts
+        )
+    }
+
     fun locationDisplayName(coordinateLocationName: String? = null): String {
         if (!coordinateLocationName.isNullOrEmpty()) return coordinateLocationName
         return spot?.takeIf { it.isNotBlank() } ?: displayName
