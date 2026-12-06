@@ -192,7 +192,7 @@ public struct WindguruForecastGridView: View {
                         Image(systemName: modelComparisonMode.symbolName)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(modelComparisonMode.title)
+                    .accessibilityLabel(modelComparisonMode.title.localized)
                     .opacity(isModelComparisonEnabled ? 1 : 0.6)
                 }
             }
@@ -465,7 +465,7 @@ public struct WindguruForecastGridView: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(isModelComparisonEnabled ? gridAccentColor : .secondary)
-        .accessibilityLabel(modelComparisonMode.title)
+        .accessibilityLabel(modelComparisonMode.title.localized)
     }
 
     private var rowLabelAlignment: Alignment {

@@ -264,6 +264,11 @@ fun SettingsScreen(
                             onClick = { viewModel.setPrecipitationMixMode(mode) }
                         )
                     }
+                    org.forescoop.ventus.ui.guide.GuideButton(
+                        org.forescoop.ventus.ui.guide.GuideChapter.RAIN,
+                        label = stringResource(R.string.guide_rain_link),
+                        modifier = Modifier.padding(start = 4.dp)
+                    )
                 }
             }
 

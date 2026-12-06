@@ -69,6 +69,10 @@ public struct ForecastModelPicker: View {
                     Button("Done", action: commit)
                         .disabled(viewModel.selectedIDs.isEmpty)
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    VentusGuideButton(.models)
+                        .labelStyle(.iconOnly)
+                }
             }
 #endif
             .task {

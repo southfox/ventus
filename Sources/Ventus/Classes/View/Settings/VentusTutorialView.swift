@@ -17,6 +17,7 @@ public struct VentusTutorialView: View {
 #endif
 
     @Binding private var automaticallyShowsTutorial: Bool
+    @State private var showsGuide = false
     private let onLogin: () -> Void
 
     public init(
@@ -63,6 +64,15 @@ public struct VentusTutorialView: View {
                             detail: "The menu opens Dashboard, Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync.".localized
                         )
                     }
+
+                    Button {
+                        showsGuide = true
+                    } label: {
+                        Label("Open the Ventus Guide".localized, systemImage: "book")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityHint("Illustrated chapters for every screen".localized)
 
                     TutorialSection(title: "Windguru account".localized, symbol: "person.crop.circle", isFocusable: false) {
                         Text("Signing in is optional. Use your existing Windguru username and password to access account-based features, including your Windguru favorites.".localized)
@@ -114,6 +124,9 @@ public struct VentusTutorialView: View {
             .onExitCommand { dismiss() }
 #endif
             .navigationTitle("Tutorial".localized)
+            .sheet(isPresented: $showsGuide) {
+                VentusGuideView()
+            }
 #if os(macOS)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

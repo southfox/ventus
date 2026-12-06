@@ -25,4 +25,9 @@
     <string name="wear_account_signed_out">Connectez-vous sur votre téléphone</string>
     <string name="wear_also_apple">Aussi sur iPhone, iPad, Mac et Apple Watch.</string>
     <string name="wear_independent">Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Windguru ou à ses fournisseurs de modèles de prévision, ni approuvée par eux.</string>
+    <string name="wear_tips">Utiliser Ventus</string>
+    <string name="wear_tip_spots">Touchez l’épingle pour rechercher des spots ou en choisir un enregistré.</string>
+    <string name="wear_tip_hours">Touchez l’horloge pour les 24 prochaines heures.</string>
+    <string name="wear_tip_tile">Ajoutez la carte Ventus à vos cartes, et des complications de vent ou de température en modifiant un cadran.</string>
+    <string name="wear_tip_account">Connectez-vous sur le téléphone pour utiliser ici votre compte Windguru.</string>
 </resources>

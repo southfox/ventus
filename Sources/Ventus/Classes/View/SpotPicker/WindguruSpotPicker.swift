@@ -124,6 +124,10 @@ public struct WindguruSpotPicker: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    VentusGuideButton(.locations)
+                        .labelStyle(.iconOnly)
+                }
             }
             .sheet(isPresented: $showsManage, onDismiss: { Task { await loadFavorites() } }) {
                 manageSheet

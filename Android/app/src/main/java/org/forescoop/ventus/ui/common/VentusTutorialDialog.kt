@@ -22,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Air
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -58,6 +59,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -162,6 +164,20 @@ fun VentusTutorialContent(
             TutorialRow(Icons.Outlined.Place, stringResource(R.string.tutorial_choose_location), stringResource(R.string.tutorial_choose_location_detail))
             TutorialRow(Icons.Outlined.Dashboard, stringResource(R.string.tutorial_read_dashboard), stringResource(R.string.tutorial_read_dashboard_detail))
             TutorialRow(Icons.Outlined.Menu, stringResource(R.string.tutorial_explore_views), stringResource(R.string.tutorial_explore_views_detail))
+        }
+
+        var showsGuide by rememberSaveable { mutableStateOf(false) }
+        val guideHint = stringResource(R.string.guide_open_hint)
+        OutlinedButton(
+            onClick = { showsGuide = true },
+            modifier = Modifier.fillMaxWidth().semantics { onClick(label = guideHint) { showsGuide = true; true } }
+        ) {
+            Icon(Icons.AutoMirrored.Outlined.MenuBook, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(VentusSpacing.s))
+            Text(stringResource(R.string.guide_open))
+        }
+        if (showsGuide) {
+            org.forescoop.ventus.ui.guide.VentusGuideDialog(onDismiss = { showsGuide = false })
         }
 
         TutorialSection(Icons.Outlined.AccountCircle, stringResource(R.string.tutorial_account)) {

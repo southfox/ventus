@@ -84,6 +84,7 @@ fun ForecastModelPickerSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
                 Spacer(Modifier.weight(1f))
+                org.forescoop.ventus.ui.guide.GuideButton(org.forescoop.ventus.ui.guide.GuideChapter.MODELS)
                 TextButton(onClick = { onDone(selection) }, enabled = selection.isNotEmpty()) {
                     Text(stringResource(R.string.done), fontWeight = FontWeight.SemiBold)
                 }

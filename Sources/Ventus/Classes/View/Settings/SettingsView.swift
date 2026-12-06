@@ -705,6 +705,9 @@ public struct SettingsView: View {
     private var rainSection: some View {
         Section {
             rainControls
+#if !os(tvOS)
+            VentusGuideButton(.rain, title: "How Ventus shows rain".localized)
+#endif
         } header: {
             Text("Rain".localized)
         } footer: {
