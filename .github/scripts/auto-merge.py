@@ -6,7 +6,7 @@ import time
 import urllib.error
 from pathlib import Path
 
-MERGER_JOBS = {"Result", "Auto-merge"}
+MERGER_JOBS = {"Result", "Auto-merge", "Update the Codex review status", "Merge when green"}
 IGNORED_CHECKS = re.compile(r"^(CodeQL|Analyze \(.*\)|github-advanced-security|Code scanning.*)$")
 PASSING = {"success", "skipped", "neutral"}
 OPT_OUT_LABEL = "no-automerge"
@@ -52,13 +52,12 @@ def changed_paths(api, repo, number):
         page += 1
 
 
-def is_codex(user):
-    login = (user or {}).get("login", "").lower()
-    return "codex" in login and ((user or {}).get("type") == "Bot" or login.endswith("[bot]"))
-
-
-def codex_feedback(items):
-    return sum(1 for item in items if is_codex(item.get("user")))
+def codex_status():
+    path = Path(__file__).with_name("codex-status.py")
+    spec = importlib.util.spec_from_file_location("codex_status", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def paged(api, path):
@@ -71,15 +70,20 @@ def paged(api, path):
         page += 1
 
 
-def codex_comments(api, repo, number):
-    return codex_feedback(
-        paged(api, f"/repos/{repo}/issues/{number}/comments")
-        + paged(api, f"/repos/{repo}/pulls/{number}/reviews")
-        + paged(api, f"/repos/{repo}/pulls/{number}/comments")
-    )
+def codex_review(api, repo, pull):
+    return codex_status().decide(pull["head"]["sha"], paged(api, f"/repos/{repo}/issues/{pull['number']}/comments"))
 
 
-def decide(pull, check_runs, own_ok, bases, codex=0):
+def changes_requested(reviews):
+    latest = {}
+    for review in reviews:
+        login = (review.get("user") or {}).get("login")
+        if login and review.get("state") in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+            latest[login] = review["state"]
+    return sorted(login for login, state in latest.items() if state == "CHANGES_REQUESTED")
+
+
+def decide(pull, check_runs, own_ok, bases, codex=("success", ""), blockers=()):
     if not own_ok:
         return "skip", "this workflow did not pass"
     if pull.get("merged"):
@@ -94,18 +98,23 @@ def decide(pull, check_runs, own_ok, bases, codex=0):
         return "skip", "pull request comes from a fork"
     if any(label.get("name") == OPT_OUT_LABEL for label in pull.get("labels", [])):
         return "skip", f"labelled {OPT_OUT_LABEL}"
-    if codex:
-        return "blocked", f"Codex left {codex} review comment{'s' if codex != 1 else ''}; review {'them' if codex != 1 else 'it'} and merge by hand"
     pending, failed = blocking_checks(check_runs)
     if failed:
         return "blocked", "checks did not pass: " + ", ".join(failed)
+    codex_state, codex_reason = codex
+    if codex_state == "failure":
+        return "blocked", codex_reason
+    if blockers:
+        return "blocked", "changes requested by " + ", ".join(blockers)
     if pending:
         return "wait", "waiting for: " + ", ".join(pending)
+    if codex_state != "success":
+        return "wait", codex_reason
     if pull.get("mergeable") is False or pull.get("mergeable_state") == "dirty":
         return "blocked", "merge conflicts with " + pull["base"]["ref"]
     if pull.get("mergeable") is None:
         return "wait", "GitHub has not computed mergeability yet"
-    return "merge", "all checks passed and there are no conflicts"
+    return "merge", "all checks passed, Codex found no major issues and there are no conflicts"
 
 
 def branch_to_delete(pull):
@@ -195,7 +204,8 @@ def main():
     api = helpers()
     pull = load_pull(api, args.repo, args.pr)
     runs = check_runs_for(api, args.repo, pull["head"]["sha"])
-    action, reason = decide(pull, runs, args.own_result == "success", bases, codex_comments(api, args.repo, args.pr))
+    reviews = paged(api, f"/repos/{args.repo}/pulls/{args.pr}/reviews")
+    action, reason = decide(pull, runs, args.own_result == "success", bases, codex_review(api, args.repo, pull), changes_requested(reviews))
     print(f"#{args.pr}: {action} ({reason})")
 
     if action == "blocked":
