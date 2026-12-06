@@ -22,7 +22,7 @@
   <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0A84FF" alt="SwiftUI">
   <img src="https://img.shields.io/badge/SwiftPM-compatible-brightgreen" alt="Swift Package Manager">
-  <a href="https://ventus-52c5b.web.app"><img src="https://img.shields.io/badge/website-ventus--52c5b.web.app-orange" alt="Website"></a>
+  <a href="https://ventus.ar"><img src="https://img.shields.io/badge/website-ventus.ar-orange" alt="Website"></a>
 </p>
 
 Ventus is a SwiftUI weather-forecast app powered by Windguru. Its shared `Ventus` Swift package provides the forecast client, typed domain models, unit conversions, persistence helpers, and reusable views used by the Apple-platform app targets.
@@ -46,9 +46,9 @@ The editable source for this diagram is [docs/architecture.puml](docs/architectu
 | Where | Link |
 | --- | --- |
 | App Store (iPhone, iPad, Mac and Apple Watch) | [Ventus Forecast](https://apps.apple.com/app/id6799129931) |
-| Website | [ventus-52c5b.web.app](https://ventus-52c5b.web.app) |
-| Support | [ventus-52c5b.web.app/support](https://ventus-52c5b.web.app/support/) |
-| Privacy policy | [ventus-52c5b.web.app/privacy](https://ventus-52c5b.web.app/privacy/) |
+| Website | [ventus.ar](https://ventus.ar) |
+| Support | [ventus.ar/support](https://ventus.ar/support/) |
+| Privacy policy | [ventus.ar/privacy](https://ventus.ar/privacy/) |
 
 Ventus is a single universal purchase (`org.forescoop.iOSnowatch`): buying it once covers every platform as each one is released. Every merge to `dev` is built by Xcode Cloud, which uploads the builds to TestFlight with the same version and build number. Pull requests are tested and built on GitHub Actions.
 

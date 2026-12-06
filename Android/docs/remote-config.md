@@ -11,7 +11,7 @@ Firebase project `ventus-52c5b`. Every parameter is optional: the apps ship with
 | `forecast_models` | JSON | `{"skip":["100"],"default":"3","hidden":[]}` | as shown |
 | `features` | JSON | `{"ventusMix":true}` | as shown |
 | `tuning` | JSON | `{"forecastFreshnessMinutes":30,"storedMaxAgeHours":24,"recentForecastsKept":20}` | as shown |
-| `links` | JSON | `{"help":"https://www.windguru.cz/help.php","models":"https://www.windguru.cz/help.php?sec=models","playStore":"https://play.google.com/store/apps/details?id=org.forescoop.ventus","appStore":"https://apps.apple.com/app/id6799129931","website":"https://ventus-52c5b.web.app"}` | as shown |
+| `links` | JSON | `{"help":"https://www.windguru.cz/help.php","models":"https://www.windguru.cz/help.php?sec=models","playStore":"https://play.google.com/store/apps/details?id=org.forescoop.ventus","appStore":"https://apps.apple.com/app/id6799129931","website":"https://ventus.ar"}` | as shown |
 
 Rules:
 - `severity` is `info`, `warning` or `critical`; a banner needs a `title` or `text`. Leaving out `platforms` shows it on every platform.

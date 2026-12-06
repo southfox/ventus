@@ -10,7 +10,7 @@ Package `org.forescoop.ventus`, `versionName` 1.1.0 (same as the iOS release), t
 - **Credentials**: the Windguru password is encrypted with an Android Keystore key (AES-GCM) and excluded from cloud backup and device transfer.
 - **Workflow**: *Android release* (`.github/workflows/android-release.yml`, run by hand) runs the Android checks, builds the phone and Wear OS bundles and uploads each with its mapping file: the phone app to the chosen track (internal by default) and the Wear OS app to the matching Wear OS track (`wear:internal`, `wear:production`, …). Untick *Also build and upload the Wear OS app* to release only the phone app. The bundle and mapping are also kept as a workflow artifact.
 - **Store listing**: title, short and full description in en-US, de-DE, es-ES, fr-FR and pt-BR in `Android/play/listings/`.
-- **Privacy policy**: https://ventus-52c5b.web.app/privacy/ (covers the Android app).
+- **Privacy policy**: https://ventus.ar/privacy/ (covers the Android app).
 
 ## One-time setup (Play Console and GitHub)
 
@@ -36,8 +36,8 @@ Package `org.forescoop.ventus`, `versionName` 1.1.0 (same as the iOS release), t
 ## Play Console forms
 
 - **Store listing**: paste the texts from `Android/play/listings/`; icon 512×512 (`Website/public/icon-512.png`), feature graphic 1024×500, phone screenshots (at least 2) and 7- and 10-inch tablet screenshots. For Wear OS, add at least one square 384×384 watch screenshot of the app (not a watch face) and opt in to Wear OS distribution.
-- **Privacy policy**: https://ventus-52c5b.web.app/privacy/
-- **Store settings → Store listing contact details → Website**: https://ventus-52c5b.web.app (the custom domain once #284 is live)
+- **Privacy policy**: https://ventus.ar/privacy/
+- **Store settings → Store listing contact details → Website**: https://ventus.ar
 - **Data safety**:
   - Location: approximate location, collected only when the user taps *Current location*, sent to Windguru to find nearby forecasts, not shared for other purposes, optional.
   - Account: Windguru username and password, optional, sent to Windguru to sign in, stored encrypted on the device.
