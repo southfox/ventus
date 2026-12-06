@@ -32,6 +32,31 @@ class IssueNumberTests(unittest.TestCase):
         self.assertIsNone(auto_pr.issue_number("graph-work", ["Tidy"]))
 
 
+class IssueReferenceTests(unittest.TestCase):
+    def test_only_fixed_commits_close_issues(self):
+        messages = ["#235 Ventus Guide", "Fixed: #276 Wear OS account", "#235 Review fixes", "Merge branch 'dev' into x #9"]
+        self.assertEqual(auto_pr.issue_references(235, messages), ([276], [235]))
+
+    def test_every_fixed_ticket_is_listed(self):
+        messages = ["Fixed: #106 Wear OS app", "Fixed: #107 Tiles", "fixed #108 TV"]
+        self.assertEqual(auto_pr.issue_references(106, messages), ([106, 107, 108], []))
+
+    def test_partial_work_on_several_tickets(self):
+        messages = ["#281 Data sources", "#283 Website link", "#284 ventus.ar"]
+        fixed, related = auto_pr.issue_references(281, messages)
+        self.assertEqual(fixed, [])
+        self.assertEqual(related, [281, 283, 284])
+        summary = auto_pr.summary_for(281, None, messages, [])
+        self.assertIn("Part of #281, #283, #284", summary)
+        self.assertNotIn("Fixes", summary)
+
+    def test_fixed_and_partial_together(self):
+        summary = auto_pr.summary_for(235, None, ["#235 Guide", "Fixed: #283 Website link"], [])
+        self.assertIn("Fixes #283", summary)
+        self.assertIn("Part of #235", summary)
+        self.assertNotIn("Fixes #235", summary)
+
+
 class DetectionTests(unittest.TestCase):
     def test_platforms_from_paths_and_labels(self):
         found = auto_pr.platforms_for(["Android/app/x.kt", "App/VentusMacOS/Info.plist", "Website/public/index.html"], ["watchOS"])
@@ -60,7 +85,8 @@ class RenderTests(unittest.TestCase):
         self.body = auto_pr.render(TEMPLATE, 190, ISSUE, MESSAGES, FILES)
 
     def test_fills_summary_type_platforms_and_release_notes(self):
-        self.assertIn("Fixes #190", self.body)
+        self.assertIn("Part of #190", self.body)
+        self.assertNotIn("Fixes #190", self.body)
         self.assertIn("tapping a widget does nothing", self.body)
         self.assertIn("- Reopen the window from the widget. #190", self.body)
         self.assertNotIn("Merge branch", self.body)

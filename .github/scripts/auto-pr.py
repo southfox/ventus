@@ -11,6 +11,7 @@ PROTECTED_BRANCHES = {"dev", "master", "main"}
 SKIP_TOKEN = "[no-pr]"
 BRANCH_ISSUE = re.compile(r"^(\d+)[-_]")
 COMMIT_ISSUE = re.compile(r"#(\d+)\b")
+FIXED_ISSUE = re.compile(r"^\s*Fixed:?\s*#(\d+)\b", re.IGNORECASE)
 TEMPLATE = Path(__file__).resolve().parents[1] / "pull_request_template.md"
 
 TYPES = ["Bug fix", "Feature", "Refactor / cleanup", "Website (Firebase Hosting)", "Build / release"]
@@ -45,6 +46,23 @@ def issue_number(branch, messages):
         if found:
             return int(found.group(1))
     return None
+
+
+def issue_references(number, messages):
+    fixed, related = [], []
+    for message in messages:
+        subject = (message.splitlines() or [""])[0]
+        if subject.startswith("Merge "):
+            continue
+        match = FIXED_ISSUE.match(subject)
+        if match and int(match.group(1)) not in fixed:
+            fixed.append(int(match.group(1)))
+        for found in COMMIT_ISSUE.findall(subject):
+            if int(found) not in related:
+                related.append(int(found))
+    if number and number not in related:
+        related.insert(0, number)
+    return fixed, [found for found in related if found not in fixed]
 
 
 def platforms_for(paths, labels=()):
@@ -143,8 +161,12 @@ def release_notes(issue, messages):
 
 def summary_for(number, issue, messages, paths):
     lines = []
-    if number:
-        lines += [f"Fixes #{number}", ""]
+    fixed, related = issue_references(number, messages)
+    lines += [f"Fixes #{found}" for found in fixed]
+    if related:
+        lines.append("Part of " + ", ".join(f"#{found}" for found in related))
+    if fixed or related:
+        lines.append("")
     description = first_paragraph((issue or {}).get("body"))
     if description:
         lines += [description, ""]
