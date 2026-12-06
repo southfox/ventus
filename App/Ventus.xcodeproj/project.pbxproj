@@ -29,6 +29,7 @@
 		AA0100000000000000000002 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = AA0100000000000000000009 /* Ventus */; };
 		AC1C00000000000000000001 /* VentusClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1C00000000000000000011 /* VentusClipApp.swift */; };
 		AC1C00000000000000000002 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
+		AC1C00000000000000000003 /* VentusClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = AC1C00000000000000000010 /* VentusClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AC1C00000000000000000015 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = AC1C00000000000000000016 /* Ventus */; };
 		B00100000000000000000007 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
 		B0010000000000000000000A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
@@ -60,6 +61,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		AC1C00000000000000000004 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 607FACC81AFB9204008FA782 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AC1C0000000000000000000F;
+			remoteInfo = VentusClip;
+		};
 		98231BAA3025E34900D4E0F2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 607FACC81AFB9204008FA782 /* Project object */;
@@ -91,6 +99,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		AC1C00000000000000000005 /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+				AC1C00000000000000000003 /* VentusClip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		55055349B6E2EC309D6B9417 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -436,6 +455,7 @@
 				A0010000000000000000000E /* Frameworks */,
 				A00100000000000000000012 /* Resources */,
 				E10100000000000000000008 /* Embed App Extensions */,
+				AC1C00000000000000000005 /* Embed App Clips */,
 				55055349B6E2EC309D6B9417 /* Embed Watch Content */,
 				B10C00000000000000000A01 /* Version Launch Screen */,
 			);
@@ -443,6 +463,7 @@
 			);
 			dependencies = (
 				E10100000000000000000009 /* PBXTargetDependency */,
+				AC1C00000000000000000009 /* PBXTargetDependency */,
 				E984300B468D65DE65EC5EB6 /* PBXTargetDependency */,
 			);
 			name = VentusIOS;
@@ -859,6 +880,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		AC1C00000000000000000009 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AC1C0000000000000000000F /* VentusClip */;
+			targetProxy = AC1C00000000000000000004 /* PBXContainerItemProxy */;
+		};
 		D0010000000000000000000C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = D0010000000000000000000D /* VentusWatchWidgets */;

@@ -34,6 +34,16 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="ventus.ar" />
+                <data android:host="www.ventus.ar" />
+                <data android:host="ventus-52c5b.web.app" />
+                <data android:pathPrefix="/forecast" />
+            </intent-filter>
         </activity>
 
         <receiver

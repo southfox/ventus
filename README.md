@@ -81,12 +81,13 @@ The package requires Swift tools 6.2 and Apple platform version 26.0 or later.
 | --- | --- | --- | --- |
 | iPhone / iPad | iOS / iPadOS 26.0 | Dashboard and Windguru-style forecast grid, spot/map picker, favorites, saved locations, model comparison, Windguru sign-in | App Store |
 | Widgets | iOS / iPadOS 26.0 | Home Screen and Lock Screen forecast widgets | App Store |
+| App Clip | iOS 26.0 | A spot's current conditions and next hours from a `ventus.ar/forecast/<spot>` link, with a button to get the full app | App Store (1.1) |
 | Apple Watch | watchOS 26.0 | Compact forecast and local spot selector; ships inside the iPhone app | App Store (1.1) |
 | Mac | macOS 26.0 | Wide dashboard, saved-location map workspace, desktop and Notification Center widgets | App Store (1.1) |
 | Android phone / tablet | Android 8.0 (API 26) | Kotlin and Jetpack Compose app: dashboard, forecast grid and graph, location picker, favorites, Glance home-screen widgets | Google Play (1.1); see [Android/](Android/README.md) |
 | Wear OS | Wear OS 3 (API 30) | Standalone watch app, tile and complications; uses the phone's Windguru account | Google Play (1.1) |
 
-Release 1.1 ships on iPhone, iPad, Mac, Apple Watch, Android phones and tablets, and Wear OS. Apple TV, Vision Pro, the App Clip and Android TV are kept in the code but aren't part of 1.1.
+Release 1.1 ships on iPhone, iPad, Mac, Apple Watch, Android phones and tablets, and Wear OS, plus the iPhone App Clip, which opens a spot's forecast from a `ventus.ar/forecast/<spot>` link without installing the app. Apple TV, Vision Pro and Android TV are kept in the code but aren't part of 1.1.
 
 `VentusIOS` is the iOS app target. `VentusWatchOnly` is the watchOS app, embedded in and companion to `VentusIOS`.
 

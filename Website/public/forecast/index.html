@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07131e">
+    <meta name="description" content="Open this spot's wind and weather forecast in Ventus.">
+    <title>Spot forecast — Ventus</title>
+    <meta name="apple-itunes-app" content="app-id=6799129931, app-clip-bundle-id=org.forescoop.iOSnowatch.Clip, app-clip-display=card">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="Ventus home">
+          <img class="brand-mark" src="/icon-192.png" alt="" aria-hidden="true">
+          <span>Ventus</span>
+        </a>
+        <a class="quiet-link" href="/#download">Download</a>
+      </nav>
+
+      <section class="hero" aria-labelledby="spot-title">
+        <p class="eyebrow">Spot forecast</p>
+        <h1 id="spot-title">Windguru spot <span id="spot-id">64141</span></h1>
+        <p class="lede">On an iPhone or iPad, open this page in Safari to see the forecast in the Ventus App Clip, without installing the app. With Ventus installed, the link opens the spot in the app.</p>
+        <div class="actions">
+          <a class="button primary" href="https://apps.apple.com/app/id6799129931">Get Ventus on the App Store</a>
+          <a class="button secondary" id="windguru-link" href="https://www.windguru.cz/64141">See the spot on Windguru</a>
+        </div>
+        <p class="footer-note">Ventus for Android phones, tablets and Wear OS is coming soon to Google Play.</p>
+      </section>
+    </main>
+    <footer>
+      Ventus · Weather forecasts powered by <a href="https://www.windguru.cz/">Windguru</a> ·
+      <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a>
+      <p class="footer-note">Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.</p>
+    </footer>
+    <script>
+      const segment = location.pathname.split("/").filter(Boolean)[1] || "";
+      const match = segment.match(/^(\d{1,9})(?:-|$)/);
+      if (match) {
+        document.getElementById("spot-id").textContent = match[1];
+        document.getElementById("windguru-link").href = "https://www.windguru.cz/" + match[1];
+      }
+    </script>
+  </body>
+</html>
