@@ -31,14 +31,30 @@ It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B` (a Fireba
    firebase deploy --only hosting --project ventus-weather
    ```
 
-Firebase publishes this project at `https://ventus-52c5b.web.app`.
+Firebase publishes this project at `https://ventus-52c5b.web.app`, and at `https://ventus.ar` once the custom domain below is connected.
+
+## Custom domain: ventus.ar (#284)
+
+`ventus.ar` is registered at NIC Argentina. nic.ar only delegates the domain; the DNS records live at a DNS provider.
+
+1. When nic.ar approves the domain, choose a DNS provider (for example Cloudflare or Google Cloud DNS), create a zone for `ventus.ar`, and enter its name servers in nic.ar → *Delegaciones*.
+2. Firebase Console → project ventus-52c5b → Hosting → *Add custom domain*: add `ventus.ar`. Copy the TXT and A records Firebase shows into the DNS zone. Then add `www.ventus.ar` and set it to redirect to `ventus.ar`.
+3. Wait until Firebase shows the domain as *Connected* and the certificate is issued (minutes to a day).
+4. Check: `curl -sI https://ventus.ar/.well-known/apple-app-site-association` returns `200` with `Content-Type: application/json`.
+5. Keep `ventus-52c5b.web.app` and `ventus-52c5b.firebaseapp.com` working: installed apps and links already shared use them.
+6. Remote Config: set `links.website` to `https://ventus.ar`. The apps pick it up at the next launch.
+7. App Store Connect: add the App Clip experience `https://ventus.ar/account/autologin`, and use `https://ventus.ar` for the marketing URL, `https://ventus.ar/support/` for support and `https://ventus.ar/privacy/` for privacy. Google Play: the same website and privacy policy URLs.
+8. Replace `ventus-52c5b.web.app` in the README, these docs and `Android/docs/play-store.md`.
+
+The iOS app and App Clip already list `ventus.ar` (and `www.ventus.ar` for universal links) in their Associated Domains, and the app accepts links on those hosts, so builds made from now on work with the domain as soon as it is connected.
 
 ## Enable the App Clip card
 
 After Ventus has an App Store ID, replace `YOUR_APP_STORE_ID` in `public/index.html` and uncomment the `apple-itunes-app` meta tag. Then add the deployed host to the Associated Domains entitlement in both the full iOS app and App Clip:
 
 ```
-appclips:ventus-weather.web.app
+appclips:ventus-52c5b.web.app
+appclips:ventus.ar
 ```
 
 The `public/.well-known/apple-app-site-association` file identifies the current Ventus App Clip application identifier and permits both `/forecast/*` and `/account/autologin/*` universal links.
