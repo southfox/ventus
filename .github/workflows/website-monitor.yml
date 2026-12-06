@@ -1,0 +1,57 @@
+name: Website monitor
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check ventus.ar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: dev
+          sparse-checkout: Website
+
+      - name: Certificates, headers and content
+        env:
+          HOSTS: ventus.ar www.ventus.ar
+          PAGES: / /support/ /privacy/ /styles.css /forecast/forecast.js
+          HEADERS: content-security-policy x-frame-options x-content-type-options referrer-policy permissions-policy strict-transport-security
+          MIN_DAYS: "14"
+        run: |
+          failed=0
+          fail() { echo "::error title=Website monitor::$1"; failed=1; }
+          for host in $HOSTS; do
+            end=$(echo | openssl s_client -connect "$host:443" -servername "$host" 2>/dev/null | openssl x509 -noout -enddate -checkhost "$host" 2>/dev/null)
+            if ! grep -q "does match certificate" <<<"$end"; then
+              fail "$host does not serve a certificate for its name"
+              continue
+            fi
+            expiry=$(grep -o 'notAfter=.*' <<<"$end" | cut -d= -f2)
+            days=$(( ( $(date -d "$expiry" +%s) - $(date +%s) ) / 86400 ))
+            echo "$host certificate expires in $days days"
+            (( days >= MIN_DAYS )) || fail "$host certificate expires in $days days"
+            headers=$(curl -sSI --max-time 20 "https://$host/" | tr '[:upper:]' '[:lower:]')
+            for header in $HEADERS; do
+              grep -q "^$header:" <<<"$headers" || fail "$host is missing $header"
+            done
+            for page in $PAGES; do
+              file="Website/public${page%/}"
+              [[ "$page" == */ ]] && file="Website/public${page}index.html"
+              live=$(curl -sS --max-time 20 "https://$host$page" | sha256sum | cut -d' ' -f1)
+              repo=$(sha256sum "$file" | cut -d' ' -f1)
+              [[ "$live" == "$repo" ]] || fail "https://$host$page doesn't match $file on dev"
+            done
+          done
+          exit "$failed"

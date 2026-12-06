@@ -66,10 +66,6 @@
       {
         "source": "/forecast/**",
         "destination": "/forecast/index.html"
-      },
-      {
-        "source": "**",
-        "destination": "/index.html"
       }
     ]
   }
