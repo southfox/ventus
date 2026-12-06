@@ -200,12 +200,12 @@
     <string name="menu_favorites">Favorites</string>
     <string name="help_close">Close help</string>
     <string name="help_tagline">A practical guide to Windguru-powered forecasts on Android.</string>
-    <string name="help_step1_detail">Tap the location name at the top of the Dashboard, or the search button, to find Windguru spots, pick a favorite, or use your current location.</string>
+    <string name="help_step1_detail">Tap the location name at the top of Dashboard, Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one.</string>
     <string name="help_step2_detail">Switch between Dashboard, Grid, Graph and Overview from the menu.</string>
-    <string name="help_step3_detail">Use the arrows or swipe to change the hour. Tap a blue label to change its unit, and use Compare models to see each model\'s values.</string>
+    <string name="help_step3_detail">Tap a grid hour to inspect it in the dashboard. Select units from their blue-tinted labels, and compare forecast models in the grid when available.</string>
     <string name="help_models_choose_detail">Tap Forecast models to choose the sources: check the models, use Select all or Reset to defaults, then tap Done.</string>
-    <string name="help_grid_detail">Scroll through the hours to see every forecast field side by side.</string>
-    <string name="help_graph_detail">Follow wind, gusts, clouds, temperature, rain and waves over time.</string>
+    <string name="help_grid_detail">Scroll through hours, tap a column to select it, and use the comparison control to inspect individual or all model sources.</string>
+    <string name="help_graph_detail">Follow wind, gusts, clouds, temperature, rain and waves over time. Tap a legend item to hide or show it, long press it to show only that layer, and tap the chart to see the values for that hour.</string>
     <string name="help_appearance_detail">Choose System, Light or Dark in Settings, plus a color theme that changes the palette and font.</string>
     <string name="graph_unavailable">Graph unavailable</string>
     <string name="clear_search">Clear search</string>
@@ -365,4 +365,15 @@
         <item quantity="one">%1$d saved location</item>
         <item quantity="other">%1$d saved locations</item>
     </plurals>
+    <string name="help_compare_title">Compare before relying on a forecast</string>
+    <string name="help_compare_detail">In Grid, use Compare models to reveal source values row by row.</string>
+    <string name="help_models_choose_grid">In the grid, the model list below the hours lets you toggle or reset models and compare them.</string>
+    <string name="help_overview_detail">Shows the same large layout as the Home Screen widget, with a written analysis of current conditions and the days ahead — flagging strong wind and chill, refreeze or ice risk, extended rain or snow, temperature extremes, and swell when relevant.</string>
+    <string name="help_forecast_models_detail">Ventus combines the selected models into one forecast. Tap Forecast models to change the selected sources.</string>
+    <string name="help_maps_title">Maps and saved locations</string>
+    <string name="help_maps_detail">Search spots and places, or use Discover to find new forecasts. Viewing a location doesn’t save it: turn on Also save to Favorites or Also save to Map locations to keep it. Use Manage to rename, reorder or delete. A star marks a favorite and a checkmark the selected location.</string>
+    <string name="help_thermo_title">Thermometer icon shape and color</string>
+    <string name="help_thermo_detail">Each temperature icon reflects its own value: below 0 °C a snowflake, 0–18 °C a thermometer, 18–28 °C a sun outline, and 28 °C and above a filled sun. Its color grades from icy blue through cyan, green, and yellow to orange and red as the reading rises.</string>
+    <string name="help_wind_icon_title">Wind icon follows the Beaufort scale</string>
+    <string name="help_wind_icon_detail">The icon shows the sky condition — sun, cloud, or moon — as long as wind stays calm to moderate. Once the stronger of sustained wind or gusts reaches strong-breeze force (Beaufort 6) or higher, a dedicated wind icon takes over instead: wind for strong breezes, a tornado for gales, a storm for storm force, and a hurricane at the top of the scale.</string>
 </resources>

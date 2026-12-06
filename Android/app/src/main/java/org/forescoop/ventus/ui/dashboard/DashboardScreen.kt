@@ -29,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -683,7 +684,8 @@ private fun HeroSeparator(height: androidx.compose.ui.unit.Dp) {
 private fun thermalImageVector(celsius: Double) = when {
     celsius < 0 -> Icons.Outlined.AcUnit
     celsius < 18 -> Icons.Outlined.Thermostat
-    else -> Icons.Outlined.WbSunny
+    celsius < 28 -> Icons.Outlined.WbSunny
+    else -> Icons.Filled.WbSunny
 }
 
 @Composable

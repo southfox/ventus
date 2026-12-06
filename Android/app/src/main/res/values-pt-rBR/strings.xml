@@ -196,12 +196,12 @@
     <string name="menu_favorites">Favoritos</string>
     <string name="help_close">Fechar ajuda</string>
     <string name="help_tagline">Um guia prático das previsões do Windguru no Android.</string>
-    <string name="help_step1_detail">Toque no nome do local no topo do Painel, ou no botão de busca, para encontrar spots do Windguru, escolher um favorito ou usar sua localização atual.</string>
+    <string name="help_step1_detail">Toque no nome do local no topo do Painel, da Grade ou do Gráfico para buscar spots do Windguru e lugares, escolher um local salvo ou usar sua localização atual. Toque em Concluído para aplicar ou em Cancelar para manter o atual.</string>
     <string name="help_step2_detail">Alterne entre Painel, Grade, Gráfico e Visão geral pelo menu.</string>
-    <string name="help_step3_detail">Use as setas ou deslize para mudar a hora. Toque em um rótulo azul para mudar a unidade e use Comparar modelos para ver os valores de cada modelo.</string>
+    <string name="help_step3_detail">Toque em uma hora da grade para vê-la no painel. Escolha as unidades pelos rótulos em azul e compare os modelos de previsão na grade quando disponíveis.</string>
     <string name="help_models_choose_detail">Toque em Modelos de previsão para escolher as fontes: marque os modelos, use Selecionar tudo ou Restaurar padrões e toque em OK.</string>
-    <string name="help_grid_detail">Role pelas horas para ver todos os campos da previsão lado a lado.</string>
-    <string name="help_graph_detail">Acompanhe vento, rajadas, nuvens, temperatura, chuva e ondas ao longo do tempo.</string>
+    <string name="help_grid_detail">Percorra as horas, toque em uma coluna para selecioná-la e use o controle de comparação para inspecionar fontes de modelo individuais ou todas.</string>
+    <string name="help_graph_detail">Acompanhe vento, rajadas, nuvens, temperatura, chuva e ondas ao longo do tempo. Toque em um item da legenda para ocultá-lo ou mostrá-lo, mantenha pressionado para ver só essa camada e toque no gráfico para ver os valores dessa hora.</string>
     <string name="help_appearance_detail">Escolha Sistema, Claro ou Escuro nos Ajustes, além de um tema de cores que muda a paleta e a fonte.</string>
     <string name="app_name">Ventus</string>
     <string name="metal">Metal</string>
@@ -369,4 +369,15 @@
         <item quantity="many">%1$d locais salvos</item>
         <item quantity="other">%1$d locais salvos</item>
     </plurals>
+    <string name="help_compare_title">Compare antes de confiar em uma previsão</string>
+    <string name="help_compare_detail">Na Grade, use Comparar modelos para exibir os valores das fontes linha por linha.</string>
+    <string name="help_models_choose_grid">Na grade, a lista de modelos abaixo das horas permite ativar, restaurar e comparar modelos.</string>
+    <string name="help_overview_detail">Mostra o mesmo layout grande do widget da tela inicial, com uma análise escrita das condições atuais e dos próximos dias — sinalizando vento forte e sensação térmica, risco de gelo, chuva ou neve prolongadas, temperaturas extremas e ondulação quando relevante.</string>
+    <string name="help_forecast_models_detail">O Ventus combina os modelos selecionados em uma única previsão. Toque em Modelos de previsão para mudar as fontes.</string>
+    <string name="help_maps_title">Mapas e locais salvos</string>
+    <string name="help_maps_detail">Busque spots e lugares ou use Descobrir para encontrar novas previsões. Ver um local não o salva: ative Salvar também nos Favoritos ou Salvar também nos locais do mapa para mantê-lo. Use Gerenciar para renomear, reordenar ou excluir. Uma estrela marca um favorito e uma marca de seleção o local selecionado.</string>
+    <string name="help_thermo_title">Forma e cor do ícone do termômetro</string>
+    <string name="help_thermo_detail">Cada ícone de temperatura reflete seu próprio valor: abaixo de 0 °C um floco de neve, de 0 a 18 °C um termômetro, de 18 a 28 °C um sol em contorno, e a partir de 28 °C um sol preenchido. Sua cor varia do azul gelado ao ciano, verde e amarelo, até laranja e vermelho conforme a leitura sobe.</string>
+    <string name="help_wind_icon_title">O ícone de vento segue a escala Beaufort</string>
+    <string name="help_wind_icon_detail">O ícone mostra a condição do céu — sol, nuvem ou lua — enquanto o vento permanecer calmo a moderado. Quando o maior valor entre o vento sustentado e as rajadas atinge força de brisa forte (Beaufort 6) ou mais, um ícone de vento dedicado assume o lugar: vento para brisas fortes, um tornado para temporais, uma tempestade para força de tempestade, e um furacão no topo da escala.</string>
 </resources>

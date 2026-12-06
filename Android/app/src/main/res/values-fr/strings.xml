@@ -196,12 +196,12 @@
     <string name="menu_favorites">Favoris</string>
     <string name="help_close">Fermer l’aide</string>
     <string name="help_tagline">Un guide pratique des prévisions Windguru sur Android.</string>
-    <string name="help_step1_detail">Touchez le nom du lieu en haut du tableau de bord, ou le bouton de recherche, pour trouver des spots Windguru, choisir un favori ou utiliser votre position actuelle.</string>
+    <string name="help_step1_detail">Touchez le nom du lieu en haut du Tableau de bord, de la Grille ou du Graphique pour rechercher des spots Windguru et des lieux, choisir un lieu enregistré ou utiliser votre position. Touchez Terminé pour l’appliquer ou Annuler pour garder le lieu actuel.</string>
     <string name="help_step2_detail">Passez du tableau de bord à la grille, au graphique ou à l’aperçu depuis le menu.</string>
-    <string name="help_step3_detail">Utilisez les flèches ou balayez pour changer d’heure. Touchez un libellé bleu pour changer son unité et utilisez Comparer les modèles pour voir les valeurs de chaque modèle.</string>
+    <string name="help_step3_detail">Touchez une heure de la grille pour l’examiner dans le tableau de bord. Choisissez les unités depuis les libellés bleutés et comparez les modèles de prévision dans la grille si disponibles.</string>
     <string name="help_models_choose_detail">Touchez Modèles de prévision pour choisir les sources : cochez les modèles, utilisez Tout sélectionner ou Rétablir les valeurs par défaut, puis touchez OK.</string>
-    <string name="help_grid_detail">Faites défiler les heures pour voir tous les champs de la prévision côte à côte.</string>
-    <string name="help_graph_detail">Suivez le vent, les rafales, les nuages, la température, la pluie et les vagues au fil du temps.</string>
+    <string name="help_grid_detail">Faites défiler les heures, touchez une colonne pour la sélectionner, et utilisez le contrôle de comparaison pour examiner une ou toutes les sources de modèles.</string>
+    <string name="help_graph_detail">Suivez le vent, les rafales, les nuages, la température, la pluie et les vagues dans le temps. Touchez un élément de la légende pour le masquer ou l’afficher, maintenez-le pour n’afficher que cette couche et touchez le graphique pour voir les valeurs de cette heure.</string>
     <string name="help_appearance_detail">Choisissez Système, Clair ou Sombre dans les réglages, ainsi qu’un thème de couleur qui change la palette et la police.</string>
     <string name="app_name">Ventus</string>
     <string name="metal">Metal</string>
@@ -369,4 +369,15 @@
         <item quantity="many">%1$d lieux enregistrés</item>
         <item quantity="other">%1$d lieux enregistrés</item>
     </plurals>
+    <string name="help_compare_title">Comparez avant de vous fier à une prévision</string>
+    <string name="help_compare_detail">Dans la Grille, utilisez Comparer les modèles pour afficher les valeurs des sources ligne par ligne.</string>
+    <string name="help_models_choose_grid">Dans la grille, la liste des modèles sous les heures permet de les activer, de les réinitialiser et de les comparer.</string>
+    <string name="help_overview_detail">Affiche la même grande mise en page que le widget de l\'écran d\'accueil, avec une analyse écrite des conditions actuelles et des prochains jours — signalant vent fort et refroidissement éolien, risque de verglas, pluie ou neige prolongées, températures extrêmes et houle si pertinent.</string>
+    <string name="help_forecast_models_detail">Ventus combine les modèles sélectionnés en une seule prévision. Touchez Modèles de prévision pour changer les sources.</string>
+    <string name="help_maps_title">Cartes et lieux enregistrés</string>
+    <string name="help_maps_detail">Recherchez des spots et des lieux, ou utilisez Découvrir pour trouver de nouvelles prévisions. Consulter un lieu ne l’enregistre pas : activez Ajouter aussi aux favoris ou Enregistrer aussi dans les lieux de la carte pour le garder. Utilisez Gérer pour renommer, réordonner ou supprimer. Une étoile indique un favori et une coche le lieu sélectionné.</string>
+    <string name="help_thermo_title">Forme et couleur de l\'icône du thermomètre</string>
+    <string name="help_thermo_detail">Chaque icône de température reflète sa propre valeur : en dessous de 0 °C, un flocon de neige ; de 0 à 18 °C, un thermomètre ; de 18 à 28 °C, un soleil en contour ; et à partir de 28 °C, un soleil plein. Sa couleur passe du bleu glacé au cyan, au vert et au jaune, puis à l\'orange et au rouge à mesure que la valeur augmente.</string>
+    <string name="help_wind_icon_title">L\'icône du vent suit l\'échelle de Beaufort</string>
+    <string name="help_wind_icon_detail">L\'icône affiche l\'état du ciel (soleil, nuage ou lune) tant que le vent reste calme à modéré. Dès que la valeur la plus élevée entre le vent soutenu et les rafales atteint la force d\'une brise forte (Beaufort 6) ou plus, une icône de vent dédiée prend le relais : du vent pour les brises fortes, une tornade pour les coups de vent, une tempête pour la force de tempête, et un ouragan en haut de l\'échelle.</string>
 </resources>
