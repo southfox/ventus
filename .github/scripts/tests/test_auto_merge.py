@@ -39,7 +39,7 @@ def run(name, status="completed", conclusion="success"):
     return {"name": name, "status": status, "conclusion": conclusion if status == "completed" else None}
 
 
-GREEN = [run("Tests / Package tests"), run("Build iOS"), run("Build macOS"), run("Result", status="in_progress")]
+GREEN = [run("Tests / Package tests"), run("Build iOS"), run("Build macOS"), run("Result"), run("Auto-merge", status="in_progress")]
 
 
 class DecideTests(unittest.TestCase):
@@ -57,6 +57,16 @@ class DecideTests(unittest.TestCase):
     def test_failed_checks_win_over_waiting_for_codex(self):
         action, _ = self.decide(runs=GREEN + [run("Build iOS", conclusion="failure")], codex=("pending", "x"))
         self.assertEqual(action, "blocked")
+
+    def test_waits_for_the_pr_result_job(self):
+        runs = [r for r in GREEN if r["name"] != "Result"] + [run("Result", status="in_progress")]
+        self.assertEqual(self.decide(runs=runs), ("wait", "waiting for: Result"))
+
+    def test_blocks_when_the_pr_result_job_failed(self):
+        runs = [r for r in GREEN if r["name"] != "Result"] + [run("Result", conclusion="failure")]
+        action, reason = self.decide(runs=runs)
+        self.assertEqual(action, "blocked")
+        self.assertIn("Result", reason)
 
     def test_blocks_on_changes_requested(self):
         self.assertEqual(self.decide(blockers=["southfox"]), ("blocked", "changes requested by southfox"))

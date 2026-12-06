@@ -6,7 +6,7 @@ import time
 import urllib.error
 from pathlib import Path
 
-MERGER_JOBS = {"Result", "Auto-merge", "Update the Codex review status", "Merge when green"}
+MERGER_JOBS = {"Auto-merge", "Update the Codex review status", "Merge when green"}
 IGNORED_CHECKS = re.compile(r"^(CodeQL|Analyze \(.*\)|github-advanced-security|Code scanning.*)$")
 PASSING = {"success", "skipped", "neutral"}
 OPT_OUT_LABEL = "no-automerge"
