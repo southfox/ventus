@@ -90,9 +90,14 @@ def main():
     parser.add_argument("--repo")
     parser.add_argument("--pr", type=int)
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--files", help="file with one changed path per line")
     args = parser.parse_args()
 
-    if args.all or not args.pr:
+    if args.files and not args.all:
+        files = [line.strip() for line in Path(args.files).read_text(encoding="utf-8").splitlines() if line.strip()]
+        areas = classify(files)
+        platforms = apple_platforms(files) if areas["apple"] else set()
+    elif args.all or not args.pr:
         areas = {"apple": True, "android": True}
         platforms = set(ALL)
         files = []
