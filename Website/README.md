@@ -38,7 +38,7 @@ Firebase publishes this project at `https://ventus-52c5b.web.app`, and at `https
 `ventus.ar` is registered at NIC Argentina. nic.ar only delegates the domain; the DNS records live at a DNS provider.
 
 1. When nic.ar approves the domain, choose a DNS provider (for example Cloudflare or Google Cloud DNS), create a zone for `ventus.ar`, and enter its name servers in nic.ar → *Delegaciones*.
-2. Firebase Console → project ventus-52c5b → Hosting → *Add custom domain*: add `ventus.ar`. Copy the TXT and A records Firebase shows into the DNS zone. Then add `www.ventus.ar` and set it to redirect to `ventus.ar`.
+2. Firebase Console → project ventus-52c5b → Hosting → *Add custom domain*: add `ventus.ar`. Copy the TXT and A records Firebase shows into the DNS zone. Then add `www.ventus.ar` as its own domain serving the same site (a CNAME to `ventus-52c5b.web.app`), not as a redirect: Apple doesn't follow redirects when it fetches `apple-app-site-association`, so universal links on `www` would stop working.
 3. Wait until Firebase shows the domain as *Connected* and the certificate is issued (minutes to a day).
 4. Check: `curl -sI https://ventus.ar/.well-known/apple-app-site-association` returns `200` with `Content-Type: application/json`.
 5. Keep `ventus-52c5b.web.app` and `ventus-52c5b.firebaseapp.com` working: installed apps and links already shared use them.

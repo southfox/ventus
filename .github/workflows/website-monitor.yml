@@ -42,14 +42,14 @@ jobs:
             days=$(( ( $(date -d "$expiry" +%s) - $(date +%s) ) / 86400 ))
             echo "$host certificate expires in $days days"
             (( days >= MIN_DAYS )) || fail "$host certificate expires in $days days"
-            headers=$(curl -sSI --max-time 20 "https://$host/" | tr '[:upper:]' '[:lower:]')
+            headers=$(curl -sSIL --max-time 20 "https://$host/" | tr '[:upper:]' '[:lower:]')
             for header in $HEADERS; do
               grep -q "^$header:" <<<"$headers" || fail "$host is missing $header"
             done
             for page in $PAGES; do
               file="Website/public${page%/}"
               [[ "$page" == */ ]] && file="Website/public${page}index.html"
-              live=$(curl -sS --max-time 20 "https://$host$page" | sha256sum | cut -d' ' -f1)
+              live=$(curl -sSL --max-time 20 "https://$host$page" | sha256sum | cut -d' ' -f1)
               repo=$(sha256sum "$file" | cut -d' ' -f1)
               [[ "$live" == "$repo" ]] || fail "https://$host$page doesn't match $file on dev"
             done
