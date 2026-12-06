@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20watchOS%20%7C%20Android-lightgrey" alt="Platforms">
+  <img src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20watchOS%20%7C%20Android%20%7C%20Wear%20OS-lightgrey" alt="Platforms">
   <img src="https://img.shields.io/badge/OS-26.0%2B-blue" alt="OS 26.0 or later">
   <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0A84FF" alt="SwiftUI">
@@ -83,7 +83,10 @@ The package requires Swift tools 6.2 and Apple platform version 26.0 or later.
 | Widgets | iOS / iPadOS 26.0 | Home Screen and Lock Screen forecast widgets | App Store |
 | Apple Watch | watchOS 26.0 | Compact forecast and local spot selector; ships inside the iPhone app | App Store (1.1) |
 | Mac | macOS 26.0 | Wide dashboard, saved-location map workspace, desktop and Notification Center widgets | App Store (1.1) |
-| Android | Android 8.0 (API 26) | Kotlin and Jetpack Compose app: dashboard, forecast grid and graph, spot search, favorites, Glance home-screen widgets | In development; see [Android/](Android/README.md) |
+| Android phone / tablet | Android 8.0 (API 26) | Kotlin and Jetpack Compose app: dashboard, forecast grid and graph, location picker, favorites, Glance home-screen widgets | Google Play (1.1); see [Android/](Android/README.md) |
+| Wear OS | Wear OS 3 (API 30) | Standalone watch app, tile and complications; uses the phone's Windguru account | Google Play (1.1) |
+
+Release 1.1 ships on iPhone, iPad, Mac, Apple Watch, Android phones and tablets, and Wear OS. Apple TV, Vision Pro, the App Clip and Android TV are kept in the code but aren't part of 1.1.
 
 `VentusIOS` is the iOS app target. `VentusWatchOnly` is the watchOS app, embedded in and companion to `VentusIOS`.
 
