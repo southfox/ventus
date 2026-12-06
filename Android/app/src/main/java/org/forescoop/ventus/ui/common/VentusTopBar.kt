@@ -8,6 +8,8 @@
 
 package org.forescoop.ventus.ui.common
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -192,7 +194,10 @@ private fun AboutDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.app_name)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            ) {
                 Text(stringResource(R.string.launch_intro_tagline))
                 TextButton(onClick = { runCatching { uriHandler.openUri(org.forescoop.ventus.data.remote.RemoteSettings.current.websiteUrl) } }) {
                     Text(stringResource(R.string.about_website))
