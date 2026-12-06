@@ -414,9 +414,19 @@ public struct WindguruSpotPicker: View {
     }
 
     private func errorLabel(_ message: String) -> some View {
-        Label(message, systemImage: "exclamationmark.triangle")
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 6) {
+            Label(message, systemImage: "exclamationmark.triangle")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+#if os(iOS) || os(macOS) || os(visionOS)
+            if DeviceLocationError.isLocationMessage(message), let url = DeviceLocationError.settingsURL {
+                Link(destination: url) {
+                    Label("Open System Settings".localized, systemImage: "gear")
+                        .font(.footnote.weight(.semibold))
+                }
+            }
+#endif
+        }
     }
 
     private func confirmationBar(for location: PendingLocation) -> some View {
@@ -1743,7 +1753,7 @@ final class CurrentLocationProvider: NSObject, @preconcurrency CLLocationManager
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        finish(with: .failure(error))
+        finish(with: .failure(DeviceLocationError(locationError: error)))
     }
 
     private func requestLocationIfAuthorized() {
@@ -1778,10 +1788,33 @@ enum DeviceLocationError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .locationUnavailable: "Ventus couldn't get your current location. Check that Location Services are on for Ventus in System Settings.".localized
-        case .permissionDenied: "Allow location access to use the Device's current location."
-        case .noPlacemark: "The current coordinate could not be resolved to a city."
-        case .noWindguruSpot: "Windguru has no public spot matching this location."
+        case .permissionDenied: "Allow location access to use the Device's current location.".localized
+        case .noPlacemark: "The current coordinate could not be resolved to a city.".localized
+        case .noWindguruSpot: "Windguru has no public spot matching this location.".localized
         }
+    }
+
+    init(locationError error: Error) {
+        if (error as? CLError)?.code == .denied {
+            self = .permissionDenied
+        } else {
+            self = .locationUnavailable
+        }
+    }
+
+    static func isLocationMessage(_ message: String) -> Bool {
+        message == DeviceLocationError.permissionDenied.errorDescription
+            || message == DeviceLocationError.locationUnavailable.errorDescription
+    }
+
+    static var settingsURL: URL? {
+#if os(macOS)
+        URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices")
+#elseif os(iOS) || os(visionOS)
+        URL(string: UIApplication.openSettingsURLString)
+#else
+        nil
+#endif
     }
 }
 

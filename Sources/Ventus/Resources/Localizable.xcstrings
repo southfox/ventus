@@ -183,6 +183,35 @@
         }
       }
     },
+    "Allow location access to use the Device's current location." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube den Standortzugriff, um den aktuellen Standort des Geräts zu verwenden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el acceso a la ubicación para usar la ubicación actual del dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez l'accès à la position pour utiliser la position actuelle de l'appareil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso à localização para usar a localização atual do dispositivo."
+          }
+        }
+      }
+    },
     "Also on Android" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1604,6 +1633,35 @@
         }
       }
     },
+    "Open System Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes del Sistema"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les Réglages Système"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes do Sistema"
+          }
+        }
+      }
+    },
     "Open the guide: %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2706,6 +2764,35 @@
         }
       }
     },
+    "The current coordinate could not be resolved to a city." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für die aktuelle Position wurde kein Ort gefunden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró una ciudad para la posición actual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune ville n'a été trouvée pour la position actuelle."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma cidade foi encontrada para a posição atual."
+          }
+        }
+      }
+    },
     "The legend" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3688,6 +3775,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajuste fino do Windguru"
+          }
+        }
+      }
+    },
+    "Windguru has no public spot matching this location." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windguru hat keinen öffentlichen Spot für diesen Ort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windguru no tiene un spot público para esta ubicación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windguru n'a aucun spot public pour cet endroit."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Windguru não tem um spot público para este local."
           }
         }
       }
