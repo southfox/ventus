@@ -97,12 +97,18 @@ object WearForecastSource {
 
     @Synchronized
     fun save(context: Context, snapshot: WearSnapshot) {
-        if (!snapshot.belongsTo(accountKey(context))) return
+        if (!isCurrent(context, snapshot)) return
         context.getSharedPreferences(WearStore.PREFS, Context.MODE_PRIVATE).edit {
             putString(KEY_SNAPSHOT, gson.toJson(snapshot))
         }
         WearSurfaces.requestUpdate(context)
     }
+
+    fun isCurrent(context: Context, snapshot: WearSnapshot): Boolean =
+        snapshot.belongsTo(accountKey(context)) && snapshot.spotId == WearStore(context).selectedId
+
+    fun selectedSnapshot(context: Context): WearSnapshot? =
+        snapshot(context)?.takeIf { it.spotId == WearStore(context).selectedId }
 
     suspend fun freshSnapshot(context: Context): WearSnapshot? {
         val spotId = WearStore(context).selectedId
@@ -112,12 +118,12 @@ object WearForecastSource {
         val accountKey = account?.first.orEmpty()
         return try {
             val fresh = WearSnapshot.from(forecast(context, spotId, account), spotId, account = accountKey)
-            if (!fresh.belongsTo(accountKey(context))) return snapshot(context)
+            if (!isCurrent(context, fresh)) return selectedSnapshot(context)
             fresh.also { save(context, it) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            stored?.takeIf { it.spotId == spotId }
+            selectedSnapshot(context)
         }
     }
 }

@@ -6,6 +6,7 @@ import com.google.android.gms.wearable.DataMap
 import org.forescoop.ventus.data.WearAccountContract
 import org.forescoop.ventus.data.local.SecureCredentialStore
 import org.junit.After
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -23,8 +24,27 @@ class WearAccountTest {
         putBoolean(WearAccountContract.KEY_PRO, pro)
     }
 
+    @Before
+    fun selectBariloche() {
+        WearStore(context).selectedId = "64141"
+    }
+
     @After
     fun tearDown() = WearAccount.apply(context, null)
+
+    @Test
+    fun aResponseForAPreviouslySelectedSpotIsNeverSavedOrReturned() {
+        WearAccount.apply(context, account("rider", "pw", pro = true))
+        val selected = WearSnapshot("64141", "Bariloche", System.currentTimeMillis(), emptyList(), account = "rider")
+        WearForecastSource.save(context, selected)
+        WearStore(context).selectedId = "43"
+        val late = selected.copy(spotName = "Old")
+        assertFalse(WearForecastSource.isCurrent(context, late))
+        WearForecastSource.save(context, late)
+        assertNull(WearForecastSource.selectedSnapshot(context))
+        WearStore(context).selectedId = "64141"
+        assertEquals("Bariloche", WearForecastSource.selectedSnapshot(context)?.spotName)
+    }
 
     @Test
     fun storesTheAccountEncryptedAndExposesIt() {
