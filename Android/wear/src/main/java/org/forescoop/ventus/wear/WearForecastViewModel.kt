@@ -32,7 +32,7 @@ data class WearUiState(
 
 class WearForecastViewModel(application: Application) : AndroidViewModel(application) {
     private val store = WearStore(application)
-    private val cache = mutableMapOf<String, SpotForecast>()
+    private val cache = mutableMapOf<String, CachedForecast>()
     private var loadJob: Job? = null
 
     private val _state = MutableStateFlow(
@@ -66,26 +66,40 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
 
     fun load(force: Boolean = false) {
         val spotId = _state.value.selectedId
-        if (!force) cache[spotId]?.let { cached ->
-            WearForecastSource.save(getApplication(), WearSnapshot.from(cached, spotId))
-            _state.update { it.copy(forecast = cached, failed = false, loading = false, selectedHour = null) }
+        loadJob?.cancel()
+        val cached = cache[spotId]?.takeIf { !force && it.isFresh() }
+        if (cached != null) {
+            publishSnapshot(cached, spotId)
+            _state.update { it.copy(forecast = cached.forecast, failed = false, loading = false, selectedHour = null) }
             return
         }
-        loadJob?.cancel()
         loadJob = viewModelScope.launch {
             _state.update { it.copy(loading = true, failed = false) }
             try {
-                val forecast = WearForecastSource.forecast(getApplication(), spotId)
-                cache[spotId] = forecast
-                WearForecastSource.save(getApplication(), WearSnapshot.from(forecast, spotId))
-                rememberName(spotId, forecast.locationDisplayName())
-                _state.update { it.copy(forecast = forecast, loading = false, failed = false, selectedHour = null) }
+                val entry = CachedForecast(WearForecastSource.forecast(getApplication(), spotId), System.currentTimeMillis())
+                cache[spotId] = entry
+                rememberName(spotId, entry.forecast.locationDisplayName())
+                if (_state.value.selectedId != spotId) return@launch
+                publishSnapshot(entry, spotId)
+                _state.update { it.copy(forecast = entry.forecast, loading = false, failed = false, selectedHour = null) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.update { it.copy(loading = false, failed = it.forecast?.idSpot != spotId) }
+                if (_state.value.selectedId == spotId) {
+                    _state.update { it.copy(loading = false, failed = it.forecast?.idSpot != spotId) }
+                }
             }
         }
+    }
+
+    private fun publishSnapshot(entry: CachedForecast, spotId: String) {
+        val context = getApplication<Application>()
+        val stored = WearForecastSource.snapshot(context)
+        if (stored != null && stored.spotId == spotId && stored.fetchedAtMillis >= entry.fetchedAtMillis) {
+            WearSurfaces.requestUpdate(context)
+            return
+        }
+        WearForecastSource.save(context, WearSnapshot.from(entry.forecast, spotId, entry.fetchedAtMillis))
     }
 
     fun selectHour(hour: String?) {
@@ -153,4 +167,9 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
         store.spots = spots
         _state.update { it.copy(spots = spots) }
     }
+}
+
+data class CachedForecast(val forecast: SpotForecast, val fetchedAtMillis: Long) {
+    fun isFresh(nowMillis: Long = System.currentTimeMillis()): Boolean =
+        nowMillis - fetchedAtMillis in 0 until WearSnapshot.MAX_AGE_MILLIS
 }
