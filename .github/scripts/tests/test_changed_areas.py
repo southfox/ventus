@@ -84,3 +84,35 @@ class PlatformTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FilesArgumentTests(unittest.TestCase):
+    def run_main(self, paths):
+        import os
+        import sys
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            listing = Path(tmp, "changed.txt")
+            listing.write_text("\n".join(paths) + "\n", encoding="utf-8")
+            output = Path(tmp, "out")
+            argv, env = sys.argv, os.environ.get("GITHUB_OUTPUT")
+            sys.argv = ["changed-areas.py", "--files", str(listing)]
+            os.environ["GITHUB_OUTPUT"] = str(output)
+            try:
+                changed_areas.main()
+            finally:
+                sys.argv = argv
+                if env is None:
+                    os.environ.pop("GITHUB_OUTPUT")
+                else:
+                    os.environ["GITHUB_OUTPUT"] = env
+            return dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
+
+    def test_android_push_skips_apple(self):
+        out = self.run_main(["Android/wear/src/main/java/org/forescoop/ventus/wear/WearSnapshot.kt"])
+        self.assertEqual((out["apple"], out["android"]), ("false", "true"))
+
+    def test_swift_push_runs_apple(self):
+        out = self.run_main(["Sources/Ventus/Classes/Model/Forecast.swift", ""])
+        self.assertEqual(out["apple"], "true")
+        self.assertEqual(out["has-builds"], "true")

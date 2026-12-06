@@ -2,7 +2,7 @@ name: Retry on runner capacity
 
 on:
   workflow_run:
-    workflows: ["PR", "iOS TestFlight PR build", "TestFlight"]
+    workflows: ["PR", "iOS TestFlight PR build", "TestFlight", "CodeQL"]
     types: [completed]
 
 permissions:
