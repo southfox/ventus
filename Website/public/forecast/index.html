@@ -38,13 +38,6 @@
       <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a>
       <p class="footer-note">Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.</p>
     </footer>
-    <script>
-      const segment = location.pathname.split("/").filter(Boolean)[1] || "";
-      const match = segment.match(/^(\d{1,9})(?:-|$)/);
-      if (match) {
-        document.getElementById("spot-id").textContent = match[1];
-        document.getElementById("windguru-link").href = "https://www.windguru.cz/" + match[1];
-      }
-    </script>
+    <script src="/forecast/forecast.js" defer></script>
   </body>
 </html>
