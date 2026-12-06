@@ -39,6 +39,19 @@ final class PrecipitationMixTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(mix.precipitationCeilingPerHour(hh: "0")), 0.4, accuracy: 0.0001)
     }
 
+    @MainActor
+    func testRestoredForecastUsesTheCurrentRainMix() throws {
+        let sources = models([0.4, 0, 0, 0, 0])
+        let cachedMedian = try XCTUnwrap(SpotForecast.blended(sources, precipitationMode: .median))
+        let restored = ForecastDashboardViewModel.restoredForecast(cachedMedian, modelForecasts: sources, precipitationMode: .fineTune)
+        let expected = try XCTUnwrap(SpotForecast.blended(sources, precipitationMode: .fineTune))
+        XCTAssertEqual(try XCTUnwrap(restored.forecast?.precipitationPerHour(hh: "0")), try XCTUnwrap(expected.forecast?.precipitationPerHour(hh: "0")), accuracy: 0.0001)
+        XCTAssertGreaterThan(try XCTUnwrap(restored.forecast?.precipitationPerHour(hh: "0")), 0)
+
+        let single = sources[0]
+        XCTAssertTrue(ForecastDashboardViewModel.restoredForecast(single, modelForecasts: [single], precipitationMode: .fineTune) === single)
+    }
+
     func testDisplayStates() {
         XCTAssertEqual(ForecastPrecipitationDisplay.make(millimetersPerHour: nil, unit: .millimeters).kind, .unavailable)
         XCTAssertEqual(ForecastPrecipitationDisplay.make(millimetersPerHour: nil, unit: .millimeters).text, "—")
