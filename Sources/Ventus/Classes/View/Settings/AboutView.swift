@@ -70,12 +70,12 @@ public struct AboutView: View {
                 }
             }
 
-            Section("Forecast data") {
+            Section("Data sources") {
                 CreditLink(destination: URL(string: "https://www.windguru.cz")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Windguru API")
-                            Text("Forecast and location data")
+                            Text("Powered by Windguru")
+                            Text("Forecasts, spots and forecast models")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -83,7 +83,13 @@ public struct AboutView: View {
                         Image(systemName: "wind")
                     }
                 }
-                Text("Thank you to Windguru for making its forecast API available to anyone.")
+                Text("Forecasts come from numerical weather models run by national weather services and other model providers, as compiled by Windguru. Grid and Compare models name the model behind each forecast. Ventus Mix is calculated by Ventus from those models.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text("Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text("The MIT License covers the Ventus software only, not third-party weather data or trademarks.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

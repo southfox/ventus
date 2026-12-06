@@ -15,7 +15,7 @@
     <string name="wear_long_press_remove">Long-press to remove</string>
     <string name="wear_wind_unit">Wind unit</string>
     <string name="wear_temperature_unit">Temperature unit</string>
-    <string name="wear_attribution">Forecast by Windguru</string>
+    <string name="wear_attribution">Powered by Windguru</string>
     <string name="wear_tile_label">Ventus wind</string>
     <string name="wear_tile_empty">Open Ventus to load the forecast</string>
     <string name="wear_tile_gust_temperature">Gusts %1$s · %2$s</string>
@@ -25,4 +25,5 @@
     <string name="wear_account">Windguru account</string>
     <string name="wear_account_signed_out">Sign in on your phone</string>
     <string name="wear_also_apple">Also on iPhone, iPad, Mac and Apple Watch.</string>
+    <string name="wear_independent">Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.</string>
 </resources>

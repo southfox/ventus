@@ -28,6 +28,13 @@ struct WatchAboutView: View {
                 }
             }
             Section {
+                Text("Powered by Windguru")
+                    .font(.footnote)
+                Text("Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Section {
                 Text("Also on Android phones, tablets and Wear OS watches.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

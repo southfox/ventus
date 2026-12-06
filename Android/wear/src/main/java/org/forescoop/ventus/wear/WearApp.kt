@@ -381,6 +381,14 @@ private fun SettingsScreen(state: WearUiState, onWind: () -> Unit, onTemperature
             }
             item {
                 Text(
+                    stringResource(R.string.wear_independent),
+                    style = MaterialTheme.typography.labelSmall,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            item {
+                Text(
                     stringResource(R.string.wear_also_apple),
                     style = MaterialTheme.typography.labelSmall,
                     textAlign = TextAlign.Center,

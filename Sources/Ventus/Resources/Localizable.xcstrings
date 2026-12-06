@@ -125,6 +125,93 @@
         }
       }
     },
+    "Data sources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenquellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuentes de datos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources des données"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fontes de dados"
+          }
+        }
+      }
+    },
+    "Forecasts come from numerical weather models run by national weather services and other model providers, as compiled by Windguru. Grid and Compare models name the model behind each forecast. Ventus Mix is calculated by Ventus from those models." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Vorhersagen stammen aus numerischen Wettermodellen nationaler Wetterdienste und anderer Modellanbieter, zusammengestellt von Windguru. Tabelle und Modelle vergleichen nennen das Modell hinter jeder Vorhersage. Ventus Mix wird von Ventus aus diesen Modellen berechnet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los pronósticos provienen de modelos meteorológicos numéricos de servicios meteorológicos nacionales y otros proveedores de modelos, recopilados por Windguru. Grilla y Comparar modelos indican el modelo de cada pronóstico. Ventus Mix lo calcula Ventus a partir de esos modelos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les prévisions proviennent de modèles météorologiques numériques de services météorologiques nationaux et d’autres fournisseurs de modèles, compilés par Windguru. Grille et Comparer les modèles indiquent le modèle de chaque prévision. Ventus Mix est calculé par Ventus à partir de ces modèles."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As previsões vêm de modelos meteorológicos numéricos de serviços meteorológicos nacionais e outros fornecedores de modelos, compilados pelo Windguru. Grade e Comparar modelos indicam o modelo de cada previsão. O Ventus Mix é calculado pelo Ventus a partir desses modelos."
+          }
+        }
+      }
+    },
+    "Forecasts, spots and forecast models" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorhersagen, Spots und Vorhersagemodelle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronósticos, spots y modelos de pronóstico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévisions, spots et modèles de prévision"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsões, spots e modelos de previsão"
+          }
+        }
+      }
+    },
     "Get it on Google Play" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -179,6 +266,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mediana dos modelos"
+          }
+        }
+      }
+    },
+    "Powered by Windguru" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powered by Windguru"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powered by Windguru"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powered by Windguru"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powered by Windguru"
           }
         }
       }
@@ -270,6 +386,35 @@
         }
       }
     },
+    "The MIT License covers the Ventus software only, not third-party weather data or trademarks." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die MIT-Lizenz gilt nur für die Ventus-Software, nicht für Wetterdaten oder Marken Dritter."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La licencia MIT cubre solo el software de Ventus, no los datos meteorológicos ni las marcas de terceros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La licence MIT couvre uniquement le logiciel Ventus, pas les données météorologiques ni les marques de tiers."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A licença MIT cobre apenas o software Ventus, não os dados meteorológicos nem as marcas de terceiros."
+          }
+        }
+      }
+    },
     "Ventus is also available for Android phones and tablets, and for Wear OS watches, with the same forecast views." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -295,6 +440,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Ventus também está disponível para celulares e tablets Android e para relógios Wear OS, com as mesmas visualizações de previsão."
+          }
+        }
+      }
+    },
+    "Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus ist eine unabhängig entwickelte App und steht in keiner Verbindung zu Windguru oder dessen Anbietern von Vorhersagemodellen und wird von ihnen nicht unterstützt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus es una aplicación desarrollada de forma independiente y no está afiliada ni respaldada por Windguru ni por sus proveedores de modelos de pronóstico."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Windguru ou à ses fournisseurs de modèles de prévision, ni approuvée par eux."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Ventus é um aplicativo desenvolvido de forma independente e não é afiliado nem endossado pelo Windguru ou por seus fornecedores de modelos de previsão."
           }
         }
       }
@@ -5268,34 +5442,6 @@
         }
       }
     },
-    "Forecast and location data" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorhersage- und Standortdaten"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datos de pronóstico y ubicación"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Données de prévision et d'emplacement"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dados de previsão e localização"
-          }
-        }
-      }
-    },
     "Forecast dashboard" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5349,34 +5495,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Painel de previsão"
-          }
-        }
-      }
-    },
-    "Forecast data" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorhersagedaten"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datos del pronóstico"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Données de prévision"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dados da previsão"
           }
         }
       }
@@ -14423,34 +14541,6 @@
         }
       }
     },
-    "Thank you to Windguru for making its forecast API available to anyone." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danke an Windguru für die freie Bereitstellung seiner Vorhersage-API."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gracias a Windguru por poner su API de pronóstico a disposición de todos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Merci à Windguru d'avoir mis son API de prévision à la disposition de tous."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obrigado ao Windguru por disponibilizar sua API de previsão para todos."
-          }
-        }
-      }
-    },
     "The graph is updating with the latest forecast data." : {
       "comment" : "A description of the graph's data source.",
       "isCommentAutoGenerated" : true,
@@ -17257,34 +17347,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conta do Windguru"
-          }
-        }
-      }
-    },
-    "Windguru API" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-API"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API do Windguru"
           }
         }
       }

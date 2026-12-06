@@ -207,7 +207,14 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                     Text(stringResource(R.string.about_launch_video_author))
                 }
                 Text(stringResource(R.string.about_launch_video_thanks), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.about_data_sources), style = MaterialTheme.typography.titleSmall)
+                TextButton(onClick = { runCatching { uriHandler.openUri("https://www.windguru.cz") } }) {
+                    Text(stringResource(R.string.about_powered_by))
+                }
+                Text(stringResource(R.string.about_data_detail), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.about_independent), style = MaterialTheme.typography.bodySmall)
                 Text("© 2023–2026 southfox · MIT License", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.about_license), style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = {
