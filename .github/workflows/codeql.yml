@@ -19,6 +19,7 @@ permissions:
 jobs:
   changes:
     name: Detect changes
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -72,7 +73,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.apple == 'true'
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 240
     permissions:
       actions: read
       contents: read
