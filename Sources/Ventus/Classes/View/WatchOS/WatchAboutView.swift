@@ -23,9 +23,19 @@ struct WatchAboutView: View {
                 .frame(maxWidth: .infinity)
 
                 LabeledContent("Version", value: versionDescription)
+                CreditLink(destination: VentusStoreLinks.website) {
+                    Label("Ventus website", systemImage: "globe")
+                }
                 CreditLink(destination: URL(string: "https://github.com/southfox/ventus")!) {
                     Label("Ventus on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
+            }
+            Section {
+                Text("Powered by Windguru")
+                    .font(.footnote)
+                Text("Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
             Section {
                 Text("Also on Android phones, tablets and Wear OS watches.")

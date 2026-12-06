@@ -37,6 +37,7 @@ Package `org.forescoop.ventus`, `versionName` 1.1.0 (same as the iOS release), t
 
 - **Store listing**: paste the texts from `Android/play/listings/`; icon 512×512 (`Website/public/icon-512.png`), feature graphic 1024×500, phone screenshots (at least 2) and 7- and 10-inch tablet screenshots. For Wear OS, add at least one square 384×384 watch screenshot of the app (not a watch face) and opt in to Wear OS distribution.
 - **Privacy policy**: https://ventus-52c5b.web.app/privacy/
+- **Store settings → Store listing contact details → Website**: https://ventus-52c5b.web.app (the custom domain once #284 is live)
 - **Data safety**:
   - Location: approximate location, collected only when the user taps *Current location*, sent to Windguru to find nearby forecasts, not shared for other purposes, optional.
   - Account: Windguru username and password, optional, sent to Windguru to sign in, stored encrypted on the device.

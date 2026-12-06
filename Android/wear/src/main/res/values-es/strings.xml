@@ -14,7 +14,7 @@
     <string name="wear_long_press_remove">Mantén pulsado para quitar</string>
     <string name="wear_wind_unit">Unidad de viento</string>
     <string name="wear_temperature_unit">Unidad de temperatura</string>
-    <string name="wear_attribution">Pronóstico de Windguru</string>
+    <string name="wear_attribution">Powered by Windguru</string>
     <string name="wear_tile_label">Ventus viento</string>
     <string name="wear_tile_empty">Abre Ventus para cargar el pronóstico</string>
     <string name="wear_tile_gust_temperature">Ráfagas %1$s · %2$s</string>
@@ -24,4 +24,5 @@
     <string name="wear_account">Cuenta de Windguru</string>
     <string name="wear_account_signed_out">Inicia sesión en tu teléfono</string>
     <string name="wear_also_apple">También en iPhone, iPad, Mac y Apple Watch.</string>
+    <string name="wear_independent">Ventus es una aplicación desarrollada de forma independiente y no está afiliada ni respaldada por Windguru ni por sus proveedores de modelos de pronóstico.</string>
 </resources>

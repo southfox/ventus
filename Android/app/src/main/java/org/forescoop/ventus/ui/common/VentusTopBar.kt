@@ -8,6 +8,8 @@
 
 package org.forescoop.ventus.ui.common
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -192,8 +194,14 @@ private fun AboutDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.app_name)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            ) {
                 Text(stringResource(R.string.launch_intro_tagline))
+                TextButton(onClick = { runCatching { uriHandler.openUri(org.forescoop.ventus.data.remote.RemoteSettings.current.websiteUrl) } }) {
+                    Text(stringResource(R.string.about_website))
+                }
                 Text(stringResource(R.string.help_also_apple_title), style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.about_also_apple), style = MaterialTheme.typography.bodySmall)
                 TextButton(onClick = { runCatching { uriHandler.openUri(org.forescoop.ventus.data.remote.RemoteSettings.current.appStoreUrl) } }) {
@@ -207,7 +215,14 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                     Text(stringResource(R.string.about_launch_video_author))
                 }
                 Text(stringResource(R.string.about_launch_video_thanks), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.about_data_sources), style = MaterialTheme.typography.titleSmall)
+                TextButton(onClick = { runCatching { uriHandler.openUri("https://www.windguru.cz") } }) {
+                    Text(stringResource(R.string.about_powered_by))
+                }
+                Text(stringResource(R.string.about_data_detail), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.about_independent), style = MaterialTheme.typography.bodySmall)
                 Text("© 2023–2026 southfox · MIT License", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.about_license), style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = {

@@ -227,7 +227,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func openForecast(from url: URL?, in environment: AppEnvironment) {
         guard let url,
-              ["ventus-52c5b.web.app", "ventus-52c5b.firebaseapp.com"].contains(url.host) else { return }
+              ["ventus.ar", "www.ventus.ar", "ventus-52c5b.web.app", "ventus-52c5b.firebaseapp.com"].contains(url.host) else { return }
 
         if let demoSession = AppClipDemoSession(invocationURL: url) {
             demoSession.save()

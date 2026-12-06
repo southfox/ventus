@@ -391,4 +391,11 @@
     <string name="help_also_apple_detail">Ventus est aussi disponible sur iPhone, iPad, Mac et Apple Watch, avec les mêmes vues de prévision.</string>
     <string name="about_also_apple">iPhone, iPad, Mac et Apple Watch.</string>
     <string name="store_app_store">Télécharger dans l’App Store</string>
+    <string name="about_data_sources">Sources des données</string>
+    <string name="about_powered_by">Powered by Windguru</string>
+    <string name="about_data_detail">Les prévisions proviennent de modèles météorologiques numériques de services météorologiques nationaux et d’autres fournisseurs de modèles, compilés par Windguru. Grille et Comparer les modèles indiquent le modèle de chaque prévision. Ventus Mix est calculé par Ventus à partir de ces modèles.</string>
+    <string name="about_independent">Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Windguru ou à ses fournisseurs de modèles de prévision, ni approuvée par eux.</string>
+    <string name="about_license">La licence MIT couvre uniquement le logiciel Ventus, pas les données météorologiques ni les marques de tiers.</string>
+    <string name="about_website">Site web de Ventus</string>
+    <string name="help_open_website">Ouvrir le site web de Ventus</string>
 </resources>
