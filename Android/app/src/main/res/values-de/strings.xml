@@ -391,4 +391,6 @@
     <string name="about_data_detail">Die Vorhersagen stammen aus numerischen Wettermodellen nationaler Wetterdienste und anderer Modellanbieter, zusammengestellt von Windguru. Tabelle und Modelle vergleichen nennen das Modell hinter jeder Vorhersage. Ventus Mix wird von Ventus aus diesen Modellen berechnet.</string>
     <string name="about_independent">Ventus ist eine unabhängig entwickelte App und steht in keiner Verbindung zu Windguru oder dessen Anbietern von Vorhersagemodellen und wird von ihnen nicht unterstützt.</string>
     <string name="about_license">Die MIT-Lizenz gilt nur für die Ventus-Software, nicht für Wetterdaten oder Marken Dritter.</string>
+    <string name="about_website">Ventus-Website</string>
+    <string name="help_open_website">Ventus-Website öffnen</string>
 </resources>

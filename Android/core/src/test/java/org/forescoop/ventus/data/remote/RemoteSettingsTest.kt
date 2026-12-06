@@ -54,6 +54,17 @@ class RemoteSettingsTest {
     }
 
     @Test
+    fun websiteLinkMustBeHttpsWithoutCredentials() {
+        assertEquals("https://ventus-52c5b.web.app", defaults.websiteUrl)
+        val valid = RemoteSettings.parse(mapOf(RemoteSettings.KEY_LINKS to """{"website":"https://ventus.com.ar"}"""))
+        assertEquals("https://ventus.com.ar", valid.websiteUrl)
+        listOf("http://ventus.com.ar", "https://user:pass@ventus.com.ar", "javascript:alert(1)").forEach { url ->
+            val settings = RemoteSettings.parse(mapOf(RemoteSettings.KEY_LINKS to """{"website":"$url"}"""))
+            assertEquals(url, defaults.websiteUrl, settings.websiteUrl)
+        }
+    }
+
+    @Test
     fun invalidValuesAreIgnored() {
         val settings = RemoteSettings.parse(mapOf(
             RemoteSettings.KEY_MINIMUM_VERSION to """{"android":"latest"}""",

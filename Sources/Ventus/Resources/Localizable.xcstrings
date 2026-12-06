@@ -270,6 +270,35 @@
         }
       }
     },
+    "Open the Ventus website" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus-Website öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir el sitio web de Ventus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le site web de Ventus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o site do Ventus"
+          }
+        }
+      }
+    },
     "Powered by Windguru" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -469,6 +498,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Ventus é um aplicativo desenvolvido de forma independente e não é afiliado nem endossado pelo Windguru ou por seus fornecedores de modelos de previsão."
+          }
+        }
+      }
+    },
+    "Ventus website" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus-Website"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitio web de Ventus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site web de Ventus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site do Ventus"
           }
         }
       }

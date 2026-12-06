@@ -123,6 +123,9 @@ public struct VentusHelpView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
+                    CreditLink(destination: VentusStoreLinks.website) {
+                        Label("Open the Ventus website".localized, systemImage: "globe")
+                    }
                     CreditLink(destination: windguruHelpURL) {
                         Label("Open Windguru introductory help".localized, systemImage: "safari")
                     }

@@ -23,6 +23,18 @@ final class VentusStoreLinksTests: XCTestCase {
         XCTAssertNotNil(VentusStoreLinks.validGooglePlay("https://play.google.com/store/apps/details?id=org.forescoop.ventus"))
     }
 
+    func testWebsiteComesFromRemoteConfigWithAFallback() {
+        XCTAssertEqual(VentusStoreLinks.website, VentusStoreLinks.defaultWebsite)
+        VentusStoreLinks.applyRemoteLinks(Data(#"{"website":"https://ventus.com.ar"}"#.utf8))
+        XCTAssertEqual(VentusStoreLinks.website.absoluteString, "https://ventus.com.ar")
+        VentusStoreLinks.applyRemoteLinks(nil)
+        XCTAssertEqual(VentusStoreLinks.website.absoluteString, "https://ventus.com.ar")
+        VentusStoreLinks.applyRemoteLinks(Data(#"{"website":"http://ventus.com.ar"}"#.utf8))
+        XCTAssertEqual(VentusStoreLinks.website, VentusStoreLinks.defaultWebsite)
+        XCTAssertNil(VentusStoreLinks.validWebsite("https://user:pass@ventus.com.ar"))
+        XCTAssertNil(VentusStoreLinks.validWebsite("javascript:alert(1)"))
+    }
+
     func testInvalidRemoteValueKeepsTheCurrentLink() {
         let json = #"{"playStore":"https://play.google.com/store/apps/details?id=org.forescoop.ventus"}"#
         VentusStoreLinks.applyRemoteLinks(Data(json.utf8))

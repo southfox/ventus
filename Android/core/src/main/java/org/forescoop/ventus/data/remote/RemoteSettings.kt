@@ -44,7 +44,8 @@ data class RemoteSettings(
     val helpUrl: String = "https://www.windguru.cz/help.php",
     val modelsHelpUrl: String = "https://www.windguru.cz/help.php?sec=models",
     val storeUrl: String = "https://play.google.com/store/apps/details?id=org.forescoop.ventus",
-    val appStoreUrl: String = "https://apps.apple.com/app/id6799129931"
+    val appStoreUrl: String = "https://apps.apple.com/app/id6799129931",
+    val websiteUrl: String = "https://ventus-52c5b.web.app"
 ) {
     val freshnessMillis: Long get() = forecastFreshnessMinutes * 60_000L
     val storedMaxAgeMillis: Long get() = storedMaxAgeHours * 3_600_000L
@@ -108,7 +109,8 @@ data class RemoteSettings(
                 helpUrl = links?.string("help")?.takeIf(::isHttps) ?: defaults.helpUrl,
                 modelsHelpUrl = links?.string("models")?.takeIf(::isHttps) ?: defaults.modelsHelpUrl,
                 storeUrl = links?.string("playStore")?.takeIf(::isHttps) ?: defaults.storeUrl,
-                appStoreUrl = links?.string("appStore")?.takeIf(::isAppStore) ?: defaults.appStoreUrl
+                appStoreUrl = links?.string("appStore")?.takeIf(::isAppStore) ?: defaults.appStoreUrl,
+                websiteUrl = links?.string("website")?.takeIf(::isWebsite) ?: defaults.websiteUrl
             )
         }
 
@@ -168,6 +170,9 @@ data class RemoteSettings(
 
         private fun isModelId(value: String) = value.matches(Regex("[0-9]{1,5}"))
         private fun isVersion(value: String) = value.matches(Regex("[0-9]+(\\.[0-9]+){0,3}"))
+        private fun isWebsite(value: String) =
+            isHttps(value) && value.toHttpUrlOrNull()?.let { it.username.isEmpty() && it.password.isEmpty() } == true
+
         private fun isAppStore(value: String) =
             isHttps(value) && value.toHttpUrlOrNull()?.host == "apps.apple.com"
 

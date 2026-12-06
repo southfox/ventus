@@ -150,6 +150,7 @@ fun VentusHelpContent(modifier: Modifier = Modifier, scrollState: ScrollState = 
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(VentusSpacing.s)) {
+            HelpLink(stringResource(R.string.help_open_website)) { uriHandler.openUri(RemoteSettings.current.websiteUrl) }
             HelpLink(stringResource(R.string.help_open_intro)) { uriHandler.openUri(RemoteSettings.current.helpUrl) }
             HelpLink(stringResource(R.string.help_open_models)) { uriHandler.openUri(RemoteSettings.current.modelsHelpUrl) }
         }

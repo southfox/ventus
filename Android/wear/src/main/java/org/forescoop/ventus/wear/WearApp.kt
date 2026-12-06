@@ -59,6 +59,7 @@ import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.wear.input.RemoteInputIntentHelper
 import java.util.Locale
 import kotlin.math.roundToInt
+import org.forescoop.ventus.data.remote.RemoteSettings
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.ui.common.Knots
 import org.forescoop.ventus.ui.common.Temperature
@@ -378,6 +379,14 @@ private fun SettingsScreen(state: WearUiState, onWind: () -> Unit, onTemperature
                         )
                     }
                 ) { Text(stringResource(R.string.wear_account)) }
+            }
+            item {
+                Text(
+                    RemoteSettings.current.websiteUrl.removePrefix("https://").trimEnd('/'),
+                    style = MaterialTheme.typography.labelSmall,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
             item {
                 Text(

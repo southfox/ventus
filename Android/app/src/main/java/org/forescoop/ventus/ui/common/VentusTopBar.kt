@@ -194,6 +194,9 @@ private fun AboutDialog(onDismiss: () -> Unit) {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.launch_intro_tagline))
+                TextButton(onClick = { runCatching { uriHandler.openUri(org.forescoop.ventus.data.remote.RemoteSettings.current.websiteUrl) } }) {
+                    Text(stringResource(R.string.about_website))
+                }
                 Text(stringResource(R.string.help_also_apple_title), style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.about_also_apple), style = MaterialTheme.typography.bodySmall)
                 TextButton(onClick = { runCatching { uriHandler.openUri(org.forescoop.ventus.data.remote.RemoteSettings.current.appStoreUrl) } }) {
