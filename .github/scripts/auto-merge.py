@@ -71,7 +71,8 @@ def paged(api, path):
 
 
 def codex_review(api, repo, pull):
-    return codex_status().decide(pull["head"]["sha"], paged(api, f"/repos/{repo}/issues/{pull['number']}/comments"))
+    status = codex_status()
+    return status.decide(pull["head"]["sha"], status.codex_items(api, repo, pull["number"]))
 
 
 def changes_requested(reviews):
