@@ -81,3 +81,28 @@ class ReceiptTests(unittest.TestCase):
     def test_receipt_written_by_a_person_is_ignored(self):
         fake = dict(receipt(HEAD), user={"login": "someone", "type": "User"})
         self.assertEqual(codex_status.decide(HEAD, [state(HEAD, True), fake])[0], "failure")
+
+
+class ReviewReceiptTests(unittest.TestCase):
+    def review(self, sha, at):
+        body = f"<!-- codex-review-receipt:v1 -->\n### Codex Review\nHere are some automated review suggestions for this pull request.\n\n**Reviewed commit:** `{sha[:10]}`"
+        return {"user": BOT, "body": body, "submitted_at": at, "commit_id": sha, "state": "COMMENTED"}
+
+    def test_findings_posted_as_a_review_override_an_older_clean_comment(self):
+        items = [receipt(HEAD, at="2026-12-06T18:00:00Z"), codex_status.as_comment(self.review(HEAD, "2026-12-06T18:05:00Z"))]
+        self.assertEqual(codex_status.decide(HEAD, items)[0], "failure")
+
+    def test_clean_comment_after_a_findings_review_is_green(self):
+        items = [codex_status.as_comment(self.review(HEAD, "2026-12-06T18:00:00Z")), receipt(HEAD, at="2026-12-06T18:05:00Z")]
+        self.assertEqual(codex_status.decide(HEAD, items)[0], "success")
+
+    def test_codex_items_reads_comments_and_reviews(self):
+        class Api:
+            def request(self, method, path):
+                if "/reviews" in path:
+                    return [ReviewReceiptTests.review(None, HEAD, "2026-12-06T18:05:00Z")]
+                return [receipt(HEAD, at="2026-12-06T18:00:00Z")]
+        items = codex_status.codex_items(Api(), "o/r", 1)
+        self.assertEqual(len(items), 2)
+        self.assertEqual(codex_status.decide(HEAD, items)[0], "failure")
+

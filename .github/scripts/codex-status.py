@@ -39,6 +39,27 @@ def review_states(comments):
     return states
 
 
+def as_comment(review):
+    at = review.get("submitted_at")
+    return {"user": review.get("user"), "body": review.get("body"), "created_at": at, "updated_at": at}
+
+
+def paged(api, path):
+    items = []
+    page = 1
+    while True:
+        batch = api.request("GET", f"{path}?per_page=100&page={page}") or []
+        items += batch
+        if len(batch) < 100:
+            return items
+        page += 1
+
+
+def codex_items(api, repo, number):
+    reviews = paged(api, f"/repos/{repo}/pulls/{number}/reviews")
+    return paged(api, f"/repos/{repo}/issues/{number}/comments") + [as_comment(r) for r in reviews]
+
+
 def latest_receipt(head_sha, comments):
     latest = None
     for comment in sorted(comments, key=lambda c: c.get("updated_at") or c.get("created_at") or ""):
@@ -78,15 +99,7 @@ def main():
         print(f"#{args.pr}: not open")
         return
     head = pull["head"]["sha"]
-    comments = []
-    page = 1
-    while True:
-        batch = api.request("GET", f"/repos/{args.repo}/issues/{args.pr}/comments?per_page=100&page={page}") or []
-        comments += batch
-        if len(batch) < 100:
-            break
-        page += 1
-    state, description = decide(head, comments)
+    state, description = decide(head, codex_items(api, args.repo, args.pr))
     api.request("POST", f"/repos/{args.repo}/statuses/{head}", {
         "state": state,
         "context": CONTEXT,
