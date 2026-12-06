@@ -39,21 +39,25 @@ def review_states(comments):
     return states
 
 
-def clean_receipt(head_sha, comments):
-    for comment in comments:
+def latest_receipt(head_sha, comments):
+    latest = None
+    for comment in sorted(comments, key=lambda c: c.get("updated_at") or c.get("created_at") or ""):
         body = comment.get("body") or ""
-        if not is_codex(comment.get("user")) or RECEIPT not in body or CLEAN not in body:
+        if not is_codex(comment.get("user")) or RECEIPT not in body:
             continue
         match = RECEIPT_COMMIT.search(body)
         if match and head_sha.startswith(match.group(1)):
-            return True
-    return False
+            latest = CLEAN in body
+    return latest
 
 
 def decide(head_sha, comments):
     short = head_sha[:7]
-    if clean_receipt(head_sha, comments):
+    receipt = latest_receipt(head_sha, comments)
+    if receipt is True:
         return "success", f"No major issues found in {short}"
+    if receipt is False:
+        return "failure", f"Codex has findings on {short}; see its review comments"
     for review in reversed(review_states(comments)):
         if review.get("commit_sha") != head_sha or review.get("status") != "completed":
             continue

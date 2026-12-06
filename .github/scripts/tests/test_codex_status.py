@@ -19,9 +19,9 @@ def state(sha, findings, status="completed"):
     return {"user": BOT, "body": f"<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {json.dumps(payload)} -->\nSummary"}
 
 
-def receipt(sha, clean=True):
+def receipt(sha, clean=True, at="2026-12-06T18:00:00Z"):
     verdict = "Didn't find any major issues. Chef's kiss." if clean else "Here are some automated review suggestions."
-    return {"user": BOT, "body": f"<!-- codex-review-receipt:v1 -->\nCodex Review: {verdict}\n\n**Reviewed commit:** `{sha[:10]}`"}
+    return {"user": BOT, "created_at": at, "updated_at": at, "body": f"<!-- codex-review-receipt:v1 -->\nCodex Review: {verdict}\n\n**Reviewed commit:** `{sha[:10]}`"}
 
 
 class DecideTests(unittest.TestCase):
@@ -63,8 +63,20 @@ class ReceiptTests(unittest.TestCase):
         comments = [receipt(OLD), state(HEAD, True)]
         self.assertEqual(codex_status.decide(HEAD, comments)[0], "failure")
 
-    def test_receipt_with_suggestions_is_not_clean(self):
-        self.assertEqual(codex_status.decide(HEAD, [receipt(HEAD, clean=False)])[0], "pending")
+    def test_receipt_with_suggestions_is_a_failure(self):
+        self.assertEqual(codex_status.decide(HEAD, [receipt(HEAD, clean=False)])[0], "failure")
+
+    def test_newer_receipt_with_findings_overrides_an_older_clean_one(self):
+        comments = [receipt(HEAD, at="2026-12-06T18:00:00Z"), receipt(HEAD, clean=False, at="2026-12-06T18:05:00Z")]
+        self.assertEqual(codex_status.decide(HEAD, comments)[0], "failure")
+
+    def test_newer_clean_receipt_overrides_older_findings(self):
+        comments = [receipt(HEAD, clean=False, at="2026-12-06T18:00:00Z"), receipt(HEAD, at="2026-12-06T18:05:00Z")]
+        self.assertEqual(codex_status.decide(HEAD, comments)[0], "success")
+
+    def test_latest_is_chosen_by_time_not_list_order(self):
+        comments = [receipt(HEAD, clean=False, at="2026-12-06T18:05:00Z"), receipt(HEAD, at="2026-12-06T18:00:00Z")]
+        self.assertEqual(codex_status.decide(HEAD, comments)[0], "failure")
 
     def test_receipt_written_by_a_person_is_ignored(self):
         fake = dict(receipt(HEAD), user={"login": "someone", "type": "User"})
