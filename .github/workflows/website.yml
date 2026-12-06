@@ -29,7 +29,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           sparse-checkout: Website
 
@@ -51,7 +51,7 @@ jobs:
 
       - name: Preview for this pull request
         if: steps.credentials.outputs.ready == 'true' && github.event_name == 'pull_request'
-        uses: FirebaseExtended/action-hosting-deploy@v0
+        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B }}
@@ -60,8 +60,8 @@ jobs:
           expires: 7d
 
       - name: Deploy live
-        if: steps.credentials.outputs.ready == 'true' && github.event_name != 'pull_request'
-        uses: FirebaseExtended/action-hosting-deploy@v0
+        if: steps.credentials.outputs.ready == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B }}
