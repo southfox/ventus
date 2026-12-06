@@ -96,7 +96,7 @@ class WindguruFineTuneTest {
         assertEquals(MIX_MODEL_ID, mixed.currentModel)
         assertEquals(listOf(MIX_MODEL_ID, "3", "117"), mixed.forecasts.map { it.model })
         assertEquals(listOf(MIX_MODEL_ID, "3", "117"), mixed.withMix(fineTune).forecasts.map { it.model })
-        assertEquals(2, mixed.forecasts.precipitationAgreement("0")?.modelCount)
+        assertNull(mixed.forecasts.precipitationAgreement("0"))
     }
 
     @Test

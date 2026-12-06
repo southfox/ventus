@@ -134,6 +134,19 @@ public final class ForecastDashboardViewModel: ObservableObject {
             return identifiers.map(String.init)
         }
         modelInfoLoader = { try await forecastService.modelInfo(onlyModelId: nil) }
+        precipitationPreferenceObserver = NotificationCenter.default
+            .publisher(for: ForecastPrecipitationPreferences.didChange)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.reblendDisplayedForecast() }
+    }
+
+    private var precipitationPreferenceObserver: AnyCancellable?
+
+    func reblendDisplayedForecast() {
+        guard displayedModelForecasts.count > 1,
+              let blended = try? SpotForecast.blended(displayedModelForecasts) else { return }
+        forecast = blended
+        persistWidgetSnapshot()
     }
 
     public func loadUserProfile(username: String, password: String) async -> User? {

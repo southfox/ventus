@@ -93,6 +93,12 @@ class Forecast(
     fun precipitation(hh: String?): Double? = getWeatherValue(TypeOfWeather.APCP, hh)
     fun precipitation1(hh: String?): Double? = getWeatherValue(TypeOfWeather.APCP1, hh)
 
+    fun precipitationPerHour(hh: String?): Double? =
+        precipitation1(hh) ?: precipitation(hh)?.div(3.0)
+
+    fun precipitationCeilingPerHour(hh: String?): Double? =
+        weathers["APCP1_MAX"]?.value<Double>(hh) ?: weathers["APCP_MAX"]?.value<Double>(hh)?.div(3.0)
+
     fun waveHeight(hh: String?): Double? =
         getWeatherValue<Double>(TypeOfWeather.HTSGW, hh) ?: getWeatherValue(TypeOfWeather.WVHGT, hh)
 

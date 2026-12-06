@@ -31,6 +31,8 @@ public struct WindguruForecastGridView: View {
     private let onModelComparisonChanged: (Bool) -> Void
 
     @State private var expandedComparisonRows = Set<String>()
+    @AppStorage(ForecastPrecipitationPreferences.agreementKey, store: ForecastPrecipitationPreferences.store)
+    private var showsRainAgreement = false
     @State private var modelComparisonMode: ModelComparisonMode = .off
     @AppStorage("grid.showsCloudLayers") private var showsCloudLayers = false
     @AppStorage("grid.showsRowTitles") private var showsRowTitles = false
@@ -935,7 +937,7 @@ public struct WindguruForecastGridView: View {
         return Text(cell.text)
             .font(cell.isDirection ? .title3 : (cell.isSnow || isSelected ? .body.bold() : .body))
             .monospacedDigit()
-            .foregroundStyle(cell.isSnow ? .blue : .primary)
+            .foregroundStyle(cell.isSnow ? .blue : (cell.isHint ? .secondary : .primary))
             .frame(width: columnWidth, height: cellHeight)
             .background(background(cell))
             .focusable(false)
@@ -945,7 +947,7 @@ public struct WindguruForecastGridView: View {
             .lineLimit(1)
             .minimumScaleFactor(0.6)
             .monospacedDigit()
-            .foregroundStyle(cell.isSnow ? .blue : .primary)
+            .foregroundStyle(cell.isSnow ? .blue : (cell.isHint ? .secondary : .primary))
             .frame(width: max(0, columnWidth - 2))
             .frame(width: columnWidth, height: cellHeight)
             .background(background(cell))
@@ -1263,6 +1265,7 @@ public struct WindguruForecastGridView: View {
     }
 
     private func precipitationAgreement(for hour: String) -> ForecastPrecipitationAgreement? {
+        guard showsRainAgreement else { return nil }
         if let event = ForecastEventKey.decode(hour) {
             guard event.symbolName.hasPrefix("moonphase.") else { return nil }
             return viewModel.displayedModelForecasts.precipitationAgreement(hour: event.nextHour, relativeTo: forecast)
@@ -1374,16 +1377,28 @@ public struct WindguruForecastGridView: View {
             )
         }
         let resolvedHour = hh(hour, source: source)
-        guard let millimeters = weather(for: source)?.precipitationPerHour(hh: resolvedHour) else { return .blank }
-        let converted = Precipitation(millimeters: millimeters).value(in: viewModel.precipitationUnit)
-        let phase = (source ?? forecast).precipitationPhase(hh: resolvedHour)
-        return GridCell(
-            value: converted,
-            text: precipitationText(converted),
-            colorValue: millimeters,
-            isSnow: millimeters > 0 && phase != .rain,
-            usesAccumulatedPrecipitation: false
+        let display = ForecastPrecipitationDisplay.make(
+            millimetersPerHour: weather(for: source)?.precipitationPerHour(hh: resolvedHour),
+            ceilingMillimetersPerHour: source == nil ? weather?.precipitationCeilingPerHour(hh: resolvedHour) : nil,
+            unit: viewModel.precipitationUnit,
+            format: { value, precision in number(value, precision: precision) }
         )
+        let millimeters = weather(for: source)?.precipitationPerHour(hh: resolvedHour) ?? 0
+        let phase = (source ?? forecast).precipitationPhase(hh: resolvedHour)
+        switch display.kind {
+        case .unavailable:
+            return .empty
+        case .otherModels:
+            return GridCell(value: 0, text: display.text, colorValue: 0, isHint: true)
+        case .none, .trace, .amount:
+            return GridCell(
+                value: display.value,
+                text: display.text,
+                colorValue: millimeters,
+                isSnow: millimeters > 0 && phase != .rain,
+                usesAccumulatedPrecipitation: false
+            )
+        }
     }
 
     private func pressure(_ hour: String, source: SpotForecast? = nil) -> GridCell {
@@ -1507,6 +1522,7 @@ public struct WindguruForecastGridView: View {
         var isDirection = false
         var isSnow = false
         var usesAccumulatedPrecipitation = false
+        var isHint = false
 
         static let empty = GridCell(value: nil, text: "—", colorValue: nil)
         static let blank = GridCell(value: nil, text: "", colorValue: nil)

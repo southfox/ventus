@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.ui.R as UiR
 import org.forescoop.ventus.data.remote.RemoteSettings
 import android.app.Application
@@ -138,8 +139,10 @@ class DashboardViewModel(
         .map { raw -> raw?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
-    private val displayedForecast: StateFlow<SpotForecast?> = combine(_spotForecast, selectedModelIds) { forecast, ids ->
-        forecast?.restrictedTo(ids, fineTune)
+    private val displayedForecast: StateFlow<SpotForecast?> = combine(
+        _spotForecast, selectedModelIds, ForecastPrecipitationSettings.mixMode
+    ) { forecast, ids, mode ->
+        forecast?.restrictedTo(ids, fineTune)?.withMix(fineTune, mode)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val availableModels: StateFlow<List<ForecastModel>> = _spotForecast

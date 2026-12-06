@@ -380,4 +380,11 @@
     <string name="help_thermo_detail">Chaque icône de température reflète sa propre valeur : en dessous de 0 °C, un flocon de neige ; de 0 à 18 °C, un thermomètre ; de 18 à 28 °C, un soleil en contour ; et à partir de 28 °C, un soleil plein. Sa couleur passe du bleu glacé au cyan, au vert et au jaune, puis à l\'orange et au rouge à mesure que la valeur augmente.</string>
     <string name="help_wind_icon_title">L\'icône du vent suit l\'échelle de Beaufort</string>
     <string name="help_wind_icon_detail">L\'icône affiche l\'état du ciel (soleil, nuage ou lune) tant que le vent reste calme à modéré. Dès que la valeur la plus élevée entre le vent soutenu et les rafales atteint la force d\'une brise forte (Beaufort 6) ou plus, une icône de vent dédiée prend le relais : du vent pour les brises fortes, une tornade pour les coups de vent, une tempête pour la force de tempête, et un ouragan en haut de l\'échelle.</string>
+    <string name="settings_rain">Pluie</string>
+    <string name="settings_rain_agreement">Afficher l’accord des modèles sur la pluie</string>
+    <string name="settings_rain_mix">Pluie dans le mélange</string>
+    <string name="settings_rain_mix_median">Médiane des modèles</string>
+    <string name="settings_rain_mix_fine_tune">Réglage fin Windguru</string>
+    <string name="settings_rain_footer">L’accord des modèles sur la pluie est la part des modèles sélectionnés qui prévoient au moins 0,1 mm pendant cette heure. Ce n’est pas une probabilité officielle de pluie. La médiane ignore la pluie prévue par un ou deux modèles seulement ; le réglage fin Windguru pondère chaque modèle comme le reste du mélange. ≤ signale une pluie prévue par certains modèles seulement.</string>
+    <string name="precipitation_agreement_short">%1$d%% des modèles</string>
 </resources>

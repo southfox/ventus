@@ -17,6 +17,8 @@ import org.forescoop.ventus.analytics.AnalyticsLogging
 import org.forescoop.ventus.analytics.DebugAnalyticsLogger
 import org.forescoop.ventus.data.AccountManager
 import org.forescoop.ventus.data.local.PreferenceStore
+import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
+import org.forescoop.ventus.data.model.PrecipitationMixMode
 import org.forescoop.ventus.data.remote.RemoteConfigSync
 import org.forescoop.ventus.data.remote.RetrofitClient
 import org.forescoop.ventus.data.remote.WindguruService
@@ -41,6 +43,16 @@ class VentusApplication : Application() {
                 else -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
             }
             
+            launch {
+                prefs.getBoolean(ForecastPrecipitationSettings.KEY_SHOWS_RAIN_AGREEMENT, false).collect {
+                    ForecastPrecipitationSettings.showsRainAgreement.value = it
+                }
+            }
+            launch {
+                prefs.getString(ForecastPrecipitationSettings.KEY_MIX_MODE).collect {
+                    ForecastPrecipitationSettings.mixMode.value = PrecipitationMixMode.from(it)
+                }
+            }
             launch {
                 prefs.getBoolean(PreferenceStore.KEY_MOON_PHASES, true).collect {
                     org.forescoop.ventus.data.model.ForecastMoonCalendar.isEnabled = it

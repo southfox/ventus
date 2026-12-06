@@ -380,4 +380,11 @@
     <string name="help_thermo_detail">Cada ícone de temperatura reflete seu próprio valor: abaixo de 0 °C um floco de neve, de 0 a 18 °C um termômetro, de 18 a 28 °C um sol em contorno, e a partir de 28 °C um sol preenchido. Sua cor varia do azul gelado ao ciano, verde e amarelo, até laranja e vermelho conforme a leitura sobe.</string>
     <string name="help_wind_icon_title">O ícone de vento segue a escala Beaufort</string>
     <string name="help_wind_icon_detail">O ícone mostra a condição do céu — sol, nuvem ou lua — enquanto o vento permanecer calmo a moderado. Quando o maior valor entre o vento sustentado e as rajadas atinge força de brisa forte (Beaufort 6) ou mais, um ícone de vento dedicado assume o lugar: vento para brisas fortes, um tornado para temporais, uma tempestade para força de tempestade, e um furacão no topo da escala.</string>
+    <string name="settings_rain">Chuva</string>
+    <string name="settings_rain_agreement">Mostrar concordância dos modelos sobre chuva</string>
+    <string name="settings_rain_mix">Chuva na combinação</string>
+    <string name="settings_rain_mix_median">Mediana dos modelos</string>
+    <string name="settings_rain_mix_fine_tune">Ajuste fino do Windguru</string>
+    <string name="settings_rain_footer">A concordância dos modelos sobre chuva é a parcela dos modelos selecionados que preveem pelo menos 0,1 mm naquela hora. Não é uma probabilidade oficial de chuva. A mediana ignora a chuva prevista por apenas um ou dois modelos; o ajuste fino do Windguru pondera cada modelo como o resto da combinação. ≤ indica chuva prevista por apenas alguns modelos.</string>
+    <string name="precipitation_agreement_short">%1$d%% dos modelos</string>
 </resources>

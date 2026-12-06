@@ -25,6 +25,10 @@ public struct SettingsView: View {
     @State private var navigationPath = NavigationPath()
     @State private var notificationsEnabled: Bool
     @State private var moonPhasesEnabled: Bool
+    @AppStorage(ForecastPrecipitationPreferences.agreementKey, store: ForecastPrecipitationPreferences.store)
+    private var showsRainAgreement = false
+    @AppStorage(ForecastPrecipitationPreferences.mixModeKey, store: ForecastPrecipitationPreferences.store)
+    private var precipitationMixMode: PrecipitationMixMode = .median
 #if !os(watchOS)
     @Binding private var gridHourStep: Int
     private let forecastService: ForecastWindguruProtocol
@@ -94,6 +98,7 @@ public struct SettingsView: View {
                     systemSection
                     displaySection
                     astronomySection
+                    rainSection
                     appearanceSection
                     languageSection
                     if FeatureFlags.severeWeatherAlerts {
@@ -151,6 +156,9 @@ public struct SettingsView: View {
         .onChange(of: moonPhasesEnabled) { _, isEnabled in
             ForecastMoonPreference.save(isEnabled)
         }
+        .onChange(of: precipitationMixMode) { _, _ in
+            NotificationCenter.default.post(name: ForecastPrecipitationPreferences.didChange, object: nil)
+        }
 #if !os(watchOS)
         .onChange(of: gridHourStep) { _, step in
             environment.gridHourStepStore.save(step)
@@ -193,6 +201,9 @@ public struct SettingsView: View {
                     }
                     macGroup(header: "Astronomy".localized, footer: "Show moon phases, illumination, moonrise, and moonset across forecasts.".localized) {
                         moonPhasesToggle
+                    }
+                    macGroup(header: "Rain".localized, footer: rainFooter) {
+                        rainControls
                     }
                     macGroup(header: "Appearance".localized, footer: "Themes change colors and font design without changing text sizes. System Default follows the current device appearance.".localized) {
                         themePicker
@@ -675,6 +686,30 @@ public struct SettingsView: View {
 
     private var moonPhasesToggle: some View {
         Toggle("Moon phases".localized, isOn: $moonPhasesEnabled)
+    }
+
+    private var rainFooter: String {
+        "Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn't an official chance of rain. The median ignores rain that only one or two models forecast; the Windguru fine-tune weights each model like the rest of the mix. ≤ marks rain that only some models forecast.".localized
+    }
+
+    @ViewBuilder
+    private var rainControls: some View {
+        Toggle("Show rain model agreement".localized, isOn: $showsRainAgreement)
+        Picker("Rain in the mix".localized, selection: $precipitationMixMode) {
+            ForEach(PrecipitationMixMode.allCases) { mode in
+                Text(mode.title.localized).tag(mode)
+            }
+        }
+    }
+
+    private var rainSection: some View {
+        Section {
+            rainControls
+        } header: {
+            Text("Rain".localized)
+        } footer: {
+            Text(rainFooter)
+        }
     }
 
     private var astronomySection: some View {

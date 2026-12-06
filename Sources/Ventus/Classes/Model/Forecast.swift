@@ -233,6 +233,12 @@ public extension Forecast {
         return nil
     }
 
+    func precipitationCeilingPerHour(hh: String?) -> Double? {
+        if let hourly: Double = weathers?[TypeOfWeather.APCP1_MAX.rawValue]?.value(hh: hh) { return hourly }
+        if let threeHours: Double = weathers?[TypeOfWeather.APCP_MAX.rawValue]?.value(hh: hh) { return threeHours / 3 }
+        return nil
+    }
+
     func precipitationCeiling(hh: String?) -> Double? {
         weathers?[TypeOfWeather.APCP1_MAX.rawValue]?.value(hh: hh)
             ?? weathers?[TypeOfWeather.APCP_MAX.rawValue]?.value(hh: hh)

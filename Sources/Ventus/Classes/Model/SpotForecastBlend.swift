@@ -3,7 +3,11 @@ import Foundation
 public extension SpotForecast {
     static let blendedModelID = "ventus-mix"
 
-    static func blended(_ forecasts: [SpotForecast], fineTune: WindguruFineTune = .current) throws -> SpotForecast? {
+    static func blended(
+        _ forecasts: [SpotForecast],
+        fineTune: WindguruFineTune = .current,
+        precipitationMode: PrecipitationMixMode = ForecastPrecipitationPreferences.mixMode
+    ) throws -> SpotForecast? {
         guard let base = forecasts.first,
               forecasts.count > 1,
               forecasts.allSatisfy({ $0.forecast != nil }) else {
@@ -53,7 +57,7 @@ public extension SpotForecast {
                 if circularDirectionWeatherKeys.contains(key) {
                     average = circularMean(values, weights: valueWeights)
                 } else if precipitationWeatherKeys.contains(key) {
-                    average = median(values)
+                    average = precipitationMode == .fineTune && weightTotal > 0 ? weightedSum / weightTotal : median(values)
                     ceilingByHour[hour] = values.max() ?? average
                 } else {
                     average = weightTotal > 0 ? weightedSum / weightTotal : values.reduce(0, +) / Double(values.count)

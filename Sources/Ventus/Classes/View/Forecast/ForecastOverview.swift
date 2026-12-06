@@ -21,6 +21,8 @@ public struct ForecastOverview: View {
     public let isCompact: Bool
     @Binding public var temperatureUnit: TemperatureUnit
     @State private var showsTemperatureSources = false
+    @AppStorage(ForecastPrecipitationPreferences.agreementKey, store: ForecastPrecipitationPreferences.store)
+    private var showsRainAgreement = false
     private let onSelectLocation: () -> Void
     private let onSelectModel: () -> Void
     private let onShowMap: () -> Void
@@ -144,7 +146,7 @@ public struct ForecastOverview: View {
             if precipitationAgreement != nil || realTemperature != nil {
                 HStack(spacing: 18) {
                     if let precipitationAgreement {
-                        Label("\(precipitationAgreement.percentage)%", systemImage: "cloud.rain.fill")
+                        Label(String(format: "%lld%% of models".localized, precipitationAgreement.percentage), systemImage: "cloud.rain.fill")
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(.cyan.opacity(precipitationAgreement.isLow ? 0.7 : 1))
                             .accessibilityLabel(precipitationAgreement.accessibilityLabel)
@@ -298,7 +300,8 @@ public struct ForecastOverview: View {
     }
 
     private var precipitationAgreement: ForecastPrecipitationAgreement? {
-        modelForecasts.precipitationAgreement(hour: selectedHour ?? forecast.currentForecastHour, relativeTo: forecast)
+        guard showsRainAgreement else { return nil }
+        return modelForecasts.precipitationAgreement(hour: selectedHour ?? forecast.currentForecastHour, relativeTo: forecast)
     }
 
     private var temperature: String {

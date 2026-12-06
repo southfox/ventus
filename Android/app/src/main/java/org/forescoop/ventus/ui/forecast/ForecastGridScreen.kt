@@ -195,11 +195,10 @@ fun ForecastGridScreen(
                 },
                 label = "labelColumnWidth"
             )
-            Row(modifier = Modifier.fillMaxSize()) {
+            val gridScroll = rememberScrollState()
+            Row(modifier = Modifier.fillMaxSize().verticalScroll(gridScroll)) {
                 Column(
-                    modifier = Modifier
-                        .width(labelColumnWidth)
-                        .verticalScroll(rememberScrollState())
+                    modifier = Modifier.width(labelColumnWidth)
                 ) {
                     GridLabel(
                         text = stringResource(R.string.hour), 
@@ -218,7 +217,8 @@ fun ForecastGridScreen(
                     GridLabel(stringResource(R.string.wind_chill), icon = Icons.Outlined.AcUnit, unit = tempUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.toggleTempUnit() })
                     GridLabel(stringResource(R.string.freezing_level), icon = Icons.Outlined.Landscape, unit = freezingLevelUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.toggleFreezingLevelUnit() })
                     GridLabel(stringResource(R.string.cloud_cover), icon = Icons.Outlined.Cloud, unit = "%", isExpanded = isLabelsExpanded)
-                    GridLabel(stringResource(R.string.precipitation), icon = Icons.Outlined.BeachAccess, unit = precipUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.togglePrecipUnit() })
+                    GridLabel(stringResource(R.string.precipitation), icon = Icons.Outlined.BeachAccess, unit = precipUnit.label + "/1h", isExpanded = isLabelsExpanded, onClick = { viewModel.togglePrecipUnit() })
+                    if (comparing) GridSourceLabels(comparisonSources, isLabelsExpanded)
                     GridLabel(stringResource(UiR.string.pressure), icon = Icons.Outlined.Compress, unit = pressureUnit.label, isExpanded = isLabelsExpanded, onClick = { viewModel.togglePressureUnit() })
                     GridLabel(stringResource(UiR.string.humidity), icon = Icons.Outlined.WaterDrop, unit = "%", isExpanded = isLabelsExpanded)
                     if (hasWaveData) {

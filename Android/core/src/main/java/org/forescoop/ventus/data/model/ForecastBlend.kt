@@ -26,7 +26,11 @@ fun fineTuneWeights(sources: List<ForecastModel>, fineTune: WindguruFineTune): L
     return if (weights.any { it > 0 }) weights else List(sources.size) { 1.0 }
 }
 
-fun blendForecasts(sources: List<ForecastModel>, fineTune: WindguruFineTune): Forecast? {
+fun blendForecasts(
+    sources: List<ForecastModel>,
+    fineTune: WindguruFineTune,
+    precipitationMode: PrecipitationMixMode = ForecastPrecipitationSettings.mixMode.value
+): Forecast? {
     val usable = sources.filter { it.model != MIX_MODEL_ID && it.info != null && it.info.initStamp > 0 }
     if (usable.size < 2) return null
     val base = usable.first().info ?: return null
@@ -57,7 +61,10 @@ fun blendForecasts(sources: List<ForecastModel>, fineTune: WindguruFineTune): Fo
             val total = samples.sumOf { it.second }
             val average = when (key) {
                 in directionKeys -> circularMean(samples)
-                in precipitationKeys -> median(samples.map { it.first }).also { ceilings[hour] = samples.maxOf { it.first } }
+                in precipitationKeys -> (
+                    if (precipitationMode == PrecipitationMixMode.FINE_TUNE && total > 0) samples.sumOf { it.first * it.second } / total
+                    else median(samples.map { it.first })
+                ).also { ceilings[hour] = samples.maxOf { it.first } }
                 else -> if (total > 0) samples.sumOf { it.first * it.second } / total else samples.map { it.first }.average()
             }
             values[hour] = if (key in integerKeys) average.roundToInt().toDouble() else average
@@ -76,10 +83,13 @@ fun blendForecasts(sources: List<ForecastModel>, fineTune: WindguruFineTune): Fo
     ).also { it.gmtHourOffset = base.gmtHourOffset }
 }
 
-fun SpotForecast.withMix(fineTune: WindguruFineTune): SpotForecast {
+fun SpotForecast.withMix(
+    fineTune: WindguruFineTune,
+    precipitationMode: PrecipitationMixMode = ForecastPrecipitationSettings.mixMode.value
+): SpotForecast {
     if (!RemoteSettings.current.ventusMixEnabled) return this
     val sources = forecasts.filter { it.model != MIX_MODEL_ID }
-    val mix = blendForecasts(sources, fineTune) ?: return this
+    val mix = blendForecasts(sources, fineTune, precipitationMode) ?: return this
     val selected = if (currentModel == null || currentModel == MIX_MODEL_ID || forecasts.none { it.model == MIX_MODEL_ID }) MIX_MODEL_ID else currentModel
     return SpotForecast(
         idSpot = idSpot, spotName = spotName, country = country, nickname = nickname,

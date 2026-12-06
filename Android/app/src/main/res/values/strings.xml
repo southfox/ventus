@@ -376,4 +376,11 @@
     <string name="help_thermo_detail">Each temperature icon reflects its own value: below 0 °C a snowflake, 0–18 °C a thermometer, 18–28 °C a sun outline, and 28 °C and above a filled sun. Its color grades from icy blue through cyan, green, and yellow to orange and red as the reading rises.</string>
     <string name="help_wind_icon_title">Wind icon follows the Beaufort scale</string>
     <string name="help_wind_icon_detail">The icon shows the sky condition — sun, cloud, or moon — as long as wind stays calm to moderate. Once the stronger of sustained wind or gusts reaches strong-breeze force (Beaufort 6) or higher, a dedicated wind icon takes over instead: wind for strong breezes, a tornado for gales, a storm for storm force, and a hurricane at the top of the scale.</string>
+    <string name="settings_rain">Rain</string>
+    <string name="settings_rain_agreement">Show rain model agreement</string>
+    <string name="settings_rain_mix">Rain in the mix</string>
+    <string name="settings_rain_mix_median">Median of models</string>
+    <string name="settings_rain_mix_fine_tune">Windguru fine-tune</string>
+    <string name="settings_rain_footer">Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn\'t an official chance of rain. The median ignores rain that only one or two models forecast; the Windguru fine-tune weights each model like the rest of the mix. ≤ marks rain that only some models forecast.</string>
+    <string name="precipitation_agreement_short">%1$d%% of models</string>
 </resources>
