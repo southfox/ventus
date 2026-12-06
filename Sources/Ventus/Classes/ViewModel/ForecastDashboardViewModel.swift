@@ -134,6 +134,31 @@ public final class ForecastDashboardViewModel: ObservableObject {
             return identifiers.map(String.init)
         }
         modelInfoLoader = { try await forecastService.modelInfo(onlyModelId: nil) }
+        precipitationPreferenceObserver = NotificationCenter.default
+            .publisher(for: ForecastPrecipitationPreferences.didChange)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.reblendDisplayedForecast() }
+    }
+
+    private var precipitationPreferenceObserver: AnyCancellable?
+
+    static func restoredForecast(
+        _ forecast: SpotForecast,
+        modelForecasts: [SpotForecast],
+        precipitationMode: PrecipitationMixMode = ForecastPrecipitationPreferences.mixMode
+    ) -> SpotForecast {
+        guard modelForecasts.count > 1,
+              let blended = try? SpotForecast.blended(modelForecasts, precipitationMode: precipitationMode) else {
+            return forecast
+        }
+        return blended
+    }
+
+    func reblendDisplayedForecast() {
+        guard displayedModelForecasts.count > 1,
+              let blended = try? SpotForecast.blended(displayedModelForecasts) else { return }
+        forecast = blended
+        persistWidgetSnapshot()
     }
 
     public func loadUserProfile(username: String, password: String) async -> User? {
@@ -345,7 +370,8 @@ public final class ForecastDashboardViewModel: ObservableObject {
 
     private func applyRecentForecast(_ entry: RecentForecastCache<RecentForecast>.Entry, spotID: String?) {
         let recent = entry.value
-        forecast = recent.forecast
+        let restored = Self.restoredForecast(recent.forecast, modelForecasts: recent.modelForecasts)
+        forecast = restored
         displayedModelForecasts = recent.modelForecasts
         coordinateLocationName = recent.coordinateLocationName
         displayedForecastSpotID = spotID
@@ -355,8 +381,8 @@ public final class ForecastDashboardViewModel: ObservableObject {
         }
         usableModelIDs = recent.availableModelIDs
         selectedModelIDs = recent.selectedModelIDs
-        selectedHour = closestHour(to: Date(), in: recent.forecast)
-        severeWeatherAlert = severeWeatherNotifier.evaluate(recent.forecast)
+        selectedHour = closestHour(to: Date(), in: restored)
+        severeWeatherAlert = severeWeatherNotifier.evaluate(restored)
         errorMessage = nil
         lastUpdatedAt = entry.fetchedAt
         persistWidgetSnapshot()

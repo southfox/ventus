@@ -8,6 +8,8 @@
 
 package org.forescoop.ventus.ui.settings
 
+import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
+import org.forescoop.ventus.data.model.PrecipitationMixMode
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -63,6 +65,20 @@ class SettingsViewModel(application: Application, private val analytics: Analyti
     val forecastView: StateFlow<String> = preferenceStore.getString(PreferenceStore.KEY_FORECAST_VIEW)
         .map { it ?: "dashboard" }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "dashboard")
+
+    val showsRainAgreement: StateFlow<Boolean> = ForecastPrecipitationSettings.showsRainAgreement
+
+    val precipitationMixMode: StateFlow<PrecipitationMixMode> = ForecastPrecipitationSettings.mixMode
+
+    fun setShowsRainAgreement(enabled: Boolean) {
+        ForecastPrecipitationSettings.showsRainAgreement.value = enabled
+        viewModelScope.launch { preferenceStore.saveBoolean(ForecastPrecipitationSettings.KEY_SHOWS_RAIN_AGREEMENT, enabled) }
+    }
+
+    fun setPrecipitationMixMode(mode: PrecipitationMixMode) {
+        ForecastPrecipitationSettings.mixMode.value = mode
+        viewModelScope.launch { preferenceStore.saveString(ForecastPrecipitationSettings.KEY_MIX_MODE, mode.key) }
+    }
 
     fun setMoonPhases(enabled: Boolean) {
         org.forescoop.ventus.data.model.ForecastMoonCalendar.isEnabled = enabled

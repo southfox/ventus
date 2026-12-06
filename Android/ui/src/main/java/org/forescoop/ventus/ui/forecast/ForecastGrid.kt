@@ -44,6 +44,10 @@ import org.forescoop.ventus.ui.R
 import org.forescoop.ventus.data.model.ForecastPrecipitationAgreement
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.precipitationAgreement
+import org.forescoop.ventus.ui.common.PrecipitationUnit
+import androidx.compose.runtime.collectAsState
+import org.forescoop.ventus.data.model.ForecastPrecipitationDisplay
+import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.ui.common.*
 import java.util.Date
 import java.util.Locale
@@ -207,9 +211,10 @@ fun ForecastColumn(
     
     val hasWaveData = forecast.waveHeight("0") != null
 
-    val agreement = remember(spotForecast, gridHour) {
-        if (gridHour is GridHour.Forecast) {
-            spotForecast.forecasts.precipitationAgreement(gridHour.hour)
+    val showsRainAgreement by ForecastPrecipitationSettings.showsRainAgreement.collectAsState()
+    val agreement = remember(spotForecast, gridHour, showsRainAgreement) {
+        if (showsRainAgreement && gridHour is GridHour.Forecast) {
+            spotForecast.forecasts.precipitationAgreement(gridHour.hour, forecast.initStamp)
         } else null
     }
 
@@ -383,19 +388,38 @@ fun ForecastColumn(
         )
         
         // Precipitation
-        val rawPrecip = when(gridHour) {
-            is GridHour.Forecast -> forecast.precipitation(gridHour.hour) ?: forecast.precipitation1(gridHour.hour)
+        val precipDisplay = when (gridHour) {
+            is GridHour.Forecast -> ForecastPrecipitationDisplay.make(
+                forecast.precipitationPerHour(gridHour.hour),
+                forecast.precipitationCeilingPerHour(gridHour.hour),
+                precipUnit,
+                Locale.getDefault()
+            )
             is GridHour.SunEvent -> {
-                val a = forecast.precipitation(gridHour.previousHour) ?: forecast.precipitation1(gridHour.previousHour) ?: 0.0
-                val b = forecast.precipitation(gridHour.nextHour) ?: forecast.precipitation1(gridHour.nextHour) ?: 0.0
-                (a + b) / 2.0
+                val a = forecast.precipitationPerHour(gridHour.previousHour)
+                val b = forecast.precipitationPerHour(gridHour.nextHour)
+                ForecastPrecipitationDisplay.make(
+                    if (a != null && b != null) (a + b) / 2.0 else a ?: b,
+                    null,
+                    precipUnit,
+                    Locale.getDefault()
+                )
             }
         }
+        val rawPrecip = precipDisplay.value?.takeIf { precipDisplay.kind != ForecastPrecipitationDisplay.Kind.OTHER_MODELS }
+            ?.let { if (precipUnit == PrecipitationUnit.INCHES) it * 25.4 else it }
         DataCell(
-            text = rawPrecip?.let { Precipitation(it).value(precipUnit).let { v -> if (v < 1 && v > 0) String.format(Locale.getDefault(), "%.1f", v) else v.toInt().toString() } } ?: "--",
+            text = precipDisplay.text,
             backgroundColor = rawPrecip?.let { WeatherColorScale.precipitationColor(it) } ?: Color.Transparent,
-            textColor = if (rawPrecip != null && rawPrecip > 0 && (rawTempReal ?: 0.0) <= 0) Color.Blue else Color.Unspecified
+            textColor = when {
+                precipDisplay.kind == ForecastPrecipitationDisplay.Kind.OTHER_MODELS -> MaterialTheme.colorScheme.onSurfaceVariant
+                rawPrecip != null && rawPrecip > 0 && (rawTempReal ?: 0.0) <= 0 -> Color.Blue
+                else -> Color.Unspecified
+            }
         )
+        SourceCells(comparisonSources, gridHour, spotForecast) { model, h ->
+            ForecastPrecipitationDisplay.make(model.precipitationPerHour(h), null, precipUnit, Locale.getDefault()).text
+        }
 
         // Pressure
         val rawPressure = when(gridHour) {

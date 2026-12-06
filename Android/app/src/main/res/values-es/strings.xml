@@ -380,4 +380,15 @@
     <string name="help_thermo_detail">Cada ícono de temperatura refleja su propio valor: por debajo de 0 °C un copo de nieve, entre 0 y 18 °C un termómetro, entre 18 y 28 °C un sol de contorno, y a partir de 28 °C un sol relleno. Su color va del azul helado al cian, verde y amarillo, hasta naranja y rojo a medida que sube la lectura.</string>
     <string name="help_wind_icon_title">El ícono de viento sigue la escala de Beaufort</string>
     <string name="help_wind_icon_detail">El ícono muestra la condición del cielo (sol, nube o luna) mientras el viento se mantenga en calma o moderado. Cuando el valor más alto entre el viento sostenido y las ráfagas alcanza la fuerza de brisa fuerte (Beaufort 6) o más, un ícono de viento dedicado toma su lugar: viento para brisas fuertes, un tornado para temporales, una tormenta para fuerza de tormenta, y un huracán en la parte superior de la escala.</string>
+    <string name="settings_rain">Lluvia</string>
+    <string name="settings_rain_agreement">Mostrar acuerdo de modelos sobre lluvia</string>
+    <string name="settings_rain_mix">Lluvia en la mezcla</string>
+    <string name="settings_rain_mix_median">Mediana de los modelos</string>
+    <string name="settings_rain_mix_fine_tune">Ajuste fino de Windguru</string>
+    <string name="settings_rain_footer">El acuerdo de modelos sobre lluvia es la proporción de los modelos seleccionados que pronostican al menos 0,1 mm en esa hora. No es una probabilidad oficial de lluvia. La mediana ignora la lluvia que solo pronostican uno o dos modelos; el ajuste fino de Windguru pondera cada modelo como el resto de la mezcla. ≤ indica lluvia que solo pronostican algunos modelos.</string>
+    <string name="precipitation_agreement_short">%1$d%% de los modelos</string>
+    <string name="help_also_apple_title">También en dispositivos Apple</string>
+    <string name="help_also_apple_detail">Ventus también está disponible para iPhone, iPad, Mac y Apple Watch, con las mismas vistas de pronóstico.</string>
+    <string name="about_also_apple">iPhone, iPad, Mac y Apple Watch.</string>
+    <string name="store_app_store">Descargar en el App Store</string>
 </resources>

@@ -43,6 +43,18 @@ public struct AboutView: View {
                 supportedDevice("watchOS", symbol: "applewatch")
             }
 
+            Section {
+                supportedDevice("Android phones and tablets", symbol: "candybarphone")
+                supportedDevice("Wear OS", symbol: "watch.analog")
+                if let googlePlay = VentusStoreLinks.googlePlay {
+                    CreditLink(destination: googlePlay) {
+                        Label("Get it on Google Play", systemImage: "arrow.down.app")
+                    }
+                }
+            } header: {
+                Text("Also on Android")
+            }
+
             Section("External libraries") {
                 CreditLink(destination: URL(string: "https://github.com/airbnb/lottie-spm")!) {
                     Label {
@@ -163,7 +175,7 @@ public struct AboutView: View {
     }
 
     @ViewBuilder
-    private func supportedDevice(_ name: String, symbol: String) -> some View {
+    private func supportedDevice(_ name: LocalizedStringKey, symbol: String) -> some View {
         Label(name, systemImage: symbol)
     }
 }

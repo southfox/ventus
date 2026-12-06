@@ -5,23 +5,29 @@
 
 package org.forescoop.ventus.data.model
 
+import kotlin.math.roundToInt
+
 data class ForecastPrecipitationAgreement(
     val rainyModelCount: Int,
     val modelCount: Int
 ) {
     val percentage: Int
-        get() = if (modelCount > 0) (rainyModelCount * 100) / modelCount else 0
+        get() = if (modelCount > 0) (rainyModelCount * 100.0 / modelCount).roundToInt() else 0
 
     val isLow: Boolean
-        get() = percentage < 50
+        get() = percentage <= 25
 }
 
-fun List<ForecastModel>.precipitationAgreement(hour: String?): ForecastPrecipitationAgreement? {
-    val sources = filter { it.model != MIX_MODEL_ID }
-    if (sources.isEmpty()) return null
-    val rainy = sources.count { model ->
-        val precip = model.info?.precipitation(hour) ?: model.info?.precipitation1(hour) ?: 0.0
-        precip > 0
+fun List<ForecastModel>.precipitationAgreement(
+    hour: String?,
+    baseInitStamp: Long? = null,
+    threshold: Double = ForecastPrecipitationDisplay.MEASURABLE_MILLIMETERS
+): ForecastPrecipitationAgreement? {
+    if (hour == null) return null
+    val amounts = filter { it.model != MIX_MODEL_ID }.mapNotNull { model ->
+        val native = if (baseInitStamp != null && baseInitStamp > 0) model.alignedHour(hour, baseInitStamp) else hour
+        native?.let { model.info?.precipitationPerHour(it) }
     }
-    return ForecastPrecipitationAgreement(rainy, sources.size)
+    if (amounts.size < 2) return null
+    return ForecastPrecipitationAgreement(amounts.count { it >= threshold }, amounts.size)
 }

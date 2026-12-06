@@ -11,11 +11,12 @@ Firebase project `ventus-52c5b`. Every parameter is optional: the apps ship with
 | `forecast_models` | JSON | `{"skip":["100"],"default":"3","hidden":[]}` | as shown |
 | `features` | JSON | `{"ventusMix":true}` | as shown |
 | `tuning` | JSON | `{"forecastFreshnessMinutes":30,"storedMaxAgeHours":24,"recentForecastsKept":20}` | as shown |
-| `links` | JSON | `{"help":"https://www.windguru.cz/help.php","models":"https://www.windguru.cz/help.php?sec=models","playStore":"https://play.google.com/store/apps/details?id=org.forescoop.ventus"}` | as shown |
+| `links` | JSON | `{"help":"https://www.windguru.cz/help.php","models":"https://www.windguru.cz/help.php?sec=models","playStore":"https://play.google.com/store/apps/details?id=org.forescoop.ventus","appStore":"https://apps.apple.com/app/id6799129931"}` | as shown |
 
 Rules:
 - `severity` is `info`, `warning` or `critical`; a banner needs a `title` or `text`. Leaving out `platforms` shows it on every platform.
-- Versions are dotted numbers (`0.1`, `1.1.2`). Model ids are numeric strings. Links must be `https://`.
+- Versions are dotted numbers (`0.1`, `1.1.2`). Model ids are numeric strings. Links must be `https://`; `appStore` must be on `apps.apple.com`.
+- The Apple apps read only `links.playStore` (it must be a `https://play.google.com/store/apps/…` link). Until it is set, they mention Android without a Google Play link; add it once the Play listing is live (#260).
 - Ranges: freshness 5–240 minutes, stored max age 1–168 hours, recent forecasts kept 1–100.
 
 Publishing the fine-tune: `python3 .github/scripts/windguru-fine-tune.py publish --input Sources/Ventus/Resources/WindguruFineTune.json` (requires `firebase login`; add `--print` to output the value for pasting in the console). The other parameters are edited in the Firebase console.

@@ -375,4 +375,15 @@
     <string name="help_thermo_detail">Jedes Temperatursymbol richtet sich nach seinem eigenen Wert: unter 0 °C eine Schneeflocke, bei 0–18 °C ein Thermometer, bei 18–28 °C eine Sonne als Umriss und ab 28 °C eine ausgefüllte Sonne. Die Farbe reicht von Eisblau über Cyan, Grün und Gelb bis Orange und Rot, je höher der Wert steigt.</string>
     <string name="help_wind_icon_title">Das Windsymbol folgt der Beaufort-Skala</string>
     <string name="help_wind_icon_detail">Das Symbol zeigt die Himmelsbedingung – Sonne, Wolke oder Mond –, solange der Wind ruhig bis mäßig bleibt. Sobald der stärkere Wert aus anhaltendem Wind oder Böen die Stärke einer starken Brise (Beaufort 6) oder mehr erreicht, übernimmt stattdessen ein eigenes Windsymbol: Wind für starke Brisen, ein Tornado für Sturm, ein Unwetter für Orkanstärke und ein Hurrikan am oberen Ende der Skala.</string>
+    <string name="settings_rain">Regen</string>
+    <string name="settings_rain_agreement">Modellübereinstimmung für Regen anzeigen</string>
+    <string name="settings_rain_mix">Regen in der Mischung</string>
+    <string name="settings_rain_mix_median">Median der Modelle</string>
+    <string name="settings_rain_mix_fine_tune">Windguru-Feinabstimmung</string>
+    <string name="settings_rain_footer">Die Modellübereinstimmung für Regen ist der Anteil der ausgewählten Modelle, die in dieser Stunde mindestens 0,1 mm vorhersagen. Sie ist keine offizielle Regenwahrscheinlichkeit. Der Median ignoriert Regen, den nur ein oder zwei Modelle vorhersagen; die Windguru-Feinabstimmung gewichtet jedes Modell wie den Rest der Mischung. ≤ kennzeichnet Regen, den nur einige Modelle vorhersagen.</string>
+    <string name="precipitation_agreement_short">%1$d%% der Modelle</string>
+    <string name="help_also_apple_title">Auch für Apple-Geräte</string>
+    <string name="help_also_apple_detail">Ventus gibt es auch für iPhone, iPad, Mac und Apple Watch, mit denselben Vorhersageansichten.</string>
+    <string name="about_also_apple">iPhone, iPad, Mac und Apple Watch.</string>
+    <string name="store_app_store">Laden im App Store</string>
 </resources>

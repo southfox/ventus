@@ -67,6 +67,7 @@ import org.forescoop.ventus.R
 import org.forescoop.ventus.VentusApplication
 import org.forescoop.ventus.data.model.*
 import org.forescoop.ventus.data.model.precipitationAgreement
+import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.*
 import org.forescoop.ventus.ui.theme.SystemCyan
@@ -627,7 +628,9 @@ fun DashboardContent(
             }
         }
 
-        val agreement = spotForecast.forecasts.precipitationAgreement(hour)?.takeIf { it.percentage > 0 }
+        val showsRainAgreement by ForecastPrecipitationSettings.showsRainAgreement.collectAsState()
+        val agreement = spotForecast.forecasts.precipitationAgreement(hour, baseStamp)
+            ?.takeIf { showsRainAgreement && it.percentage > 0 }
         val real = forecast?.temperatureReal(hour)
         if (agreement != null || real != null) {
             Row(
@@ -644,7 +647,7 @@ fun DashboardContent(
                         modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = rainLabel }
                     ) {
                         Icon(Icons.Outlined.WaterDrop, contentDescription = null, modifier = Modifier.size(22.dp), tint = rainColor)
-                        Text("${agreement.percentage}%", style = MaterialTheme.typography.titleLarge, color = rainColor)
+                        Text(stringResource(R.string.precipitation_agreement_short, agreement.percentage), style = MaterialTheme.typography.titleLarge, color = rainColor)
                     }
                 }
                 if (agreement != null && real != null) HeroSeparator(28.dp)

@@ -8,6 +8,12 @@
 
 package org.forescoop.ventus.ui.settings
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Functions
+import org.forescoop.ventus.data.model.PrecipitationMixMode
 import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.automirrored.outlined.ShowChart
@@ -75,6 +81,8 @@ fun SettingsScreen(
     val languageCode by viewModel.languageCode.collectAsState()
     val severeWeatherAlerts by viewModel.severeWeatherAlerts.collectAsState()
     val moonPhases by viewModel.moonPhases.collectAsState()
+    val showsRainAgreement by viewModel.showsRainAgreement.collectAsState()
+    val precipitationMixMode by viewModel.precipitationMixMode.collectAsState()
     val forecastView by viewModel.forecastView.collectAsState()
 
     Scaffold(
@@ -226,6 +234,36 @@ fun SettingsScreen(
                         checked = moonPhases,
                         onCheckedChange = { viewModel.setMoonPhases(it) }
                     )
+                }
+            }
+
+            item {
+                SettingsSection(
+                    title = stringResource(R.string.settings_rain),
+                    footer = stringResource(R.string.settings_rain_footer)
+                ) {
+                    SettingsToggleRow(
+                        title = stringResource(R.string.settings_rain_agreement),
+                        checked = showsRainAgreement,
+                        onCheckedChange = { viewModel.setShowsRainAgreement(it) }
+                    )
+                    Text(
+                        stringResource(R.string.settings_rain_mix),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp)
+                    )
+                    listOf(
+                        PrecipitationMixMode.MEDIAN to R.string.settings_rain_mix_median,
+                        PrecipitationMixMode.FINE_TUNE to R.string.settings_rain_mix_fine_tune
+                    ).forEach { (mode, resId) ->
+                        SettingsOptionRow(
+                            title = stringResource(resId),
+                            icon = if (mode == PrecipitationMixMode.MEDIAN) Icons.Outlined.Functions else Icons.Outlined.Tune,
+                            isSelected = precipitationMixMode == mode,
+                            onClick = { viewModel.setPrecipitationMixMode(mode) }
+                        )
+                    }
                 }
             }
 

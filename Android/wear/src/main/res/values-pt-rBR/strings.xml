@@ -23,4 +23,5 @@
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, rajadas %4$s</string>
     <string name="wear_account">Conta do Windguru</string>
     <string name="wear_account_signed_out">Entre no seu telefone</string>
+    <string name="wear_also_apple">Também no iPhone, iPad, Mac e Apple Watch.</string>
 </resources>

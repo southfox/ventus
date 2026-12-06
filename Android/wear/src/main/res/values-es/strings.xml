@@ -23,4 +23,5 @@
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, ráfagas %4$s</string>
     <string name="wear_account">Cuenta de Windguru</string>
     <string name="wear_account_signed_out">Inicia sesión en tu teléfono</string>
+    <string name="wear_also_apple">También en iPhone, iPad, Mac y Apple Watch.</string>
 </resources>
