@@ -27,8 +27,11 @@ data class WearSnapshot(
     val spotId: String,
     val spotName: String,
     val fetchedAtMillis: Long,
-    val hours: List<WearSnapshotHour>
+    val hours: List<WearSnapshotHour>,
+    val account: String? = null
 ) {
+    fun belongsTo(accountKey: String): Boolean = (account ?: "") == accountKey
+
     val current: WearSnapshotHour? get() = hours.firstOrNull()
 
     fun isFresh(nowMillis: Long = System.currentTimeMillis()): Boolean =
@@ -37,8 +40,15 @@ data class WearSnapshot(
     companion object {
         const val MAX_AGE_MILLIS = 30 * 60 * 1000L
 
-        fun from(forecast: SpotForecast, spotId: String, fetchedAtMillis: Long = System.currentTimeMillis(), limit: Int = 8): WearSnapshot =
+        fun from(
+            forecast: SpotForecast,
+            spotId: String,
+            fetchedAtMillis: Long = System.currentTimeMillis(),
+            account: String = "",
+            limit: Int = 8
+        ): WearSnapshot =
             WearSnapshot(
+                account = account,
                 spotId = spotId,
                 spotName = forecast.locationDisplayName(),
                 fetchedAtMillis = fetchedAtMillis,
@@ -63,8 +73,13 @@ object WearForecastSource {
     private val gson = Gson()
     private val repository by lazy { WindguruRepository(RetrofitClient().windguruService) }
 
-    suspend fun forecast(context: Context, spotId: String): SpotForecast = withContext(Dispatchers.IO) {
-        val account = WearAccount.credentials(context)
+    fun accountKey(context: Context): String = WearAccount.credentials(context)?.first.orEmpty()
+
+    suspend fun forecast(
+        context: Context,
+        spotId: String,
+        account: Pair<String, String>? = WearAccount.credentials(context)
+    ): SpotForecast = withContext(Dispatchers.IO) {
         repository.getForecastAllModels(spotId, account?.first, account?.second).withMix(WindguruFineTune.load(context.applicationContext))
     }
 
@@ -78,8 +93,11 @@ object WearForecastSource {
     fun snapshot(context: Context): WearSnapshot? =
         context.getSharedPreferences(WearStore.PREFS, Context.MODE_PRIVATE).getString(KEY_SNAPSHOT, null)
             ?.let { runCatching { gson.fromJson(it, WearSnapshot::class.java) }.getOrNull() }
+            ?.takeIf { it.belongsTo(accountKey(context)) }
 
+    @Synchronized
     fun save(context: Context, snapshot: WearSnapshot) {
+        if (!snapshot.belongsTo(accountKey(context))) return
         context.getSharedPreferences(WearStore.PREFS, Context.MODE_PRIVATE).edit {
             putString(KEY_SNAPSHOT, gson.toJson(snapshot))
         }
@@ -90,8 +108,12 @@ object WearForecastSource {
         val spotId = WearStore(context).selectedId
         val stored = snapshot(context)
         if (stored != null && stored.spotId == spotId && stored.isFresh()) return stored
+        val account = WearAccount.credentials(context)
+        val accountKey = account?.first.orEmpty()
         return try {
-            WearSnapshot.from(forecast(context, spotId), spotId).also { save(context, it) }
+            val fresh = WearSnapshot.from(forecast(context, spotId, account), spotId, account = accountKey)
+            if (!fresh.belongsTo(accountKey(context))) return snapshot(context)
+            fresh.also { save(context, it) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

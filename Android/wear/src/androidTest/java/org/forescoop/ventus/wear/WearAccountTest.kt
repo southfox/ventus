@@ -39,10 +39,23 @@ class WearAccountTest {
     @Test
     fun switchingUsersRemovesThePreviousPasswordAndClearsTheSnapshot() {
         WearAccount.apply(context, account("first", "pw-1", pro = false))
-        WearForecastSource.save(context, WearSnapshot("64141", "Bariloche", System.currentTimeMillis(), emptyList()))
+        WearForecastSource.save(context, WearSnapshot("64141", "Bariloche", System.currentTimeMillis(), emptyList(), account = "first"))
+        assertEquals("first", WearForecastSource.snapshot(context)?.account)
         WearAccount.apply(context, account("second", "pw-2", pro = true))
         assertNull(SecureCredentialStore(context).getPassword("first"))
         assertEquals("second" to "pw-2", WearAccount.credentials(context))
+        assertNull(WearForecastSource.snapshot(context))
+    }
+
+    @Test
+    fun aResponseFetchedForThePreviousAccountIsNeverSavedOrRead() {
+        WearAccount.apply(context, account("first", "pw-1", pro = true))
+        val late = WearSnapshot("64141", "Bariloche", System.currentTimeMillis(), emptyList(), account = "first")
+        WearAccount.apply(context, account("second", "pw-2", pro = false))
+        WearForecastSource.save(context, late)
+        assertNull(WearForecastSource.snapshot(context))
+        WearAccount.apply(context, null)
+        WearForecastSource.save(context, late)
         assertNull(WearForecastSource.snapshot(context))
     }
 

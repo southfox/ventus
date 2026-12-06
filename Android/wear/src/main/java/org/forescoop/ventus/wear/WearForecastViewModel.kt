@@ -76,7 +76,10 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
         loadJob = viewModelScope.launch {
             _state.update { it.copy(loading = true, failed = false) }
             try {
-                val entry = CachedForecast(WearForecastSource.forecast(getApplication(), spotId), System.currentTimeMillis())
+                val account = WearAccount.credentials(getApplication())
+                val forecast = WearForecastSource.forecast(getApplication(), spotId, account)
+                val entry = CachedForecast(forecast, System.currentTimeMillis(), account?.first.orEmpty())
+                if (entry.account != WearForecastSource.accountKey(getApplication())) return@launch
                 cache[spotId] = entry
                 rememberName(spotId, entry.forecast.locationDisplayName())
                 if (_state.value.selectedId != spotId) return@launch
@@ -95,11 +98,12 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
     private fun publishSnapshot(entry: CachedForecast, spotId: String) {
         val context = getApplication<Application>()
         val stored = WearForecastSource.snapshot(context)
+        if (entry.account != WearForecastSource.accountKey(context)) return
         if (stored != null && stored.spotId == spotId && stored.fetchedAtMillis >= entry.fetchedAtMillis) {
             WearSurfaces.requestUpdate(context)
             return
         }
-        WearForecastSource.save(context, WearSnapshot.from(entry.forecast, spotId, entry.fetchedAtMillis))
+        WearForecastSource.save(context, WearSnapshot.from(entry.forecast, spotId, entry.fetchedAtMillis, entry.account))
     }
 
     fun selectHour(hour: String?) {
@@ -169,7 +173,7 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
     }
 }
 
-data class CachedForecast(val forecast: SpotForecast, val fetchedAtMillis: Long) {
+data class CachedForecast(val forecast: SpotForecast, val fetchedAtMillis: Long, val account: String = "") {
     fun isFresh(nowMillis: Long = System.currentTimeMillis()): Boolean =
         nowMillis - fetchedAtMillis in 0 until WearSnapshot.MAX_AGE_MILLIS
 }
