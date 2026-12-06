@@ -150,7 +150,11 @@ The former standalone migration log is maintained here.
 
 ## License
 
-Ventus is available under the MIT license. See [LICENSE](LICENSE).
+Ventus is available under the MIT license. See [LICENSE](LICENSE). The license covers the Ventus software only; it doesn't cover weather data, forecasts or third-party trademarks.
+
+## Data sources
+
+Forecasts, spots and models are provided by [Windguru](https://www.windguru.cz/), which compiles numerical weather models from national weather services and other providers. Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.
 
 ## Author
 
