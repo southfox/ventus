@@ -26,8 +26,10 @@ Tracking: **No**.
 | Usage Data | Product Interaction | No | Analytics |
 | Diagnostics | Crash Data | No | App Functionality |
 | Diagnostics | Other Diagnostic Data | No | App Functionality |
+| Location | Precise Location | No | App Functionality |
+| Identifiers | User ID | Yes | App Functionality |
 
-Owner decision: whether to also declare **Location → Precise Location** (App Functionality, not linked) and **Identifiers → User ID** (App Functionality, linked) for the coordinates and Windguru username sent to Windguru. Apple counts data that a third party can keep beyond the request. Declaring them is the conservative choice; if they're declared, add them to `App/Privacy/Apps/PrivacyInfo.xcprivacy` too.
+Precise Location and User ID cover the coordinates and the Windguru username sent to Windguru. Apple counts data a third party can keep beyond the request, so the owner chose to declare them (December 7, 2026). The Apple Watch app sends the synced Windguru account but never its location.
 
 The privacy manifests in `App/Privacy` declare the table above plus the `UserDefaults` reasons CA92.1 and 1C8F.1.
 
