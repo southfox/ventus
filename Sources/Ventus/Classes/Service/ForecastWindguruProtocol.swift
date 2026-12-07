@@ -38,15 +38,14 @@ public extension ForecastWindguruProtocol {
         username: String? = nil,
         password: String? = nil
     ) async throws -> SpotForecast? {
-        if let plainForecast = try? await forecast(bySpotId: spotId, model: modelId),
-           !plainForecast.availableForecastHours.isEmpty,
-           plainForecast.hasRealTemperatureData {
+        let plainForecast = try? await forecast(bySpotId: spotId, model: modelId)
+        if let plainForecast, !plainForecast.availableForecastHours.isEmpty, plainForecast.hasRealTemperatureData {
             return plainForecast
         }
-        if let wForecast = try? await wforecast(bySpotId: spotId, model: modelId, username: username, password: password),
-           let converted = try? SpotForecast.from(coordinateForecast: wForecast),
-           !converted.availableForecastHours.isEmpty {
-            return converted
+        let wForecast = try? await wforecast(bySpotId: spotId, model: modelId, username: username, password: password)
+        let converted = wForecast.flatMap { try? SpotForecast.from(coordinateForecast: $0) }
+        if let preferred = SpotForecast.preferredForecast(plain: plainForecast, account: converted) {
+            return preferred
         }
         return try await forecast(bySpotId: spotId, model: modelId)
     }
