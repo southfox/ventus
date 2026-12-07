@@ -51,3 +51,15 @@ public extension SpotForecast {
         return String(Int((seconds / 3_600).rounded()))
     }
 }
+
+public extension ForecastPrecipitationAgreement {
+    static func headerSymbols(_ symbols: [String], agreement: ForecastPrecipitationAgreement?) -> [String] {
+        guard let agreement, agreement.percentage > 0 else { return symbols }
+        return symbols.filter { symbol in
+            !symbol.contains("rain") &&
+            !symbol.contains("drizzle") &&
+            !symbol.contains("snow") &&
+            !symbol.contains("sleet")
+        }
+    }
+}

@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.ui.common.*
+import org.forescoop.ventus.ui.widget.ForecastWidgetUpdater
 import org.forescoop.ventus.analytics.AnalyticsEvent
 import org.forescoop.ventus.analytics.AnalyticsLogging
 import org.forescoop.ventus.analytics.log
@@ -77,7 +78,10 @@ class SettingsViewModel(application: Application, private val analytics: Analyti
 
     fun setPrecipitationMixMode(mode: PrecipitationMixMode) {
         ForecastPrecipitationSettings.mixMode.value = mode
-        viewModelScope.launch { preferenceStore.saveString(ForecastPrecipitationSettings.KEY_MIX_MODE, mode.key) }
+        viewModelScope.launch {
+            preferenceStore.saveString(ForecastPrecipitationSettings.KEY_MIX_MODE, mode.key)
+            ForecastWidgetUpdater.refresh(getApplication())
+        }
     }
 
     fun setMoonPhases(enabled: Boolean) {
