@@ -41,7 +41,7 @@ function ventusFillCitySelect(select, selectedId) {
   for (const city of VENTUS_CITIES) {
     if (!groups.has(city.region)) {
       const group = document.createElement("optgroup");
-      group.label = city.region;
+      group.label = typeof ventusRegion === "function" ? ventusRegion(city.region) : city.region;
       groups.set(city.region, group);
       select.append(group);
     }

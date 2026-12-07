@@ -12,8 +12,9 @@ const city = ventusCityById(spotId);
 document.getElementById("windguru-link").href = "https://www.windguru.cz/" + spotId;
 if (city) {
   document.getElementById("spot-title").textContent = city.name;
-  document.getElementById("spot-region").textContent = city.region;
-  document.title = city.name + " forecast — Ventus";
+  const translate = typeof ventusTranslate === "function" ? ventusTranslate : (text) => text;
+  document.getElementById("spot-region").textContent = typeof ventusRegion === "function" ? ventusRegion(city.region) : city.region;
+  document.title = translate("{city} forecast — Ventus").replace("{city}", city.name);
 } else if (match) {
   document.getElementById("spot-id").textContent = spotId;
 }
