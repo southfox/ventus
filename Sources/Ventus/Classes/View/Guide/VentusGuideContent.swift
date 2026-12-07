@@ -191,6 +191,7 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
             [
                 .init(symbol: "ruler", title: "Units", detail: "Change units for temperature, wind, pressure, precipitation, waves and freezing level from their labels in Dashboard and Grid."),
                 .init(symbol: "circle.righthalf.filled", title: "Look and feel", detail: "Choose System, Light or Dark, a color theme, the forecast background animation and a preferred reading size."),
+                .init(symbol: "rectangle.split.3x1", title: "Layout and hours", detail: "Choose the view Ventus opens with, Dashboard, Grid, Graph or Overview, and the forecast hour step: every hour, or every few hours for a longer view."),
                 .init(symbol: "globe", title: "Language", detail: "System follows your device. Choose a language to use another one in Ventus only."),
                 .init(symbol: "person.crop.circle", title: "Account", detail: "Signing in with Windguru is optional. A regular account brings your Windguru favorites. PRO adds your current location, any map coordinate and extra models where Windguru offers them."),
             ]

@@ -496,6 +496,8 @@
     <string name="guide_settings_3_detail">Système suit votre appareil. Choisissez une langue pour en utiliser une autre dans Ventus seulement.</string>
     <string name="guide_settings_4_title">Compte Windguru</string>
     <string name="guide_settings_4_detail">La connexion à Windguru est facultative. Un compte standard apporte vos favoris Windguru. PRO ajoute votre position actuelle, n’importe quelle coordonnée de la carte et des modèles supplémentaires là où Windguru les propose.</string>
+    <string name="guide_settings_5_title">Affichage et heures</string>
+    <string name="guide_settings_5_detail">Choisissez la vue à l\'ouverture de Ventus (Tableau de bord, Grille, Graphique ou Aperçu) et le pas horaire des prévisions : chaque heure, ou toutes les quelques heures pour voir plus loin.</string>
     <string name="guide_widgets_1_title">Ajouter un widget</string>
     <string name="guide_widgets_1_detail">Maintenez le doigt sur l’écran d’accueil, touchez Widgets et faites glisser Ventus sur l’écran. Il existe en petite, moyenne et grande taille.</string>
     <string name="guide_widgets_2_title">Quel lieu</string>

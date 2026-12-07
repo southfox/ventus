@@ -82,3 +82,6 @@ footer a, .legal-page a { color: var(--aqua); text-underline-offset: .25em; }
 .city-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .city-row select { flex: 1 1 14rem; min-height: 2.9rem; border: 1px solid var(--line); border-radius: .75rem; padding: 0 .9rem; color: var(--ink); background: #0e2332; font: inherit; }
 .city-row select:focus { outline: 2px solid var(--aqua); outline-offset: 2px; }
+.languages { margin: 1rem auto 0; font-size: .8rem; color: var(--muted); text-align: center; }
+.languages a { color: var(--aqua); text-underline-offset: .25em; }
+.languages a[aria-current="true"] { color: inherit; font-weight: 600; text-decoration: none; }

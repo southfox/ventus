@@ -122,7 +122,8 @@ enum class GuideChapter(
         GuidePage(R.string.guide_settings_1_title, R.string.guide_settings_1_detail),
         GuidePage(R.string.guide_settings_2_title, R.string.guide_settings_2_detail),
         GuidePage(R.string.guide_settings_3_title, R.string.guide_settings_3_detail),
-        GuidePage(R.string.guide_settings_4_title, R.string.guide_settings_4_detail)
+        GuidePage(R.string.guide_settings_4_title, R.string.guide_settings_4_detail),
+        GuidePage(R.string.guide_settings_5_title, R.string.guide_settings_5_detail)
     )),
     RAIN(R.string.guide_ch_rain, R.string.guide_sum_rain, Icons.Outlined.Umbrella, listOf(
         GuidePage(R.string.guide_rain_1_title, R.string.guide_rain_1_detail),
@@ -148,21 +149,30 @@ enum class GuideChapter(
 fun VentusGuideDialog(initialChapter: GuideChapter? = null, onDismiss: () -> Unit) {
     var chapterName by rememberSaveable { mutableStateOf(initialChapter?.name) }
     val chapter = chapterName?.let { GuideChapter.valueOf(it) }
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             BackHandler(enabled = chapter != null) { chapterName = null }
-            Box(modifier = Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-                if (chapter == null) {
-                    GuideIndex(onOpen = { chapterName = it.name })
-                } else {
-                    GuideChapterContent(
-                        chapter = chapter,
-                        onMove = { chapterName = it?.name },
-                        onBack = { chapterName = null }
-                    )
-                }
-                IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(VentusSpacing.s)) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.help_close))
+            val dialogView = androidx.compose.ui.platform.LocalView.current
+            val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+            val visibleHeight = with(androidx.compose.ui.platform.LocalDensity.current) {
+                androidx.compose.runtime.remember(configuration) {
+                    android.graphics.Rect().also { dialogView.getWindowVisibleDisplayFrame(it) }.height()
+                }.toDp()
+            }
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                Box(modifier = Modifier.fillMaxWidth().then(if (visibleHeight > 0.dp) Modifier.heightIn(max = visibleHeight) else Modifier).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+                    if (chapter == null) {
+                        GuideIndex(onOpen = { chapterName = it.name })
+                    } else {
+                        GuideChapterContent(
+                            chapter = chapter,
+                            onMove = { chapterName = it?.name },
+                            onBack = { chapterName = null }
+                        )
+                    }
+                    IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(VentusSpacing.s)) {
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.help_close))
+                    }
                 }
             }
         }
