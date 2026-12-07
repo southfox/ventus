@@ -492,6 +492,8 @@
     <string name="guide_settings_3_detail">System follows your device. Choose a language to use another one in Ventus only.</string>
     <string name="guide_settings_4_title">Windguru account</string>
     <string name="guide_settings_4_detail">Signing in with Windguru is optional. A regular account brings your Windguru favorites. PRO adds your current location, any map coordinate and extra models where Windguru offers them.</string>
+    <string name="guide_settings_5_title">Layout and hours</string>
+    <string name="guide_settings_5_detail">Choose the view Ventus opens with, Dashboard, Grid, Graph or Overview, and the forecast hour step: every hour, or every few hours for a longer view.</string>
     <string name="guide_widgets_1_title">Add a widget</string>
     <string name="guide_widgets_1_detail">Touch and hold the home screen, tap Widgets, and drag Ventus onto the screen. It comes in small, medium and large sizes.</string>
     <string name="guide_widgets_2_title">Which location</string>
