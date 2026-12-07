@@ -54,7 +54,7 @@
 		E10100000000000000000001 /* VentusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00100000000000000000002 /* VentusWidgetBundle.swift */; };
 		E10100000000000000000002 /* VentusWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = E1010000000000000000000A /* VentusWidgets */; };
 		E10100000000000000000003 /* VentusIOSWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = E10100000000000000000004 /* VentusIOSWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		E4BAC0B138E6CA26378035FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */; };
+		E4BAC0B138E6CA26378035FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */; };
 		E8E1C5680CA53F099BAF39D8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */; };
 		F00100000000000000000001 /* VisionVentusApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000003 /* VisionVentusApp.swift */; };
 		F10100000000000000000001 /* VentusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00100000000000000000002 /* VentusWidgetBundle.swift */; };
@@ -167,6 +167,7 @@
 		0E192B1C041FF1B7F5E83CE0 /* VentusMacWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = VentusMacWidgets.entitlements; sourceTree = "<group>"; };
 		3DCE1FF91550683F1678E91F /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		5BEB4163513E7BCDE4C014A0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -374,6 +375,7 @@
 				95245E01EE56431875748EBA /* Apps */,
 				E5C44AB4459335D0F01BFCA4 /* Watch */,
 				D5655539BACB9462C9EE748C /* Extensions */,
+				C319A726D4074E3D8A62B511 /* Clip */,
 			);
 			name = Privacy;
 			path = Privacy;
@@ -447,6 +449,15 @@
 			);
 			name = Watch;
 			path = Watch;
+			sourceTree = "<group>";
+		};
+		C319A726D4074E3D8A62B511 /* Clip */ = {
+			isa = PBXGroup;
+			children = (
+				C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */,
+			);
+			name = Clip;
+			path = Clip;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
