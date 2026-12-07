@@ -49,7 +49,8 @@ public final class WindguruCredentialStore: WindguruCredentialStoring {
             return String(data: data, encoding: .utf8)
         }
 #if DEBUG
-        return UserDefaults.standard.string(forKey: Self.debugFallbackKey(for: account))
+        UserDefaults.standard.removeObject(forKey: Self.debugFallbackKey(for: account))
+        return Self.debugFallback.value(for: account)
 #else
         return nil
 #endif
@@ -67,7 +68,7 @@ public final class WindguruCredentialStore: WindguruCredentialStoring {
             return
         }
 #if DEBUG
-        UserDefaults.standard.set(value, forKey: Self.debugFallbackKey(for: account))
+        Self.debugFallback.set(value, for: account)
 #else
         throw WindguruCredentialStoreError.credentialsUnavailable
 #endif
@@ -78,11 +79,28 @@ public final class WindguruCredentialStore: WindguruCredentialStoring {
         SecItemDelete(query as CFDictionary)
 #if DEBUG
         UserDefaults.standard.removeObject(forKey: Self.debugFallbackKey(for: account))
+        Self.debugFallback.set(nil, for: account)
 #endif
     }
 
 #if DEBUG
     private static func debugFallbackKey(for account: String) -> String { debugFallbackPrefix + account }
+    private static let debugFallback = MemoryCredentials()
+
+    private final class MemoryCredentials: @unchecked Sendable {
+        private let lock = NSLock()
+        private var values = [String: String]()
+
+        func value(for account: String) -> String? {
+            lock.lock(); defer { lock.unlock() }
+            return values[account]
+        }
+
+        func set(_ value: String?, for account: String) {
+            lock.lock(); defer { lock.unlock() }
+            values[account] = value
+        }
+    }
 #endif
 }
 
