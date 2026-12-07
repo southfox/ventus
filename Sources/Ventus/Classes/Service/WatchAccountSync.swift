@@ -44,16 +44,20 @@ public final class WatchAccountSync: NSObject, WCSessionDelegate, @unchecked Sen
     }
 
     static func context(from credentialStore: WindguruCredentialStoring) -> [String: Any] {
+        var context: [String: Any] = [
+            "precipitationMixMode": ForecastPrecipitationPreferences.mixMode.rawValue,
+            "selectedModels": WatchForecastSettings.contextValue()
+        ]
         guard let username = credentialStore.activeUsername(), !username.isEmpty,
               let password = credentialStore.password(for: username), !password.isEmpty else {
-            return ["signedIn": false]
+            context["signedIn"] = false
+            return context
         }
-        return [
-            "signedIn": true,
-            "username": username,
-            "password": password,
-            "isPro": credentialStore.activeProUser()
-        ]
+        context["signedIn"] = true
+        context["username"] = username
+        context["password"] = password
+        context["isPro"] = credentialStore.activeProUser()
+        return context
     }
 
     public func sessionDidBecomeInactive(_ session: WCSession) {}
@@ -73,6 +77,7 @@ public final class WatchAccountSync: NSObject, WCSessionDelegate, @unchecked Sen
     }
 
     func apply(_ context: [String: Any]) {
+        Self.applySettings(context)
         guard let credentialStore, let signedIn = context["signedIn"] as? Bool else { return }
         let previousUsername = credentialStore.activeUsername()
         if signedIn,
@@ -99,5 +104,12 @@ public final class WatchAccountSync: NSObject, WCSessionDelegate, @unchecked Sen
         }
     }
 #endif
+
+    static func applySettings(_ context: [String: Any]) {
+        if let raw = context["precipitationMixMode"] as? String, PrecipitationMixMode(rawValue: raw) != nil {
+            ForecastPrecipitationPreferences.store.set(raw, forKey: ForecastPrecipitationPreferences.mixModeKey)
+        }
+        WatchForecastSettings.apply(contextValue: context["selectedModels"])
+    }
 }
 #endif

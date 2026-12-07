@@ -366,6 +366,11 @@ public final class ForecastDashboardViewModel: ObservableObject {
             maxAge: ForecastFreshness.storedMaxAge,
             now: fetchedAt
         )
+        if key.hasPrefix("spot:"), WatchForecastSettings.remember(recent.selectedModelIDs, forSpot: String(key.dropFirst(5))) {
+#if os(iOS) && canImport(WatchConnectivity)
+            WatchAccountSync.shared.sendAccount()
+#endif
+        }
     }
 
     private func applyRecentForecast(_ entry: RecentForecastCache<RecentForecast>.Entry, spotID: String?) {
