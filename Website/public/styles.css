@@ -80,3 +80,10 @@ footer a, .legal-page a { color: var(--aqua); text-underline-offset: .25em; }
   .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
   dd { font-size: .85rem; white-space: normal; }
 }
+.cities { margin: 0 0 5rem; }
+.hero .cities { margin: 2.5rem 0 0; }
+.city-picker { display: grid; gap: .55rem; max-width: 34rem; margin-top: 1.4rem; }
+.city-picker label { color: var(--muted); font-weight: 700; }
+.city-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.city-row select { flex: 1 1 14rem; min-height: 2.9rem; border: 1px solid var(--line); border-radius: .75rem; padding: 0 .9rem; color: var(--ink); background: #0e2332; font: inherit; }
+.city-row select:focus { outline: 2px solid var(--aqua); outline-offset: 2px; }

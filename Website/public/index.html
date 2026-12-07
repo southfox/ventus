@@ -51,6 +51,19 @@
         </dl>
       </section>
 
+      <section class="cities" id="cities" aria-labelledby="cities-title">
+        <p class="eyebrow">Live forecast · App Clip</p>
+        <h2 id="cities-title">See the forecast for a city.</h2>
+        <p>Pick a city and open its forecast. On an iPhone, Safari offers the Ventus App Clip, which shows the latest forecast for that spot without installing the app.</p>
+        <form class="city-picker" id="city-form" action="/forecast/" method="get">
+          <label for="city">City</label>
+          <div class="city-row">
+            <select id="city" name="spot"></select>
+            <a class="button primary" href="/forecast/64141-bariloche/">Open forecast <span aria-hidden="true">→</span></a>
+          </div>
+        </form>
+      </section>
+
       <section class="clip" id="devices" aria-labelledby="devices-title">
         <img class="clip-icon" src="/icon-192.png" alt="" aria-hidden="true">
         <div>
@@ -98,5 +111,7 @@
       <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a>
       <p class="footer-note">Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers. The MIT license covers the Ventus software only, not weather data or third-party trademarks.</p>
     </footer>
+    <script src="/cities.js" defer></script>
+    <script src="/home.js" defer></script>
   </body>
 </html>
