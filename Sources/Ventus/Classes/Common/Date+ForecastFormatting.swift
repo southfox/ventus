@@ -13,9 +13,10 @@ public extension Date {
             .lowercased(with: locale)
     }
 
-    func forecastShortWeekdayAndDay(locale: Locale = AppLanguageStore.currentLocale) -> String {
-        formatted(.dateTime.weekday(.abbreviated).day().locale(locale))
-            .lowercased(with: locale)
+    func forecastShortWeekdayAndDay(locale: Locale = AppLanguageStore.currentLocale, timeZone: TimeZone = .current) -> String {
+        var style = Date.FormatStyle.dateTime.weekday(.abbreviated).day().locale(locale)
+        style.timeZone = timeZone
+        return formatted(style).lowercased(with: locale)
     }
 }
 

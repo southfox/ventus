@@ -187,8 +187,10 @@ struct ForecastGridHourCell: View {
                             .minimumScaleFactor(0.6)
                         if !showsPrecipitationInWeatherRow {
                             Image(systemName: precipitationSymbol(hour))
+                                .imageScale(.small)
                         }
                     }
+                        .frame(maxWidth: max(0, columnWidth - 4))
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.cyan.opacity(agreement.isLow ? 0.7 : 1))
                         .accessibilityLabel(agreement.accessibilityLabel)
