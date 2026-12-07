@@ -1,6 +1,6 @@
 # Store privacy answers for Ventus 1.1
 
-Draft for #287. Based on the code on `dev` on December 7, 2026. The owner confirms each answer in App Store Connect and the Play Console.
+Draft for #287. Based on the code on `dev` on December 7, 2026. Confirms each answer in App Store Connect and the Play Console.
 
 ## What leaves the device
 
