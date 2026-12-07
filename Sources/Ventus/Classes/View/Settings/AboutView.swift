@@ -55,7 +55,7 @@ public struct AboutView: View {
                     }
                 }
             } header: {
-                Text("Also on Android")
+                Text(VentusStoreLinks.googlePlay == nil ? LocalizedStringKey("Coming soon to Android") : LocalizedStringKey("Also on Android"))
             }
 
             Section("External libraries") {
