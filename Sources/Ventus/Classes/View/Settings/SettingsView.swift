@@ -158,6 +158,9 @@ public struct SettingsView: View {
         }
         .onChange(of: precipitationMixMode) { _, _ in
             NotificationCenter.default.post(name: ForecastPrecipitationPreferences.didChange, object: nil)
+#if os(iOS) && canImport(WatchConnectivity)
+            WatchAccountSync.shared.sendAccount()
+#endif
         }
 #if !os(watchOS)
         .onChange(of: gridHourStep) { _, step in

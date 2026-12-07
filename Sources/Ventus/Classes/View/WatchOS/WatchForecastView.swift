@@ -246,7 +246,19 @@ public struct WatchForecastView: View {
             errorMessage = nil
             let username = environment.windguruCredentialStore.activeUsername()
             let password = username.flatMap(environment.windguruCredentialStore.password(for:))
-            forecast = try await forecastService.bestForecast(bySpotId: selectedSpotID, model: nil, username: username, password: password)
+            let spotID = selectedSpotID
+            let service = forecastService
+            let modelIDs = WatchForecastSettings.selectedModelIDs(forSpot: spotID)
+            var loaded: SpotForecast?
+            if modelIDs.count > 1 {
+                loaded = await WidgetForecastLoader.forecast(modelIDs: modelIDs) { modelID in
+                    try? await service.bestForecast(bySpotId: spotID, model: modelID, username: username, password: password)
+                }
+            }
+            if loaded == nil {
+                loaded = try await forecastService.bestForecast(bySpotId: spotID, model: nil, username: username, password: password)
+            }
+            forecast = loaded
             selectedHour = forecast?.currentForecastHour
             selectedModelID = forecast?.model
             if let forecast {
@@ -256,7 +268,7 @@ public struct WatchForecastView: View {
                     forecast: forecast,
                     modelForecasts: [forecast],
                     availableModelIDs: forecast.forecasts.compactMap(\.model),
-                    selectedModelIDs: forecast.model.map { [$0] } ?? [],
+                    selectedModelIDs: modelIDs.count > 1 ? modelIDs : (forecast.model.map { [$0] } ?? []),
                     coordinateLocationName: nil,
                     fetchedAt: .now
                 ), for: key)
