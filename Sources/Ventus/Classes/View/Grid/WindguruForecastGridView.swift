@@ -1215,17 +1215,23 @@ public struct WindguruForecastGridView: View {
 
     private func day(for hour: String) -> String {
         guard let date = displayDate(for: hour) else { return "" }
-        guard usesCompactLayout else { return date.forecastShortWeekdayAndDay() }
+        let timeZone = forecastCalendar.timeZone
+        guard usesCompactLayout else { return date.forecastShortWeekdayAndDay(timeZone: timeZone) }
         let locale = AppLanguageStore.currentLocale
-        let weekday = date.formatted(.dateTime.weekday(.short).locale(locale))
+        var weekdayStyle = Date.FormatStyle.dateTime.weekday(.short).locale(locale)
+        weekdayStyle.timeZone = timeZone
+        var dayStyle = Date.FormatStyle.dateTime.day().locale(locale)
+        dayStyle.timeZone = timeZone
+        let weekday = date.formatted(weekdayStyle)
             .trimmingCharacters(in: CharacterSet(charactersIn: "."))
-        return "\(weekday.prefix(1).uppercased(with: locale))\(weekday.dropFirst().lowercased(with: locale))\n\(date.formatted(.dateTime.day().locale(locale)))"
+        return "\(weekday.prefix(1).uppercased(with: locale))\(weekday.dropFirst().lowercased(with: locale))\n\(date.formatted(dayStyle))"
     }
 
     private func time(for hour: String) -> String {
         guard let date = displayDate(for: hour) else { return hour }
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = forecastCalendar.timeZone
         if ForecastEventKey.decode(hour) != nil {
             formatter.dateFormat = "HH:mm"
             return formatter.string(from: date)
