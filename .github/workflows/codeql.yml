@@ -19,7 +19,6 @@ permissions:
 jobs:
   changes:
     name: Detect changes
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -27,6 +26,7 @@ jobs:
       pull-requests: read
     outputs:
       apple: ${{ steps.areas.outputs.apple }}
+      android: ${{ steps.areas.outputs.android }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,10 +68,62 @@ jobs:
         with:
           category: /language:actions
 
+  interpreted:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:${{ matrix.language }}
+
+  kotlin:
+    name: Analyze (java-kotlin)
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37.0'
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: java-kotlin
+          build-mode: manual
+      - name: Build the Android apps
+        working-directory: Android
+        run: ./gradlew :app:assembleDebug :wear:assembleDebug --no-daemon --no-build-cache
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:java-kotlin
+
   swift:
     name: Analyze (swift)
     needs: changes
-    if: needs.changes.outputs.apple == 'true'
+    if: github.event_name != 'pull_request' && needs.changes.outputs.apple == 'true'
     runs-on: macos-26
     timeout-minutes: 240
     permissions:
