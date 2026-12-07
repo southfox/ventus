@@ -85,6 +85,15 @@ public extension SpotForecast {
         availableForecastHours.contains { forecast?.temperatureReal(hh: $0) != nil }
     }
 
+    static func preferredForecast(plain: SpotForecast?, account: SpotForecast?) -> SpotForecast? {
+        let plainHours = plain?.availableForecastHours.count ?? 0
+        if let account, !account.availableForecastHours.isEmpty,
+           account.hasRealTemperatureData || account.availableForecastHours.count >= plainHours {
+            return account
+        }
+        return plainHours > 0 ? plain : nil
+    }
+
     var currentForecastHour: String? {
         let hours = availableForecastHours.compactMap { hour -> (String, Int)? in
             guard let value = Int(hour) else { return nil }
