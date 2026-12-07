@@ -43,7 +43,7 @@ The website is at `https://ventus.ar` (and `https://www.ventus.ar`). Firebase al
 4. Check: `curl -sI https://ventus.ar/.well-known/apple-app-site-association` returns `200` with `Content-Type: application/json`.
 5. Keep `ventus-52c5b.web.app` and `ventus-52c5b.firebaseapp.com` working: installed apps and links already shared use them.
 6. Remote Config: set `links.website` to `https://ventus.ar`. The apps pick it up at the next launch.
-7. App Store Connect: add the App Clip experience `https://ventus.ar/account/autologin`, and use `https://ventus.ar` for the marketing URL, `https://ventus.ar/support/` for support and `https://ventus.ar/privacy/` for privacy. Google Play: the same website and privacy policy URLs.
+7. App Store Connect: add the App Clip experience `https://ventus.ar/forecast`, and use `https://ventus.ar` for the marketing URL, `https://ventus.ar/support/` for support and `https://ventus.ar/privacy/` for privacy. Google Play: the same website and privacy policy URLs.
 8. The README, these docs, `Android/docs/play-store.md` and the apps' built-in website link use `https://ventus.ar`.
 
 The iOS app and App Clip already list `ventus.ar` (and `www.ventus.ar` for universal links) in their Associated Domains, and the app accepts links on those hosts, so builds made from now on work with the domain as soon as it is connected.
@@ -57,18 +57,4 @@ appclips:ventus-52c5b.web.app
 appclips:ventus.ar
 ```
 
-The `public/.well-known/apple-app-site-association` file identifies the current Ventus App Clip application identifier and permits both `/forecast/*` and `/account/autologin/*` universal links.
-
-## App Clip auto-login test link
-
-Use this URL shape for an invocation test, replacing the placeholders with the real values:
-
-```
-https://ventus-52c5b.web.app/account/autologin/?binding_key=<token>&flow_type=<flow>
-```
-
-Register the URL prefix `https://ventus-52c5b.web.app/account/autologin` as an App Clip experience in App Store Connect. App Store Connect requires this prefix without a trailing slash.
-
-## Demo login
-
-`/account/login/` is a local-only App Clip test flow. Any non-empty email and password are accepted, but never sent or persisted. Each submission generates a new random `binding_key` and redirects to `/account/autologin/?binding_key=…&flow_type=demo_login`.
+The `public/.well-known/apple-app-site-association` file identifies the current Ventus App Clip application identifier and permits `/forecast/*` universal links.
