@@ -15,13 +15,15 @@ import org.junit.Test
 class WindguruRepositoryTest {
     private class FakeService(
         private val proFails: Set<String> = emptySet(),
-        private val sparsePro: Set<String> = emptySet()
+        private val sparsePro: Set<String> = emptySet(),
+        private val publicFails: Set<String> = emptySet()
     ) : WindguruService {
         val calls = mutableListOf<String>()
 
         override suspend fun getForecast(query: String, spotId: String, modelId: String?): SpotForecast {
             calls += "forecast:$modelId"
-            return spot(listOf(model(modelId ?: "3", "public")))
+            if (modelId in publicFails) throw RuntimeException("offline")
+            return spot(listOf(hourlyModel(modelId ?: "3", "public")))
         }
 
         override suspend fun getWForecast(
@@ -46,6 +48,14 @@ class WindguruRepositoryTest {
         )
 
         private fun model(id: String, source: String) = ForecastModel(id, Forecast(modelName = "$source $id"))
+
+        private fun hourlyModel(id: String, source: String) = ForecastModel(
+            id,
+            Forecast(
+                modelName = "$source $id",
+                weathers = mapOf("WINDSPD" to TimeWeather((0..12).associate { it.toString() to 5.0 }))
+            )
+        )
 
         private fun sparseModel(id: String) = ForecastModel(
             id,
@@ -89,5 +99,12 @@ class WindguruRepositoryTest {
         val service = FakeService(sparsePro = setOf("3", "117"))
         val forecast = WindguruRepository(service).getForecastAllModels("43", "user", "secret")
         assertEquals(listOf("public 3", "pro 45", "public 117"), forecast.forecasts.map { it.info?.modelName })
+    }
+
+    @Test
+    fun signedInKeepsSparseProDataWhenThePublicForecastFails() = runBlocking {
+        val service = FakeService(sparsePro = setOf("45"), publicFails = setOf("45"))
+        val forecast = WindguruRepository(service).getForecastAllModels("43", "user", "secret")
+        assertEquals(listOf("pro 3", "pro 45", "pro 117"), forecast.forecasts.map { it.info?.modelName })
     }
 }

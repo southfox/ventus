@@ -35,9 +35,26 @@ class WindguruRepository(private val service: WindguruService) {
         val others = toLoad.map { modelId ->
             async {
                 try {
-                    val pro = if (signedIn) proForecasts(spotId, modelId, username!!, password!!) else emptyList()
-                    pro.ifEmpty { if (modelId in loaded) emptyList() else getForecast(spotId, modelId).forecasts }
-                        .filter { it.model == modelId }
+                    val pro = if (signedIn) {
+                        proForecasts(spotId, modelId, username!!, password!!).filter { it.model == modelId }
+                    } else {
+                        emptyList()
+                    }
+                    if (pro.isNotEmpty() && pro.all { model -> model.info?.let(::isDetailedEnough) == true }) {
+                        return@async pro
+                    }
+                    val public = if (modelId in loaded) {
+                        first.forecasts.filter { it.model == modelId }
+                    } else {
+                        publicForecasts(spotId, modelId)
+                    }
+                    val proHours = pro.maxOfOrNull { it.info?.availableHours?.size ?: 0 } ?: 0
+                    val publicHours = public.maxOfOrNull { it.info?.availableHours?.size ?: 0 } ?: 0
+                    when {
+                        pro.isNotEmpty() && proHours >= publicHours -> pro
+                        modelId in loaded -> emptyList()
+                        else -> public
+                    }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -60,7 +77,16 @@ class WindguruRepository(private val service: WindguruService) {
     private suspend fun proForecasts(spotId: String, modelId: String, username: String, password: String): List<ForecastModel> =
         try {
             service.getWForecast(spotId = spotId, modelId = modelId, username = username, password = password)
-                .forecasts.filter { model -> model.info?.let(::isDetailedEnough) == true }
+                .forecasts.filter { it.info != null }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            emptyList()
+        }
+
+    private suspend fun publicForecasts(spotId: String, modelId: String): List<ForecastModel> =
+        try {
+            getForecast(spotId, modelId).forecasts.filter { it.model == modelId }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
