@@ -18,6 +18,7 @@ public struct ForecastGraphCanvas: View {
     public let temperatureUnitLabel: String
     public let temperatureToCelsius: @Sendable (Double) -> Double
     public let waveUnitLabel: String
+    public let timeZone: TimeZone
 
     @Environment(\.colorScheme) private var colorScheme
 #if os(iOS) || os(visionOS)
@@ -39,7 +40,8 @@ public struct ForecastGraphCanvas: View {
         temperatureColorStops: [ForecastGraphColorStop] = ForecastGraphScale.temperatureCelsius,
         temperatureUnitLabel: String = "°C",
         temperatureToCelsius: @escaping @Sendable (Double) -> Double = { $0 },
-        waveUnitLabel: String = "m"
+        waveUnitLabel: String = "m",
+        timeZone: TimeZone = .autoupdatingCurrent
     ) {
         self.points = points
         _selectedID = selectedID
@@ -50,6 +52,13 @@ public struct ForecastGraphCanvas: View {
         self.temperatureUnitLabel = temperatureUnitLabel
         self.temperatureToCelsius = temperatureToCelsius
         self.waveUnitLabel = waveUnitLabel
+        self.timeZone = timeZone
+    }
+
+    private var calendar: Calendar {
+        var calendar = Calendar.autoupdatingCurrent
+        calendar.timeZone = timeZone
+        return calendar
     }
 
     private var visibility: ForecastGraphLayerVisibility {
@@ -214,7 +223,7 @@ public struct ForecastGraphCanvas: View {
             let cardX = min(max(proposed, scrollOffset + 4), max(visibleRight - cardWidth - 4, scrollOffset + 4))
             ForecastGraphInspector(
                 point: sample,
-                title: "\(sample.date.formatted(.dateTime.weekday(.wide).month(.wide).day())) · \(hourLabel(for: sample.date))",
+                title: "\(sample.date.formatted(Date.FormatStyle(timeZone: timeZone).weekday(.wide).month(.wide).day())) · \(hourLabel(for: sample.date))",
                 layers: availableLayers.filter(shows),
                 swatch: swatch(for:),
                 windUnitLabel: windUnitLabel,
@@ -287,7 +296,6 @@ public struct ForecastGraphCanvas: View {
 
     private func labelIndices(offset: Int = 0, every multiplier: Int = 1) -> [Int] {
         let stride = labelStride * multiplier
-        let calendar = Calendar.autoupdatingCurrent
         let anchor = samples.firstIndex { calendar.component(.hour, from: $0.date) % 3 == 0 } ?? 0
         return samples.indices.filter { index in
             let distance = index - anchor - offset * labelStride
@@ -349,7 +357,6 @@ public struct ForecastGraphCanvas: View {
     }
 
     private func drawTimeAxis(in context: inout GraphicsContext, layout: Layout) {
-        let calendar = Calendar.autoupdatingCurrent
         var day = calendar.startOfDay(for: startDate)
         while day <= endDate {
             let dayX = x(for: day)
@@ -666,12 +673,13 @@ public struct ForecastGraphCanvas: View {
     }
 
     private func dayLabel(for date: Date) -> String {
-        date.formatted(.dateTime.weekday(.abbreviated).day().month(.defaultDigits))
+        date.formatted(Date.FormatStyle(timeZone: timeZone).weekday(.abbreviated).day().month(.defaultDigits))
     }
 
     private func hourLabel(for date: Date) -> String {
         let formatter = DateFormatter()
         formatter.locale = .autoupdatingCurrent
+        formatter.timeZone = timeZone
         formatter.setLocalizedDateFormatFromTemplate("j")
         let text = formatter.string(from: date)
         return formatter.dateFormat.contains("a") ? text : "\(text)h"

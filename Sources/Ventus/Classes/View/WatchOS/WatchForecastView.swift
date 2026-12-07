@@ -370,7 +370,7 @@ public struct WatchForecastView: View {
 
     private func hourTitle(_ forecast: SpotForecast, hour: String?) -> String {
         guard let hour, let date = forecast.forecastDate(hour: hour) else { return "Select hour" }
-        return WatchForecastFormatting.hour(date)
+        return WatchForecastFormatting.hour(date, timeZone: forecast.timezone ?? .current)
     }
 
     private func conditionText(for forecast: SpotForecast, hour: String?) -> String {
@@ -450,15 +450,16 @@ enum WatchDestination: Hashable { case locations, hours, days, settings, models 
 
 enum WatchForecastFormatting {
     /// Uses the system's 12/24-hour preference while keeping the watch label concise.
-    static func hour(_ date: Date) -> String {
+    static func hour(_ date: Date, timeZone: TimeZone = .current) -> String {
         let formatter = DateFormatter()
         formatter.locale = .autoupdatingCurrent
+        formatter.timeZone = timeZone
         let hourTemplate = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .autoupdatingCurrent) ?? "H"
         formatter.dateFormat = hourTemplate.contains("H") || hourTemplate.contains("k") ? "HH'h'" : "h a"
         let hour = formatter.string(from: date)
             .replacingOccurrences(of: " AM", with: "am")
             .replacingOccurrences(of: " PM", with: "pm")
-        return "\(date.forecastShortWeekday()), \(hour)"
+        return "\(date.forecastShortWeekday(timeZone: timeZone)), \(hour)"
     }
 
     static func temperature(_ value: Double?, unit: TemperatureUnit) -> String {
