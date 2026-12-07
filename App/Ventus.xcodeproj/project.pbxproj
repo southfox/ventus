@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		0894FBC9122E19A4D3DFDA01 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
 		2718F6420ABE880BEC3A0AF0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5BEB4163513E7BCDE4C014A0 /* PrivacyInfo.xcprivacy */; };
+		3B9196F82601827C0F443AC9 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 70ECD6CAE3C049433A117F7B /* InfoPlist.strings */; };
+		4A9161EB60FBCF3300EE99DB /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 70ECD6CAE3C049433A117F7B /* InfoPlist.strings */; };
 		6E86215FF207A20B1CC4A982 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E3C7C058E4CBAFACCE70037C /* PrivacyInfo.xcprivacy */; };
 		701CB5F0B221FC177A36A322 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
 		7343110DACB1666706E00938 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
@@ -61,6 +63,7 @@
 		F10100000000000000000002 /* VentusWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = F1010000000000000000000A /* VentusWidgets */; };
 		F10100000000000000000003 /* VentusMacWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F10100000000000000000004 /* VentusMacWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		F279442E52A9C4D2E7456EC8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3DCE1FF91550683F1678E91F /* Assets.xcassets */; };
+		F6B6F343774891C1BD50CD0D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 70ECD6CAE3C049433A117F7B /* InfoPlist.strings */; };
 		FB0100000000000000000002 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FB0100000000000000000001 /* GoogleService-Info.plist */; };
 		FB0200000000000000000002 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FB0200000000000000000001 /* GoogleService-Info.plist */; };
 		FB0300000000000000000002 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FB0300000000000000000001 /* GoogleService-Info.plist */; };
@@ -164,16 +167,17 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		063ECC8F681D8E41C6924474 /* pt-BR */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		0E192B1C041FF1B7F5E83CE0 /* VentusMacWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = VentusMacWidgets.entitlements; sourceTree = "<group>"; };
 		3DCE1FF91550683F1678E91F /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		5BEB4163513E7BCDE4C014A0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		607FACDC1AFB9204008FA782 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		607FACDF1AFB9204008FA782 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/VentusLaunchScreen.xib; sourceTree = "<group>"; };
 		607FACEA1AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		95C50F37845FAC99FE6567E9 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		98688A0422D5936400A09AD0 /* VentusMacOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusMacOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		98688A0A22D5936700A09AD0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		98688A0D22D5936700A09AD0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -189,8 +193,12 @@
 		AC1C00000000000000000011 /* VentusClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentusClipApp.swift; sourceTree = "<group>"; };
 		AC1C00000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AC1C00000000000000000013 /* VentusClip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VentusClip.entitlements; sourceTree = "<group>"; };
+		ACDAF0C692DFAC364E8699C1 /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B0010000000000000000000D /* VentusVisionOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusVisionOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE2AB2B4423613AA1BAC9CD2 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		C0DE00000000000000000100 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = ../Sources/Ventus/Resources/Localizable.xcstrings; sourceTree = "<group>"; };
+		C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C6E9048F587D4FD3AB52D352 /* de */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		D00100000000000000000002 /* VentusWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentusWidgetBundle.swift; sourceTree = "<group>"; };
 		D00100000000000000000006 /* VentusWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VentusWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D00100000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -299,6 +307,7 @@
 				C0DE00000000000000000100 /* Localizable.xcstrings */,
 				6259AC7BC5E440A4123D04A5 /* VentusVisionOS */,
 				6436AD535DFACFB4E35080B1 /* Privacy */,
+				654ACED318D8C5A090A9B41F /* Localization */,
 			);
 			sourceTree = "<group>";
 		};
@@ -381,6 +390,15 @@
 			path = Privacy;
 			sourceTree = "<group>";
 		};
+		654ACED318D8C5A090A9B41F /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				70ECD6CAE3C049433A117F7B /* InfoPlist.strings */,
+			);
+			name = Localization;
+			path = Localization;
+			sourceTree = "<group>";
+		};
 		95245E01EE56431875748EBA /* Apps */ = {
 			isa = PBXGroup;
 			children = (
@@ -422,6 +440,15 @@
 			path = VentusClip;
 			sourceTree = "<group>";
 		};
+		C319A726D4074E3D8A62B511 /* Clip */ = {
+			isa = PBXGroup;
+			children = (
+				C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */,
+			);
+			name = Clip;
+			path = Clip;
+			sourceTree = "<group>";
+		};
 		D0010000000000000000000A /* VentusWidgets */ = {
 			isa = PBXGroup;
 			children = (
@@ -449,15 +476,6 @@
 			);
 			name = Watch;
 			path = Watch;
-			sourceTree = "<group>";
-		};
-		C319A726D4074E3D8A62B511 /* Clip */ = {
-			isa = PBXGroup;
-			children = (
-				C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */,
-			);
-			name = Clip;
-			path = Clip;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -778,6 +796,7 @@
 				C0DE00000000000000000102 /* Localizable.xcstrings in Resources */,
 				FB0300000000000000000002 /* GoogleService-Info.plist in Resources */,
 				2718F6420ABE880BEC3A0AF0 /* PrivacyInfo.xcprivacy in Resources */,
+				F6B6F343774891C1BD50CD0D /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -800,6 +819,7 @@
 				C0DE00000000000000000106 /* Localizable.xcstrings in Resources */,
 				FB0100000000000000000002 /* GoogleService-Info.plist in Resources */,
 				A8769D6D09B7B1CB303D6268 /* PrivacyInfo.xcprivacy in Resources */,
+				4A9161EB60FBCF3300EE99DB /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -810,6 +830,7 @@
 				AC1C00000000000000000002 /* Images.xcassets in Resources */,
 				0894FBC9122E19A4D3DFDA01 /* Localizable.xcstrings in Resources */,
 				E4BAC0B138E6CA26378035FF /* PrivacyInfo.xcprivacy in Resources */,
+				3B9196F82601827C0F443AC9 /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -982,6 +1003,18 @@
 				607FACDF1AFB9204008FA782 /* Base */,
 			);
 			name = VentusLaunchScreen.xib;
+			sourceTree = "<group>";
+		};
+		70ECD6CAE3C049433A117F7B /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				BE2AB2B4423613AA1BAC9CD2 /* en */,
+				C6E9048F587D4FD3AB52D352 /* de */,
+				ACDAF0C692DFAC364E8699C1 /* es */,
+				95C50F37845FAC99FE6567E9 /* fr */,
+				063ECC8F681D8E41C6924474 /* pt-BR */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 		98688A0C22D5936700A09AD0 /* Main.storyboard */ = {
