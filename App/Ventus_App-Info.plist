@@ -38,11 +38,6 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>Ventus uses your location to load the forecast for where you are.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
