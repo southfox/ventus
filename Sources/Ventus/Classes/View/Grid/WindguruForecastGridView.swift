@@ -1256,12 +1256,10 @@ public struct WindguruForecastGridView: View {
         } else {
             sourceHour = hour
         }
-        return forecast.weatherSymbolNames(hour: sourceHour).filter { symbol in
-            !symbol.contains("rain") &&
-            !symbol.contains("drizzle") &&
-            !symbol.contains("snow") &&
-            !symbol.contains("sleet")
-        }
+        return ForecastPrecipitationAgreement.headerSymbols(
+            forecast.weatherSymbolNames(hour: sourceHour),
+            agreement: precipitationAgreement(for: hour)
+        )
     }
 
     private func precipitationAgreement(for hour: String) -> ForecastPrecipitationAgreement? {

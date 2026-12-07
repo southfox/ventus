@@ -64,19 +64,21 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
         let password = username.flatMap(environment.windguruCredentialStore.password(for:))
         let savedLocationName = environment.savedMapLocationStore.load().first(where: { $0.spotID == spotID })?.name
 
+        let modelIDs = environment.selectedModelIDs(forSpot: spotID)
+        let accountUsername = isProUser ? username : nil
+        let accountPassword = isProUser ? password : nil
+
         return await withTimeout(seconds: 12) {
             let service = ForecastWindguruService()
-            do {
-                guard let forecast = try await service.bestForecast(
+            guard let forecast = await WidgetForecastLoader.forecast(modelIDs: modelIDs, load: { modelID in
+                try? await service.bestForecast(
                     bySpotId: spotID,
-                    model: nil,
-                    username: isProUser ? username : nil,
-                    password: isProUser ? password : nil
-                ), !forecast.availableForecastHours.isEmpty else { return nil }
-                return self.entry(from: forecast, coordinateLocationName: savedLocationName)
-            } catch {
-                return nil
-            }
+                    model: modelID,
+                    username: accountUsername,
+                    password: accountPassword
+                )
+            }) else { return nil }
+            return self.entry(from: forecast, coordinateLocationName: savedLocationName)
         }
     }
 
