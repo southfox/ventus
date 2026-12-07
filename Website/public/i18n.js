@@ -51,6 +51,11 @@
     return;
   }
   document.documentElement.lang = language;
+  const localLinks = { "/": "", "/support/": "support/", "/privacy/": "privacy/", "/#download": "#download" };
+  for (const anchor of document.querySelectorAll("a[href]:not([hreflang])")) {
+    const target = localLinks[anchor.getAttribute("href")];
+    if (target !== undefined) anchor.setAttribute("href", "/" + DIRECTORIES[language] + target);
+  }
   links.find((link) => link.dataset.lang === language)?.setAttribute("aria-current", "true");
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = [];
