@@ -22,14 +22,14 @@ Tracking: **No**.
 
 | Category | Type | Linked to you | Purposes |
 | --- | --- | --- | --- |
-| Identifiers | Device ID | No | Analytics, App Functionality |
-| Usage Data | Product Interaction | No | Analytics |
-| Diagnostics | Crash Data | No | App Functionality |
-| Diagnostics | Other Diagnostic Data | No | App Functionality |
+| Identifiers | Device ID | Yes | Analytics, App Functionality |
+| Usage Data | Product Interaction | Yes | Analytics |
+| Diagnostics | Crash Data | Yes | App Functionality |
+| Diagnostics | Other Diagnostic Data | Yes | App Functionality |
 | Location | Precise Location | No | App Functionality |
 | Identifiers | User ID | Yes | App Functionality |
 
-Precise Location and User ID cover the coordinates and the Windguru username sent to Windguru. Apple counts data a third party can keep beyond the request, so the owner chose to declare them (December 7, 2026). The Apple Watch app sends the synced Windguru account but never its location.
+Device ID, Product Interaction and the diagnostics are linked because the apps attach a persistent install ID to every analytics event and crash report, and Apple counts linkage through a device. Precise Location is sent to Windguru without an identifier. Precise Location and User ID cover the coordinates and the Windguru username sent to Windguru. Apple counts data a third party can keep beyond the request, so the owner chose to declare them (December 7, 2026). The Apple Watch app sends the synced Windguru account but never its location.
 
 The privacy manifests in `App/Privacy` declare the table above plus the `UserDefaults` reasons CA92.1 and 1C8F.1.
 
