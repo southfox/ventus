@@ -137,14 +137,14 @@ public enum ForecastWidgetEntryBuilder {
         let units = environment.ventusForecastUnitStore.load(fallback: DeviceForecastPreferenceProvider().forecastUnitPreferences)
         let all = detailedHourlyForecast(for: forecast, environment: environment, hourStep: 1)
         let dates = all.map(\.date)
-        let calendar = Calendar.current
+        let calendar = spotCalendar(for: forecast)
         var hours = zip(all, dates).filter { calendar.isDate($0.1, inSameDayAs: now) }.map(\.0)
         if hours.count < 2 {
             let limit = now.addingTimeInterval(24 * 3_600)
             hours = zip(all, dates).filter { $0.1 <= limit }.map(\.0)
         }
         let time: (Date?) -> String? = { date in
-            date?.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated)).minute())
+            date.map { clockText($0, timeZone: calendar.timeZone) }
         }
         let moon = ForecastMoonCalendar.info(for: forecast, on: now)
         var hourly = ForecastOverviewHourly(
@@ -172,7 +172,7 @@ public enum ForecastWidgetEntryBuilder {
             .sorted { $0.offset < $1.offset }
             .map(\.hour)
         let dates = hours.map { forecast.forecastDate(hour: $0) ?? .now }
-        let calendar = Calendar.current
+        let calendar = spotCalendar(for: forecast)
 
         let now = Date()
         let sunrise = nextFutureDaylightDate(after: now) { forecast.sunriseDate(on: $0) }
@@ -195,16 +195,16 @@ public enum ForecastWidgetEntryBuilder {
             var daylightTime: String?
             var daylightSymbolName: String?
             if index == sunriseIndex, let sunrise {
-                daylightTime = sunrise.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated)).minute())
+                daylightTime = clockText(sunrise, timeZone: calendar.timeZone)
                 daylightSymbolName = "sunrise.fill"
             } else if index == sunsetIndex, let sunset {
-                daylightTime = sunset.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated)).minute())
+                daylightTime = clockText(sunset, timeZone: calendar.timeZone)
                 daylightSymbolName = "sunset.fill"
             }
 
             var item = ForecastOverviewHour(
-                dayLabel: calendar.isDateInToday(date) ? "" : date.forecastShortWeekdayAndDay(),
-                timeLabel: hour == currentHour ? "now".localized : hourLabel(for: date),
+                dayLabel: calendar.isDateInToday(date) ? "" : date.forecastShortWeekdayAndDay(timeZone: calendar.timeZone),
+                timeLabel: hour == currentHour ? "now".localized : "\(calendar.component(.hour, from: date))h",
                 symbolName: forecast.widgetWeatherSymbolName(hour: hour),
                 temperature: temperatureText(temperature, unit: units.temperatureUnit),
                 wind: windText(wind, unit: units.windSpeedUnit),
@@ -242,8 +242,18 @@ public enum ForecastWidgetEntryBuilder {
         return value.formatted(.number.precision(.fractionLength(0)))
     }
 
-    private static func hourLabel(for date: Date) -> String {
-        "\(Calendar.current.component(.hour, from: date))h"
+    static func spotCalendar(for forecast: SpotForecast) -> Calendar {
+        var calendar = Calendar.current
+        calendar.timeZone = forecast.timezone ?? .current
+        return calendar
+    }
+
+    private static func clockText(_ date: Date, timeZone: TimeZone, showsMinutes: Bool = true) -> String {
+        var style = showsMinutes
+            ? Date.FormatStyle.dateTime.hour(.defaultDigits(amPM: .abbreviated)).minute()
+            : Date.FormatStyle.dateTime.hour(.defaultDigits(amPM: .abbreviated))
+        style.timeZone = timeZone
+        return date.formatted(style)
     }
 
     private static func nearestIndex(to target: Date?, in dates: [Date]) -> Int? {
@@ -266,6 +276,7 @@ public enum ForecastWidgetEntryBuilder {
 
     private static func hourlyForecast(for forecast: SpotForecast, currentHour: String?, unit: TemperatureUnit, limit: Int = 10, environment: AppEnvironment) -> [ForecastWidgetHour] {
         let currentOffset = Int(currentHour ?? "") ?? 0
+        let timeZone = spotCalendar(for: forecast).timeZone
         let items = forecast.steppedForecastHours(anchorHour: currentHour, step: environment.gridHourStepStore.load())
             .compactMap { hour -> (hour: String, offset: Int)? in Int(hour).map { (hour, $0) } }
             .filter { $0.offset >= currentOffset }
@@ -273,7 +284,7 @@ public enum ForecastWidgetEntryBuilder {
             .prefix(limit)
             .map { item -> (date: Date, celsius: Double, hour: ForecastWidgetHour) in
                 let date = forecast.forecastDate(hour: item.hour) ?? .now
-                let label = item.hour == currentHour ? "now".localized : date.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated)))
+                let label = item.hour == currentHour ? "now".localized : clockText(date, timeZone: timeZone, showsMinutes: false)
                 let celsius = forecast.forecast?.temperatureReal(hh: item.hour) ?? forecast.forecast?.temperature(hh: item.hour) ?? 0
                 return (
                     date: date,
@@ -290,14 +301,14 @@ public enum ForecastWidgetEntryBuilder {
             date: { $0.date },
             make: { previous, next, eventDate, symbolName in
                 let celsius = (previous.celsius + next.celsius) / 2
-                let label = eventDate.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated)).minute())
+                let label = clockText(eventDate, timeZone: timeZone)
                 return (date: eventDate, celsius: celsius, hour: ForecastWidgetHour(label: label, symbolName: symbolName, temperature: temperatureText(celsius, unit: unit)))
             }
         ).map(\.hour)
     }
 
     private static func dailyForecast(for forecast: SpotForecast, temperatureUnit: TemperatureUnit, windSpeedUnit: WindSpeedUnit) -> [ForecastWidgetDay] {
-        let calendar = Calendar.current
+        let calendar = spotCalendar(for: forecast)
         let currentOffset = Int(forecast.currentForecastHour ?? "") ?? 0
         let grouped = Dictionary(grouping: forecast.availableForecastHours) { hour in
             calendar.startOfDay(for: forecast.forecastDate(hour: hour) ?? .now)
@@ -317,7 +328,7 @@ public enum ForecastWidgetEntryBuilder {
             let representativeHour = representativeHour(among: hours, forecast: forecast)
             let label = calendar.isDateInToday(date)
                 ? "\("today".localized) \(calendar.component(.day, from: date))"
-                : date.forecastShortWeekdayAndDay()
+                : date.forecastShortWeekdayAndDay(timeZone: calendar.timeZone)
             let icon = forecast.widgetConditionIcon(hours: hours)
             return ForecastWidgetDay(
                 label: label,
@@ -336,8 +347,7 @@ public enum ForecastWidgetEntryBuilder {
 
     private static func representativeHour(among hours: [String], forecast: SpotForecast) -> String {
         let sortedHours = hours.sorted { (Int($0) ?? 0) < (Int($1) ?? 0) }
-        var calendar = Calendar.current
-        calendar.timeZone = forecast.timezone ?? .current
+        let calendar = spotCalendar(for: forecast)
         return sortedHours.min { lhs, rhs in
             let lhsHour = calendar.component(.hour, from: forecast.forecastDate(hour: lhs) ?? .now)
             let rhsHour = calendar.component(.hour, from: forecast.forecastDate(hour: rhs) ?? .now)

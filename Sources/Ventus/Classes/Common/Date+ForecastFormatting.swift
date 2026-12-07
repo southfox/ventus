@@ -8,9 +8,10 @@ import Foundation
 public extension Date {
     /// A localized, compact weekday label suitable for forecast timelines.
     /// Keeping it lowercase makes every platform's dense forecast UI consistent.
-    func forecastShortWeekday(locale: Locale = AppLanguageStore.currentLocale) -> String {
-        formatted(.dateTime.weekday(.abbreviated).locale(locale))
-            .lowercased(with: locale)
+    func forecastShortWeekday(locale: Locale = AppLanguageStore.currentLocale, timeZone: TimeZone = .current) -> String {
+        var style = Date.FormatStyle.dateTime.weekday(.abbreviated).locale(locale)
+        style.timeZone = timeZone
+        return formatted(style).lowercased(with: locale)
     }
 
     func forecastShortWeekdayAndDay(locale: Locale = AppLanguageStore.currentLocale, timeZone: TimeZone = .current) -> String {
