@@ -19,7 +19,6 @@ permissions:
 jobs:
   changes:
     name: Detect changes
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -124,7 +123,7 @@ jobs:
   swift:
     name: Analyze (swift)
     needs: changes
-    if: needs.changes.outputs.apple == 'true'
+    if: github.event_name != 'pull_request' && needs.changes.outputs.apple == 'true'
     runs-on: macos-26
     timeout-minutes: 240
     permissions:
