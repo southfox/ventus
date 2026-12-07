@@ -194,7 +194,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private var environment: AppEnvironment?
-    private var hasPresentedDemoSession = false
 
     func scene(
         _ scene: UIScene,
@@ -216,7 +215,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
         self.environment = environment
-        presentDemoSessionIfNeeded()
     }
 
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
@@ -225,7 +223,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         openForecast(from: userActivity.webpageURL, in: environment)
         window?.rootViewController = UIHostingController(rootView: ForecastDashboardView(environment: environment))
-        presentDemoSessionIfNeeded()
     }
 
     private func openForecast(from url: URL?, in environment: AppEnvironment) {
@@ -233,29 +230,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
               let host = url.host?.lowercased(),
               VentusForecastLink.hosts.contains(host) else { return }
 
-        if let demoSession = AppClipDemoSession(invocationURL: url) {
-            demoSession.save()
-            return
-        }
-
         guard let link = VentusForecastLink(url: url) else { return }
 
         environment.selectedSpotStore.save(link.spotId)
-    }
-
-    private func presentDemoSessionIfNeeded() {
-        guard !hasPresentedDemoSession,
-              let session = AppClipDemoSession.load(),
-              let rootViewController = window?.rootViewController else { return }
-
-        hasPresentedDemoSession = true
-        let alert = UIAlertController(
-            title: "Demo session received",
-            message: "Flow: \(session.flowType)\nToken: \(session.displayToken)\n\nThis is a local test value, not a signed-in account.",
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        rootViewController.present(alert, animated: true)
     }
 }
 
