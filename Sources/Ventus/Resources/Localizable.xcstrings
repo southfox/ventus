@@ -589,6 +589,35 @@
         }
       }
     },
+    "Choose the view Ventus opens with, Dashboard, Grid, Graph or Overview, and the forecast hour step: every hour, or every few hours for a longer view." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Ansicht, mit der Ventus startet (Dashboard, Tabelle, Diagramm oder Übersicht), und den Stundenabstand der Vorhersage: stündlich oder alle paar Stunden für einen längeren Überblick."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige la vista con la que se abre Ventus (Panel, Grilla, Gráfico o Resumen) y el intervalo de horas del pronóstico: cada hora, o cada pocas horas para ver más días."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez la vue à l'ouverture de Ventus (Tableau de bord, Grille, Graphique ou Aperçu) et le pas horaire des prévisions : chaque heure, ou toutes les quelques heures pour voir plus loin."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha a tela com que o Ventus abre (Painel, Grade, Gráfico ou Visão geral) e o intervalo de horas da previsão: a cada hora, ou a cada poucas horas para ver mais dias."
+          }
+        }
+      }
+    },
     "Colors and units" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1455,6 +1484,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seus limites"
+          }
+        }
+      }
+    },
+    "Layout and hours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansicht und Stunden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diseño y horas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affichage et heures"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout e horas"
           }
         }
       }
