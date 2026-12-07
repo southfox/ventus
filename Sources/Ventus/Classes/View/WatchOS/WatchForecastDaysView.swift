@@ -62,7 +62,7 @@ struct WatchForecastDaysView: View {
                 let hour = representativeHour(in: hours)
                 let label = calendar.isDateInToday(date)
                     ? "\("today".localized) \(calendar.component(.day, from: date))"
-                    : date.forecastShortWeekdayAndDay()
+                    : date.forecastShortWeekdayAndDay(timeZone: calendar.timeZone)
                 let icon = forecast.widgetConditionIcon(hours: hours)
                 return WatchForecastDay(
                     label: label,

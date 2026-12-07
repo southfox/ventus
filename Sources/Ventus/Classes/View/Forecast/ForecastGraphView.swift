@@ -187,7 +187,8 @@ public struct ForecastGraphView: View {
                         temperatureColorStops: Self.colorStops(from: temperatureColors, thresholdScale: 1),
                         temperatureUnitLabel: temperatureUnit.label,
                         temperatureToCelsius: temperatureToCelsius,
-                        waveUnitLabel: waveHeightUnit.label
+                        waveUnitLabel: waveHeightUnit.label,
+                        timeZone: forecast.timezone ?? .autoupdatingCurrent
                     )
                     .frame(maxHeight: .infinity)
                 }
