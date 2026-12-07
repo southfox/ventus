@@ -123,6 +123,7 @@ class ForecastWidget : GlanceAppWidget() {
             val selectedModels = prefs.getString("selected_models_$spotId").first()
                 ?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
             val forecast = repo.getForecastAllModels(spotId, username, password)
+                .withMix(fineTune, mixMode)
                 .restrictedTo(selectedModels, fineTune)
                 .withMix(fineTune, mixMode)
             val built = ForecastWidgetEntryBuilder.build(context, forecast, ForecastUnitPreferences(temperatureUnit = tempUnit, windSpeedUnit = windUnit))
