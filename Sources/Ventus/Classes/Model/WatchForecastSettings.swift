@@ -3,7 +3,7 @@ import Foundation
 public enum WatchForecastSettings {
     static let selectionsKey = "watchSelectedModelsBySpot"
     static let selectionLimit = 30
-    nonisolated(unsafe) public static var store: UserDefaults = .standard
+    nonisolated(unsafe) public static var store: UserDefaults = ForecastPrecipitationPreferences.store
 
     public static func selectedModelIDs(forSpot spotID: String) -> [String] {
         selections().first { $0.spotID == spotID }?.modelIDs ?? []
@@ -17,6 +17,10 @@ public enum WatchForecastSettings {
         entries.insert((spotID, modelIDs), at: 0)
         save(Array(entries.prefix(selectionLimit)))
         return true
+    }
+
+    public static func clear() {
+        store.removeObject(forKey: selectionsKey)
     }
 
     static func contextValue() -> [[String: Any]] {

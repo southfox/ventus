@@ -37,6 +37,7 @@ public final class WindguruAccount: ObservableObject {
         self.isProUser = isProUser
         try? credentialStore.saveActiveUsername(username)
         try? credentialStore.saveActiveProUser(isProUser)
+        WatchForecastSettings.clear()
 #if canImport(WatchConnectivity) && os(iOS)
         WatchAccountSync.shared.sendAccount()
 #endif
@@ -58,6 +59,7 @@ public final class WindguruAccount: ObservableObject {
         profile = nil
         credentialStore.removeActiveUsername()
         credentialStore.removeActiveProUser()
+        WatchForecastSettings.clear()
 #if canImport(WatchConnectivity) && os(iOS)
         WatchAccountSync.shared.sendAccount()
 #endif

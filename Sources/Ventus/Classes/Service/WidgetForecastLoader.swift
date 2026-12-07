@@ -37,6 +37,10 @@ public enum WidgetForecastLoader {
 
 public extension AppEnvironment {
     func selectedModelIDs(forSpot spotID: String) -> [String] {
-        forecastCacheStore.loadRecent(for: RecentForecastCache<Int>.spotKey(spotID))?.selectedModelIDs ?? []
+#if os(watchOS)
+        let synced = WatchForecastSettings.selectedModelIDs(forSpot: spotID)
+        if !synced.isEmpty { return synced }
+#endif
+        return forecastCacheStore.loadRecent(for: RecentForecastCache<Int>.spotKey(spotID))?.selectedModelIDs ?? []
     }
 }

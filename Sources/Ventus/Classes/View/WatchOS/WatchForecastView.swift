@@ -250,7 +250,7 @@ public struct WatchForecastView: View {
             let service = forecastService
             let modelIDs = WatchForecastSettings.selectedModelIDs(forSpot: spotID)
             var loaded: SpotForecast?
-            if modelIDs.count > 1 {
+            if !modelIDs.isEmpty {
                 loaded = await WidgetForecastLoader.forecast(modelIDs: modelIDs) { modelID in
                     try? await service.bestForecast(bySpotId: spotID, model: modelID, username: username, password: password)
                 }
@@ -268,7 +268,7 @@ public struct WatchForecastView: View {
                     forecast: forecast,
                     modelForecasts: [forecast],
                     availableModelIDs: forecast.forecasts.compactMap(\.model),
-                    selectedModelIDs: modelIDs.count > 1 ? modelIDs : (forecast.model.map { [$0] } ?? []),
+                    selectedModelIDs: modelIDs.isEmpty ? (forecast.model.map { [$0] } ?? []) : modelIDs,
                     coordinateLocationName: nil,
                     fetchedAt: .now
                 ), for: key)
