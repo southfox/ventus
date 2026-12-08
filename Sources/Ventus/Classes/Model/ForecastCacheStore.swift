@@ -40,6 +40,7 @@ protocol ForecastCacheStoring: Sendable {
     func loadRecent(for key: String) -> StoredRecentForecast?
     func pruneRecent(keeping limit: Int, maxAge: TimeInterval, now: Date)
     func clearRecent()
+    func recentForecasts() -> [SpotForecast]
 }
 
 final class ForecastCacheStore: ForecastCacheStoring, @unchecked Sendable {
@@ -143,6 +144,16 @@ extension ForecastCacheStore {
         let context = ModelContext(container)
         recentRecords(in: context).forEach { context.delete($0) }
         try? context.save()
+    }
+
+    func recentForecasts() -> [SpotForecast] {
+        let context = ModelContext(container)
+        return recentRecords(in: context)
+            .sorted { $0.savedAt > $1.savedAt }
+            .compactMap { record in
+                (try? JSONDecoder().decode(RecentPayload.self, from: record.payload))
+                    .flatMap { ForecastCacheCodec.decode($0.forecast) }
+            }
     }
 
     private func recentRecords(in context: ModelContext) -> [ForecastCacheRecord] {

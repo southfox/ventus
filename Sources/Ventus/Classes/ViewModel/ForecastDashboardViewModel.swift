@@ -104,6 +104,7 @@ public final class ForecastDashboardViewModel: ObservableObject {
         self.gridHourStepStore = environment.gridHourStepStore
         self.severeWeatherNotifier = environment.severeWeatherNotifier
         self.preferencesProvider = preferencesProvider
+        SpotCoordinateMigration.run(locations: environment.savedMapLocationStore, cache: environment.forecastCacheStore)
         savedMapLocations = environment.savedMapLocationStore.load()
         let unitPreferences = environment.ventusForecastUnitStore.load(fallback: preferencesProvider.forecastUnitPreferences)
         temperatureUnit = unitPreferences.temperatureUnit
