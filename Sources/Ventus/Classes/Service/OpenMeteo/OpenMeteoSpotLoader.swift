@@ -36,6 +36,19 @@ public enum OpenMeteoSpotLoader {
         return (try? SpotForecast.blended(forecasts)) ?? first
     }
 
+    public static func forecastWithModels(
+        at location: ForecastLocation,
+        modelIDs: [String],
+        provider: any ForecastProviding = OpenMeteoForecastService()
+    ) async -> SpotForecast? {
+        guard let forecasts = try? await provider.modelForecasts(at: location, modelIDs: modelIDs)
+            .filter({ !$0.availableForecastHours.isEmpty }),
+              let first = forecasts.first else { return nil }
+        guard forecasts.count > 1, let blend = try? SpotForecast.blended(forecasts) else { return first }
+        blend.forecasts.append(contentsOf: forecasts.flatMap(\.forecasts))
+        return blend
+    }
+
     static func alertForecasts(
         for alerts: [ForecastAlert],
         at location: ForecastLocation,

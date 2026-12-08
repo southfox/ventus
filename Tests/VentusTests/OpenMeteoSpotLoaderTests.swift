@@ -47,6 +47,17 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
         XCTAssertNil(failed)
     }
 
+    func testWatchForecastKeepsEachModelBesideTheBlend() async {
+        let place = ForecastLocation(latitude: 1, longitude: 2, name: "X")
+        let two = #"{"latitude":1,"longitude":2,"utc_offset_seconds":0,"hourly":{"time":[1765180800,1765184400],"wind_speed_10m_gfs_seamless":[4,6],"wind_speed_10m_icon_seamless":[8,10]}}"#
+        let forecast = await OpenMeteoSpotLoader.forecastWithModels(at: place, modelIDs: ["9001", "9004"], provider: service(two))
+        XCTAssertEqual(forecast?.model, SpotForecast.blendedModelID)
+        XCTAssertEqual(forecast?.forecasts.compactMap(\.model), [SpotForecast.blendedModelID, "9001", "9004"])
+        XCTAssertEqual(forecast?.forecast?.windSpeed(hh: "1"), 8)
+        forecast?.currentModel = "9004"
+        XCTAssertEqual(forecast?.forecast?.windSpeed(hh: "1"), 10)
+    }
+
     func testCityTableMatchesTheWebsite() throws {
         let script = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Website/public/cities.js"), encoding: .utf8)
         let websiteIDs = script.matches(of: /id: (\d+)/).map { String($0.1) }
