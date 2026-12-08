@@ -49,6 +49,37 @@ final class DashboardOpenMeteoTests: XCTestCase {
         XCTAssertNotNil(viewModel.errorMessage)
     }
 
+    @MainActor
+    func testSavedSpotsLoadFromOpenMeteoUnderTheirSpotNumber() async throws {
+        let provider = FakeForecastProvider()
+        let viewModel = ForecastDashboardViewModel(forecastService: ForecastWindguruMockup(), forecastProvider: provider, environment: .preview)
+        let account = WindguruAccount(credentialStore: SignedOutCredentials())
+
+        let loaded = await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, isChangingSpot: true, persistSelection: true, forceRefresh: true, account: account)
+        XCTAssertTrue(loaded)
+        let request = await provider.lastRequest
+        XCTAssertEqual(request?.location.name, "Bariloche")
+        XCTAssertEqual(request?.location.spotID, SavedMapLocationStore.primarySpotID)
+        XCTAssertEqual(request?.modelIDs, OpenMeteoModel.defaultModels)
+        XCTAssertEqual(viewModel.forecast?.identifier, SavedMapLocationStore.primarySpotID)
+        XCTAssertEqual(viewModel.displayedForecastSpotID, SavedMapLocationStore.primarySpotID)
+        XCTAssertEqual(viewModel.selectedModelIDs, ["3", "101"])
+        XCTAssertEqual(Set(viewModel.usableModelIDs), Set(OpenMeteoModel.catalog.map(\.id)))
+
+        await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, modelIDs: ["103", "45"], isChangingSpot: false, persistSelection: true, forceRefresh: true, account: account)
+        let narrowed = await provider.lastRequest
+        XCTAssertEqual(narrowed?.modelIDs, ["103"])
+    }
+
+    @MainActor
+    func testSpotsWithoutCoordinatesKeepTheOldPath() async {
+        let provider = FakeForecastProvider()
+        let viewModel = ForecastDashboardViewModel(forecastService: ForecastWindguruMockup(), forecastProvider: provider, environment: .preview)
+        await viewModel.loadForecast(spotID: "12345", isChangingSpot: true, persistSelection: false, forceRefresh: true, account: WindguruAccount(credentialStore: SignedOutCredentials()))
+        let request = await provider.lastRequest
+        XCTAssertNil(request)
+    }
+
     func testModelForecastsAreSplitPerModel() async throws {
         let body = #"{"latitude":1,"longitude":2,"utc_offset_seconds":0,"hourly":{"time":[1765180800,1765184400],"wind_speed_10m_gfs_seamless":[5,6],"wind_speed_10m_icon_seamless":[7,8]}}"#
         let service = OpenMeteoForecastService { url in
@@ -81,7 +112,7 @@ private actor FakeForecastProvider: ForecastProviding {
         if failing { throw OpenMeteoError.http(500) }
         return try ["3", "101"].map { id in
             let map: [String: Any] = [
-                "id_spot": location.id, "spotname": location.name, "country": "",
+                "id_spot": location.spotID ?? "0", "spotname": location.name, "country": "",
                 "lat": location.latitude, "lon": location.longitude, "tz": "UTC", "models": [Int(id)!],
                 "forecast": [id: ["initstamp": 1_765_180_800, "model_name": id, "WINDSPD": ["0": 5.0, "1": 6.0], "TMP": ["0": 10.0, "1": 11.0]]],
             ]

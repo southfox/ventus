@@ -468,88 +468,99 @@ public final class ForecastDashboardViewModel: ObservableObject {
             let configuredModelIDs = modelIDs ?? (isChangingSpot ? [] : selectedModelIDs)
             let isDiscoveringSpotModels = configuredModelIDs.isEmpty
             let requestedModelIDs: [String]
-            if configuredModelIDs.isEmpty {
-                let spotInfo = try await spotInfoLoader(spotID)
-                let spotModelIDs = spotInfo?.currentModels.map(String.init) ?? []
+            var validForecasts = [SpotForecast]()
+            let openMeteoLocation = OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: savedMapLocations)
+            if let openMeteoLocation {
+                let knownModelIDs = configuredModelIDs.filter { OpenMeteoModel.model(id: $0) != nil }
+                requestedModelIDs = knownModelIDs.isEmpty ? OpenMeteoModel.defaultModels : knownModelIDs
+                validForecasts = try await forecastProvider.modelForecasts(at: openMeteoLocation, modelIDs: requestedModelIDs)
+                    .filter { !$0.availableForecastHours.isEmpty }
+                try Task.checkCancellation()
+                guard let first = validForecasts.first else { throw CustomError.notMappeable }
+                forecast = validForecasts.count == 1 ? first : try SpotForecast.blended(validForecasts)
+            } else {
+                if configuredModelIDs.isEmpty {
+                    let spotInfo = try await spotInfoLoader(spotID)
+                    let spotModelIDs = spotInfo?.currentModels.map(String.init) ?? []
+                    if account.isProUser,
+                       account.isAuthenticated,
+                       let coordinate = spotInfo?.location?.coordinate {
+                        let coordinateModelIDs = (try? await loadModelIDs(
+                            latitude: coordinate.latitude,
+                            longitude: coordinate.longitude
+                        )) ?? []
+                        requestedModelIDs = orderedUnique(coordinateModelIDs + spotModelIDs)
+                    } else {
+                        requestedModelIDs = spotModelIDs
+                    }
+                } else {
+                    requestedModelIDs = configuredModelIDs
+                }
+
+                let selectedForecastLoader: @MainActor (String?) async throws -> SpotForecast?
                 if account.isProUser,
                    account.isAuthenticated,
-                   let coordinate = spotInfo?.location?.coordinate {
-                    let coordinateModelIDs = (try? await loadModelIDs(
-                        latitude: coordinate.latitude,
-                        longitude: coordinate.longitude
-                    )) ?? []
-                    requestedModelIDs = orderedUnique(coordinateModelIDs + spotModelIDs)
-                } else {
-                    requestedModelIDs = spotModelIDs
-                }
-            } else {
-                requestedModelIDs = configuredModelIDs
-            }
-
-            let selectedForecastLoader: @MainActor (String?) async throws -> SpotForecast?
-            if account.isProUser,
-               account.isAuthenticated,
-               let password = account.password,
-               !account.username.isEmpty {
-                selectedForecastLoader = { modelID in
-                    // A stored PRO flag can temporarily be stale (for example,
-                    // after reconnecting before the profile has been refreshed).
-                    // A permission response from wforecast must not block the
-                    // normal spot forecast that is still available publicly.
-                    do {
-                        if let proForecast = try await self.proSpotForecastLoader(
-                            spotID,
-                            modelID,
-                            account.username,
-                            password
-                        ) {
-                            return proForecast
+                   let password = account.password,
+                   !account.username.isEmpty {
+                    selectedForecastLoader = { modelID in
+                        // A stored PRO flag can temporarily be stale (for example,
+                        // after reconnecting before the profile has been refreshed).
+                        // A permission response from wforecast must not block the
+                        // normal spot forecast that is still available publicly.
+                        do {
+                            if let proForecast = try await self.proSpotForecastLoader(
+                                spotID,
+                                modelID,
+                                account.username,
+                                password
+                            ) {
+                                return proForecast
+                            }
+                        } catch {
+                            return try await self.forecastLoader(spotID, modelID)
                         }
-                    } catch {
                         return try await self.forecastLoader(spotID, modelID)
                     }
-                    return try await self.forecastLoader(spotID, modelID)
-                }
-            } else {
-                selectedForecastLoader = { modelID in
-                    try await self.forecastLoader(spotID, modelID)
-                }
-            }
-
-            var validForecasts = [SpotForecast]()
-            var lastModelError: Error?
-            for modelID in requestedModelIDs {
-                do {
-                    if let loadedForecast = try await selectedForecastLoader(modelID),
-                       !loadedForecast.availableForecastHours.isEmpty {
-                        validForecasts.append(loadedForecast)
+                } else {
+                    selectedForecastLoader = { modelID in
+                        try await self.forecastLoader(spotID, modelID)
                     }
-                } catch {
-                    lastModelError = error
                 }
-            }
 
-            try Task.checkCancellation()
-
-            if validForecasts.isEmpty, configuredModelIDs.isEmpty,
-               let loadedForecast = try await selectedForecastLoader(nil),
-               !loadedForecast.availableForecastHours.isEmpty {
-                forecast = loadedForecast
-            } else if validForecasts.count == 1 {
-                forecast = validForecasts[0]
-            } else if validForecasts.count > 1 {
-                forecast = try SpotForecast.blended(validForecasts)
-            } else if configuredModelIDs.isEmpty {
-                guard let loadedForecast = try await selectedForecastLoader(nil),
-                      !loadedForecast.availableForecastHours.isEmpty else {
-                    throw lastModelError ?? CustomError.unexpected(
-                        code: nil,
-                        message: "Windguru returned no usable forecast hours."
-                    )
+                var lastModelError: Error?
+                for modelID in requestedModelIDs {
+                    do {
+                        if let loadedForecast = try await selectedForecastLoader(modelID),
+                           !loadedForecast.availableForecastHours.isEmpty {
+                            validForecasts.append(loadedForecast)
+                        }
+                    } catch {
+                        lastModelError = error
+                    }
                 }
-                forecast = loadedForecast
-            } else {
-                throw lastModelError ?? CustomError.notMappeable
+
+                try Task.checkCancellation()
+
+                if validForecasts.isEmpty, configuredModelIDs.isEmpty,
+                   let loadedForecast = try await selectedForecastLoader(nil),
+                   !loadedForecast.availableForecastHours.isEmpty {
+                    forecast = loadedForecast
+                } else if validForecasts.count == 1 {
+                    forecast = validForecasts[0]
+                } else if validForecasts.count > 1 {
+                    forecast = try SpotForecast.blended(validForecasts)
+                } else if configuredModelIDs.isEmpty {
+                    guard let loadedForecast = try await selectedForecastLoader(nil),
+                          !loadedForecast.availableForecastHours.isEmpty else {
+                        throw lastModelError ?? CustomError.unexpected(
+                            code: nil,
+                            message: "Windguru returned no usable forecast hours."
+                        )
+                    }
+                    forecast = loadedForecast
+                } else {
+                    throw lastModelError ?? CustomError.notMappeable
+                }
             }
 
             guard let forecast else { return false }
@@ -562,9 +573,11 @@ public final class ForecastDashboardViewModel: ObservableObject {
             // Available models and selected models are deliberately separate.
             // A refresh for a smaller selected set must not make deselected
             // models disappear from the grid selector.
-            let availableSpotModelIDs = isDiscoveringSpotModels
-                ? orderedUnique(requestedModelIDs + currentSpotModelIDs)
-                : orderedUnique((modelIDsBySpot[spotID] ?? []) + requestedModelIDs)
+            let availableSpotModelIDs = openMeteoLocation != nil
+                ? orderedUnique(currentSpotModelIDs + OpenMeteoModel.catalog.map(\.id))
+                : isDiscoveringSpotModels
+                    ? orderedUnique(requestedModelIDs + currentSpotModelIDs)
+                    : orderedUnique((modelIDsBySpot[spotID] ?? []) + requestedModelIDs)
             modelIDsBySpot[spotID] = availableSpotModelIDs
             selectedModelIDsBySpot[spotID] = currentSpotModelIDs
             if persistSelection {

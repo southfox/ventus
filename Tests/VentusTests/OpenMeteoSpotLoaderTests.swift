@@ -9,6 +9,7 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
         XCTAssertEqual(fromSaved.name, "Dina Huapi")
         XCTAssertEqual(fromSaved.region, "Río Negro")
         XCTAssertEqual(fromSaved.latitude, -41.07)
+        XCTAssertEqual(fromSaved.spotID, "777")
 
         let primary = try XCTUnwrap(OpenMeteoSpotLoader.location(forSpotID: SavedMapLocationStore.primarySpotID))
         XCTAssertEqual(primary.name, "Bariloche")
@@ -16,6 +17,7 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
 
         let coordinate = try XCTUnwrap(OpenMeteoSpotLoader.location(forSpotID: "-38.0055, -57.5426"))
         XCTAssertEqual(coordinate.id, "-38.0055,-57.5426")
+        XCTAssertNil(coordinate.spotID)
 
         XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "12345"))
         XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "0"))

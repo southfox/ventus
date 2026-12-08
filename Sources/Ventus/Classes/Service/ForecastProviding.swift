@@ -7,14 +7,16 @@ public struct ForecastLocation: Sendable, Hashable, Codable {
     public let region: String?
     public let country: String?
     public let timeZone: String?
+    public let spotID: String?
 
-    public init(latitude: Double, longitude: Double, name: String, region: String? = nil, country: String? = nil, timeZone: String? = nil) {
+    public init(latitude: Double, longitude: Double, name: String, region: String? = nil, country: String? = nil, timeZone: String? = nil, spotID: String? = nil) {
         self.latitude = latitude
         self.longitude = longitude
         self.name = name
         self.region = region
         self.country = country
         self.timeZone = timeZone
+        self.spotID = spotID
     }
 
     public var id: String { Self.id(latitude: latitude, longitude: longitude) }
