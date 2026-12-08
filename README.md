@@ -160,6 +160,9 @@ Ventus is available under the MIT license. See [LICENSE](LICENSE). The license c
 
 Forecasts, spots and models are provided by [Windguru](https://www.windguru.cz/), which compiles numerical weather models from national weather services and other providers. Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.
 
+## Last test fight build
+Version 1.1.0 - Build 108 (Discontinued)
+
 ## Author
 
 southfox — javier.fuchs@gmail.com
