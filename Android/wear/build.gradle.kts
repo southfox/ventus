@@ -5,6 +5,9 @@ plugins {
 }
 
 android {
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
     namespace = "org.forescoop.ventus.wear"
     compileSdk = 37
 

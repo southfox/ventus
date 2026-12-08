@@ -9,6 +9,9 @@ if (file("google-services.json").exists()) {
 }
 
 android {
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
     namespace = "org.forescoop.ventus"
     compileSdk = 37
 
