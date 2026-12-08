@@ -75,7 +75,9 @@
     "or": "ou",
     "get support": "obtenir de l’aide",
     "Ventus for iPhone, iPad, Mac and Apple Watch uses Firebase Analytics and Crashlytics to understand app usage and diagnose reliability issues. These services may process a device-generated identifier, diagnostic data, and app interaction data. Ventus for Android uses Firebase Remote Config to download app settings and forecast tuning, which processes a Firebase installation identifier; it does not use analytics or advertising. On Android, Windguru credentials are stored encrypted on the device. Ventus does not sell personal information.": "Ventus pour iPhone, iPad, Mac et Apple Watch utilise Firebase Analytics et Crashlytics pour comprendre l’utilisation de l’app et diagnostiquer les problèmes de fiabilité. Ces services peuvent traiter un identifiant généré par l’appareil, des données de diagnostic et des données d’interaction avec l’app. Ventus pour Android utilise Firebase Remote Config pour télécharger les réglages de l’app et l’ajustement des prévisions, ce qui traite un identifiant d’installation Firebase ; il n’utilise ni analyse ni publicité. Sur Android, les identifiants Windguru sont stockés chiffrés sur l’appareil. Ventus ne vend pas d’informations personnelles.",
-    "Last updated: December 7, 2026": "Dernière mise à jour : 7 décembre 2026"
+    "Last updated: December 7, 2026": "Dernière mise à jour : 7 décembre 2026",
+    "Ventus is being updated with a new forecast source, so it isn’t available on the App Store right now. It will be back soon.": "Ventus passe à une nouvelle source de prévisions et n’est donc pas disponible sur l’App Store pour le moment. Il sera bientôt de retour.",
+    "Back soon on the App Store": "Bientôt de retour sur l’App Store"
   },
   "regions": {
     "Africa": "Afrique",
