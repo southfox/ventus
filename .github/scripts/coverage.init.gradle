@@ -1,0 +1,7 @@
+allprojects {
+    ['com.android.library', 'com.android.application'].each { id ->
+        plugins.withId(id) {
+            android.buildTypes.debug.enableUnitTestCoverage = true
+        }
+    }
+}

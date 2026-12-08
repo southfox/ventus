@@ -37,7 +37,7 @@ jobs:
           mkdir -p test-results
           set +e
           set -o pipefail
-          swift test --configuration debug --parallel --xunit-output test-results/tests.xml 2>&1 | tee test-results/output.log
+          swift test --configuration debug --parallel --enable-code-coverage --xunit-output test-results/tests.xml 2>&1 | tee test-results/output.log
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Build test report
@@ -55,6 +55,20 @@ jobs:
         with:
           header: swift-tests
           path: test-report.md
+
+      - name: Build coverage report
+        id: coverage
+        if: always() && steps.tests.outputs.exit_code == '0'
+        run: |
+          python3 .github/scripts/coverage-report.py --swift "$(swift test --configuration debug --show-codecov-path)" --output coverage-swift.md
+          cat coverage-swift.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment coverage on PR
+        if: always() && steps.coverage.outcome == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: coverage-swift
+          path: coverage-swift.md
 
       - uses: actions/upload-artifact@v4
         if: always()
