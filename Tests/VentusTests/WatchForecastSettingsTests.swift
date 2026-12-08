@@ -4,17 +4,18 @@ import XCTest
 final class WatchForecastSettingsTests: XCTestCase {
     private var defaults: UserDefaults!
     private var previous: UserDefaults!
+    private var suiteName = ""
 
     override func setUp() {
-        defaults = UserDefaults(suiteName: "WatchForecastSettingsTests")
-        defaults.removePersistentDomain(forName: "WatchForecastSettingsTests")
+        suiteName = "WatchForecastSettingsTests.\(UUID().uuidString)"
+        defaults = UserDefaults(suiteName: suiteName)
         previous = WatchForecastSettings.store
         WatchForecastSettings.store = defaults
     }
 
     override func tearDown() {
         WatchForecastSettings.store = previous
-        defaults.removePersistentDomain(forName: "WatchForecastSettingsTests")
+        defaults.removePersistentDomain(forName: suiteName)
     }
 
     func testRemembersTheLatestSelectionPerSpot() {
@@ -37,7 +38,7 @@ final class WatchForecastSettingsTests: XCTestCase {
     func testAppliesTheContextSentByThePhone() {
         WatchForecastSettings.remember(["3", "45"], forSpot: "64141")
         let context = WatchForecastSettings.contextValue()
-        defaults.removePersistentDomain(forName: "WatchForecastSettingsTests")
+        defaults.removePersistentDomain(forName: suiteName)
         WatchForecastSettings.apply(contextValue: context)
         XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "64141"), ["3", "45"])
         WatchForecastSettings.apply(contextValue: "invalid")
