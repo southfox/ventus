@@ -162,4 +162,4 @@ Forecasts, spots and models are provided by [Windguru](https://www.windguru.cz/)
 
 ## Author
 
-southfox — javier.fuchs@gmail.com
+southfox — admin@ventus.ar
