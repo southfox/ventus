@@ -1086,7 +1086,7 @@ public struct WindguruSpotPicker: View {
         let term = trimmedQuery
         errorMessage = nil
         let runsRemote = term.count >= 2 && !term.allSatisfy(\.isNumber)
-        isSearchingSpots = runsRemote
+        isSearchingSpots = runsRemote && purpose != .chooseLocation
         isSearchingPlaces = runsRemote && purpose == .chooseLocation
         guard runsRemote else { return }
         try? await Task.sleep(for: .milliseconds(350))
@@ -1098,10 +1098,10 @@ public struct WindguruSpotPicker: View {
     private func submitSearchField() async {
         let term = trimmedQuery
         guard !term.isEmpty else { return }
-        if term.allSatisfy(\.isNumber) {
+        if term.allSatisfy(\.isNumber), purpose != .chooseLocation {
             await chooseSpotID()
-        } else {
-            isSearchingSpots = true
+        } else if !term.allSatisfy(\.isNumber) {
+            isSearchingSpots = purpose != .chooseLocation
             isSearchingPlaces = purpose == .chooseLocation
             await runRemoteSearch(term)
         }
@@ -1110,7 +1110,9 @@ public struct WindguruSpotPicker: View {
     @MainActor
     private func runRemoteSearch(_ term: String) async {
         if purpose == .chooseLocation {
-            Task { await searchPlaces(term) }
+            await searchPlaces(term)
+            isSearchingSpots = false
+            return
         }
         do {
             let results = try await viewModel.searchSpots(term)?.allSpots ?? []
