@@ -50,7 +50,6 @@ public struct WatchForecastView: View {
                     WatchLocationPicker(
                         locations: locations,
                         selectedSpotID: selectedSpotID,
-                        forecastService: forecastService,
                         select: select,
                         add: add
                     )

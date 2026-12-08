@@ -96,7 +96,6 @@ struct WatchForecastAlertFormView: View {
                 WatchLocationPicker(
                     locations: environment.watchLocationStore.load(),
                     selectedSpotID: draft.spotID,
-                    forecastService: forecastService,
                     select: { location in
                         selectSpot(location)
                         isPresentingSpotPicker = false

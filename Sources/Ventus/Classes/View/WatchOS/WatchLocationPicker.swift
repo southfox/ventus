@@ -37,7 +37,6 @@ final class WatchLocationStore: WatchLocationStoring, @unchecked Sendable {
 struct WatchLocationPicker: View {
     let locations: [WatchLocation]
     let selectedSpotID: String
-    let forecastService: ForecastWindguruProtocol
     let select: (WatchLocation) -> Void
     let add: (WatchLocation) -> Void
 
@@ -58,69 +57,56 @@ struct WatchLocationPicker: View {
             }
             HStack {
                 Spacer()
-                NavigationLink { WatchSpotSearchView(forecastService: forecastService, add: add) } label: { Image(systemName: "plus.circle.fill").font(.title3) }
-                    .accessibilityLabel("Search and add Windguru spot")
+                NavigationLink { WatchPlaceSearchView(add: add) } label: { Image(systemName: "plus.circle.fill").font(.title3) }
+                    .accessibilityLabel("Search and add a place")
                 Spacer()
             }
         }
         .navigationTitle("Location")
         .forecastAccessibilityContainer(
             "Watch locations",
-            hint: "Select a saved location or search Windguru spots by name.",
+            hint: "Select a saved location or search places by name.",
             identifier: "watch.locations"
         )
     }
 }
 
-private struct WatchSpotSearchView: View {
+private struct WatchPlaceSearchView: View {
     @Environment(\.dismiss) private var dismiss
-    let forecastService: ForecastWindguruProtocol
+    var provider: any ForecastProviding = OpenMeteoForecastService()
     @State private var query = ""
-    @State private var spotID = ""
-    @State private var results = [SpotOwner]()
+    @State private var results = [ForecastLocation]()
     @State private var isSearching = false
     @State private var errorMessage: String?
     let add: (WatchLocation) -> Void
 
     var body: some View {
         List {
-            Section("Search Windguru") {
-                TextField("Spot name", text: $query)
+            Section("Search places") {
+                TextField("Place name", text: $query)
                     .onSubmit { Task { await search() } }
                 Button("Search", systemImage: "magnifyingglass") {
                     Task { await search() }
                 }
-                .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSearching)
-                if isSearching { ProgressView("Searching spots…") }
-                if let errorMessage { Text(errorMessage).font(.footnote).foregroundStyle(.red) }
+                .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).count < 2 || isSearching)
+                if isSearching { ProgressView("Searching places…") }
+                if let errorMessage { Text(LocalizedStringKey(errorMessage)).font(.footnote).foregroundStyle(.red) }
             }
 
             if !results.isEmpty {
                 Section("Results") {
-                    ForEach(results, id: \.identifier) { spot in
+                    ForEach(results, id: \.id) { place in
                         Button {
-                            guard let identifier = spot.identifier else { return }
-                            add(WatchLocation(spotID: identifier, name: spot.name ?? "Windguru spot"))
+                            add(WatchLocation(spotID: place.id, name: place.name))
                             dismiss()
                         } label: {
                             VStack(alignment: .leading) {
-                                Text(spot.name ?? "Windguru spot")
-                                Text(spot.countryName ?? "").font(.caption).foregroundStyle(.secondary)
+                                Text(place.name)
+                                Text(place.subtitle).font(.caption).foregroundStyle(.secondary)
                             }
                         }
                     }
                 }
-            }
-
-            Section("Add by ID") {
-                TextField("Windguru spot ID", text: $spotID)
-                Button("Add spot ID", systemImage: "checkmark.circle.fill") {
-                    let identifier = spotID.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard !identifier.isEmpty else { return }
-                    add(WatchLocation(spotID: identifier, name: "Windguru spot #\(identifier)"))
-                    dismiss()
-                }
-                .disabled(spotID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
         }
         .navigationTitle("Add location")
@@ -129,15 +115,16 @@ private struct WatchSpotSearchView: View {
     @MainActor
     private func search() async {
         let searchTerm = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !searchTerm.isEmpty else { return }
+        guard searchTerm.count >= 2 else { return }
         isSearching = true
         errorMessage = nil
         defer { isSearching = false }
         do {
-            results = try await forecastService.searchSpots(byLocation: searchTerm)?.allSpots ?? []
-            if results.isEmpty { errorMessage = "No spots found." }
+            results = try await provider.searchPlaces(searchTerm)
+            if results.isEmpty { errorMessage = "No places found." }
         } catch {
-            errorMessage = "Couldn’t search spots."
+            results = []
+            errorMessage = "Couldn’t search places."
         }
     }
 }
