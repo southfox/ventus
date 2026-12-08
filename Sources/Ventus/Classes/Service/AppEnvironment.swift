@@ -23,7 +23,6 @@ public final class AppEnvironment: Sendable {
     let forecastCacheStore: ForecastCacheStoring
     public let windguruCredentialStore: WindguruCredentialStoring
     let severeWeatherNotifier: ForecastSevereWeatherNotifier
-    let fineTuneStore: WindguruFineTuneStore?
 
     /// An inert environment for previews and tests uses in-memory SwiftData
     /// containers, an ephemeral (not `.standard`) UserDefaults suite, a
@@ -46,9 +45,6 @@ public final class AppEnvironment: Sendable {
         let selectedSpotStore = SelectedWindguruSpotStore(container: persistence.mapLocationsContainer)
         let forecastAlertStore = ForecastAlertStore(container: persistence.alertsContainer)
         let forecastSevereWeatherNotificationsStore = ForecastSevereWeatherNotificationsStore(preferenceStore: preferenceStore)
-        let fineTuneStore = WindguruFineTuneStore(container: persistence.mapLocationsContainer)
-        fineTuneStore.activate()
-        self.fineTuneStore = fineTuneStore
 
         self.analytics = analytics
         self.selectedSpotStore = selectedSpotStore
@@ -107,16 +103,11 @@ public final class AppEnvironment: Sendable {
         self.sharedForecastSnapshotStore = NoOpSharedForecastSnapshotStore()
         self.forecastCacheStore = ForecastCacheStore(container: persistence.mapLocationsContainer)
         self.windguruCredentialStore = NoOpWindguruCredentialStore()
-        self.fineTuneStore = nil
     }
 
     public func syncRemoteConfig() {
         guard let provider = analytics as? RemoteConfigProviding else { return }
-        let fineTuneStore = fineTuneStore
         Task.detached(priority: .utility) {
-            if let fineTuneStore {
-                fineTuneStore.applyRemote(await provider.fetchValue(forKey: "windguru_fine_tune"))
-            }
             VentusStoreLinks.applyRemoteLinks(await provider.fetchValue(forKey: "links"))
         }
     }

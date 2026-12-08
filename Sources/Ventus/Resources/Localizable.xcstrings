@@ -67,6 +67,34 @@
         }
       }
     },
+    "About each model on open-meteo.com" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu jedem Modell auf open-meteo.com"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre cada modelo en open-meteo.com"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de chaque modèle sur open-meteo.com"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre cada modelo em open-meteo.com"
+          }
+        }
+      }
+    },
     "Add a widget" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -470,6 +498,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os modelos atmosféricos preveem vento e tempo; os marinhos, as ondas. Os modelos oferecidos dependem do local e da sua conta."
+          }
+        }
+      }
+    },
+    "Average of models" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchschnitt der Modelle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio de los modelos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moyenne des modèles"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Média dos modelos"
           }
         }
       }
@@ -1076,6 +1132,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada modelo cobre sua própria área, com sua própria resolução e a partir de sua própria rodada. Quando os modelos discordam, a previsão é menos certa."
+          }
+        }
+      }
+    },
+    "Each model has the same share. Hours where a model has no value are shared among the others." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Modell hat denselben Anteil. Stunden, in denen ein Modell keinen Wert hat, werden auf die anderen verteilt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada modelo tiene la misma proporción. Las horas en que un modelo no tiene valor se reparten entre los demás."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque modèle a la même part. Les heures où un modèle n’a pas de valeur sont réparties entre les autres."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada modelo tem a mesma participação. As horas em que um modelo não tem valor são divididas entre os demais."
           }
         }
       }
@@ -3452,6 +3536,34 @@
         }
       }
     },
+    "Ventus combines the selected models into one forecast. Each hour is the average of the models that have a value for that hour, and every model counts the same." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus kombiniert die ausgewählten Modelle zu einer Vorhersage. Jede Stunde ist der Durchschnitt der Modelle, die für diese Stunde einen Wert haben, und jedes Modell zählt gleich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus combina los modelos seleccionados en un solo pronóstico. Cada hora es el promedio de los modelos que tienen un valor para esa hora, y todos los modelos cuentan igual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus combine les modèles sélectionnés en une seule prévision. Chaque heure est la moyenne des modèles qui ont une valeur pour cette heure, et chaque modèle compte autant."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Ventus combina os modelos selecionados em uma única previsão. Cada hora é a média dos modelos que têm um valor para essa hora, e todos os modelos contam igual."
+          }
+        }
+      }
+    },
     "Ventus Guide" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4118,35 +4230,6 @@
         }
       }
     },
-    "Windguru fine-tune" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Feinabstimmung"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajuste fino de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réglage fin Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajuste fino do Windguru"
-          }
-        }
-      }
-    },
     "Windguru has no public spot matching this location." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4263,31 +4346,30 @@
         }
       }
     },
-    "With several models selected, Ventus combines them into one forecast. Each hour is a weighted average of the models with data for that hour, using Windguru's default fine-tune weights." : {
-      "extractionState" : "manual",
+    "With several models selected, Ventus combines them into one forecast. Each hour is the average of the models with data for that hour, and every model counts the same." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit mehreren gewählten Modellen kombiniert Ventus sie zu einer Vorhersage. Jede Stunde ist ein gewichteter Mittelwert der Modelle mit Daten für diese Stunde, mit den Standardgewichten der Windguru-Feinabstimmung."
+            "value" : "Bei mehreren ausgewählten Modellen kombiniert Ventus sie zu einer Vorhersage. Jede Stunde ist der Durchschnitt der Modelle mit Daten für diese Stunde, und jedes Modell zählt gleich."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con varios modelos elegidos, Ventus los combina en un solo pronóstico. Cada hora es un promedio ponderado de los modelos con datos para esa hora, con los pesos predeterminados del ajuste fino de Windguru."
+            "value" : "Con varios modelos elegidos, Ventus los combina en un solo pronóstico. Cada hora es el promedio de los modelos con datos para esa hora, y todos los modelos cuentan igual."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avec plusieurs modèles sélectionnés, Ventus les combine en une seule prévision. Chaque heure est une moyenne pondérée des modèles qui ont des données pour cette heure, avec les poids par défaut du réglage fin Windguru."
+            "value" : "Avec plusieurs modèles sélectionnés, Ventus les combine en une seule prévision. Chaque heure est la moyenne des modèles ayant des données pour cette heure, et chaque modèle compte autant."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Com vários modelos escolhidos, o Ventus os combina em uma só previsão. Cada horário é uma média ponderada dos modelos com dados para esse horário, usando os pesos padrão do ajuste fino do Windguru."
+            "value" : "Com vários modelos selecionados, o Ventus os combina em uma única previsão. Cada hora é a média dos modelos com dados para essa hora, e todos os modelos contam igual."
           }
         }
       }
@@ -5531,34 +5613,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sobre"
-          }
-        }
-      }
-    },
-    "About each model on windguru.cz" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zu jedem Modell auf windguru.cz"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sobre cada modelo en windguru.cz"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À propos de chaque modèle sur windguru.cz"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sobre cada modelo em windguru.cz"
           }
         }
       }
@@ -8978,34 +9032,6 @@
         }
       }
     },
-    "Finer models count more: a 3 km model weighs about four times a 13 km one." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feinere Modelle zählen mehr: Ein 3-km-Modell wiegt etwa viermal so viel wie ein 13-km-Modell."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los modelos más finos cuentan más: un modelo de 3 km pesa unas cuatro veces más que uno de 13 km."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les modèles plus fins comptent davantage : un modèle de 3 km pèse environ quatre fois plus qu’un modèle de 13 km."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modelos mais finos contam mais: um modelo de 3 km pesa cerca de quatro vezes um de 13 km."
-          }
-        }
-      }
-    },
     "First Quarter" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10141,34 +10167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unidade do nível de congelamento"
-          }
-        }
-      }
-    },
-    "Freshness" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualität"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actualidad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fraîcheur"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atualidade"
           }
         }
       }
@@ -13388,34 +13386,6 @@
         }
       }
     },
-    "Older runs count less. A run 12 hours behind the newest weighs half; after %lld hours it is left out." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ältere Läufe zählen weniger. Ein Lauf, der 12 Stunden hinter dem neuesten liegt, wiegt halb so viel; nach %lld Stunden wird er weggelassen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las corridas más viejas cuentan menos. Una corrida 12 horas detrás de la más nueva pesa la mitad; después de %lld horas se deja afuera."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les runs plus anciens comptent moins. Un run en retard de 12 heures sur le plus récent pèse moitié moins ; après %lld heures, il est écarté."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rodadas mais antigas contam menos. Uma rodada 12 horas atrás da mais nova pesa a metade; depois de %lld horas ela é deixada de fora."
-          }
-        }
-      }
-    },
     "On" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13670,35 +13640,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir a ajuda introdutória do Windguru"
-          }
-        }
-      }
-    },
-    "Opens Windguru's model explanation" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffnet die Modellerklärung von Windguru"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre la explicación de los modelos de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre l'explication des modèles de Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre a explicação dos modelos do Windguru"
           }
         }
       }
@@ -14352,34 +14293,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unidade de precipitação"
-          }
-        }
-      }
-    },
-    "Preference" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Präferenz"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preferencia"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Préférence"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preferência"
           }
         }
       }
@@ -15464,34 +15377,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redimensionar painéis de previsão"
-          }
-        }
-      }
-    },
-    "Resolution" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auflösung"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resolución"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Résolution"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resolução"
           }
         }
       }
@@ -18439,34 +18324,6 @@
         }
       }
     },
-    "The share is each model's weight for the newest hours. Hours where a model has no value are shared among the others." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Anteil ist das Gewicht jedes Modells für die neuesten Stunden. Stunden, in denen ein Modell keinen Wert hat, werden auf die anderen verteilt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La proporción es el peso de cada modelo en las horas más recientes. Las horas en que un modelo no tiene valor se reparten entre los demás."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La part est le poids de chaque modèle pour les heures les plus proches. Les heures où un modèle n’a pas de valeur sont réparties entre les autres."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A participação é o peso de cada modelo nas horas mais próximas. As horas em que um modelo não tem valor são divididas entre os demais."
-          }
-        }
-      }
-    },
     "Theme" : {
       "localizations" : {
         "de" : {
@@ -19512,34 +19369,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ventus em todos os seus dispositivos Apple"
-          }
-        }
-      }
-    },
-    "Ventus combines the selected models into one forecast with Windguru's default fine-tune. Each hour is a weighted average of the models that have a value for that hour. Ventus uses these weights as Windguru sets them and doesn't change them." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus kombiniert die ausgewählten Modelle mit Windgurus Standard-Feinabstimmung zu einer Vorhersage. Jede Stunde ist ein gewichteter Durchschnitt der Modelle, die für diese Stunde einen Wert haben. Ventus verwendet diese Gewichte so, wie Windguru sie festlegt, und ändert sie nicht."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus combina los modelos seleccionados en un solo pronóstico con el ajuste predeterminado de Windguru. Cada hora es un promedio ponderado de los modelos que tienen un valor para esa hora. Ventus usa estos pesos tal como los define Windguru y no los modifica."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus combine les modèles sélectionnés en une seule prévision avec le réglage par défaut de Windguru. Chaque heure est une moyenne pondérée des modèles qui ont une valeur pour cette heure. Ventus utilise ces poids tels que Windguru les définit et ne les modifie pas."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Ventus combina os modelos selecionados em uma única previsão com o ajuste padrão do Windguru. Cada hora é uma média ponderada dos modelos que têm um valor para essa hora. O Ventus usa esses pesos como o Windguru os define e não os altera."
           }
         }
       }
@@ -21359,62 +21188,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Previsões do Windguru, organizadas para você decidir rápido antes de sair."
-          }
-        }
-      }
-    },
-    "Windguru's default fine-tune" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windgurus Standard-Feinabstimmung"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajuste predeterminado de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réglage par défaut de Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajuste padrão do Windguru"
-          }
-        }
-      }
-    },
-    "Windguru's own preference for each model, as set in its default fine-tune." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windgurus eigene Präferenz für jedes Modell, wie in seiner Standard-Feinabstimmung festgelegt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La preferencia de Windguru para cada modelo, tal como figura en su ajuste predeterminado."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La préférence de Windguru pour chaque modèle, telle que définie dans son réglage par défaut."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A preferência do próprio Windguru para cada modelo, conforme definida no seu ajuste padrão."
           }
         }
       }

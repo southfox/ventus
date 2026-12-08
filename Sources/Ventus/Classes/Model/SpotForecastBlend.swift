@@ -5,7 +5,6 @@ public extension SpotForecast {
 
     static func blended(
         _ forecasts: [SpotForecast],
-        fineTune: WindguruFineTune = .current,
         precipitationMode: PrecipitationMixMode = ForecastPrecipitationPreferences.mixMode
     ) throws -> SpotForecast? {
         guard let base = forecasts.first,
@@ -15,7 +14,7 @@ public extension SpotForecast {
         }
 
         let sources = forecasts.compactMap(\.forecast)
-        let weights = fineTuneWeights(for: forecasts, fineTune: fineTune)
+        let weights = mixWeights(for: forecasts)
 
         guard let baseInitStamp = base.forecast?.initStamp, baseInitStamp > 0 else {
             return forecasts.first
@@ -57,7 +56,7 @@ public extension SpotForecast {
                 if circularDirectionWeatherKeys.contains(key) {
                     average = circularMean(values, weights: valueWeights)
                 } else if precipitationWeatherKeys.contains(key) {
-                    average = precipitationMode == .fineTune && weightTotal > 0 ? weightedSum / weightTotal : median(values)
+                    average = precipitationMode == .average && weightTotal > 0 ? weightedSum / weightTotal : median(values)
                     ceilingByHour[hour] = values.max() ?? average
                 } else {
                     average = weightTotal > 0 ? weightedSum / weightTotal : values.reduce(0, +) / Double(values.count)
@@ -144,14 +143,8 @@ private func median(_ values: [Double]) -> Double {
     return sorted.count.isMultiple(of: 2) ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid]
 }
 
-func fineTuneWeights(for forecasts: [SpotForecast], fineTune: WindguruFineTune) -> [Double] {
-    let stamps = forecasts.map { $0.forecast?.initStamp ?? 0 }
-    let newest = stamps.max() ?? 0
-    let weights = zip(forecasts, stamps).map { forecast, stamp in
-        let age = stamp > 0 && newest > 0 ? Double(newest - stamp) / 3_600 : 0
-        return fineTune.weight(id: forecast.model, name: forecast.forecast?.modelName, ageHours: age)
-    }
-    return weights.contains(where: { $0 > 0 }) ? weights : Array(repeating: 1, count: forecasts.count)
+func mixWeights(for forecasts: [SpotForecast]) -> [Double] {
+    Array(repeating: 1, count: forecasts.count)
 }
 
 private func circularMean(_ degrees: [Double], weights: [Double]) -> Double {

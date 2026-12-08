@@ -171,7 +171,7 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
             [
                 .init(symbol: "cpu", title: "Atmospheric and marine", detail: "Atmospheric models forecast wind and weather; marine models forecast waves. The models offered depend on the location and your account."),
                 .init(symbol: "checklist", title: "Choose models", detail: "Tap Forecast models, select tiles, or use Select all or Reset to defaults, then tap Done. Cancel discards the change. The grid's model list has the same reset."),
-                .init(symbol: "circle.hexagongrid", title: "Ventus Mix", detail: "With several models selected, Ventus combines them into one forecast. Each hour is a weighted average of the models with data for that hour, using Windguru's default fine-tune weights."),
+                .init(symbol: "circle.hexagongrid", title: "Ventus Mix", detail: "With several models selected, Ventus combines them into one forecast. Each hour is the average of the models with data for that hour, and every model counts the same."),
                 .init(symbol: "exclamationmark.triangle", title: "Agreement isn't certainty", detail: "Models that agree can still be wrong, and a model that disagrees can be right. Compare the models when conditions matter."),
             ]
         case .overview:

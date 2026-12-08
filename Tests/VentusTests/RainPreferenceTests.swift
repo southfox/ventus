@@ -26,7 +26,7 @@ final class RainPreferenceTests: XCTestCase {
     func testWidgetBlendsTheSelectedModelsWithTheRainMix() async throws {
         let sources = ["3": model("3", 0.4), "45": model("45", 0), "59": model("59", 0)]
         let median = await WidgetForecastLoader.forecast(modelIDs: ["3", "45", "59"], precipitationMode: .median) { sources[$0 ?? ""] }
-        let fineTune = await WidgetForecastLoader.forecast(modelIDs: ["3", "45", "59"], precipitationMode: .fineTune) { sources[$0 ?? ""] }
+        let fineTune = await WidgetForecastLoader.forecast(modelIDs: ["3", "45", "59"], precipitationMode: .average) { sources[$0 ?? ""] }
         XCTAssertEqual(try XCTUnwrap(median?.forecast?.precipitationPerHour(hh: "0")), 0, accuracy: 0.0001)
         XCTAssertGreaterThan(try XCTUnwrap(fineTune?.forecast?.precipitationPerHour(hh: "0")), 0)
     }
