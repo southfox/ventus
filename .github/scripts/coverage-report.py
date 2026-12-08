@@ -6,6 +6,15 @@ from pathlib import Path
 
 MARKER = "<!-- ventus-coverage-report -->"
 UI_SWIFT = re.compile(r"^\s*import\s+(SwiftUI|WidgetKit|Charts|MapKit|UIKit|AppKit)\b", re.M)
+ENTRY_POINTS = {
+    "Sources/Ventus/Classes/Service/ForecastAlertMacBackgroundRefresh.swift",
+    "Sources/Ventus/Classes/Service/NetworkConnectionMonitor.swift",
+    "Sources/Ventus/Classes/Service/ReadForecastInsightIntent.swift",
+    "Sources/Ventus/Classes/Service/VentusSpotlightIndexer.swift",
+    "Android/app/src/main/java/org/forescoop/ventus/VentusApplication.kt",
+    "Android/app/src/main/java/org/forescoop/ventus/util/LocationTracker.kt",
+    "Android/wear/src/main/java/org/forescoop/ventus/wear/WearActivity.kt",
+}
 UI_KOTLIN = re.compile(r"@Composable|^import androidx\.(compose|glance|wear\.compose|wear\.tiles|wear\.protolayout)\.", re.M)
 
 
@@ -15,6 +24,8 @@ def is_ui(path, text):
 
 
 def logic_file(root, relative):
+    if str(relative) in ENTRY_POINTS:
+        return False
     path = root / relative
     if not path.is_file():
         return False
@@ -77,7 +88,7 @@ def section(title, rows):
 
 
 def build(swift, kotlin):
-    lines = [MARKER, "## Test coverage", "", "Covers files that aren't SwiftUI or Compose UI (#328).", ""]
+    lines = [MARKER, "## Test coverage", "", "Covers files that aren't SwiftUI or Compose UI, nor app entry points (#328).", ""]
     if swift is not None:
         lines += section("Swift", swift)
     if kotlin is not None:
