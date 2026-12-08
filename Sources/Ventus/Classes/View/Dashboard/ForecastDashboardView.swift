@@ -992,11 +992,6 @@ public struct ForecastDashboardView: View {
     @MainActor
     private func loadPreferredForecast() async {
         if environment.selectedSpotStore.usesCurrentLocation {
-            guard isProUser else {
-                environment.selectedSpotStore.saveUsesCurrentLocation(false)
-                await loadDefaultForecast()
-                return
-            }
             await loadCurrentLocationForecast()
             return
         }

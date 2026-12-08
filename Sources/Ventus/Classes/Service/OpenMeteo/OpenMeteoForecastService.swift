@@ -31,6 +31,24 @@ public struct OpenMeteoForecastService: ForecastProviding {
     public var availableModels: [OpenMeteoModel] { OpenMeteoModel.catalog }
 
     public func forecast(at location: ForecastLocation, modelIDs: [String]) async throws -> SpotForecast? {
+        guard let map = try await forecastMap(at: location, modelIDs: modelIDs) else { return nil }
+        return try SpotForecast(map: map)
+    }
+
+    public func modelForecasts(at location: ForecastLocation, modelIDs: [String]) async throws -> [SpotForecast] {
+        guard let map = try await forecastMap(at: location, modelIDs: modelIDs),
+              let models = map["forecast"] as? [String: Any] else { return [] }
+        let order = OpenMeteoForecastTranslator.identifiers(for: modelIDs).compactMap { OpenMeteoModel.model(identifier: $0)?.id }
+        return try order.compactMap { id in
+            guard let info = models[id] else { return nil }
+            var single = map
+            single["forecast"] = [id: info]
+            single["models"] = [Int(id)].compactMap { $0 }
+            return try SpotForecast(map: single)
+        }
+    }
+
+    private func forecastMap(at location: ForecastLocation, modelIDs: [String]) async throws -> [String: Any]? {
         guard let forecastURL = OpenMeteoForecastTranslator.forecastURL(latitude: location.latitude, longitude: location.longitude, modelIDs: modelIDs),
               let marineURL = OpenMeteoForecastTranslator.marineURL(latitude: location.latitude, longitude: location.longitude) else {
             throw OpenMeteoError.invalidRequest
@@ -38,15 +56,14 @@ public struct OpenMeteoForecastService: ForecastProviding {
         async let marineData = try? load(marineURL)
         let forecast = try Self.object(from: try await load(forecastURL))
         let marine = await marineData.flatMap { try? Self.object(from: $0) }
-        guard let map = OpenMeteoForecastTranslator.spotForecastMap(
+        return OpenMeteoForecastTranslator.spotForecastMap(
             forecast: forecast,
             marine: marine,
             modelIDs: modelIDs,
             spotID: location.id,
             name: location.name,
             country: location.country
-        ) else { return nil }
-        return try SpotForecast(map: map)
+        )
     }
 
     public func searchPlaces(_ query: String) async throws -> [ForecastLocation] {

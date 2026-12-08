@@ -83,6 +83,7 @@ public final class ForecastDashboardViewModel: ObservableObject {
     private let spotInfoLoader: @MainActor (String) async throws -> SpotInfo?
     private let coordinateModelLoader: @MainActor (Double, Double) async throws -> [String]
     private let modelInfoLoader: @MainActor () async throws -> Models?
+    private let forecastProvider: any ForecastProviding
 
     public var deviceUnitPreferences: ForecastUnitPreferences {
         preferencesProvider.forecastUnitPreferences
@@ -90,9 +91,11 @@ public final class ForecastDashboardViewModel: ObservableObject {
 
     public init(
         forecastService: ForecastWindguruProtocol = ForecastWindguruService(),
+        forecastProvider: any ForecastProviding = OpenMeteoForecastService(),
         preferencesProvider: any ForecastPreferencesProviding = DeviceForecastPreferenceProvider(),
         environment: AppEnvironment
     ) {
+        self.forecastProvider = forecastProvider
         self.analytics = environment.analytics
         self.savedMapLocationStore = environment.savedMapLocationStore
         self.ventusForecastUnitStore = environment.ventusForecastUnitStore
@@ -415,6 +418,11 @@ public final class ForecastDashboardViewModel: ObservableObject {
     }
 
     func loadModelNames(for modelIDs: [String]) async {
+        for modelID in modelIDs where modelNamesByID[modelID] == nil {
+            if let model = OpenMeteoModel.model(id: modelID) {
+                modelNamesByID[modelID] = model.name
+            }
+        }
         let missingModelIDs = modelIDs.filter { modelNamesByID[$0] == nil }
         guard !missingModelIDs.isEmpty,
               let models = try? await modelInfoLoader() else { return }
@@ -599,14 +607,6 @@ public final class ForecastDashboardViewModel: ObservableObject {
            showRecentForecast(for: recentKey, spotID: nil) == .fresh {
             return
         }
-        guard account.isProUser,
-              account.isAuthenticated,
-              let password = account.password,
-              !account.username.isEmpty else {
-            errorMessage = "Sign in with Windguru PRO to load an exact map coordinate."
-            return
-        }
-
         loadGeneration += 1
         let generation = loadGeneration
         isLoading = true
@@ -620,31 +620,17 @@ public final class ForecastDashboardViewModel: ObservableObject {
         }
 
         do {
-            let discoveredModelIDs = try await loadModelIDs(latitude: coordinate.latitude, longitude: coordinate.longitude)
-            let requestedModelIDs = modelIDs ?? (discoveredModelIDs.isEmpty ? [Model.defaultModel] : discoveredModelIDs)
-            let availableCoordinateModelIDs = orderedUnique(
-                usableModelIDs + discoveredModelIDs + requestedModelIDs
+            let requestedModelIDs = modelIDs?.isEmpty == false ? modelIDs ?? [] : OpenMeteoModel.defaultModels
+            let availableCoordinateModelIDs = orderedUnique(requestedModelIDs + OpenMeteoModel.catalog.map(\.id))
+            let location = ForecastLocation(
+                latitude: coordinate.latitude,
+                longitude: coordinate.longitude,
+                name: locationName ?? ""
             )
-            var coordinateForecasts = [SpotForecast]()
-            var lastModelError: Error?
-            for modelID in requestedModelIDs {
-                do {
-                    guard let coordinateForecast = try await coordinateForecastLoader(
-                        coordinate.latitude,
-                        coordinate.longitude,
-                        modelID,
-                        account.username,
-                        password
-                    ), let convertedForecast = try SpotForecast.from(coordinateForecast: coordinateForecast) else {
-                        continue
-                    }
-                    coordinateForecasts.append(convertedForecast)
-                } catch {
-                    lastModelError = error
-                }
-            }
+            let coordinateForecasts = try await forecastProvider.modelForecasts(at: location, modelIDs: requestedModelIDs)
+                .filter { !$0.availableForecastHours.isEmpty }
             try Task.checkCancellation()
-            guard !coordinateForecasts.isEmpty else { throw lastModelError ?? CustomError.notMappeable }
+            guard !coordinateForecasts.isEmpty else { throw CustomError.notMappeable }
             forecast = coordinateForecasts.count == 1
                 ? coordinateForecasts[0]
                 : try SpotForecast.blended(coordinateForecasts)

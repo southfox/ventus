@@ -19,7 +19,6 @@ public struct WindguruSpotPicker: View {
     private let purpose: Purpose
     let account: WindguruAccount
     private var username: String { account.username }
-    private var isProUser: Bool { account.isProUser }
     let onSpotSelected: (SpotOwner) -> Void
     let onSpotIDSelected: (String) -> Void
     let onFavoriteSelected: (SpotOwner) -> Void
@@ -205,22 +204,16 @@ public struct WindguruSpotPicker: View {
                     .accessibilityLabel("Close")
                 }
 
-                if isProUser {
-                    Button("Use Current Location", systemImage: "location.fill") {
-                        Task { await searchCurrentLocation() }
-                    }
-                    .buttonStyle(.plain)
-                    .frame(height: 58)
-                    .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .disabled(isLoading)
-                } else {
-                    Text("Enter a Windguru spot ID, or sign in with Windguru PRO to use your current location.")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
+                Button("Use Current Location", systemImage: "location.fill") {
+                    Task { await searchCurrentLocation() }
                 }
+                .buttonStyle(.plain)
+                .frame(height: 58)
+                .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .disabled(isLoading)
 
                 if purpose == .chooseLocation {
-                    let locations = isProUser ? savedLocations : savedLocations.filter { $0.spotID != nil }
+                    let locations = savedLocations
                     if !locations.isEmpty {
                         tvSectionTitle("Map locations")
                         LazyVStack(spacing: 10) {
@@ -318,7 +311,7 @@ public struct WindguruSpotPicker: View {
 
     private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var isSearching: Bool { !trimmedQuery.isEmpty }
-    private var visibleSavedLocations: [SavedMapLocation] { isProUser ? savedLocations : savedLocations.filter { $0.spotID != nil } }
+    private var visibleSavedLocations: [SavedMapLocation] { savedLocations }
 
     private var currentKey: String {
         if let coordinate = environment.selectedSpotStore.selectedCoordinate {
@@ -542,7 +535,7 @@ public struct WindguruSpotPicker: View {
                 symbol: "star",
                 footnote: "View this forecast without saving the location, or add it to your favorites."
             )
-        case .place where isProUser:
+        case .place:
             return SaveOption(
                 title: "Also save to Map locations",
                 symbol: "bookmark",
@@ -563,20 +556,14 @@ public struct WindguruSpotPicker: View {
 
     @ViewBuilder
     private var quickActions: some View {
-        if isProUser {
-            HStack(spacing: 10) {
-                quickActionTile(title: "Current location", subtitle: "Use GPS", symbol: "location.fill") {
-                    Task { await searchCurrentLocation() }
-                }
-                .disabled(isLoading)
-                quickActionTile(title: "Pick on map", subtitle: "Any coordinate", symbol: "map") {
-                    showsMap = true
-                }
+        HStack(spacing: 10) {
+            quickActionTile(title: "Current location", subtitle: "Use GPS", symbol: "location.fill") {
+                Task { await searchCurrentLocation() }
             }
-        } else {
-            Text("Search a Windguru spot or type its ID. Sign in with Windguru PRO to use your current location or any coordinate.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            .disabled(isLoading)
+            quickActionTile(title: "Pick on map", subtitle: "Any coordinate", symbol: "map") {
+                showsMap = true
+            }
         }
     }
 
@@ -903,11 +890,9 @@ public struct WindguruSpotPicker: View {
                 if !visibleSavedLocations.isEmpty {
                     Section("Map locations") {
                         ForEach(savedLocations) { location in
-                            if isProUser || location.spotID != nil {
-                                manageRow(location)
-                                    .deleteDisabled(location.isPrimaryLocation)
-                                    .moveDisabled(location.isPrimaryLocation)
-                            }
+                            manageRow(location)
+                                .deleteDisabled(location.isPrimaryLocation)
+                                .moveDisabled(location.isPrimaryLocation)
                         }
                         .onDelete(perform: delete)
                         .onMove(perform: move)
@@ -1084,7 +1069,7 @@ public struct WindguruSpotPicker: View {
             environment.selectedSpotStore.saveUsesCurrentLocation(true)
             onCoordinateSelected(coordinate, name)
         case .place(let coordinate, _):
-            let savesLocation = savesNewLocation && isProUser && status(of: pending) == .new
+            let savesLocation = savesNewLocation && status(of: pending) == .new
             Task {
                 if savesLocation {
                     await saveMapCoordinate(coordinate)
@@ -1277,9 +1262,7 @@ public struct WindguruSpotPicker: View {
 
         do {
             let location = try await CurrentLocationProvider().location()
-            if purpose == .chooseLocation,
-               !username.isEmpty,
-               account.password != nil {
+            if purpose == .chooseLocation {
                 let placeName = try? await placeDescription(for: location)
                 let current = PendingLocation(currentLocation: location.coordinate, name: placeName)
                 withAnimation(.easeInOut(duration: 0.15)) { pending = current }
@@ -1377,9 +1360,7 @@ public struct WindguruSpotPicker: View {
 
     @MainActor
     private func selectMapCoordinate(_ coordinate: CLLocationCoordinate2D) async {
-        if purpose == .chooseLocation, isProUser,
-           !username.isEmpty,
-           account.password != nil {
+        if purpose == .chooseLocation {
             let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
             let placeName = try? await placeDescription(for: location)
             clearCurrentLocationMode()

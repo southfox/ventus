@@ -30,6 +30,7 @@ public struct ForecastLocation: Sendable, Hashable, Codable {
 
 public protocol ForecastProviding: Sendable {
     func forecast(at location: ForecastLocation, modelIDs: [String]) async throws -> SpotForecast?
+    func modelForecasts(at location: ForecastLocation, modelIDs: [String]) async throws -> [SpotForecast]
     func searchPlaces(_ query: String) async throws -> [ForecastLocation]
     var availableModels: [OpenMeteoModel] { get }
 }
