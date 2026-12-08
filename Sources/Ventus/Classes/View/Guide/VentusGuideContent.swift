@@ -185,7 +185,7 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
                 .init(symbol: "drop", title: "Amounts per hour", detail: "Rain is shown per hour, in millimeters or inches. Models that report three- or six-hour totals are spread evenly over those hours."),
                 .init(symbol: "minus", title: "Missing isn't zero", detail: "Ventus never fills missing rain data with 0: an hour without data simply has no value. Rain below 0.1 mm shows as <0.1."),
                 .init(symbol: "lessthanorequalto", title: "Rain from some models", detail: "When the mix is dry but some models forecast at least 0.1 mm, the grid shows ≤ and the largest of those amounts in grey."),
-                .init(symbol: "slider.horizontal.3", title: "Rain settings", detail: "In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn't a chance of rain. Rain in the mix chooses Median of models or Windguru fine-tune."),
+                .init(symbol: "slider.horizontal.3", title: "Rain settings", detail: "In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn't a chance of rain. Rain in the mix chooses Median of models or Average of models."),
             ]
         case .settings:
             [

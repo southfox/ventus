@@ -8,7 +8,7 @@ import kotlin.math.pow
 
 enum class PrecipitationMixMode(val key: String) {
     MEDIAN("median"),
-    FINE_TUNE("fineTune");
+    AVERAGE("fineTune");
 
     companion object {
         fun from(key: String?): PrecipitationMixMode = entries.firstOrNull { it.key == key } ?: MEDIAN

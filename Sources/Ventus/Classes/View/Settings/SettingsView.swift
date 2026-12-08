@@ -686,7 +686,7 @@ public struct SettingsView: View {
     }
 
     private var rainFooter: String {
-        "Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn't an official chance of rain. The median ignores rain that only one or two models forecast; the Windguru fine-tune weights each model like the rest of the mix. ≤ marks rain that only some models forecast.".localized
+        "Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn't an official chance of rain. The median ignores rain that only one or two models forecast; the average counts every model the same. ≤ marks rain that only some models forecast.".localized
     }
 
     @ViewBuilder

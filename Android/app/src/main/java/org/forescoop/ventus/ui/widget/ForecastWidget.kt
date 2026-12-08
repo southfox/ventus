@@ -53,7 +53,6 @@ import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.data.model.ForecastWidgetDay
 import org.forescoop.ventus.data.model.PrecipitationMixMode
-import org.forescoop.ventus.data.model.WindguruFineTune
 import org.forescoop.ventus.data.model.restrictedTo
 import org.forescoop.ventus.data.model.withMix
 import org.forescoop.ventus.data.model.ForecastWidgetEntry
@@ -118,14 +117,13 @@ class ForecastWidget : GlanceAppWidget() {
         val entry = try {
             val username = app.accountManager.getUsername()?.takeIf { it.isNotBlank() }
             val password = username?.let { app.accountManager.getPassword()() }
-            val fineTune = WindguruFineTune.load(app)
             val mixMode = PrecipitationMixMode.from(prefs.getString(ForecastPrecipitationSettings.KEY_MIX_MODE).first())
             val selectedModels = prefs.getString("selected_models_$spotId").first()
                 ?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
             val forecast = repo.getForecastAllModels(spotId, username, password)
-                .withMix(fineTune, mixMode)
-                .restrictedTo(selectedModels, fineTune)
-                .withMix(fineTune, mixMode)
+                .withMix(mixMode)
+                .restrictedTo(selectedModels)
+                .withMix(mixMode)
             val built = ForecastWidgetEntryBuilder.build(context, forecast, ForecastUnitPreferences(temperatureUnit = tempUnit, windSpeedUnit = windUnit))
             val name = prefs.getFavoriteNames().first()[spotId]
                 ?: runCatching { repo.getSpotInfo(spotId).spotName }.getOrNull()?.takeIf { it.isNotBlank() }

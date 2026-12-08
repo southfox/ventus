@@ -7,7 +7,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.forescoop.ventus.data.model.SpotForecast
-import org.forescoop.ventus.data.model.WindguruFineTune
 import org.forescoop.ventus.data.model.withMix
 import org.forescoop.ventus.data.remote.RetrofitClient
 import org.forescoop.ventus.domain.repository.WindguruRepository
@@ -80,7 +79,7 @@ object WearForecastSource {
         spotId: String,
         account: Pair<String, String>? = WearAccount.credentials(context)
     ): SpotForecast = withContext(Dispatchers.IO) {
-        repository.getForecastAllModels(spotId, account?.first, account?.second).withMix(WindguruFineTune.load(context.applicationContext))
+        repository.getForecastAllModels(spotId, account?.first, account?.second).withMix()
     }
 
     fun clear(context: Context) {

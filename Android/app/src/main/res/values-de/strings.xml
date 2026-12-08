@@ -161,8 +161,8 @@
     <string name="models_select_one">Wähle mindestens ein Modell.</string>
     <string name="models_tap_done">Tippe auf Fertig, um die Vorhersage zu aktualisieren.</string>
     <string name="models_up_to_date">Deine Auswahl ist aktuell.</string>
-    <string name="models_mix_explanation">Ventus kombiniert die ausgewählten Modelle mit Windgurus Standard-Feinabstimmung zu einer Vorhersage. Jede Stunde ist ein gewichteter Durchschnitt der Modelle, die für diese Stunde einen Wert haben. Ventus verwendet diese Gewichte so, wie Windguru sie festlegt, und ändert sie nicht.</string>
-    <string name="models_default_fine_tune">Windgurus Standard-Feinabstimmung</string>
+    <string name="models_mix_explanation">Ventus kombiniert die ausgewählten Modelle zu einer Vorhersage. Jede Stunde ist der Durchschnitt der Modelle, die für diese Stunde einen Wert haben, und jedes Modell zählt gleich.</string>
+    <string name="models_about_link">Über die Vorhersagemodelle</string>
     <string name="models_selected_models">Ausgewählte Modelle</string>
     <string name="models_share_footer">Der Anteil ist das Gewicht jedes Modells für die neuesten Stunden. Stunden, in denen ein Modell keinen Wert hat, werden auf die anderen verteilt.</string>
     <string name="compare_models">Modelle vergleichen</string>
@@ -379,8 +379,8 @@
     <string name="settings_rain_agreement">Modellübereinstimmung für Regen anzeigen</string>
     <string name="settings_rain_mix">Regen in der Mischung</string>
     <string name="settings_rain_mix_median">Median der Modelle</string>
-    <string name="settings_rain_mix_fine_tune">Windguru-Feinabstimmung</string>
-    <string name="settings_rain_footer">Die Modellübereinstimmung für Regen ist der Anteil der ausgewählten Modelle, die in dieser Stunde mindestens 0,1 mm vorhersagen. Sie ist keine offizielle Regenwahrscheinlichkeit. Der Median ignoriert Regen, den nur ein oder zwei Modelle vorhersagen; die Windguru-Feinabstimmung gewichtet jedes Modell wie den Rest der Mischung. ≤ kennzeichnet Regen, den nur einige Modelle vorhersagen.</string>
+    <string name="settings_rain_mix_average">Durchschnitt der Modelle</string>
+    <string name="settings_rain_footer">Die Modellübereinstimmung für Regen ist der Anteil der ausgewählten Modelle, die in dieser Stunde mindestens 0,1 mm vorhersagen. Sie ist keine offizielle Regenwahrscheinlichkeit. Der Median ignoriert Regen, den nur ein oder zwei Modelle vorhersagen; der Durchschnitt zählt jedes Modell gleich. ≤ kennzeichnet Regen, den nur einige Modelle vorhersagen.</string>
     <string name="precipitation_agreement_short">%1$d%% der Modelle</string>
     <string name="help_also_apple_title">Auch für Apple-Geräte</string>
     <string name="help_also_apple_detail">Ventus gibt es auch für iPhone, iPad, Mac und Apple Watch, mit denselben Vorhersageansichten.</string>
@@ -466,7 +466,7 @@
     <string name="guide_models_2_title">Modelle wählen</string>
     <string name="guide_models_2_detail">Tippe auf Vorhersagemodelle, hake Modelle an oder nutze Alle auswählen bzw. Auf Standard zurücksetzen und tippe dann auf Fertig. Abbrechen verwirft die Änderung.</string>
     <string name="guide_models_3_title">Ventus Mix</string>
-    <string name="guide_models_3_detail">Mit mehreren gewählten Modellen kombiniert Ventus sie zu einer Vorhersage. Jede Stunde ist ein gewichteter Mittelwert der Modelle mit Daten für diese Stunde, mit den Standardgewichten der Windguru-Feinabstimmung.</string>
+    <string name="guide_models_3_detail">Bei mehreren ausgewählten Modellen kombiniert Ventus sie zu einer Vorhersage. Jede Stunde ist der Durchschnitt der Modelle mit Daten für diese Stunde, und jedes Modell zählt gleich.</string>
     <string name="guide_models_4_title">Übereinstimmung ist keine Gewissheit</string>
     <string name="guide_models_4_detail">Übereinstimmende Modelle können trotzdem falsch liegen, und ein abweichendes Modell kann recht haben. Vergleiche die Modelle, wenn es auf die Bedingungen ankommt.</string>
     <string name="guide_overview_1_title">Tage auf einen Blick</string>
@@ -482,7 +482,7 @@
     <string name="guide_rain_3_title">Regen nur bei einigen Modellen</string>
     <string name="guide_rain_3_detail">Wenn die Mischung trocken ist, aber einige Modelle mindestens 0,1 mm vorhersagen, zeigt die Tabelle ≤ und die größte dieser Mengen in Grau.</string>
     <string name="guide_rain_4_title">Regeneinstellungen</string>
-    <string name="guide_rain_4_detail">In den Einstellungen ergänzt Modellübereinstimmung für Regen anzeigen den Anteil der Modelle, die mindestens 0,1 mm vorhersagen. Das ist keine Regenwahrscheinlichkeit. Regen in der Mischung wählt zwischen Median der Modelle und Windguru-Feinabstimmung.</string>
+    <string name="guide_rain_4_detail">In den Einstellungen ergänzt Modellübereinstimmung für Regen anzeigen den Anteil der Modelle, die mindestens 0,1 mm vorhersagen. Das ist keine Regenwahrscheinlichkeit. Regen in der Mischung wählt zwischen Median der Modelle und Durchschnitt der Modelle.</string>
     <string name="guide_settings_1_title">Einheiten</string>
     <string name="guide_settings_1_detail">Ändere die Einheiten für Temperatur, Wind, Luftdruck, Niederschlag, Wellen und Nullgradgrenze über ihre Beschriftungen im Dashboard und in der Tabelle.</string>
     <string name="guide_settings_2_title">Erscheinungsbild</string>

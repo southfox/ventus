@@ -162,8 +162,8 @@
     <string name="models_select_one">Sélectionnez au moins un modèle.</string>
     <string name="models_tap_done">Touchez Terminé pour mettre à jour la prévision.</string>
     <string name="models_up_to_date">Votre sélection est à jour.</string>
-    <string name="models_mix_explanation">Ventus combine les modèles sélectionnés en une seule prévision avec le réglage par défaut de Windguru. Chaque heure est une moyenne pondérée des modèles qui ont une valeur pour cette heure. Ventus utilise ces poids tels que Windguru les définit et ne les modifie pas.</string>
-    <string name="models_default_fine_tune">Réglage par défaut de Windguru</string>
+    <string name="models_mix_explanation">Ventus combine les modèles sélectionnés en une seule prévision. Chaque heure est la moyenne des modèles qui ont une valeur pour cette heure, et chaque modèle compte autant.</string>
+    <string name="models_about_link">À propos des modèles de prévision</string>
     <string name="models_selected_models">Modèles sélectionnés</string>
     <string name="models_share_footer">La part est le poids de chaque modèle pour les heures les plus proches. Les heures où un modèle n’a pas de valeur sont réparties entre les autres.</string>
     <string name="compare_models">Comparer les modèles</string>
@@ -384,8 +384,8 @@
     <string name="settings_rain_agreement">Afficher l’accord des modèles sur la pluie</string>
     <string name="settings_rain_mix">Pluie dans le mélange</string>
     <string name="settings_rain_mix_median">Médiane des modèles</string>
-    <string name="settings_rain_mix_fine_tune">Réglage fin Windguru</string>
-    <string name="settings_rain_footer">L’accord des modèles sur la pluie est la part des modèles sélectionnés qui prévoient au moins 0,1 mm pendant cette heure. Ce n’est pas une probabilité officielle de pluie. La médiane ignore la pluie prévue par un ou deux modèles seulement ; le réglage fin Windguru pondère chaque modèle comme le reste du mélange. ≤ signale une pluie prévue par certains modèles seulement.</string>
+    <string name="settings_rain_mix_average">Moyenne des modèles</string>
+    <string name="settings_rain_footer">L’accord des modèles sur la pluie est la part des modèles sélectionnés qui prévoient au moins 0,1 mm pendant cette heure. Ce n’est pas une probabilité officielle de pluie. La médiane ignore la pluie prévue par un ou deux modèles seulement ; la moyenne compte chaque modèle autant. ≤ signale une pluie prévue par certains modèles seulement.</string>
     <string name="precipitation_agreement_short">%1$d%% des modèles</string>
     <string name="help_also_apple_title">Aussi sur les appareils Apple</string>
     <string name="help_also_apple_detail">Ventus est aussi disponible sur iPhone, iPad, Mac et Apple Watch, avec les mêmes vues de prévision.</string>
@@ -471,7 +471,7 @@
     <string name="guide_models_2_title">Choisir les modèles</string>
     <string name="guide_models_2_detail">Touchez Modèles de prévision, cochez les modèles, ou utilisez Tout sélectionner ou Rétablir les valeurs par défaut, puis touchez Terminé. Annuler abandonne le changement.</string>
     <string name="guide_models_3_title">Ventus Mix</string>
-    <string name="guide_models_3_detail">Avec plusieurs modèles sélectionnés, Ventus les combine en une seule prévision. Chaque heure est une moyenne pondérée des modèles qui ont des données pour cette heure, avec les poids par défaut du réglage fin Windguru.</string>
+    <string name="guide_models_3_detail">Avec plusieurs modèles sélectionnés, Ventus les combine en une seule prévision. Chaque heure est la moyenne des modèles ayant des données pour cette heure, et chaque modèle compte autant.</string>
     <string name="guide_models_4_title">Accord ne veut pas dire certitude</string>
     <string name="guide_models_4_detail">Des modèles d’accord peuvent quand même se tromper, et un modèle en désaccord peut avoir raison. Comparez les modèles quand les conditions comptent.</string>
     <string name="guide_overview_1_title">Les jours en un coup d’œil</string>
@@ -487,7 +487,7 @@
     <string name="guide_rain_3_title">Pluie selon certains modèles</string>
     <string name="guide_rain_3_detail">Quand le mélange est sec mais que certains modèles prévoient au moins 0,1 mm, la grille affiche ≤ et la plus grande de ces quantités en gris.</string>
     <string name="guide_rain_4_title">Réglages de la pluie</string>
-    <string name="guide_rain_4_detail">Dans les réglages, Afficher l’accord des modèles sur la pluie ajoute la part des modèles qui prévoient au moins 0,1 mm. Ce n’est pas une probabilité de pluie. Pluie dans le mélange choisit entre Médiane des modèles et Réglage fin Windguru.</string>
+    <string name="guide_rain_4_detail">Dans les réglages, Afficher l’accord des modèles sur la pluie ajoute la part des modèles qui prévoient au moins 0,1 mm. Ce n’est pas une probabilité de pluie. Pluie dans le mélange choisit entre Médiane des modèles et Moyenne des modèles.</string>
     <string name="guide_settings_1_title">Unités</string>
     <string name="guide_settings_1_detail">Changez les unités de température, de vent, de pression, de précipitations, de vagues et d’isotherme zéro depuis leurs libellés dans le tableau de bord et la grille.</string>
     <string name="guide_settings_2_title">Apparence</string>
