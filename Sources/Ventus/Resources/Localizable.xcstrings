@@ -647,6 +647,62 @@
         }
       }
     },
+    "Coming soon to Android" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bald auch für Android"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximamente en Android"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bientôt sur Android"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve no Android"
+          }
+        }
+      }
+    },
+    "Coming soon to Android phones, tablets and Wear OS watches." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bald auch für Android-Smartphones, -Tablets und Wear OS-Uhren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximamente en teléfonos y tabletas Android y relojes Wear OS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bientôt sur les téléphones et tablettes Android et les montres Wear OS."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve em celulares e tablets Android e relógios Wear OS."
+          }
+        }
+      }
+    },
     "Compare all" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3282,6 +3338,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ventus Mix"
+          }
+        }
+      }
+    },
+    "Ventus is coming soon to Android phones and tablets, and to Wear OS watches, with the same forecast views." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus kommt bald auch auf Android-Smartphones und -Tablets sowie auf Wear OS-Uhren, mit denselben Vorhersageansichten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus llegará pronto a teléfonos y tabletas Android y a relojes Wear OS, con las mismas vistas de pronóstico."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventus arrive bientôt sur les téléphones et tablettes Android et sur les montres Wear OS, avec les mêmes vues de prévisions."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Ventus chegará em breve a celulares e tablets Android e a relógios Wear OS, com as mesmas visualizações de previsão."
           }
         }
       }

@@ -2,8 +2,19 @@ import XCTest
 @testable import Ventus
 
 final class VentusStoreLinksTests: XCTestCase {
+    private var original: UserDefaults!
+    private var suiteName: String!
+
+    override func setUp() {
+        super.setUp()
+        original = VentusStoreLinks.store
+        suiteName = "VentusStoreLinksTests.\(UUID().uuidString)"
+        VentusStoreLinks.store = UserDefaults(suiteName: suiteName)!
+    }
+
     override func tearDown() {
-        VentusStoreLinks.applyRemoteLinks(Data("{}".utf8))
+        UserDefaults().removePersistentDomain(forName: suiteName)
+        VentusStoreLinks.store = original
         super.tearDown()
     }
 

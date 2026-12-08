@@ -38,7 +38,7 @@ struct WatchAboutView: View {
                     .foregroundStyle(.secondary)
             }
             Section {
-                Text("Also on Android phones, tablets and Wear OS watches.")
+                Text(VentusStoreLinks.googlePlay == nil ? LocalizedStringKey("Coming soon to Android phones, tablets and Wear OS watches.") : LocalizedStringKey("Also on Android phones, tablets and Wear OS watches."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
