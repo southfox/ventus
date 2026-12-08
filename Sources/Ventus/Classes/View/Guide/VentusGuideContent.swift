@@ -143,10 +143,10 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
         case .locations:
             [
                 .init(symbol: "mappin.circle", title: "The location header", detail: "Dashboard, Grid and Graph share one header: the location name, its country and spot number or coordinates, when the forecast was updated, the local time, and a map button."),
-                .init(symbol: "magnifyingglass", title: "Find a location", detail: "Tap the location name to open the location selector. Search, or use the filters All, Favorites, Map locations and Discover. Results are grouped into Your locations, Windguru spots and Geographic places."),
+                .init(symbol: "magnifyingglass", title: "Find a location", detail: "Tap the location name to open the location selector. Search a city or place, or use the filters All, Map locations and Discover. Results are grouped into Your locations and Geographic places."),
                 .init(symbol: "checkmark.circle", title: "Confirm or cancel", detail: "Tap a location to select it, then Done to show it, or Cancel to keep the current one. A checkmark marks the selected location and a star a favorite."),
                 .init(symbol: "star", title: "Save and manage", detail: "Viewing a location doesn't save it. Turn on Also save to Favorites or Also save to Map locations to keep it, and use Manage to rename, reorder or delete."),
-                .init(symbol: "location", title: "Current location and map", detail: "With a Windguru PRO account you can use your current location or any point on the map. The header's map button shows the location on a map."),
+                .init(symbol: "location", title: "Current location and map", detail: "Use your current location or any point on the map. The header's map button shows the location on a map."),
             ]
         case .dashboard:
             [
@@ -193,7 +193,6 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
                 .init(symbol: "circle.righthalf.filled", title: "Look and feel", detail: "Choose System, Light or Dark, a color theme, the forecast background animation and a preferred reading size."),
                 .init(symbol: "rectangle.split.3x1", title: "Layout and hours", detail: "Choose the view Ventus opens with, Dashboard, Grid, Graph or Overview, and the forecast hour step: every hour, or every few hours for a longer view."),
                 .init(symbol: "globe", title: "Language", detail: "System follows your device. Choose a language to use another one in Ventus only."),
-                .init(symbol: "person.crop.circle", title: "Account", detail: "Signing in with Windguru is optional. A regular account brings your Windguru favorites. PRO adds your current location, any map coordinate and extra models where Windguru offers them."),
             ]
         case .widgets:
 #if os(watchOS)
@@ -208,8 +207,8 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
             ]
         case .dataSources:
             [
-                .init(symbol: "wind", title: "Powered by Windguru", detail: "Forecasts, spots and models come from Windguru, which compiles models from national weather services and other providers."),
-                .init(symbol: "person.2.slash", title: "Independent", detail: "Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers."),
+                .init(symbol: "wind", title: "Weather data by Open-Meteo.com", detail: "Forecasts and place search come from Open-Meteo.com, which serves models from national weather services and other providers under the CC BY 4.0 license."),
+                .init(symbol: "person.2.slash", title: "Independent", detail: "Ventus is an independently developed application and is not affiliated with or endorsed by Open-Meteo or its forecast model providers."),
                 .init(symbol: "exclamationmark.shield", title: "Check before you go", detail: "Forecasts can be wrong. Check official warnings and the conditions on site before you head out."),
             ]
         }
@@ -220,7 +219,7 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
             .init(symbol: "plus.square", title: "Add a widget", detail: Self.addWidgetDetail),
             .init(symbol: "mappin.and.ellipse", title: "Which location", detail: "Widgets show the location selected in Ventus."),
             .init(symbol: "arrow.clockwise", title: "Updates", detail: "The system decides when widgets update, so they can lag behind the app. Open Ventus to load the latest forecast."),
-            .init(symbol: "applewatch", title: "Apple Watch", detail: "Open Ventus on Apple Watch for the selected hour, then Hours and Days. Choose the location on the watch; your Windguru account comes from your iPhone."),
+            .init(symbol: "applewatch", title: "Apple Watch", detail: "Open Ventus on Apple Watch for the selected hour, then Hours and Days. Choose the location on the watch; units and settings come from your iPhone."),
             .init(symbol: "watchface.applewatch.case", title: "Complications and Smart Stack", detail: "Add Ventus to a watch face as a complication, or find it in the Smart Stack."),
         ]
     }

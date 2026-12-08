@@ -35,7 +35,7 @@ public struct VentusTutorialView: View {
                             .foregroundStyle(.tint)
                         Text("Welcome to Ventus".localized)
                             .font(.largeTitle.bold())
-                        Text("Windguru-powered forecasts, organized for a quick decision before you head out.".localized)
+                        Text("Forecasts from leading weather models, organized for a quick decision before you head out.".localized)
                             .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

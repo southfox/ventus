@@ -239,7 +239,7 @@ struct ForecastGridModelSelector: View {
             if modelsWithoutData.contains(identifier) {
                 let name = options.first { $0.identifier == identifier }?.fullName ?? identifier
                 withAnimation {
-                    noDataMessage = String(localized: "Windguru has no forecast data from \(name) for this location right now.")
+                    noDataMessage = String(localized: "There’s no forecast data from \(name) for this location right now.")
                 }
                 return
             }

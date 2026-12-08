@@ -1280,31 +1280,30 @@
         }
       }
     },
-    "Forecasts come from numerical weather models run by national weather services and other model providers, as compiled by Windguru. Grid and Compare models name the model behind each forecast. Ventus Mix is calculated by Ventus from those models." : {
-      "extractionState" : "manual",
+    "Forecasts come from numerical weather models run by national weather services and other providers, such as NOAA, ECMWF, DWD, Environment and Climate Change Canada, Météo-France, the UK Met Office and JMA, served by Open-Meteo.com. Waves come from Open-Meteo's marine models. Grid and Compare models name the model behind each forecast. Ventus Mix is calculated by Ventus as an equal average of those models." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Vorhersagen stammen aus numerischen Wettermodellen nationaler Wetterdienste und anderer Modellanbieter, zusammengestellt von Windguru. Tabelle und Modelle vergleichen nennen das Modell hinter jeder Vorhersage. Ventus Mix wird von Ventus aus diesen Modellen berechnet."
+            "value" : "Die Vorhersagen stammen aus numerischen Wettermodellen nationaler Wetterdienste und anderer Anbieter, etwa NOAA, ECMWF, DWD, Environment and Climate Change Canada, Météo-France, UK Met Office und JMA, bereitgestellt von Open-Meteo.com. Wellen stammen aus den Meeresmodellen von Open-Meteo. Tabelle und Modelle vergleichen nennen das Modell hinter jeder Vorhersage. Ventus Mix wird von Ventus als gleichgewichteter Durchschnitt dieser Modelle berechnet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los pronósticos provienen de modelos meteorológicos numéricos de servicios meteorológicos nacionales y otros proveedores de modelos, recopilados por Windguru. Grilla y Comparar modelos indican el modelo de cada pronóstico. Ventus Mix lo calcula Ventus a partir de esos modelos."
+            "value" : "Los pronósticos provienen de modelos meteorológicos numéricos de servicios meteorológicos nacionales y otros proveedores, como NOAA, ECMWF, DWD, Environment and Climate Change Canada, Météo-France, el UK Met Office y JMA, ofrecidos por Open-Meteo.com. Las olas vienen de los modelos marinos de Open-Meteo. Grilla y Comparar modelos indican el modelo de cada pronóstico. Ventus Mix lo calcula Ventus como el promedio de esos modelos, donde todos cuentan igual."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les prévisions proviennent de modèles météorologiques numériques de services météorologiques nationaux et d’autres fournisseurs de modèles, compilés par Windguru. Grille et Comparer les modèles indiquent le modèle de chaque prévision. Ventus Mix est calculé par Ventus à partir de ces modèles."
+            "value" : "Les prévisions proviennent de modèles météorologiques numériques de services météorologiques nationaux et d’autres fournisseurs, comme NOAA, ECMWF, DWD, Environnement et Changement climatique Canada, Météo-France, le UK Met Office et la JMA, fournis par Open-Meteo.com. Les vagues viennent des modèles marins d’Open-Meteo. Grille et Comparer les modèles indiquent le modèle de chaque prévision. Ventus Mix est calculé par Ventus comme la moyenne de ces modèles, chacun comptant autant."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As previsões vêm de modelos meteorológicos numéricos de serviços meteorológicos nacionais e outros fornecedores de modelos, compilados pelo Windguru. Grade e Comparar modelos indicam o modelo de cada previsão. O Ventus Mix é calculado pelo Ventus a partir desses modelos."
+            "value" : "As previsões vêm de modelos meteorológicos numéricos de serviços meteorológicos nacionais e outros fornecedores, como NOAA, ECMWF, DWD, Environment and Climate Change Canada, Météo-France, UK Met Office e JMA, oferecidos pelo Open-Meteo.com. As ondas vêm dos modelos marinhos do Open-Meteo. Grade e Comparar modelos indicam o modelo de cada previsão. O Ventus Mix é calculado pelo Ventus como a média desses modelos, em que todos contam igual."
           }
         }
       }
@@ -1367,31 +1366,30 @@
         }
       }
     },
-    "Forecasts, spots and models come from Windguru, which compiles models from national weather services and other providers." : {
-      "extractionState" : "manual",
+    "Forecasts and place search come from Open-Meteo.com, which serves models from national weather services and other providers under the CC BY 4.0 license." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorhersagen, Spots und Modelle stammen von Windguru, das Modelle nationaler Wetterdienste und anderer Anbieter zusammenstellt."
+            "value" : "Vorhersagen und Ortssuche stammen von Open-Meteo.com, das Modelle nationaler Wetterdienste und anderer Anbieter unter der Lizenz CC BY 4.0 bereitstellt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los pronósticos, spots y modelos vienen de Windguru, que reúne modelos de servicios meteorológicos nacionales y otros proveedores."
+            "value" : "Los pronósticos y la búsqueda de lugares vienen de Open-Meteo.com, que ofrece modelos de servicios meteorológicos nacionales y otros proveedores bajo la licencia CC BY 4.0."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les prévisions, les spots et les modèles viennent de Windguru, qui rassemble des modèles de services météorologiques nationaux et d’autres fournisseurs."
+            "value" : "Les prévisions et la recherche de lieux viennent d’Open-Meteo.com, qui fournit des modèles de services météorologiques nationaux et d’autres fournisseurs sous licence CC BY 4.0."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Previsões, spots e modelos vêm do Windguru, que reúne modelos de serviços meteorológicos nacionais e outros fornecedores."
+            "value" : "As previsões e a busca de lugares vêm do Open-Meteo.com, que oferece modelos de serviços meteorológicos nacionais e outros fornecedores sob a licença CC BY 4.0."
           }
         }
       }
@@ -2033,31 +2031,30 @@
         }
       }
     },
-    "Open Ventus on Apple Watch for the selected hour, then Hours and Days. Choose the location on the watch; your Windguru account comes from your iPhone." : {
-      "extractionState" : "manual",
+    "Open Ventus on Apple Watch for the selected hour, then Hours and Days. Choose the location on the watch; units and settings come from your iPhone." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Ventus auf der Apple Watch für die gewählte Stunde, dann Stunden und Tage. Wähle den Ort auf der Uhr; dein Windguru-Konto kommt vom iPhone."
+            "value" : "Öffne Ventus auf der Apple Watch für die gewählte Stunde, dann Stunden und Tage. Wähle den Ort auf der Uhr; Einheiten und Einstellungen kommen vom iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrí Ventus en el Apple Watch para ver la hora elegida, y luego Horas y Días. Elegí la ubicación en el reloj; tu cuenta de Windguru viene del iPhone."
+            "value" : "Abrí Ventus en el Apple Watch para ver la hora elegida, y luego Horas y Días. Elegí la ubicación en el reloj; las unidades y los ajustes vienen del iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Ventus sur l’Apple Watch pour l’heure choisie, puis Heures et Jours. Choisissez le lieu sur la montre ; votre compte Windguru vient de l’iPhone."
+            "value" : "Ouvrez Ventus sur l’Apple Watch pour l’heure choisie, puis Heures et Jours. Choisissez le lieu sur la montre ; les unités et les réglages viennent de l’iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Ventus no Apple Watch para ver o horário escolhido e depois Horas e Dias. Escolha o local no relógio; sua conta do Windguru vem do iPhone."
+            "value" : "Abra o Ventus no Apple Watch para ver o horário escolhido e depois Horas e Dias. Escolha o local no relógio; as unidades e os ajustes vêm do iPhone."
           }
         }
       }
@@ -2206,31 +2203,30 @@
         }
       }
     },
-    "Powered by Windguru" : {
-      "extractionState" : "manual",
+    "Weather data by Open-Meteo.com" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powered by Windguru"
+            "value" : "Wetterdaten von Open-Meteo.com"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powered by Windguru"
+            "value" : "Datos meteorológicos de Open-Meteo.com"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powered by Windguru"
+            "value" : "Données météo d’Open-Meteo.com"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powered by Windguru"
+            "value" : "Dados meteorológicos do Open-Meteo.com"
           }
         }
       }
@@ -2610,31 +2606,30 @@
         }
       }
     },
-    "Search, filter with All, Favorites, Map locations or Discover, and turn on Also save to keep a location. Sign in to use your Windguru favorites." : {
-      "extractionState" : "manual",
+    "Search, filter with All, Map locations or Discover, and turn on Also save to keep a location." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche, filtere mit Alle, Favoriten, Kartenstandorte oder Entdecken und aktiviere Auch speichern, um einen Ort zu behalten. Melde dich an, um deine Windguru-Favoriten zu nutzen."
+            "value" : "Suche, filtere mit Alle, Kartenstandorte oder Entdecken und aktiviere Auch speichern, um einen Ort zu behalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buscá, filtrá con Todos, Favoritos, Ubicaciones en el mapa o Descubrir, y activá Guardar también para conservar una ubicación. Iniciá sesión para usar tus favoritos de Windguru."
+            "value" : "Buscá, filtrá con Todos, Ubicaciones en el mapa o Descubrir, y activá Guardar también para conservar una ubicación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherchez, filtrez avec Tous, Favoris, Emplacements sur la carte ou Découvrir, et activez l’enregistrement pour garder un lieu. Connectez-vous pour utiliser vos favoris Windguru."
+            "value" : "Recherchez, filtrez avec Tous, Emplacements sur la carte ou Découvrir, et activez l’enregistrement pour garder un lieu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pesquise, filtre com Todos, Favoritos, Localizações no mapa ou Descobrir e ative Salvar também para manter um local. Entre para usar seus favoritos do Windguru."
+            "value" : "Pesquise, filtre com Todos, Localizações no mapa ou Descobrir e ative Salvar também para manter um local."
           }
         }
       }
@@ -2865,35 +2860,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar concordância dos modelos sobre chuva"
-          }
-        }
-      }
-    },
-    "Signing in with Windguru is optional. A regular account brings your Windguru favorites. PRO adds your current location, any map coordinate and extra models where Windguru offers them." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Anmeldung bei Windguru ist optional. Ein normales Konto bringt deine Windguru-Favoriten mit. PRO ergänzt deinen aktuellen Standort, beliebige Kartenkoordinaten und zusätzliche Modelle, wo Windguru sie anbietet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar sesión con Windguru es opcional. Una cuenta común trae tus favoritos de Windguru. PRO suma tu ubicación actual, cualquier coordenada del mapa y modelos adicionales donde Windguru los ofrece."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La connexion à Windguru est facultative. Un compte standard apporte vos favoris Windguru. PRO ajoute votre position actuelle, n’importe quelle coordonnée de la carte et des modèles supplémentaires là où Windguru les propose."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entrar com o Windguru é opcional. Uma conta comum traz seus favoritos do Windguru. O PRO adiciona sua localização atual, qualquer coordenada do mapa e modelos extras onde o Windguru os oferece."
           }
         }
       }
@@ -3130,31 +3096,30 @@
         }
       }
     },
-    "Tap the location name to open the location selector. Search, or use the filters All, Favorites, Map locations and Discover. Results are grouped into Your locations, Windguru spots and Geographic places." : {
-      "extractionState" : "manual",
+    "Tap the location name to open the location selector. Search a city or place, or use the filters All, Map locations and Discover. Results are grouped into Your locations and Geographic places." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippe auf den Ortsnamen, um die Ortsauswahl zu öffnen. Suche oder nutze die Filter Alle, Favoriten, Kartenstandorte und Entdecken. Die Ergebnisse sind in Deine Orte, Windguru-Spots und Geografische Orte gruppiert."
+            "value" : "Tippe auf den Ortsnamen, um die Ortsauswahl zu öffnen. Suche eine Stadt oder einen Ort oder nutze die Filter Alle, Kartenstandorte und Entdecken. Die Ergebnisse sind in Deine Orte und Geografische Orte gruppiert."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tocá el nombre de la ubicación para abrir el selector. Buscá o usá los filtros Todos, Favoritos, Ubicaciones en el mapa y Descubrir. Los resultados se agrupan en Tus ubicaciones, Spots de Windguru y Lugares geográficos."
+            "value" : "Tocá el nombre de la ubicación para abrir el selector. Buscá una ciudad o un lugar, o usá los filtros Todos, Ubicaciones en el mapa y Descubrir. Los resultados se agrupan en Tus ubicaciones y Lugares geográficos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez le nom du lieu pour ouvrir le sélecteur. Recherchez, ou utilisez les filtres Tous, Favoris, Emplacements sur la carte et Découvrir. Les résultats sont regroupés en Vos lieux, Spots Windguru et Lieux géographiques."
+            "value" : "Touchez le nom du lieu pour ouvrir le sélecteur. Recherchez une ville ou un lieu, ou utilisez les filtres Tous, Emplacements sur la carte et Découvrir. Les résultats sont regroupés en Vos lieux et Lieux géographiques."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque no nome do local para abrir o seletor. Pesquise ou use os filtros Todos, Favoritos, Localizações no mapa e Descobrir. Os resultados são agrupados em Seus locais, Spots do Windguru e Lugares geográficos."
+            "value" : "Toque no nome do local para abrir o seletor. Pesquise uma cidade ou um lugar, ou use os filtros Todos, Localizações no mapa e Descobrir. Os resultados são agrupados em Seus locais e Lugares geográficos."
           }
         }
       }
@@ -3622,31 +3587,30 @@
         }
       }
     },
-    "Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers." : {
-      "extractionState" : "manual",
+    "Ventus is an independently developed application and is not affiliated with or endorsed by Open-Meteo or its forecast model providers." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus ist eine unabhängig entwickelte App und steht in keiner Verbindung zu Windguru oder dessen Anbietern von Vorhersagemodellen und wird von ihnen nicht unterstützt."
+            "value" : "Ventus ist eine unabhängig entwickelte App und steht in keiner Verbindung zu Open-Meteo oder dessen Anbietern von Vorhersagemodellen und wird von ihnen nicht unterstützt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus es una aplicación desarrollada de forma independiente y no está afiliada ni respaldada por Windguru ni por sus proveedores de modelos de pronóstico."
+            "value" : "Ventus es una aplicación desarrollada de forma independiente y no está afiliada ni respaldada por Open-Meteo ni por sus proveedores de modelos de pronóstico."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Windguru ou à ses fournisseurs de modèles de prévision, ni approuvée par eux."
+            "value" : "Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Open-Meteo ou à ses fournisseurs de modèles de prévision, ni approuvée par eux."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Ventus é um aplicativo desenvolvido de forma independente e não é afiliado nem endossado pelo Windguru ou por seus fornecedores de modelos de previsão."
+            "value" : "O Ventus é um aplicativo desenvolvido de forma independente e não é afiliado nem endossado pelo Open-Meteo ou por seus fornecedores de modelos de previsão."
           }
         }
       }
@@ -4288,31 +4252,30 @@
         }
       }
     },
-    "With a Windguru PRO account you can use your current location or any point on the map. The header's map button shows the location on a map." : {
-      "extractionState" : "manual",
+    "Use your current location or any point on the map. The header's map button shows the location on a map." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit einem Windguru-PRO-Konto kannst du deinen aktuellen Standort oder jeden Punkt auf der Karte nutzen. Die Karten-Taste in der Kopfzeile zeigt den Ort auf einer Karte."
+            "value" : "Nutze deinen aktuellen Standort oder jeden Punkt auf der Karte. Die Karten-Taste in der Kopfzeile zeigt den Ort auf einer Karte."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con una cuenta Windguru PRO podés usar tu ubicación actual o cualquier punto del mapa. El botón de mapa del encabezado muestra la ubicación en un mapa."
+            "value" : "Usá tu ubicación actual o cualquier punto del mapa. El botón de mapa del encabezado muestra la ubicación en un mapa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avec un compte Windguru PRO, vous pouvez utiliser votre position actuelle ou n’importe quel point de la carte. Le bouton de carte de l’en-tête affiche le lieu sur une carte."
+            "value" : "Utilisez votre position actuelle ou n’importe quel point de la carte. Le bouton de carte de l’en-tête affiche le lieu sur une carte."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Com uma conta Windguru PRO, você pode usar sua localização atual ou qualquer ponto do mapa. O botão de mapa do cabeçalho mostra o local em um mapa."
+            "value" : "Use sua localização atual ou qualquer ponto do mapa. O botão de mapa do cabeçalho mostra o local em um mapa."
           }
         }
       }
@@ -5532,30 +5495,30 @@
       "isCommentAutoGenerated" : true,
       "shouldTranslate" : false
     },
-    "A practical guide to Windguru-powered forecasts across your Apple devices." : {
+    "A practical guide to Ventus forecasts across your Apple devices." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein praktischer Leitfaden zu den von Windguru unterstützten Vorhersagen auf all deinen Apple-Geräten."
+            "value" : "Ein praktischer Leitfaden zu den Ventus-Vorhersagen auf all deinen Apple-Geräten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una guía práctica de los pronósticos de Windguru en tus dispositivos Apple."
+            "value" : "Una guía práctica de los pronósticos de Ventus en tus dispositivos Apple."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un guide pratique des prévisions Windguru sur tous vos appareils Apple."
+            "value" : "Un guide pratique des prévisions Ventus sur tous vos appareils Apple."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um guia prático das previsões baseadas no Windguru em todos os seus dispositivos Apple."
+            "value" : "Um guia prático das previsões do Ventus em todos os seus dispositivos Apple."
           }
         }
       }
@@ -6605,30 +6568,30 @@
         }
       }
     },
-    "Can’t reach Windguru" : {
+    "Can’t reach the forecast service" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Windguru nicht erreichbar"
+            "value" : "Vorhersagedienst nicht erreichbar"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudo conectar con Windguru"
+            "value" : "No se pudo conectar con el servicio de pronósticos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de joindre Windguru"
+            "value" : "Impossible de joindre le service de prévisions"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível conectar ao Windguru"
+            "value" : "Não foi possível conectar ao serviço de previsão"
           }
         }
       }
@@ -13022,58 +12985,30 @@
         }
       }
     },
-    "Open Windguru forecast model help" : {
+    "Open the forecast model guide on open-meteo.com" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Windguru-Hilfe zu Vorhersagemodellen öffnen"
+            "value" : "Leitfaden zu Vorhersagemodellen auf open-meteo.com öffnen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir la ayuda de modelos de pronóstico de Windguru"
+            "value" : "Abrir la guía de modelos de pronóstico en open-meteo.com"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir l'aide sur les modèles de prévision Windguru"
+            "value" : "Ouvrir le guide des modèles de prévision sur open-meteo.com"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir a ajuda de modelos de previsão do Windguru"
-          }
-        }
-      }
-    },
-    "Open Windguru introductory help" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Einführungshilfe öffnen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir la ayuda introductoria de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir l'aide d'introduction à Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir a ajuda introdutória do Windguru"
+            "value" : "Abrir o guia de modelos de previsão em open-meteo.com"
           }
         }
       }
@@ -16906,30 +16841,30 @@
         }
       }
     },
-    "Tap the location name at the top of Dashboard, Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one." : {
+    "Tap the location name at the top of Dashboard, Grid or Graph to search places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippe oben in Dashboard, Tabelle oder Diagramm auf den Ortsnamen, um Windguru-Spots und Orte zu suchen, einen gespeicherten Ort zu wählen oder deinen aktuellen Standort zu nutzen. Tippe auf Fertig, um ihn zu übernehmen, oder auf Abbrechen, um den aktuellen zu behalten."
+            "value" : "Tippe oben in Dashboard, Tabelle oder Diagramm auf den Ortsnamen, um Orte zu suchen, einen gespeicherten Ort zu wählen oder deinen aktuellen Standort zu nutzen. Tippe auf Fertig, um ihn zu übernehmen, oder auf Abbrechen, um den aktuellen zu behalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca el nombre de la ubicación arriba en Panel, Grilla o Gráfico para buscar spots de Windguru y lugares, elegir una ubicación guardada o usar tu ubicación actual. Toca Listo para aplicarla o Cancelar para mantener la actual."
+            "value" : "Toca el nombre de la ubicación arriba en Panel, Grilla o Gráfico para buscar lugares, elegir una ubicación guardada o usar tu ubicación actual. Toca Listo para aplicarla o Cancelar para mantener la actual."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez le nom du lieu en haut du Tableau de bord, de la Grille ou du Graphique pour rechercher des spots Windguru et des lieux, choisir un lieu enregistré ou utiliser votre position. Touchez Terminé pour l’appliquer ou Annuler pour garder le lieu actuel."
+            "value" : "Touchez le nom du lieu en haut du Tableau de bord, de la Grille ou du Graphique pour rechercher des lieux, choisir un lieu enregistré ou utiliser votre position. Touchez Terminé pour l’appliquer ou Annuler pour garder le lieu actuel."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque no nome do local no topo do Painel, da Grade ou do Gráfico para buscar spots do Windguru e lugares, escolher um local salvo ou usar sua localização atual. Toque em Concluído para aplicar ou em Cancelar para manter o atual."
+            "value" : "Toque no nome do local no topo do Painel, da Grade ou do Gráfico para buscar lugares, escolher um local salvo ou usar sua localização atual. Toque em Concluído para aplicar ou em Cancelar para manter o atual."
           }
         }
       }
@@ -19746,116 +19681,30 @@
         }
       }
     },
-    "Windguru account" : {
+    "Forecasts from leading weather models, organized for a quick decision before you head out." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Windguru-Konto"
+            "value" : "Vorhersagen führender Wettermodelle, übersichtlich aufbereitet für eine schnelle Entscheidung, bevor du losziehst."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuenta de Windguru"
+            "value" : "Pronósticos de los principales modelos meteorológicos, organizados para que decidas rápido antes de salir."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compte Windguru"
+            "value" : "Des prévisions des principaux modèles météo, organisées pour décider rapidement avant de partir."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conta do Windguru"
-          }
-        }
-      }
-    },
-    "Windguru PRO account" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-PRO-Konto"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuenta Windguru PRO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compte Windguru PRO"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conta Windguru PRO"
-          }
-        }
-      }
-    },
-    "Windguru spots" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Spots"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spots de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spots Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spots do Windguru"
-          }
-        }
-      }
-    },
-    "Windguru-powered forecasts, organized for a quick decision before you head out." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorhersagen von Windguru, übersichtlich aufbereitet für eine schnelle Entscheidung, bevor du losziehst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pronósticos de Windguru, organizados para que decidas rápido antes de salir."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Des prévisions Windguru, organisées pour décider rapidement avant de partir."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Previsões do Windguru, organizadas para você decidir rápido antes de sair."
+            "value" : "Previsões dos principais modelos meteorológicos, organizadas para você decidir rápido antes de sair."
           }
         }
       }
@@ -20137,6 +19986,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pesquise uma cidade ou um lugar. Ver uma previsão não salva o local."
+          }
+        }
+      }
+    },
+    "Forecasts, waves and place search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorhersagen, Wellen und Ortssuche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronósticos, olas y búsqueda de lugares"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévisions, vagues et recherche de lieux"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsões, ondas e busca de lugares"
+          }
+        }
+      }
+    },
+    "Data license: CC BY 4.0" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenlizenz: CC BY 4.0"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licencia de los datos: CC BY 4.0"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence des données : CC BY 4.0"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licença dos dados: CC BY 4.0"
+          }
+        }
+      }
+    },
+    "There’s no forecast data from %@ for this location right now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diesen Ort gibt es gerade keine Vorhersagedaten von %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por ahora no hay datos de pronóstico de %@ para esta ubicación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune donnée de prévision de %@ n’est disponible pour ce lieu pour le moment."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No momento, não há dados de previsão de %@ para este local."
           }
         }
       }

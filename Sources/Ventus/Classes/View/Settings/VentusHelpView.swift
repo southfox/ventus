@@ -11,8 +11,7 @@ import SwiftUI
 public struct VentusHelpView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showsGuide = false
-    private let windguruHelpURL = URL(string: "https://www.windguru.cz/help.php?sec=intro")!
-    private let windguruModelsURL = URL(string: "https://www.windguru.cz/help.php?sec=models")!
+    private let modelsGuideURL = URL(string: "https://open-meteo.com/en/docs")!
 
     public init() {}
 
@@ -26,7 +25,7 @@ public struct VentusHelpView: View {
                     Label("Welcome to Ventus".localized, systemImage: "wind")
                         .font(.title.bold())
                         .foregroundStyle(.tint)
-                    Text("A practical guide to Windguru-powered forecasts across your Apple devices.".localized)
+                    Text("A practical guide to Ventus forecasts across your Apple devices.".localized)
                         .foregroundStyle(.secondary)
                     Button {
                         showsGuide = true
@@ -42,7 +41,7 @@ public struct VentusHelpView: View {
                         HelpStep(
                             number: 1,
                             title: "Choose a location".localized,
-                            detail: "Tap the location name at the top of Dashboard, Grid or Graph to search Windguru spots and places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one.".localized
+                            detail: "Tap the location name at the top of Dashboard, Grid or Graph to search places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one.".localized
                         )
                         HelpStep(
                             number: 2,
@@ -149,11 +148,8 @@ public struct VentusHelpView: View {
                     CreditLink(destination: VentusStoreLinks.website) {
                         Label("Open the Ventus website".localized, systemImage: "globe")
                     }
-                    CreditLink(destination: windguruHelpURL) {
-                        Label("Open Windguru introductory help".localized, systemImage: "safari")
-                    }
-                    CreditLink(destination: windguruModelsURL) {
-                        Label("Open Windguru forecast model help".localized, systemImage: "safari")
+                    CreditLink(destination: modelsGuideURL) {
+                        Label("Open the forecast model guide on open-meteo.com".localized, systemImage: "safari")
                     }
                 }
                 .font(.footnote)
@@ -186,7 +182,7 @@ public struct VentusHelpView: View {
                         Label("Welcome to Ventus".localized, systemImage: "wind")
                             .font(.largeTitle.bold())
                             .foregroundStyle(.tint)
-                        Text("A practical guide to Windguru-powered forecasts across your Apple devices.".localized)
+                        Text("A practical guide to Ventus forecasts across your Apple devices.".localized)
                             .font(.title3)
                             .foregroundStyle(.secondary)
                     }
@@ -214,7 +210,7 @@ public struct VentusHelpView: View {
                             ("Graph", "Follow wind, temperature, rain and more over time. Select a legend item to show or hide it, and select the chart to see the values for that hour.", "chart.xyaxis.line"),
                             ("Overview", "Review current conditions and the days ahead in the largest forecast presentation.", "square.grid.2x2"),
                             ("Forecast models", "Ventus combines the selected model sources into one forecast. Compare them when conditions matter.", "cpu"),
-                            ("Maps and locations", "Search, filter with All, Favorites, Map locations or Discover, and turn on Also save to keep a location. Sign in to use your Windguru favorites.", "map")
+                            ("Maps and locations", "Search, filter with All, Map locations or Discover, and turn on Also save to keep a location.", "map")
                         ])
                     }
                     tvHelpCard("Understanding models", detail: "See how forecast models and source comparison work for a location.", symbol: "cpu") {

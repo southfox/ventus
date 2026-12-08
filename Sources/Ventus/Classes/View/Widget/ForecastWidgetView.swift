@@ -179,7 +179,7 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
     }
 
     private var attribution: some View {
-        Text("Powered by Windguru".localized)
+        Text(verbatim: "Open-Meteo.com")
             .font(.system(size: 9, weight: .medium))
             .foregroundStyle(.secondary)
             .lineLimit(1)

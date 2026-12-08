@@ -31,9 +31,9 @@ struct WatchAboutView: View {
                 }
             }
             Section {
-                Text("Powered by Windguru")
+                Text("Weather data by Open-Meteo.com")
                     .font(.footnote)
-                Text("Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.")
+                Text("Ventus is an independently developed application and is not affiliated with or endorsed by Open-Meteo or its forecast model providers.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
