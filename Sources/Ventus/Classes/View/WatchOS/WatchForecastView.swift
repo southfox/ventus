@@ -117,7 +117,7 @@ public struct WatchForecastView: View {
                 }
                 .font(.caption)
 
-                Text(forecast.asCurrentLocation ?? selectedLocation?.name ?? "Forecast")
+                Text(forecast.asCurrentLocation.flatMap { $0.isEmpty ? nil : $0 } ?? selectedLocation?.name ?? "Forecast")
                     .font(.headline)
                     .lineLimit(1)
 
@@ -250,7 +250,7 @@ public struct WatchForecastView: View {
             let service = forecastService
             let modelIDs = WatchForecastSettings.selectedModelIDs(forSpot: spotID)
             var loaded: SpotForecast?
-            if let location = OpenMeteoSpotLoader.location(forSpotID: spotID) {
+            if let location = OpenMeteoSpotLoader.location(forSpotID: spotID, name: selectedLocation?.name) {
                 loaded = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: modelIDs)
                 if loaded == nil { throw CustomError.notMappeable }
             } else if !modelIDs.isEmpty {

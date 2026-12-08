@@ -43,4 +43,10 @@ public extension AppEnvironment {
 #endif
         return forecastCacheStore.loadRecent(for: RecentForecastCache<Int>.spotKey(spotID))?.selectedModelIDs ?? []
     }
+
+    func selectedModelIDs(forSpot spotID: String, coordinate: SelectedForecastCoordinate?) -> [String] {
+        guard let coordinate else { return selectedModelIDs(forSpot: spotID) }
+        let key = RecentForecastCache<Int>.coordinateKey(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        return forecastCacheStore.loadRecent(for: key)?.selectedModelIDs ?? []
+    }
 }

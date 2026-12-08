@@ -64,8 +64,8 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
         let password = username.flatMap(environment.windguruCredentialStore.password(for:))
         let savedLocationName = environment.savedMapLocationStore.load().first(where: { $0.spotID == spotID })?.name
 
-        let modelIDs = environment.selectedModelIDs(forSpot: spotID)
         let selectedCoordinate = environment.selectedSpotStore.selectedCoordinate
+        let modelIDs = environment.selectedModelIDs(forSpot: spotID, coordinate: selectedCoordinate)
         if let location = selectedCoordinate.map(OpenMeteoSpotLoader.location(for:))
             ?? OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: environment.savedMapLocationStore.load()) {
             let name = selectedCoordinate?.locationName ?? savedLocationName

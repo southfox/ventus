@@ -24,9 +24,8 @@ public enum ForecastAlertSweep {
         for (spotID, spotAlerts) in alertsBySpot {
             let modelIDs = Set(spotAlerts.flatMap(\.modelIDs))
             if let location = OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: savedLocations) {
-                let requested = modelIDs.isEmpty ? [] : modelIDs.sorted()
-                if let forecast = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: requested) {
-                    environment.severeWeatherNotifier.evaluateCustomAlerts(forecast)
+                for group in await OpenMeteoSpotLoader.alertForecasts(for: spotAlerts, at: location) {
+                    environment.severeWeatherNotifier.evaluateCustomAlerts(group.forecast, alertIDs: group.alertIDs)
                 }
                 continue
             }
