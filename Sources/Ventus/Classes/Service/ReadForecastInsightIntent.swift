@@ -30,13 +30,20 @@ public struct ReadForecastInsightIntent: AppIntent {
         let isProUser = environment.windguruCredentialStore.activeProUser()
         let password = username.flatMap(environment.windguruCredentialStore.password(for:))
         let service = ForecastWindguruService()
-
-        guard let forecast = try? await service.bestForecast(
-            bySpotId: spotID,
-            model: nil,
-            username: isProUser ? username : nil,
-            password: isProUser ? password : nil
-        ), !forecast.availableForecastHours.isEmpty else {
+        let location = environment.selectedSpotStore.selectedCoordinate.map(OpenMeteoSpotLoader.location(for:))
+            ?? OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: environment.savedMapLocationStore.load())
+        let loaded: SpotForecast?
+        if let location {
+            loaded = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: environment.selectedModelIDs(forSpot: spotID))
+        } else {
+            loaded = try? await service.bestForecast(
+                bySpotId: spotID,
+                model: nil,
+                username: isProUser ? username : nil,
+                password: isProUser ? password : nil
+            )
+        }
+        guard let forecast = loaded, !forecast.availableForecastHours.isEmpty else {
             return .result(dialog: IntentDialog(stringLiteral: "I couldn't load the forecast right now.".localized))
         }
 

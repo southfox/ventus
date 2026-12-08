@@ -210,7 +210,12 @@ private final class VentusClipForecastViewModel: ObservableObject {
         generation += 1
         let request = generation
         state = .loading
-        let forecast = try? await forecastService.bestForecast(bySpotId: spotId)
+        let forecast: SpotForecast?
+        if let location = OpenMeteoSpotLoader.location(forSpotID: spotId) {
+            forecast = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: [])
+        } else {
+            forecast = try? await forecastService.bestForecast(bySpotId: spotId)
+        }
         guard request == generation else { return }
         guard let forecast, !forecast.availableForecastHours.isEmpty else {
             state = .failed

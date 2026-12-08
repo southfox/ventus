@@ -19,9 +19,17 @@ public enum ForecastAlertSweep {
         let password = username.flatMap(environment.windguruCredentialStore.password(for:))
         let service = ForecastWindguruService()
 
+        let savedLocations = environment.savedMapLocationStore.load()
         let alertsBySpot = Dictionary(grouping: alerts, by: \.spotID)
         for (spotID, spotAlerts) in alertsBySpot {
             let modelIDs = Set(spotAlerts.flatMap(\.modelIDs))
+            if let location = OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: savedLocations) {
+                let requested = modelIDs.isEmpty ? [] : modelIDs.sorted()
+                if let forecast = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: requested) {
+                    environment.severeWeatherNotifier.evaluateCustomAlerts(forecast)
+                }
+                continue
+            }
             let requestedModelIDs: [String?] = modelIDs.isEmpty ? [nil] : modelIDs.map { $0 }
             for modelID in requestedModelIDs {
                 guard let forecast = await fetchForecast(

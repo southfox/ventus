@@ -183,6 +183,10 @@ struct WatchForecastAlertFormView: View {
             availableModels = []
             return
         }
+        if OpenMeteoSpotLoader.location(forSpotID: draft.spotID) != nil {
+            availableModels = OpenMeteoModel.catalog.map { ($0.id, $0.name) }
+            return
+        }
         isLoadingModels = true
         defer { isLoadingModels = false }
         let forecast = try? await forecastService.forecast(bySpotId: draft.spotID, model: nil)

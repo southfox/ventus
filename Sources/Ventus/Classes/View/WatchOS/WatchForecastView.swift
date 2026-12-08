@@ -250,7 +250,10 @@ public struct WatchForecastView: View {
             let service = forecastService
             let modelIDs = WatchForecastSettings.selectedModelIDs(forSpot: spotID)
             var loaded: SpotForecast?
-            if !modelIDs.isEmpty {
+            if let location = OpenMeteoSpotLoader.location(forSpotID: spotID) {
+                loaded = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: modelIDs)
+                if loaded == nil { throw CustomError.notMappeable }
+            } else if !modelIDs.isEmpty {
                 loaded = await WidgetForecastLoader.forecast(modelIDs: modelIDs) { modelID in
                     try? await service.bestForecast(bySpotId: spotID, model: modelID, username: username, password: password)
                 }

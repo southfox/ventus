@@ -65,6 +65,15 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
         let savedLocationName = environment.savedMapLocationStore.load().first(where: { $0.spotID == spotID })?.name
 
         let modelIDs = environment.selectedModelIDs(forSpot: spotID)
+        let selectedCoordinate = environment.selectedSpotStore.selectedCoordinate
+        if let location = selectedCoordinate.map(OpenMeteoSpotLoader.location(for:))
+            ?? OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: environment.savedMapLocationStore.load()) {
+            let name = selectedCoordinate?.locationName ?? savedLocationName
+            return await withTimeout(seconds: 12) {
+                guard let forecast = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: modelIDs) else { return nil }
+                return self.entry(from: forecast, coordinateLocationName: name)
+            }
+        }
         let accountUsername = isProUser ? username : nil
         let accountPassword = isProUser ? password : nil
 
