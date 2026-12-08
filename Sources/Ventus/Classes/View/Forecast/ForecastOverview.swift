@@ -364,7 +364,7 @@ public struct ForecastOverview: View {
 }
 
 #Preview("Forecast overview") {
-    if let forecast = ForecastWindguruMockup().dashboardPreviewForecast {
+    if let forecast = ForecastPreviewData.forecast {
         ForecastOverview(
             forecast: forecast,
             selectedHour: "29",

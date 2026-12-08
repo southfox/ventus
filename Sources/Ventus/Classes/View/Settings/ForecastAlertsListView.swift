@@ -10,10 +10,6 @@
 import SwiftUI
 
 struct ForecastAlertsListView: View {
-    let forecastService: ForecastWindguruProtocol
-    let account: WindguruAccount
-    private let modelInfoLoader: @MainActor () async throws -> Models?
-
     @Environment(\.appEnvironment) private var environment
 
     @State private var alerts: [ForecastAlert]
@@ -21,10 +17,7 @@ struct ForecastAlertsListView: View {
     @State private var editingAlert: ForecastAlert?
     @State private var isPresentingNewAlert = false
 
-    init(forecastService: ForecastWindguruProtocol, account: WindguruAccount, environment: AppEnvironment) {
-        self.forecastService = forecastService
-        self.account = account
-        modelInfoLoader = { try await forecastService.modelInfo(onlyModelId: nil) }
+    init(environment: AppEnvironment) {
         _alerts = State(initialValue: environment.forecastAlertStore.load())
     }
 
@@ -49,10 +42,10 @@ struct ForecastAlertsListView: View {
             }
         }
         .sheet(isPresented: $isPresentingNewAlert, onDismiss: reload) {
-            ForecastAlertFormView(forecastService: forecastService, account: account, alert: nil)
+            ForecastAlertFormView(alert: nil)
         }
         .sheet(item: $editingAlert, onDismiss: reload) { alert in
-            ForecastAlertFormView(forecastService: forecastService, account: account, alert: alert)
+            ForecastAlertFormView(alert: alert)
         }
         .task { await loadModelNames() }
         .forecastAccessibilityContainer(
@@ -111,17 +104,14 @@ struct ForecastAlertsListView: View {
     }
 
     private func loadModelNames() async {
-        guard let models = try? await modelInfoLoader() else { return }
-        modelNamesByID = Dictionary(uniqueKeysWithValues: models.sorted.map {
-            (String($0.identifier), $0.oficinalName ?? $0.shortName ?? "Model \($0.identifier)")
-        })
+        modelNamesByID = Dictionary(uniqueKeysWithValues: OpenMeteoModel.catalog.map { ($0.id, $0.name) })
     }
 }
 
 #if DEBUG
 #Preview("Forecast alerts") {
     NavigationStack {
-        ForecastAlertsListView(forecastService: ForecastWindguruMockup(), account: WindguruAccount(credentialStore: AppEnvironment.preview.windguruCredentialStore), environment: .preview)
+        ForecastAlertsListView(environment: .preview)
     }
 }
 #endif

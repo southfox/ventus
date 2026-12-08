@@ -2,7 +2,6 @@
 import SwiftUI
 
 public struct WatchForecastView: View {
-    private let forecastService: ForecastWindguruProtocol
     private let environment: AppEnvironment
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("watchSelectedWindguruSpotID") private var selectedSpotID = SavedMapLocationStore.primarySpotID
@@ -24,8 +23,7 @@ public struct WatchForecastView: View {
     @State private var appLanguage: AppLanguage
     @State private var preferredReadingSize: PreferredReadingSize
 
-    public init(forecastService: ForecastWindguruProtocol = ForecastWindguruService(), environment: AppEnvironment) {
-        self.forecastService = forecastService
+    public init(environment: AppEnvironment) {
         self.environment = environment
         SpotCoordinateMigration.resetLegacyCaches(cache: environment.forecastCacheStore, snapshots: environment.sharedForecastSnapshotStore)
         _locations = State(initialValue: environment.watchLocationStore.load())
@@ -64,7 +62,7 @@ public struct WatchForecastView: View {
                         navigationPath = NavigationPath()
                     }
                 case .settings:
-                    WatchForecastSettingsView(forecastService: forecastService, temperatureUnitRaw: $temperatureUnitRaw, windSpeedUnitRaw: $windSpeedUnitRaw, waveHeightUnitRaw: $waveHeightUnitRaw, pressureUnitRaw: $pressureUnitRaw, precipitationUnitRaw: $precipitationUnitRaw, freezingLevelUnitRaw: $freezingLevelUnitRaw, appLanguage: $appLanguage, preferredReadingSize: $preferredReadingSize)
+                    WatchForecastSettingsView(temperatureUnitRaw: $temperatureUnitRaw, windSpeedUnitRaw: $windSpeedUnitRaw, waveHeightUnitRaw: $waveHeightUnitRaw, pressureUnitRaw: $pressureUnitRaw, precipitationUnitRaw: $precipitationUnitRaw, freezingLevelUnitRaw: $freezingLevelUnitRaw, appLanguage: $appLanguage, preferredReadingSize: $preferredReadingSize)
                 case .models:
                     if let forecast {
                         WatchForecastModelPicker(forecast: forecast, selectedModelID: selectedModelID, select: selectModel)
@@ -244,23 +242,13 @@ public struct WatchForecastView: View {
         }
         do {
             errorMessage = nil
-            let username = environment.windguruCredentialStore.activeUsername()
-            let password = username.flatMap(environment.windguruCredentialStore.password(for:))
             let spotID = selectedSpotID
-            let service = forecastService
             let modelIDs = WatchForecastSettings.selectedModelIDs(forSpot: spotID)
-            var loaded: SpotForecast?
-            if let location = OpenMeteoSpotLoader.location(forSpotID: spotID, name: selectedLocation?.name) {
-                loaded = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: modelIDs)
-                if loaded == nil { throw CustomError.notMappeable }
-            } else if !modelIDs.isEmpty {
-                loaded = await WidgetForecastLoader.forecast(modelIDs: modelIDs) { modelID in
-                    try? await service.bestForecast(bySpotId: spotID, model: modelID, username: username, password: password)
-                }
+            guard let location = OpenMeteoSpotLoader.location(forSpotID: spotID, name: selectedLocation?.name) else {
+                throw ForecastLocationError.needsReAdding
             }
-            if loaded == nil {
-                loaded = try await forecastService.bestForecast(bySpotId: spotID, model: nil, username: username, password: password)
-            }
+            let loaded = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: modelIDs)
+            if loaded == nil { throw CustomError.notMappeable }
             forecast = loaded
             selectedHour = forecast?.currentForecastHour
             selectedModelID = forecast?.model
@@ -498,7 +486,7 @@ enum WatchForecastFormatting {
 
 #if DEBUG
 #Preview("Watch forecast dashboard") {
-    WatchForecastView(forecastService: ForecastWindguruMockup(), environment: .preview)
+    WatchForecastView(environment: .preview)
 }
 #endif
 

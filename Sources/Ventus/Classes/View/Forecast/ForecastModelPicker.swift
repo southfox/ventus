@@ -12,7 +12,6 @@ public struct ForecastModelPicker: View {
     let spotID: String
     let selectedModelIDs: Set<String>
     let usableModelIDs: Set<String>
-    let isProUser: Bool
     let onModelSelected: ([String]) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -21,18 +20,15 @@ public struct ForecastModelPicker: View {
     @StateObject private var viewModel: ForecastModelPickerViewModel
 
     public init(
-        forecastService: ForecastWindguruProtocol,
         spotID: String,
         selectedModelIDs: Set<String>,
         usableModelIDs: Set<String> = [],
-        isProUser: Bool = false,
         onModelSelected: @escaping ([String]) -> Void
     ) {
-        _viewModel = StateObject(wrappedValue: ForecastModelPickerViewModel(forecastService: forecastService, selectedModelIDs: selectedModelIDs))
+        _viewModel = StateObject(wrappedValue: ForecastModelPickerViewModel(selectedModelIDs: selectedModelIDs))
         self.spotID = spotID
         self.selectedModelIDs = selectedModelIDs
         self.usableModelIDs = usableModelIDs
-        self.isProUser = isProUser
         self.onModelSelected = onModelSelected
     }
 
@@ -76,7 +72,7 @@ public struct ForecastModelPicker: View {
             }
 #endif
             .task {
-                await viewModel.loadModels(spotID: spotID, selectedModelIDs: selectedModelIDs, usableModelIDs: usableModelIDs, isProUser: isProUser)
+                viewModel.loadModels(selectedModelIDs: selectedModelIDs)
             }
         }
     }
@@ -275,11 +271,9 @@ private struct ForecastModelTile: View {
 #if DEBUG
 #Preview("Forecast model picker") {
     ForecastModelPicker(
-        forecastService: ForecastWindguruMockup(),
         spotID: SavedMapLocationStore.primarySpotID,
         selectedModelIDs: [],
         usableModelIDs: [],
-        isProUser: true,
         onModelSelected: { _ in }
     )
 }

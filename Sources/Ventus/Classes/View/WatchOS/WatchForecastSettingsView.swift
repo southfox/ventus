@@ -3,7 +3,6 @@ import SwiftUI
 
 /// Watch-sized settings for the units visible in its dashboard and grid.
 struct WatchForecastSettingsView: View {
-    let forecastService: ForecastWindguruProtocol
     @Binding var temperatureUnitRaw: String
     @Binding var windSpeedUnitRaw: String
     @Binding var waveHeightUnitRaw: String
@@ -15,28 +14,8 @@ struct WatchForecastSettingsView: View {
     @Environment(\.locale) private var locale
     @Environment(\.appEnvironment) private var environment
 
-    private func loadAccount() {
-        let username = environment.windguruCredentialStore.activeUsername()
-        accountUsername = username?.isEmpty == false ? username : nil
-        accountIsPro = accountUsername != nil && environment.windguruCredentialStore.activeProUser()
-    }
-
-    @State private var accountUsername: String?
-    @State private var accountIsPro = false
-
     var body: some View {
         Form {
-            Section("Windguru account") {
-                if let accountUsername {
-                    LabeledContent("Signed in as", value: accountUsername)
-                    LabeledContent("Plan", value: accountIsPro ? "PRO" : "Free".localized)
-                } else {
-                    Text("Sign in on your iPhone to use your Windguru account.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-            }
-
             Section {
                 Picker("Language", selection: $appLanguage) {
                     ForEach(AppLanguage.allCases) { language in
@@ -77,7 +56,7 @@ struct WatchForecastSettingsView: View {
             Section {
                 if FeatureFlags.forecastAlerts {
                     NavigationLink {
-                        WatchForecastAlertsListView(forecastService: forecastService, environment: environment)
+                        WatchForecastAlertsListView(environment: environment)
                     } label: {
                         Label("Forecast Alerts", systemImage: "bell.badge")
                     }
@@ -90,8 +69,6 @@ struct WatchForecastSettingsView: View {
             }
         }
         .navigationTitle("Settings")
-        .onAppear(perform: loadAccount)
-        .onReceive(NotificationCenter.default.publisher(for: WatchAccountSync.didChangeNotification)) { _ in loadAccount() }
         .forecastAccessibilityContainer(
             "Watch settings",
             hint: "Choose the units used in the forecast dashboard.",

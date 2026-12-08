@@ -7,15 +7,13 @@ final class DashboardOpenMeteoTests: XCTestCase {
     func testMapCoordinateLoadsWithoutSigningIn() async throws {
         let provider = FakeForecastProvider()
         let viewModel = ForecastDashboardViewModel(
-            forecastService: ForecastWindguruMockup(),
             forecastProvider: provider,
             environment: .preview
         )
         await viewModel.loadCoordinateForecast(
             coordinate: CLLocationCoordinate2D(latitude: -41.1335, longitude: -71.3103),
             locationName: "Bariloche",
-            forceRefresh: true,
-            account: WindguruAccount(credentialStore: SignedOutCredentials())
+            forceRefresh: true
         )
 
         XCTAssertNil(viewModel.errorMessage)
@@ -36,26 +34,24 @@ final class DashboardOpenMeteoTests: XCTestCase {
     @MainActor
     func testChosenModelsAreRequestedAndFailuresShowAnError() async {
         let provider = FakeForecastProvider()
-        let viewModel = ForecastDashboardViewModel(forecastService: ForecastWindguruMockup(), forecastProvider: provider, environment: .preview)
-        let account = WindguruAccount(credentialStore: SignedOutCredentials())
+        let viewModel = ForecastDashboardViewModel(forecastProvider: provider, environment: .preview)
         let coordinate = CLLocationCoordinate2D(latitude: 10, longitude: 20)
 
-        await viewModel.loadCoordinateForecast(coordinate: coordinate, modelIDs: ["9004"], forceRefresh: true, account: account)
+        await viewModel.loadCoordinateForecast(coordinate: coordinate, modelIDs: ["9004"], forceRefresh: true)
         let request = await provider.lastRequest
         XCTAssertEqual(request?.modelIDs, ["9004"])
 
         await provider.fail()
-        await viewModel.loadCoordinateForecast(coordinate: coordinate, modelIDs: ["9001"], forceRefresh: true, account: account)
+        await viewModel.loadCoordinateForecast(coordinate: coordinate, modelIDs: ["9001"], forceRefresh: true)
         XCTAssertNotNil(viewModel.errorMessage)
     }
 
     @MainActor
     func testSavedSpotsLoadFromOpenMeteoUnderTheirSpotNumber() async throws {
         let provider = FakeForecastProvider()
-        let viewModel = ForecastDashboardViewModel(forecastService: ForecastWindguruMockup(), forecastProvider: provider, environment: .preview)
-        let account = WindguruAccount(credentialStore: SignedOutCredentials())
+        let viewModel = ForecastDashboardViewModel(forecastProvider: provider, environment: .preview)
 
-        let loaded = await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, isChangingSpot: true, persistSelection: true, forceRefresh: true, account: account)
+        let loaded = await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, isChangingSpot: true, persistSelection: true, forceRefresh: true)
         XCTAssertTrue(loaded)
         let request = await provider.lastRequest
         XCTAssertEqual(request?.location.name, "Bariloche")
@@ -66,22 +62,24 @@ final class DashboardOpenMeteoTests: XCTestCase {
         XCTAssertEqual(viewModel.selectedModelIDs, ["9001", "9002"])
         XCTAssertEqual(Set(viewModel.usableModelIDs), Set(OpenMeteoModel.catalog.map(\.id)))
 
-        await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, modelIDs: ["9004", "45"], isChangingSpot: false, persistSelection: true, forceRefresh: true, account: account)
+        await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, modelIDs: ["9004", "45"], isChangingSpot: false, persistSelection: true, forceRefresh: true)
         let narrowed = await provider.lastRequest
         XCTAssertEqual(narrowed?.modelIDs, ["9004"])
 
-        await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, modelIDs: ["3", "45"], isChangingSpot: false, persistSelection: true, forceRefresh: true, account: account)
+        await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, modelIDs: ["3", "45"], isChangingSpot: false, persistSelection: true, forceRefresh: true)
         let legacy = await provider.lastRequest
         XCTAssertEqual(legacy?.modelIDs, OpenMeteoModel.defaultModels)
     }
 
     @MainActor
-    func testSpotsWithoutCoordinatesKeepTheOldPath() async {
+    func testSpotsWithoutCoordinatesAskToBeAddedAgain() async {
         let provider = FakeForecastProvider()
-        let viewModel = ForecastDashboardViewModel(forecastService: ForecastWindguruMockup(), forecastProvider: provider, environment: .preview)
-        await viewModel.loadForecast(spotID: "12345", isChangingSpot: true, persistSelection: false, forceRefresh: true, account: WindguruAccount(credentialStore: SignedOutCredentials()))
+        let viewModel = ForecastDashboardViewModel(forecastProvider: provider, environment: .preview)
+        let loaded = await viewModel.loadForecast(spotID: "12345", isChangingSpot: true, persistSelection: false, forceRefresh: true)
         let request = await provider.lastRequest
+        XCTAssertFalse(loaded)
         XCTAssertNil(request)
+        XCTAssertEqual(viewModel.errorMessage, ForecastLocationError.needsReAdding.message)
     }
 
     func testModelForecastsAreSplitPerModel() async throws {
@@ -125,16 +123,4 @@ private actor FakeForecastProvider: ForecastProviding {
     }
 
     func searchPlaces(_ query: String) async throws -> [ForecastLocation] { [] }
-}
-
-private final class SignedOutCredentials: WindguruCredentialStoring, @unchecked Sendable {
-    func activeUsername() -> String? { nil }
-    func saveActiveUsername(_ username: String) throws {}
-    func removeActiveUsername() {}
-    func activeProUser() -> Bool { false }
-    func saveActiveProUser(_ isProUser: Bool) throws {}
-    func removeActiveProUser() {}
-    func password(for username: String) -> String? { nil }
-    func save(password: String, for username: String) throws {}
-    func removePassword(for username: String) {}
 }

@@ -354,7 +354,7 @@ public struct ForecastWeatherDetails: View {
 }
 @MainActor
 private enum ForecastComponentPreviewData {
-    static let forecast = ForecastWindguruMockup().dashboardPreviewForecast
+    static let forecast = ForecastPreviewData.forecast
 }
 
 @MainActor

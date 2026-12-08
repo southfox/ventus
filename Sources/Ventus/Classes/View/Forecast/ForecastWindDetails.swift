@@ -139,7 +139,7 @@ public struct ForecastWindDetails: View {
 }
 
 #Preview("Wind details") {
-    if let forecast = ForecastWindguruMockup().dashboardPreviewForecast {
+    if let forecast = ForecastPreviewData.forecast {
         ForecastWindDetails(
             forecast: forecast,
             selectedHour: "29",

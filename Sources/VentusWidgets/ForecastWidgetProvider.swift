@@ -59,9 +59,6 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
 
     private func fetchLiveEntry() async -> ForecastWidgetEntry? {
         let spotID = environment.selectedSpotStore.load()
-        let username = environment.windguruCredentialStore.activeUsername()
-        let isProUser = environment.windguruCredentialStore.activeProUser()
-        let password = username.flatMap(environment.windguruCredentialStore.password(for:))
         let savedLocationName = environment.savedMapLocationStore.load().first(where: { $0.spotID == spotID })?.name
 
         let selectedCoordinate = environment.selectedSpotStore.selectedCoordinate
@@ -74,21 +71,7 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
                 return self.entry(from: forecast, coordinateLocationName: name)
             }
         }
-        let accountUsername = isProUser ? username : nil
-        let accountPassword = isProUser ? password : nil
-
-        return await withTimeout(seconds: 12) {
-            let service = ForecastWindguruService()
-            guard let forecast = await WidgetForecastLoader.forecast(modelIDs: modelIDs, load: { modelID in
-                try? await service.bestForecast(
-                    bySpotId: spotID,
-                    model: modelID,
-                    username: accountUsername,
-                    password: accountPassword
-                )
-            }) else { return nil }
-            return self.entry(from: forecast, coordinateLocationName: savedLocationName)
-        }
+        return nil
     }
 
     private func withTimeout<T: Sendable>(seconds: TimeInterval, operation: @escaping @Sendable () async -> T?) async -> T? {

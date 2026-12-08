@@ -14,8 +14,8 @@ final class StoredRecentForecastTests: XCTestCase {
     }
 
     private func makeRecent(fetchedAt: Date, name: String? = "Bariloche") throws -> StoredRecentForecast {
-        let forecast = try XCTUnwrap(ForecastWindguruMockup().dashboardPreviewForecast)
-        let models = ForecastWindguruMockup().dashboardPreviewForecasts
+        let forecast = try XCTUnwrap(ForecastPreviewData.forecast)
+        let models = ForecastPreviewData.forecasts
         return StoredRecentForecast(
             forecast: forecast,
             modelForecasts: models,

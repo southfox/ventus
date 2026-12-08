@@ -164,7 +164,7 @@ private struct ForecastHourSelectorPreview: View {
     @State private var selectedHour: String?
 
     @ViewBuilder var body: some View {
-        if let forecast = ForecastWindguruMockup().dashboardPreviewForecast {
+        if let forecast = ForecastPreviewData.forecast {
             ForecastHourSelector(forecast: forecast, selectedHour: $selectedHour)
         } else {
             ContentUnavailableView("Preview forecast unavailable", systemImage: "exclamationmark.triangle")

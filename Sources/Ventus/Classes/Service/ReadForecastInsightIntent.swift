@@ -26,10 +26,6 @@ public struct ReadForecastInsightIntent: AppIntent {
         environment.analytics.configure()
         environment.analytics.log(.siriInsightRequested)
         let spotID = environment.selectedSpotStore.load()
-        let username = environment.windguruCredentialStore.activeUsername()
-        let isProUser = environment.windguruCredentialStore.activeProUser()
-        let password = username.flatMap(environment.windguruCredentialStore.password(for:))
-        let service = ForecastWindguruService()
         let selectedCoordinate = environment.selectedSpotStore.selectedCoordinate
         let location = selectedCoordinate.map(OpenMeteoSpotLoader.location(for:))
             ?? OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: environment.savedMapLocationStore.load())
@@ -37,12 +33,7 @@ public struct ReadForecastInsightIntent: AppIntent {
         if let location {
             loaded = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: environment.selectedModelIDs(forSpot: spotID, coordinate: selectedCoordinate))
         } else {
-            loaded = try? await service.bestForecast(
-                bySpotId: spotID,
-                model: nil,
-                username: isProUser ? username : nil,
-                password: isProUser ? password : nil
-            )
+            loaded = nil
         }
         guard let forecast = loaded, !forecast.availableForecastHours.isEmpty else {
             return .result(dialog: IntentDialog(stringLiteral: "I couldn't load the forecast right now.".localized))

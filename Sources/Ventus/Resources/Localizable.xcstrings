@@ -4230,35 +4230,6 @@
         }
       }
     },
-    "Windguru has no public spot matching this location." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru hat keinen öffentlichen Spot für diesen Ort."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru no tiene un spot público para esta ubicación."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru n'a aucun spot public pour cet endroit."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Windguru não tem um spot público para este local."
-          }
-        }
-      }
-    },
     "Windows" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5673,35 +5644,6 @@
         }
       }
     },
-    "About Windguru forecast models" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Über die Vorhersagemodelle von Windguru"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acerca de los modelos de pronóstico de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À propos des modèles de prévision Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sobre os modelos de previsão do Windguru"
-          }
-        }
-      }
-    },
     "Account" : {
       "localizations" : {
         "de" : {
@@ -5726,34 +5668,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conta"
-          }
-        }
-      }
-    },
-    "Account ID" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konto-ID"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ID de cuenta"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Identifiant de compte"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ID da conta"
           }
         }
       }
@@ -5810,34 +5724,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativo?"
-          }
-        }
-      }
-    },
-    "Ad-free account" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Werbefreies Konto"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuenta sin anuncios"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compte sans publicité"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conta sem anúncios"
           }
         }
       }
@@ -5955,34 +5841,6 @@
         }
       }
     },
-    "Add Favorite" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zu Favoriten hinzufügen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agregar a favoritos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter aux favoris"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicionar aos favoritos"
-          }
-        }
-      }
-    },
     "Add location" : {
       "localizations" : {
         "de" : {
@@ -6091,64 +5949,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicionar widget do Ventus…"
-          }
-        }
-      }
-    },
-    "Adds forecasts for an exact map coordinate or your current location, plus additional forecast model sources where Windguru makes them available." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ergänzt Vorhersagen für eine genaue Kartenkoordinate oder deinen aktuellen Standort sowie zusätzliche Vorhersagemodelle, sofern Windguru sie anbietet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suma pronósticos para una coordenada exacta del mapa o tu ubicación actual, además de modelos de pronóstico adicionales cuando Windguru los ofrece."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoute des prévisions pour une coordonnée précise sur la carte ou votre position actuelle, ainsi que des modèles de prévision supplémentaires lorsque Windguru les propose."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adiciona previsões para uma coordenada exata do mapa ou sua localização atual, além de modelos de previsão adicionais quando o Windguru os disponibiliza."
-          }
-        }
-      }
-    },
-    "Adds this Windguru spot to Favorites and removes the saved map location" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fügt diesen Windguru-Spot zu den Favoriten hinzu und entfernt den gespeicherten Kartenstandort"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agrega este spot de Windguru a Favoritos y quita la ubicación guardada del mapa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoute ce spot Windguru aux favoris et supprime l'emplacement enregistré sur la carte"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adiciona este spot do Windguru aos favoritos e remove a localização salva no mapa"
           }
         }
       }
@@ -8693,34 +8493,6 @@
         }
       }
     },
-    "Enter a Windguru spot ID, or sign in with Windguru PRO to use your current location." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gib eine Windguru-Spot-ID ein oder melde dich mit Windguru PRO an, um deinen aktuellen Standort zu verwenden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ingresá un ID de spot de Windguru o iniciá sesión con Windguru PRO para usar tu ubicación actual."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saisissez un identifiant de spot Windguru ou connectez-vous avec Windguru PRO pour utiliser votre position actuelle."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Digite um ID de spot do Windguru ou entre com o Windguru PRO para usar sua localização atual."
-          }
-        }
-      }
-    },
     "Every %lld hours" : {
       "localizations" : {
         "de" : {
@@ -8944,34 +8716,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoritos"
-          }
-        }
-      }
-    },
-    "Favorites unavailable" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favoriten nicht verfügbar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favoritos no disponibles"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favoris indisponibles"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favoritos indisponíveis"
           }
         }
       }
@@ -9829,34 +9573,6 @@
         }
       }
     },
-    "Forecast powered by Windguru. Open Ventus for the complete hourly and marine forecast." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorhersage von Windguru. Öffne Ventus für die vollständige stündliche und maritime Vorhersage."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pronóstico provisto por Windguru. Abrí Ventus para ver el pronóstico completo por hora y marino."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prévisions fournies par Windguru. Ouvrez Ventus pour les prévisions horaires et marines complètes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Previsão fornecida pelo Windguru. Abra o Ventus para ver a previsão horária e marítima completa."
-          }
-        }
-      }
-    },
     "Forecast preferences" : {
       "localizations" : {
         "de" : {
@@ -10023,35 +9739,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grátis"
-          }
-        }
-      }
-    },
-    "Free and PRO" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kostenlos und PRO"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratis y PRO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratuit et PRO"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grátis e PRO"
           }
         }
       }
@@ -10545,34 +10232,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oculto"
-          }
-        }
-      }
-    },
-    "Hide password" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passwort ausblenden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ocultar contraseña"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Masquer le mot de passe"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ocultar senha"
           }
         }
       }
@@ -11476,34 +11135,6 @@
         }
       }
     },
-    "Loading favorites…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favoriten werden geladen…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cargando favoritos…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chargement des favoris…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carregando favoritos…"
-          }
-        }
-      }
-    },
     "Loading forecast models…" : {
       "localizations" : {
         "de" : {
@@ -11696,62 +11327,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localizações"
-          }
-        }
-      }
-    },
-    "Login" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anmelden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar sesión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connexion"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entrar"
-          }
-        }
-      }
-    },
-    "Logout" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abmelden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerrar sesión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déconnexion"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sair"
           }
         }
       }
@@ -12566,62 +12141,6 @@
         }
       }
     },
-    "Move %@ to Favorites" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ zu Favoriten verschieben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mover %@ a Favoritos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déplacer %@ vers les favoris"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mover %@ para Favoritos"
-          }
-        }
-      }
-    },
-    "Move to Favorites" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zu Favoriten verschieben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mover a Favoritos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déplacer vers les favoris"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mover para Favoritos"
-          }
-        }
-      }
-    },
     "Multi-option menus" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12764,34 +12283,6 @@
         }
       }
     },
-    "New Windguru spot" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuer Windguru-Spot"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuevo spot de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouveau spot Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novo spot do Windguru"
-          }
-        }
-      }
-    },
     "Next forecast hour" : {
       "localizations" : {
         "de" : {
@@ -12844,34 +12335,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem dados"
-          }
-        }
-      }
-    },
-    "No favorite spots" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine Favoriten-Spots"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay spots favoritos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun spot favori"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum spot favorito"
           }
         }
       }
@@ -13097,35 +12560,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma localização salva"
-          }
-        }
-      }
-    },
-    "No Windguru spots or places match “%@”." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine Windguru-Spots oder Orte passen zu „%@“."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ningún spot de Windguru ni lugar coincide con «%@»."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun spot Windguru ni lieu ne correspond à « %@ »."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum spot do Windguru ou lugar corresponde a “%@”."
           }
         }
       }
@@ -13900,35 +13334,6 @@
         }
       }
     },
-    "Pick any coordinate worldwide for a Windguru PRO forecast." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle eine beliebige Koordinate weltweit für eine Windguru-PRO-Vorhersage."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elegí cualquier coordenada del mundo para un pronóstico de Windguru PRO."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez n'importe quelle coordonnée dans le monde pour une prévision Windguru PRO."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha qualquer coordenada no mundo para uma previsão Windguru PRO."
-          }
-        }
-      }
-    },
     "Pick location" : {
       "localizations" : {
         "de" : {
@@ -14321,35 +13726,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamanho de leitura preferido"
-          }
-        }
-      }
-    },
-    "Press Search to look up Windguru spots." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippe auf Suchen, um Windguru-Spots zu finden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pulsa Buscar para encontrar spots de Windguru."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appuyez sur Rechercher pour trouver des spots Windguru."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toque em Buscar para encontrar spots do Windguru."
           }
         }
       }
@@ -15184,34 +14560,6 @@
         }
       }
     },
-    "Remove from Favorites" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aus Favoriten entfernen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quitar de Favoritos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retirer des favoris"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remover dos favoritos"
-          }
-        }
-      }
-    },
     "Rename" : {
       "localizations" : {
         "de" : {
@@ -15493,34 +14841,6 @@
         }
       }
     },
-    "Saved favorite" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gespeicherter Favorit"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favorito guardado"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favori enregistré"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favorito salvo"
-          }
-        }
-      }
-    },
     "Saved location" : {
       "localizations" : {
         "de" : {
@@ -15718,90 +15038,6 @@
         }
       }
     },
-    "Search a city, a Windguru spot or its ID. Viewing a forecast doesn’t save the location." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suche eine Stadt, einen Windguru-Spot oder seine ID. Das Ansehen einer Vorhersage speichert den Ort nicht."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busca una ciudad, un spot de Windguru o su ID. Ver un pronóstico no guarda la ubicación."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherchez une ville, un spot Windguru ou son ID. Consulter une prévision n’enregistre pas le lieu."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busque uma cidade, um spot do Windguru ou o ID. Ver uma previsão não salva o local."
-          }
-        }
-      }
-    },
-    "Search a Windguru spot or type its ID. Sign in with Windguru PRO to use your current location or any coordinate." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suche einen Windguru-Spot oder gib seine ID ein. Melde dich mit Windguru PRO an, um deinen Standort oder beliebige Koordinaten zu nutzen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busca un spot de Windguru o escribe su ID. Inicia sesión con Windguru PRO para usar tu ubicación actual o cualquier coordenada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherchez un spot Windguru ou saisissez son ID. Connectez-vous avec Windguru PRO pour utiliser votre position ou n'importe quelle coordonnée."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busque um spot do Windguru ou digite o ID. Entre com o Windguru PRO para usar sua localização ou qualquer coordenada."
-          }
-        }
-      }
-    },
-    "Search and add Windguru spot" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Spot suchen und hinzufügen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar y agregar spot de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher et ajouter un spot Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar e adicionar spot do Windguru"
-          }
-        }
-      }
-    },
     "Search city, spot or ID" : {
       "localizations" : {
         "de" : {
@@ -15854,90 +15090,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Busque spots e lugares ou use Descobrir para encontrar novas previsões. Ver um local não o salva: ative Salvar também nos Favoritos ou Salvar também nos locais do mapa para mantê-lo. Use Gerenciar para renomear, reordenar ou excluir. Uma estrela marca um favorito e uma marca de seleção o local selecionado."
-          }
-        }
-      }
-    },
-    "Search Windguru" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru durchsuchen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar en Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher sur Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar no Windguru"
-          }
-        }
-      }
-    },
-    "Search Windguru spots" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Spots durchsuchen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar spots de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher des spots Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar spots do Windguru"
-          }
-        }
-      }
-    },
-    "Search Windguru, choose a map location, or use your current location to add a favorite." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durchsuche Windguru, wähle einen Kartenstandort oder verwende deinen aktuellen Standort, um einen Favoriten hinzuzufügen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscá en Windguru, elegí una ubicación en el mapa o usá tu ubicación actual para agregar un favorito."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherchez sur Windguru, choisissez un emplacement sur la carte, ou utilisez votre position actuelle pour ajouter un favori."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busque no Windguru, escolha uma localização no mapa ou use sua localização atual para adicionar um favorito."
           }
         }
       }
@@ -16561,34 +15713,6 @@
         }
       }
     },
-    "Show password" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passwort anzeigen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar contraseña"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher le mot de passe"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar senha"
-          }
-        }
-      }
-    },
     "Show row titles" : {
       "comment" : "A button that shows row titles when pressed.",
       "isCommentAutoGenerated" : true,
@@ -16876,120 +16000,6 @@
         }
       }
     },
-    "Sign in on your iPhone to use your Windguru account." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Melde dich auf deinem iPhone an, um dein Windguru-Konto zu nutzen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inicia sesión en tu iPhone para usar tu cuenta de Windguru."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connectez-vous sur votre iPhone pour utiliser votre compte Windguru."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entre no seu iPhone para usar sua conta do Windguru."
-          }
-        }
-      }
-    },
-    "Sign in to bring your Windguru account and favorites into Ventus." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Melde dich an, um dein Windguru-Konto und deine Favoriten in Ventus zu nutzen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciá sesión para traer tu cuenta y tus favoritos de Windguru a Ventus."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connectez-vous pour retrouver votre compte et vos favoris Windguru dans Ventus."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entre para trazer sua conta e seus favoritos do Windguru para o Ventus."
-          }
-        }
-      }
-    },
-    "Sign in to Windguru" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei Windguru anmelden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar sesión en Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se connecter à Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entrar no Windguru"
-          }
-        }
-      }
-    },
-    "Signed in as" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Angemeldet als"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sesión iniciada como"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecté en tant que"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conectado como"
-          }
-        }
-      }
-    },
     "Significant wave height." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -17015,35 +16025,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Altura significativa das ondas."
-          }
-        }
-      }
-    },
-    "Signing in is optional. Use your existing Windguru username and password to access account-based features, including your Windguru favorites." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Anmeldung ist optional. Verwende deinen bestehenden Windguru-Benutzernamen und dein Passwort, um kontobasierte Funktionen zu nutzen, darunter deine Windguru-Favoriten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar sesión es opcional. Usá tu nombre de usuario y contraseña de Windguru para acceder a las funciones de la cuenta, incluidos tus favoritos de Windguru."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La connexion est facultative. Utilisez votre nom d’utilisateur et votre mot de passe Windguru pour accéder aux fonctions liées au compte, y compris vos favoris Windguru."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entrar é opcional. Use seu nome de usuário e senha do Windguru para acessar recursos da conta, incluindo seus favoritos do Windguru."
           }
         }
       }
@@ -19118,64 +18099,6 @@
         }
       }
     },
-    "Use Preview PRO Account" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PRO-Vorschaukonto verwenden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar cuenta PRO de vista previa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utiliser le compte d'aperçu PRO"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar conta PRO de pré-visualização"
-          }
-        }
-      }
-    },
-    "Use Preview Regular Account" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reguläres Vorschaukonto verwenden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar cuenta regular de vista previa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utiliser le compte d'aperçu standard"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar conta regular de pré-visualização"
-          }
-        }
-      }
-    },
     "Use previous and next controls, or open the picker to choose a forecast hour." : {
       "localizations" : {
         "de" : {
@@ -19200,63 +18123,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use os controles anterior e próximo, ou abra o seletor para escolher uma hora de previsão."
-          }
-        }
-      }
-    },
-    "Use your current location or enter a Windguru spot ID." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verwende deinen aktuellen Standort oder gib eine Windguru-Spot-ID ein."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usá tu ubicación actual o ingresá un ID de spot de Windguru."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utilisez votre position actuelle ou saisissez un identifiant de spot Windguru."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use sua localização atual ou insira um ID de spot do Windguru."
-          }
-        }
-      }
-    },
-    "Username" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benutzername"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre de usuario"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nom d'utilisateur"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nome de usuário"
           }
         }
       }
@@ -19565,34 +18431,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vídeo de Marek Piwnicki no Pexels"
-          }
-        }
-      }
-    },
-    "View this forecast without saving the location, or add it to your favorites." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sieh dir die Vorhersage an, ohne den Ort zu speichern, oder füge ihn zu deinen Favoriten hinzu."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mira este pronóstico sin guardar la ubicación, o agrégala a tus favoritos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consultez cette prévision sans enregistrer le lieu, ou ajoutez-le à vos favoris."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veja esta previsão sem salvar o local, ou adicione-o aos seus favoritos."
           }
         }
       }
@@ -20936,62 +19774,6 @@
         }
       }
     },
-    "Windguru has no forecast data from %@ for this location right now." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru hat für diesen Ort derzeit keine Vorhersagedaten von %@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru no tiene datos de pronóstico de %@ para esta ubicación en este momento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru n’a actuellement aucune donnée de prévision de %@ pour ce lieu."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Windguru não tem dados de previsão de %@ para este local no momento."
-          }
-        }
-      }
-    },
-    "Windguru Login" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Anmeldung"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inicio de sesión de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connexion Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Login do Windguru"
-          }
-        }
-      }
-    },
     "Windguru PRO account" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21017,120 +19799,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conta Windguru PRO"
-          }
-        }
-      }
-    },
-    "Windguru Profile" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Profil"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perfil de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profil Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perfil do Windguru"
-          }
-        }
-      }
-    },
-    "Windguru regular account" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Normales Windguru-Konto"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuenta común de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compte Windguru standard"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conta comum do Windguru"
-          }
-        }
-      }
-    },
-    "Windguru results" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Ergebnisse"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resultados de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Résultats Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resultados do Windguru"
-          }
-        }
-      }
-    },
-    "Windguru spot ID" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windguru-Spot-ID"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ID de spot de Windguru"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Identifiant de spot Windguru"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ID do spot do Windguru"
           }
         }
       }
@@ -21245,35 +19913,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ventoso"
-          }
-        }
-      }
-    },
-    "Without an account" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ohne Konto"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin cuenta"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sans compte"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sem conta"
           }
         }
       }
@@ -21442,6 +20081,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Baixe o Ventus para a previsão completa"
+          }
+        }
+      }
+    },
+    "This location was saved with the old forecast source. Search for it again to add it back." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ort wurde mit der alten Vorhersagequelle gespeichert. Suche ihn erneut, um ihn wieder hinzuzufügen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta ubicación se guardó con la fuente de pronóstico anterior. Búscala de nuevo para volver a agregarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce lieu a été enregistré avec l’ancienne source de prévisions. Recherchez-le à nouveau pour l’ajouter."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este local foi salvo com a fonte de previsão anterior. Pesquise-o novamente para adicioná-lo de volta."
+          }
+        }
+      }
+    },
+    "Search a city or place. Viewing a forecast doesn’t save the location." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche eine Stadt oder einen Ort. Das Ansehen einer Vorhersage speichert den Ort nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca una ciudad o un lugar. Ver un pronóstico no guarda la ubicación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherchez une ville ou un lieu. Consulter une prévision n’enregistre pas le lieu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquise uma cidade ou um lugar. Ver uma previsão não salva o local."
           }
         }
       }

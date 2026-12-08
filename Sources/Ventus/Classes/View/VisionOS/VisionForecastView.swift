@@ -13,20 +13,18 @@ import SwiftUI
 ///
 /// It deliberately hosts the shared dashboard instead of maintaining a
 /// separate summary-only experience. This keeps the forecast grid, dashboard,
-/// combined workspace, model comparison, location picker, account, and unit
+/// combined workspace, model comparison, location picker and unit
 /// controls consistent across Apple platforms.
 @MainActor
 public struct VisionForecastView: View {
-    private let forecastService: ForecastWindguruProtocol
     private let environment: AppEnvironment
 
-    public init(forecastService: ForecastWindguruProtocol = ForecastWindguruService(), environment: AppEnvironment) {
-        self.forecastService = forecastService
+    public init(environment: AppEnvironment) {
         self.environment = environment
     }
 
     public var body: some View {
-        ForecastDashboardView(forecastService: forecastService, environment: environment)
+        ForecastDashboardView(environment: environment)
             .forecastAccessibilityContainer(
                 "Ventus forecast workspace",
                 hint: "Use forecast controls to choose a location, hour, layout, or settings.",
@@ -36,6 +34,6 @@ public struct VisionForecastView: View {
 }
 
 #Preview(windowStyle: .automatic) {
-    VisionForecastView(forecastService: ForecastWindguruMockup(), environment: .preview)
+    VisionForecastView(environment: .preview)
 }
 #endif

@@ -5,7 +5,7 @@ import XCTest
 @MainActor
 final class ForecastTodayHourlyTests: XCTestCase {
     func testTodayHourlyKeepsOnlyTodayOrTheNext24Hours() throws {
-        let forecast = try XCTUnwrap(ForecastWindguruMockup().dashboardPreviewForecasts.first)
+        let forecast = try XCTUnwrap(ForecastPreviewData.forecasts.first)
         let now = Date()
         let hourly = ForecastWidgetEntryBuilder.todayHourlyForecast(for: forecast, environment: .preview, now: now)
         XCTAssertFalse(hourly.hours.isEmpty)
@@ -20,7 +20,7 @@ final class ForecastTodayHourlyTests: XCTestCase {
     }
 
     func testHourLabelsUseTheSpotTimeZone() throws {
-        let forecast = try XCTUnwrap(ForecastWindguruMockup().dashboardPreviewForecasts.first)
+        let forecast = try XCTUnwrap(ForecastPreviewData.forecasts.first)
         let calendar = ForecastWidgetEntryBuilder.spotCalendar(for: forecast)
         XCTAssertEqual(calendar.timeZone, forecast.timezone ?? .current)
         let hours = ForecastWidgetEntryBuilder.detailedHourlyForecast(for: forecast, environment: .preview, hourStep: 1)

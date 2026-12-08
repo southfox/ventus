@@ -63,7 +63,7 @@ public struct ForecastModelSourceRows: View {
 }
 
 #Preview("Model source rows") {
-    if let forecast = ForecastWindguruMockup().dashboardPreviewForecast {
+    if let forecast = ForecastPreviewData.forecast {
         let modelID = forecast.model ?? Model.defaultModel
         ForecastModelSourceRows(
             forecasts: [forecast, forecast],

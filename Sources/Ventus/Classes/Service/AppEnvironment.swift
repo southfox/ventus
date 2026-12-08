@@ -21,7 +21,6 @@ public final class AppEnvironment: Sendable {
     public let ventusForecastUnitStore: VentusForecastUnitStoring
     public let sharedForecastSnapshotStore: SharedForecastSnapshotStoring
     let forecastCacheStore: ForecastCacheStoring
-    public let windguruCredentialStore: WindguruCredentialStoring
     let severeWeatherNotifier: ForecastSevereWeatherNotifier
 
     /// An inert environment for previews and tests uses in-memory SwiftData
@@ -69,7 +68,7 @@ public final class AppEnvironment: Sendable {
         self.ventusForecastUnitStore = VentusForecastUnitStore(defaults: groupDefaults)
         self.sharedForecastSnapshotStore = SharedForecastSnapshotStore()
         self.forecastCacheStore = ForecastCacheStore(container: persistence.mapLocationsContainer)
-        self.windguruCredentialStore = WindguruCredentialStore()
+        LegacyWindguruCredentials.removeAll()
     }
 
     init(preview: Void) {
@@ -102,7 +101,6 @@ public final class AppEnvironment: Sendable {
         self.ventusForecastUnitStore = VentusForecastUnitStore(defaults: ephemeralDefaults)
         self.sharedForecastSnapshotStore = NoOpSharedForecastSnapshotStore()
         self.forecastCacheStore = ForecastCacheStore(container: persistence.mapLocationsContainer)
-        self.windguruCredentialStore = NoOpWindguruCredentialStore()
     }
 
     public func syncRemoteConfig() {
@@ -119,18 +117,6 @@ private final class NoOpSharedForecastSnapshotStore: SharedForecastSnapshotStori
     func save(_ snapshot: SharedForecastSnapshot) {}
     func load() -> SharedForecastSnapshot? { nil }
     func clear() {}
-}
-
-private final class NoOpWindguruCredentialStore: WindguruCredentialStoring {
-    func activeUsername() -> String? { nil }
-    func saveActiveUsername(_ username: String) throws {}
-    func removeActiveUsername() {}
-    func activeProUser() -> Bool { false }
-    func saveActiveProUser(_ isProUser: Bool) throws {}
-    func removeActiveProUser() {}
-    func password(for username: String) -> String? { nil }
-    func save(password: String, for username: String) throws {}
-    func removePassword(for username: String) {}
 }
 
 private struct AppEnvironmentKey: EnvironmentKey {
