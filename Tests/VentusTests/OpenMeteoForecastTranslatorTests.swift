@@ -12,6 +12,7 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         let t = [start, start + 3_600, start + 7_200, start + 10_800]
         return try json("""
         {"latitude":-41.125,"longitude":-71.375,"elevation":810,"utc_offset_seconds":-10800,"timezone":"America/Argentina/Salta",
+         "daily":{"time":[\(start)],"sunrise_gfs_seamless":[1765187460],"sunset_gfs_seamless":[1765241640],"sunrise_ecmwf_ifs025":[1765187400]},
          "hourly":{"time":[\(t.map(String.init).joined(separator: ","))],
           "wind_speed_10m_gfs_seamless":[7.2,8.0,9.5,10.1],
           "wind_gusts_10m_gfs_seamless":[12.0,14.5,16.0,18.2],
@@ -49,6 +50,12 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         XCTAssertEqual(gfs.windSpeed(hh: "2"), 9.5)
         XCTAssertEqual(gfs.windGustsKnots(hh: "3"), 18.2)
         XCTAssertEqual(gfs.windDirection(hh: "0"), 319)
+        XCTAssertEqual(gfs.windDirectionName(hh: "0"), "NW")
+        XCTAssertEqual(gfs.windDirectionName(hh: "3"), "WNW")
+        XCTAssertEqual(map["sunrise"] as? String, "06:50")
+        XCTAssertEqual(map["sunset"] as? String, "21:54")
+        XCTAssertFalse(spot.isDaylight(at: Date(timeIntervalSince1970: TimeInterval(start))))
+        XCTAssertTrue(spot.isDaylight(at: Date(timeIntervalSince1970: TimeInterval(start + 12 * 3_600))))
         XCTAssertEqual(gfs.temperature(hh: "1"), 14.0)
         XCTAssertEqual(gfs.temperatureReal(hh: "1"), 14.0)
         XCTAssertEqual(gfs.cloudCoverTotal(hh: "0"), 65)
@@ -69,6 +76,7 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         XCTAssertEqual(ecmwf.windSpeed(hh: "2"), 11.0)
         XCTAssertNil(ecmwf.freezingLevelHeightInMeters(hh: "0"))
         XCTAssertNil(ecmwf.windDirection(hh: "0"))
+        XCTAssertNil(ecmwf.windDirectionName(hh: "0"))
         XCTAssertNil(ecmwf.precipitation(hh: "2"))
         XCTAssertNil(ecmwf.precipitation(hh: "3"))
         XCTAssertEqual(ecmwf.precipitation1(hh: "3"), 0.3)
@@ -119,6 +127,7 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         XCTAssertEqual(items["forecast_days"], "16")
         XCTAssertEqual(items["latitude"], "-41.1300")
         XCTAssertTrue(items["hourly"]?.contains("freezing_level_height") == true)
+        XCTAssertEqual(items["daily"], "sunrise,sunset")
 
         let fallback = try XCTUnwrap(OpenMeteoForecastTranslator.forecastURL(latitude: 0, longitude: 0, modelIDs: []))
         XCTAssertEqual(URLComponents(url: fallback, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "models" }?.value,
@@ -127,6 +136,19 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         let marine = try XCTUnwrap(OpenMeteoForecastTranslator.marineURL(latitude: -38, longitude: -57.5, days: 30))
         XCTAssertEqual(marine.host, "marine-api.open-meteo.com")
         XCTAssertTrue(marine.absoluteString.contains("forecast_days=8"))
+    }
+
+    func testDirectionNamesAndMissingSunTimes() {
+        XCTAssertEqual(OpenMeteoForecastTranslator.directionName(0), "N")
+        XCTAssertEqual(OpenMeteoForecastTranslator.directionName(11), "N")
+        XCTAssertEqual(OpenMeteoForecastTranslator.directionName(12), "NNE")
+        XCTAssertEqual(OpenMeteoForecastTranslator.directionName(90), "E")
+        XCTAssertEqual(OpenMeteoForecastTranslator.directionName(350), "N")
+        XCTAssertEqual(OpenMeteoForecastTranslator.directionName(360), "N")
+        XCTAssertEqual(OpenMeteoForecastTranslator.directionName(-90), "W")
+        XCTAssertEqual(OpenMeteoForecastTranslator.firstDaily("sunrise", in: ["daily": ["sunrise": [0]]], timeZone: TimeZone(identifier: "UTC")), "00:00")
+        XCTAssertNil(OpenMeteoForecastTranslator.firstDaily("sunrise", in: [:], timeZone: nil))
+        XCTAssertNil(OpenMeteoForecastTranslator.firstDaily("sunset", in: ["daily": ["sunset_gfs_seamless": []]], timeZone: nil))
     }
 
     func testModelCatalog() {

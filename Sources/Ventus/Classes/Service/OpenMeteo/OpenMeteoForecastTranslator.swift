@@ -4,7 +4,7 @@ public enum OpenMeteoForecastTranslator {
     static let hourlyVariables = [
         "temperature_2m", "relative_humidity_2m", "precipitation", "weather_code",
         "pressure_msl", "cloud_cover", "cloud_cover_low", "cloud_cover_mid", "cloud_cover_high",
-        "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "freezing_level_height", "is_day",
+        "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "freezing_level_height",
     ]
 
     static let marineVariables = ["wave_height", "wave_period", "wave_direction", "wind_wave_height", "wind_wave_period", "wind_wave_direction"]
@@ -31,6 +31,7 @@ public enum OpenMeteoForecastTranslator {
             URLQueryItem(name: "latitude", value: String(format: "%.4f", latitude)),
             URLQueryItem(name: "longitude", value: String(format: "%.4f", longitude)),
             URLQueryItem(name: "hourly", value: hourlyVariables.joined(separator: ",")),
+            URLQueryItem(name: "daily", value: "sunrise,sunset"),
             URLQueryItem(name: "models", value: identifiers(for: modelIDs).joined(separator: ",")),
             URLQueryItem(name: "wind_speed_unit", value: "kn"),
             URLQueryItem(name: "timezone", value: "auto"),
@@ -83,6 +84,9 @@ public enum OpenMeteoForecastTranslator {
             for (variable, type) in doubleFields {
                 if let values = series(variable) { info[type.rawValue] = hourValues(values, times: times, start: start) }
             }
+            if let directions = series("wind_direction_10m") {
+                info[TypeOfWeather.WINDIRNAME.rawValue] = directionNames(directions, times: times, start: start)
+            }
             for (variable, type) in integerFields {
                 if let values = series(variable) { info[type.rawValue] = hourValues(values, times: times, start: start, rounded: true) }
             }
@@ -106,7 +110,11 @@ public enum OpenMeteoForecastTranslator {
             "models": models.keys.compactMap { Int($0) }.sorted(),
             "forecast": models,
         ]
+        let timeZone = (forecast["timezone"] as? String).flatMap(TimeZone.init(identifier:))
+            ?? TimeZone(secondsFromGMT: offsetSeconds)
         if let timezone = forecast["timezone"] as? String { map["tz"] = timezone }
+        if let sunrise = firstDaily("sunrise", in: forecast, timeZone: timeZone) { map["sunrise"] = sunrise }
+        if let sunset = firstDaily("sunset", in: forecast, timeZone: timeZone) { map["sunset"] = sunset }
         return map
     }
 
@@ -128,6 +136,34 @@ public enum OpenMeteoForecastTranslator {
             let hour = (Int(time) - start) / 3600
             guard hour >= 0 else { continue }
             result[String(hour)] = rounded ? NSNumber(value: Int(number.rounded())) : NSNumber(value: number)
+        }
+        return result
+    }
+
+    static func firstDaily(_ variable: String, in forecast: [String: Any], timeZone: TimeZone?) -> String? {
+        guard let daily = forecast["daily"] as? [String: Any] else { return nil }
+        let keys = daily.keys.filter { $0 == variable || $0.hasPrefix("\(variable)_") }.sorted()
+        guard let stamp = keys.lazy.compactMap({ (daily[$0] as? [Any])?.first.flatMap(number) }).first else { return nil }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone ?? TimeZone(secondsFromGMT: 0) ?? .current
+        let parts = calendar.dateComponents([.hour, .minute], from: Date(timeIntervalSince1970: stamp))
+        guard let hour = parts.hour, let minute = parts.minute else { return nil }
+        return String(format: "%02d:%02d", hour, minute)
+    }
+
+    static func directionName(_ degrees: Double) -> String {
+        let compass = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+        let normalized = (degrees.truncatingRemainder(dividingBy: 360) + 360).truncatingRemainder(dividingBy: 360)
+        return compass[Int((normalized / 22.5).rounded()) % compass.count]
+    }
+
+    static func directionNames(_ values: [Any], times: [Double], start: Int) -> [String: Any] {
+        var result = [String: Any]()
+        for (time, value) in zip(times, values) {
+            guard let degrees = number(value) else { continue }
+            let hour = (Int(time) - start) / 3600
+            guard hour >= 0 else { continue }
+            result[String(hour)] = directionName(degrees)
         }
         return result
     }
