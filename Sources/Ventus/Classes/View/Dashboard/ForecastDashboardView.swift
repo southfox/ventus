@@ -1026,10 +1026,6 @@ public struct ForecastDashboardView: View {
     private func loadCurrentLocationForecast(forceRefresh: Bool = false) async {
         do {
             let location = try await CurrentLocationProvider().location()
-            guard !account.username.isEmpty, account.password != nil else {
-                await loadDefaultForecast()
-                return
-            }
             let placeName = try? await resolvePlaceDescription(for: location)
             await loadForecast(coordinate: location.coordinate, locationName: placeName, forceRefresh: forceRefresh)
         } catch {

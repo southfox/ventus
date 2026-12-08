@@ -90,10 +90,6 @@ public enum OpenMeteoForecastTranslator {
             for (variable, type) in integerFields {
                 if let values = series(variable) { info[type.rawValue] = hourValues(values, times: times, start: start, rounded: true) }
             }
-            if let precipitation = series("precipitation") {
-                info[TypeOfWeather.APCP.rawValue] = rollingSums(precipitation, window: 3, times: times, start: start)
-                info[TypeOfWeather.APCP6.rawValue] = rollingSums(precipitation, window: 6, times: times, start: start)
-            }
             for (key, value) in marineSeries { info[key] = value(start) }
             guard let wind = info[TypeOfWeather.WINDSPD.rawValue] as? [String: Any], !wind.isEmpty else { continue }
             models[model.id] = info
@@ -164,18 +160,6 @@ public enum OpenMeteoForecastTranslator {
             let hour = (Int(time) - start) / 3600
             guard hour >= 0 else { continue }
             result[String(hour)] = directionName(degrees)
-        }
-        return result
-    }
-
-    static func rollingSums(_ values: [Any], window: Int, times: [Double], start: Int) -> [String: Any] {
-        var result = [String: Any]()
-        let numbers = values.map(number)
-        for index in numbers.indices where index + 1 >= window {
-            let slice = numbers[(index + 1 - window)...index]
-            guard slice.allSatisfy({ $0 != nil }) else { continue }
-            let hour = (Int(times[index]) - start) / 3600
-            result[String(hour)] = NSNumber(value: slice.compactMap { $0 }.reduce(0, +))
         }
         return result
     }

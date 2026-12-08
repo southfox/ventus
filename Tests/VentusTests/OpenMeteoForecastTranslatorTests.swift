@@ -63,8 +63,9 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         XCTAssertEqual(gfs.seaLevelPressure(hh: "0"), 1012.4)
         XCTAssertEqual(gfs.freezingLevelHeightInMeters(hh: "0"), 2380)
         XCTAssertEqual(gfs.precipitation1(hh: "2"), 1.1)
-        XCTAssertEqual(try XCTUnwrap(gfs.precipitation(hh: "2")), 1.5, accuracy: 1e-9)
-        XCTAssertNil(gfs.precipitation(hh: "1"))
+        XCTAssertNil(gfs.precipitation(hh: "2"))
+        XCTAssertNil(gfs.precipitation6(hh: "3"))
+        XCTAssertEqual(gfs.precipitationPerHour(hh: "3"), 0.5)
         XCTAssertEqual(spot.forecastDate(hour: "2"), Date(timeIntervalSince1970: TimeInterval(start + 7_200)))
     }
 
@@ -77,8 +78,6 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         XCTAssertNil(ecmwf.freezingLevelHeightInMeters(hh: "0"))
         XCTAssertNil(ecmwf.windDirection(hh: "0"))
         XCTAssertNil(ecmwf.windDirectionName(hh: "0"))
-        XCTAssertNil(ecmwf.precipitation(hh: "2"))
-        XCTAssertNil(ecmwf.precipitation(hh: "3"))
         XCTAssertEqual(ecmwf.precipitation1(hh: "3"), 0.3)
         XCTAssertNil(ecmwf.precipitation1(hh: "1"))
     }
@@ -149,6 +148,18 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         XCTAssertEqual(OpenMeteoForecastTranslator.firstDaily("sunrise", in: ["daily": ["sunrise": [0]]], timeZone: TimeZone(identifier: "UTC")), "00:00")
         XCTAssertNil(OpenMeteoForecastTranslator.firstDaily("sunrise", in: [:], timeZone: nil))
         XCTAssertNil(OpenMeteoForecastTranslator.firstDaily("sunset", in: ["daily": ["sunset_gfs_seamless": []]], timeZone: nil))
+    }
+
+    func testDryHoursAfterRainShowNoRain() throws {
+        let forecast = try json("""
+        {"latitude":1,"longitude":2,"utc_offset_seconds":0,"hourly":{"time":[\(start),\(start + 3_600),\(start + 7_200)],"wind_speed_10m":[5,5,5],"temperature_2m":[15,15,15],"precipitation":[6.0,0.0,0.0],"cloud_cover":[90,40,40]}}
+        """)
+        let spot = try XCTUnwrap(SpotForecast(map: try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecast, modelIDs: ["103"]))))
+        XCTAssertTrue(spot.weatherSymbolNames(hour: "0").contains { $0.contains("rain") })
+        for hour in ["1", "2"] {
+            XCTAssertFalse(spot.weatherSymbolNames(hour: hour).contains { $0.contains("rain") || $0.contains("snow") }, hour)
+            XCTAssertEqual(spot.forecast?.precipitationPerHour(hh: hour), 0)
+        }
     }
 
     func testModelCatalog() {
