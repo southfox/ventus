@@ -19,6 +19,10 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
         XCTAssertEqual(coordinate.id, "-38.0055,-57.5426")
         XCTAssertNil(coordinate.spotID)
 
+        let tokyo = try XCTUnwrap(OpenMeteoSpotLoader.location(forSpotID: "298527"))
+        XCTAssertEqual(tokyo.name, "Tokyo")
+        XCTAssertEqual(tokyo.spotID, "298527")
+        XCTAssertEqual(tokyo.latitude, 35.6895)
         XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "12345"))
         XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "0"))
         XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "95,10"))
@@ -41,6 +45,16 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
 
         let failed = await OpenMeteoSpotLoader.forecast(at: place, modelIDs: ["3"], provider: service(nil))
         XCTAssertNil(failed)
+    }
+
+    func testCityTableMatchesTheWebsite() throws {
+        let script = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Website/public/cities.js"), encoding: .utf8)
+        let websiteIDs = script.matches(of: /id: (\d+)/).map { String($0.1) }
+        XCTAssertEqual(websiteIDs, VentusCities.all.map(\.spotID))
+        for city in VentusCities.all {
+            XCTAssertTrue(script.contains("id: \(city.spotID), name: \"\(city.name)\""), city.name)
+            XCTAssertTrue((-90...90).contains(city.latitude) && (-180...180).contains(city.longitude), city.name)
+        }
     }
 
     func testModelNames() {

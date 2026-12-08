@@ -5,8 +5,11 @@ public enum OpenMeteoSpotLoader {
         if let coordinate = coordinateLocation(from: spotID) { return coordinate }
         let saved = savedLocations.first { $0.spotID == spotID }
             ?? (spotID == SavedMapLocationStore.primarySpotID ? SavedMapLocationStore.primaryLocation : nil)
-        return saved.map {
-            ForecastLocation(latitude: $0.latitude, longitude: $0.longitude, name: $0.name, region: $0.placeDescription, spotID: $0.spotID)
+        if let saved {
+            return ForecastLocation(latitude: saved.latitude, longitude: saved.longitude, name: saved.name, region: saved.placeDescription, spotID: saved.spotID)
+        }
+        return VentusCities.city(spotID: spotID).map {
+            ForecastLocation(latitude: $0.latitude, longitude: $0.longitude, name: $0.name, region: $0.region, spotID: $0.spotID)
         }
     }
 
