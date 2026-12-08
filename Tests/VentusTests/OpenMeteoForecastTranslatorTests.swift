@@ -33,14 +33,14 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
 
     func testTranslatesEveryModelIntoTheForecastFormat() throws {
         let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(
-            forecast: forecastJSON(), modelIDs: ["3", "101"], name: "Bariloche"))
+            forecast: forecastJSON(), modelIDs: ["9001", "9002"], name: "Bariloche"))
         XCTAssertEqual(map["tz"] as? String, "America/Argentina/Salta")
         XCTAssertEqual(map["gmt_hour_offset"] as? Int, -3)
-        XCTAssertEqual(map["models"] as? [Int], [3, 101])
+        XCTAssertEqual(map["models"] as? [Int], [9001, 9002])
 
         let spot = try XCTUnwrap(SpotForecast(map: map))
         XCTAssertEqual(spot.forecasts.count, 2)
-        XCTAssertEqual(spot.currentModel, "3")
+        XCTAssertEqual(spot.currentModel, "9001")
         XCTAssertEqual(spot.latitude, -41.125)
         XCTAssertEqual(spot.timezone?.identifier, "America/Argentina/Salta")
 
@@ -70,9 +70,9 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
     }
 
     func testMissingValuesStayMissing() throws {
-        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecastJSON(), modelIDs: ["3", "101"]))
+        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecastJSON(), modelIDs: ["9001", "9002"]))
         let spot = try XCTUnwrap(SpotForecast(map: map))
-        let ecmwf = try XCTUnwrap(spot.forecasts.first { $0.model == "101" }?.info)
+        let ecmwf = try XCTUnwrap(spot.forecasts.first { $0.model == "9002" }?.info)
         XCTAssertNil(ecmwf.windSpeed(hh: "1"))
         XCTAssertEqual(ecmwf.windSpeed(hh: "2"), 11.0)
         XCTAssertNil(ecmwf.freezingLevelHeightInMeters(hh: "0"))
@@ -87,17 +87,17 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         var hourly = try XCTUnwrap(forecast["hourly"] as? [String: Any])
         hourly = hourly.filter { !$0.key.hasPrefix("wind_speed_10m_ecmwf") }
         forecast["hourly"] = hourly
-        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecast, modelIDs: ["3", "101"]))
-        XCTAssertEqual((map["forecast"] as? [String: Any])?.keys.sorted(), ["3"])
-        XCTAssertNil(OpenMeteoForecastTranslator.spotForecastMap(forecast: ["hourly": ["time": []]], modelIDs: ["3"]))
-        XCTAssertNil(OpenMeteoForecastTranslator.spotForecastMap(forecast: [:], modelIDs: ["3"]))
+        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecast, modelIDs: ["9001", "9002"]))
+        XCTAssertEqual((map["forecast"] as? [String: Any])?.keys.sorted(), ["9001"])
+        XCTAssertNil(OpenMeteoForecastTranslator.spotForecastMap(forecast: ["hourly": ["time": []]], modelIDs: ["9001"]))
+        XCTAssertNil(OpenMeteoForecastTranslator.spotForecastMap(forecast: [:], modelIDs: ["9001"]))
     }
 
     func testSingleModelResponsesUseUnsuffixedKeys() throws {
         let forecast = try json("""
         {"latitude":1,"longitude":2,"utc_offset_seconds":0,"hourly":{"time":[\(start),\(start + 3_600)],"wind_speed_10m":[5,6],"temperature_2m":[20,21]}}
         """)
-        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecast, modelIDs: ["103"]))
+        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecast, modelIDs: ["9004"]))
         let spot = try XCTUnwrap(SpotForecast(map: map))
         XCTAssertEqual(spot.forecast?.windSpeed(hh: "1"), 6)
         XCTAssertEqual(spot.forecast?.temperature(hh: "0"), 20)
@@ -107,7 +107,7 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         let marine = try json("""
         {"hourly":{"time":[\(start),\(start + 3_600),\(start - 3_600)],"wave_height":[1.14,1.2,0.9],"wave_period":[7.15,7.0,6.0],"wave_direction":[159,160,150],"wind_wave_height":[0.4,null,0.3]}}
         """)
-        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecastJSON(), marine: marine, modelIDs: ["3"]))
+        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecastJSON(), marine: marine, modelIDs: ["9001"]))
         let spot = try XCTUnwrap(SpotForecast(map: map))
         let forecast = try XCTUnwrap(spot.forecast)
         XCTAssertEqual(forecast.waveHeight(hh: "0"), 1.14)
@@ -117,7 +117,7 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
     }
 
     func testRequestURLs() throws {
-        let url = try XCTUnwrap(OpenMeteoForecastTranslator.forecastURL(latitude: -41.13, longitude: -71.3, modelIDs: ["3", "101", "999"], days: 40))
+        let url = try XCTUnwrap(OpenMeteoForecastTranslator.forecastURL(latitude: -41.13, longitude: -71.3, modelIDs: ["9001", "9002", "999"], days: 40))
         let items = Dictionary(uniqueKeysWithValues: (URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []).map { ($0.name, $0.value ?? "") })
         XCTAssertEqual(url.host, "api.open-meteo.com")
         XCTAssertEqual(items["models"], "gfs_seamless,ecmwf_ifs025")
@@ -154,7 +154,7 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         let forecast = try json("""
         {"latitude":1,"longitude":2,"utc_offset_seconds":0,"hourly":{"time":[\(start),\(start + 3_600),\(start + 7_200)],"wind_speed_10m":[5,5,5],"temperature_2m":[15,15,15],"precipitation":[6.0,0.0,0.0],"cloud_cover":[90,40,40]}}
         """)
-        let spot = try XCTUnwrap(SpotForecast(map: try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecast, modelIDs: ["103"]))))
+        let spot = try XCTUnwrap(SpotForecast(map: try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(forecast: forecast, modelIDs: ["9004"]))))
         XCTAssertTrue(spot.weatherSymbolNames(hour: "0").contains { $0.contains("rain") })
         for hour in ["1", "2"] {
             XCTAssertFalse(spot.weatherSymbolNames(hour: hour).contains { $0.contains("rain") || $0.contains("snow") }, hour)
@@ -163,7 +163,7 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
     }
 
     func testModelCatalog() {
-        XCTAssertEqual(OpenMeteoModel.model(id: "3")?.identifier, "gfs_seamless")
+        XCTAssertEqual(OpenMeteoModel.model(id: "9001")?.identifier, "gfs_seamless")
         XCTAssertEqual(OpenMeteoModel.model(identifier: "icon_seamless")?.provider, "DWD")
         XCTAssertNil(OpenMeteoModel.model(id: "999"))
         XCTAssertEqual(Set(OpenMeteoModel.catalog.map(\.id)).count, OpenMeteoModel.catalog.count)

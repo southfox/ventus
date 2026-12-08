@@ -43,6 +43,21 @@ final class SpotCoordinateMigrationTests: XCTestCase {
         store.save([])
         XCTAssertEqual(SpotCoordinateMigration.run(locations: store, cache: cache, defaults: defaults).count, 0)
         XCTAssertEqual(store.load().count, 0)
+        XCTAssertEqual(cache.clearedCurrent, 1)
+        XCTAssertEqual(cache.clearedRecent, 1)
+    }
+
+    func testLegacyCachesAreClearedOnceEvenWithoutMigration() throws {
+        let suite = "SpotCoordinateMigrationTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let cache = MemoryCache(last: nil, recent: [])
+        let snapshots = MemorySnapshots()
+        SpotCoordinateMigration.resetLegacyCaches(cache: cache, snapshots: snapshots, defaults: defaults)
+        SpotCoordinateMigration.resetLegacyCaches(cache: cache, snapshots: snapshots, defaults: defaults)
+        XCTAssertEqual(cache.clearedCurrent, 1)
+        XCTAssertEqual(cache.clearedRecent, 1)
+        XCTAssertEqual(snapshots.cleared, 1)
     }
 
     @MainActor
@@ -74,6 +89,16 @@ private final class MemoryCache: ForecastCacheStoring, @unchecked Sendable {
     func saveRecent(_ recent: StoredRecentForecast, for key: String) {}
     func loadRecent(for key: String) -> StoredRecentForecast? { nil }
     func pruneRecent(keeping limit: Int, maxAge: TimeInterval, now: Date) {}
-    func clearRecent() {}
+    private(set) var clearedRecent = 0
+    private(set) var clearedCurrent = 0
+    func clearRecent() { clearedRecent += 1 }
+    func clearCurrent() { clearedCurrent += 1 }
     func recentForecasts() -> [SpotForecast] { recent }
+}
+
+private final class MemorySnapshots: SharedForecastSnapshotStoring, @unchecked Sendable {
+    private(set) var cleared = 0
+    func save(_ snapshot: SharedForecastSnapshot) {}
+    func load() -> SharedForecastSnapshot? { nil }
+    func clear() { cleared += 1 }
 }

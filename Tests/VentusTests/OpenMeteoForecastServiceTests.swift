@@ -17,7 +17,7 @@ final class OpenMeteoForecastServiceTests: XCTestCase {
     func testForecastUsesTheLocationAndKeepsWorkingWithoutWaves() async throws {
         let recorder = URLRecorder()
         let forecast = try await service(["api.open-meteo.com": forecastJSON], recorder: recorder)
-            .forecast(at: bariloche, modelIDs: ["3"])
+            .forecast(at: bariloche, modelIDs: ["9001"])
         let spot = try XCTUnwrap(forecast)
         XCTAssertEqual(spot.identifier, "0")
         XCTAssertTrue(spot.isCoordinateLocation)
@@ -32,18 +32,18 @@ final class OpenMeteoForecastServiceTests: XCTestCase {
     func testForecastAddsWavesWhenTheMarineAPIAnswers() async throws {
         let marine = #"{"hourly":{"time":[1765180800],"wave_height":[1.4]}}"#
         let spot = try await service(["api.open-meteo.com": forecastJSON, "marine-api.open-meteo.com": marine])
-            .forecast(at: bariloche, modelIDs: ["3"])
+            .forecast(at: bariloche, modelIDs: ["9001"])
         XCTAssertEqual(spot?.forecast?.waveHeight(hh: "0"), 1.4)
     }
 
     func testForecastErrors() async {
         await XCTAssertThrowsAsync(try await self.service(["api.open-meteo.com": #"{"error":true,"reason":"Latitude must be in range"}"#])
-            .forecast(at: self.bariloche, modelIDs: ["3"]), OpenMeteoError.api("Latitude must be in range"))
+            .forecast(at: self.bariloche, modelIDs: ["9001"]), OpenMeteoError.api("Latitude must be in range"))
         await XCTAssertThrowsAsync(try await self.service(["api.open-meteo.com": "not json"])
-            .forecast(at: self.bariloche, modelIDs: ["3"]), OpenMeteoError.invalidResponse)
+            .forecast(at: self.bariloche, modelIDs: ["9001"]), OpenMeteoError.invalidResponse)
         await XCTAssertThrowsAsync(try await self.service([:])
-            .forecast(at: self.bariloche, modelIDs: ["3"]), OpenMeteoError.http(404))
-        let empty = try? await service(["api.open-meteo.com": #"{"hourly":{"time":[]}}"#]).forecast(at: bariloche, modelIDs: ["3"])
+            .forecast(at: self.bariloche, modelIDs: ["9001"]), OpenMeteoError.http(404))
+        let empty = try? await service(["api.open-meteo.com": #"{"hourly":{"time":[]}}"#]).forecast(at: bariloche, modelIDs: ["9001"])
         XCTAssertNil(empty ?? nil)
     }
 

@@ -3,6 +3,7 @@ import Foundation
 
 enum SpotCoordinateMigration {
     static let doneKey = "ventus.openMeteoSpotMigration.v1"
+    static let cacheResetKey = "ventus.openMeteoCacheReset.v1"
 
     static func locationsToAdd(from forecasts: [SpotForecast], existing: [SavedMapLocation]) -> [SavedMapLocation] {
         var known = Set(existing.compactMap(\.spotID))
@@ -25,15 +26,31 @@ enum SpotCoordinateMigration {
     }
 
     @discardableResult
-    static func run(locations: SavedMapLocationStoring, cache: ForecastCacheStoring, defaults: UserDefaults = .standard) -> [SavedMapLocation] {
-        guard !defaults.bool(forKey: doneKey) else { return [] }
-        let forecasts = [cache.load()?.forecast].compactMap { $0 } + cache.recentForecasts()
-        let existing = locations.load()
-        let added = locationsToAdd(from: forecasts, existing: existing)
-        if !added.isEmpty {
-            locations.save(existing + added)
+    static func run(
+        locations: SavedMapLocationStoring,
+        cache: ForecastCacheStoring,
+        snapshots: SharedForecastSnapshotStoring? = nil,
+        defaults: UserDefaults = .standard
+    ) -> [SavedMapLocation] {
+        var added = [SavedMapLocation]()
+        if !defaults.bool(forKey: doneKey) {
+            let forecasts = [cache.load()?.forecast].compactMap { $0 } + cache.recentForecasts()
+            let existing = locations.load()
+            added = locationsToAdd(from: forecasts, existing: existing)
+            if !added.isEmpty {
+                locations.save(existing + added)
+            }
+            defaults.set(true, forKey: doneKey)
         }
-        defaults.set(true, forKey: doneKey)
+        resetLegacyCaches(cache: cache, snapshots: snapshots, defaults: defaults)
         return added
+    }
+
+    static func resetLegacyCaches(cache: ForecastCacheStoring, snapshots: SharedForecastSnapshotStoring?, defaults: UserDefaults = .standard) {
+        guard !defaults.bool(forKey: cacheResetKey) else { return }
+        cache.clearCurrent()
+        cache.clearRecent()
+        snapshots?.clear()
+        defaults.set(true, forKey: cacheResetKey)
     }
 }

@@ -41,6 +41,7 @@ protocol ForecastCacheStoring: Sendable {
     func pruneRecent(keeping limit: Int, maxAge: TimeInterval, now: Date)
     func clearRecent()
     func recentForecasts() -> [SpotForecast]
+    func clearCurrent()
 }
 
 final class ForecastCacheStore: ForecastCacheStoring, @unchecked Sendable {
@@ -61,6 +62,14 @@ final class ForecastCacheStore: ForecastCacheStoring, @unchecked Sendable {
         } else {
             context.insert(ForecastCacheRecord(payload: payload, coordinateLocationName: coordinateLocationName))
         }
+        try? context.save()
+    }
+
+    func clearCurrent() {
+        let context = ModelContext(container)
+        (try? context.fetch(FetchDescriptor<ForecastCacheRecord>()))?
+            .filter { $0.key == "current" }
+            .forEach(context.delete)
         try? context.save()
     }
 

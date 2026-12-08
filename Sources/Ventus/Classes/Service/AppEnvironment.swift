@@ -127,6 +127,7 @@ public final class AppEnvironment: Sendable {
 private final class NoOpSharedForecastSnapshotStore: SharedForecastSnapshotStoring {
     func save(_ snapshot: SharedForecastSnapshot) {}
     func load() -> SharedForecastSnapshot? { nil }
+    func clear() {}
 }
 
 private final class NoOpWindguruCredentialStore: WindguruCredentialStoring {

@@ -23,14 +23,14 @@ final class DashboardOpenMeteoTests: XCTestCase {
         XCTAssertEqual(request?.location.id, "-41.1335,-71.3103")
         XCTAssertEqual(request?.location.name, "Bariloche")
         XCTAssertEqual(request?.modelIDs, OpenMeteoModel.defaultModels)
-        XCTAssertEqual(viewModel.displayedModelForecasts.compactMap(\.model), ["3", "101"])
-        XCTAssertEqual(viewModel.selectedModelIDs, ["3", "101"])
+        XCTAssertEqual(viewModel.displayedModelForecasts.compactMap(\.model), ["9001", "9002"])
+        XCTAssertEqual(viewModel.selectedModelIDs, ["9001", "9002"])
         XCTAssertEqual(Set(viewModel.usableModelIDs), Set(OpenMeteoModel.catalog.map(\.id)))
         XCTAssertNotNil(viewModel.forecast)
         XCTAssertEqual(viewModel.coordinateLocationName, "Bariloche")
 
-        await viewModel.loadModelNames(for: ["3", "101"])
-        XCTAssertEqual(viewModel.modelNamesByID["101"], "ECMWF IFS")
+        await viewModel.loadModelNames(for: ["9001", "9002"])
+        XCTAssertEqual(viewModel.modelNamesByID["9002"], "ECMWF IFS")
     }
 
     @MainActor
@@ -40,12 +40,12 @@ final class DashboardOpenMeteoTests: XCTestCase {
         let account = WindguruAccount(credentialStore: SignedOutCredentials())
         let coordinate = CLLocationCoordinate2D(latitude: 10, longitude: 20)
 
-        await viewModel.loadCoordinateForecast(coordinate: coordinate, modelIDs: ["103"], forceRefresh: true, account: account)
+        await viewModel.loadCoordinateForecast(coordinate: coordinate, modelIDs: ["9004"], forceRefresh: true, account: account)
         let request = await provider.lastRequest
-        XCTAssertEqual(request?.modelIDs, ["103"])
+        XCTAssertEqual(request?.modelIDs, ["9004"])
 
         await provider.fail()
-        await viewModel.loadCoordinateForecast(coordinate: coordinate, modelIDs: ["3"], forceRefresh: true, account: account)
+        await viewModel.loadCoordinateForecast(coordinate: coordinate, modelIDs: ["9001"], forceRefresh: true, account: account)
         XCTAssertNotNil(viewModel.errorMessage)
     }
 
@@ -63,12 +63,16 @@ final class DashboardOpenMeteoTests: XCTestCase {
         XCTAssertEqual(request?.modelIDs, OpenMeteoModel.defaultModels)
         XCTAssertEqual(viewModel.forecast?.identifier, SavedMapLocationStore.primarySpotID)
         XCTAssertEqual(viewModel.displayedForecastSpotID, SavedMapLocationStore.primarySpotID)
-        XCTAssertEqual(viewModel.selectedModelIDs, ["3", "101"])
+        XCTAssertEqual(viewModel.selectedModelIDs, ["9001", "9002"])
         XCTAssertEqual(Set(viewModel.usableModelIDs), Set(OpenMeteoModel.catalog.map(\.id)))
 
-        await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, modelIDs: ["103", "45"], isChangingSpot: false, persistSelection: true, forceRefresh: true, account: account)
+        await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, modelIDs: ["9004", "45"], isChangingSpot: false, persistSelection: true, forceRefresh: true, account: account)
         let narrowed = await provider.lastRequest
-        XCTAssertEqual(narrowed?.modelIDs, ["103"])
+        XCTAssertEqual(narrowed?.modelIDs, ["9004"])
+
+        await viewModel.loadForecast(spotID: SavedMapLocationStore.primarySpotID, modelIDs: ["3", "45"], isChangingSpot: false, persistSelection: true, forceRefresh: true, account: account)
+        let legacy = await provider.lastRequest
+        XCTAssertEqual(legacy?.modelIDs, OpenMeteoModel.defaultModels)
     }
 
     @MainActor
@@ -86,11 +90,11 @@ final class DashboardOpenMeteoTests: XCTestCase {
             guard url.host == "api.open-meteo.com" else { throw OpenMeteoError.http(404) }
             return Data(body.utf8)
         }
-        let forecasts = try await service.modelForecasts(at: ForecastLocation(latitude: 1, longitude: 2, name: "X"), modelIDs: ["103", "3"])
-        XCTAssertEqual(forecasts.compactMap(\.model), ["103", "3"])
+        let forecasts = try await service.modelForecasts(at: ForecastLocation(latitude: 1, longitude: 2, name: "X"), modelIDs: ["9004", "9001"])
+        XCTAssertEqual(forecasts.compactMap(\.model), ["9004", "9001"])
         XCTAssertEqual(forecasts.map(\.forecasts.count), [1, 1])
         XCTAssertEqual(forecasts.first?.forecast?.windSpeed(hh: "1"), 8)
-        XCTAssertEqual(forecasts.last?.currentModels, [3])
+        XCTAssertEqual(forecasts.last?.currentModels, [9001])
     }
 }
 
@@ -110,7 +114,7 @@ private actor FakeForecastProvider: ForecastProviding {
     func modelForecasts(at location: ForecastLocation, modelIDs: [String]) async throws -> [SpotForecast] {
         lastRequest = Request(location: location, modelIDs: modelIDs)
         if failing { throw OpenMeteoError.http(500) }
-        return try ["3", "101"].map { id in
+        return try ["9001", "9002"].map { id in
             let map: [String: Any] = [
                 "id_spot": location.spotID ?? "0", "spotname": location.name, "country": "",
                 "lat": location.latitude, "lon": location.longitude, "tz": "UTC", "models": [Int(id)!],

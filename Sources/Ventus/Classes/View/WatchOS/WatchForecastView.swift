@@ -27,6 +27,7 @@ public struct WatchForecastView: View {
     public init(forecastService: ForecastWindguruProtocol = ForecastWindguruService(), environment: AppEnvironment) {
         self.forecastService = forecastService
         self.environment = environment
+        SpotCoordinateMigration.resetLegacyCaches(cache: environment.forecastCacheStore, snapshots: environment.sharedForecastSnapshotStore)
         _locations = State(initialValue: environment.watchLocationStore.load())
         _theme = State(initialValue: environment.ventusThemeStore.load())
         _appLanguage = State(initialValue: environment.appLanguageStore.load())

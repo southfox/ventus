@@ -36,14 +36,14 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
     func testForecastBlendsModelsAndHandlesFailures() async {
         let place = ForecastLocation(latitude: 1, longitude: 2, name: "X")
         let two = #"{"latitude":1,"longitude":2,"utc_offset_seconds":0,"hourly":{"time":[1765180800,1765184400],"wind_speed_10m_gfs_seamless":[4,6],"wind_speed_10m_icon_seamless":[8,10]}}"#
-        let blended = await OpenMeteoSpotLoader.forecast(at: place, modelIDs: ["3", "103"], provider: service(two))
+        let blended = await OpenMeteoSpotLoader.forecast(at: place, modelIDs: ["9001", "9004"], provider: service(two))
         XCTAssertEqual(blended?.forecast?.windSpeed(hh: "1"), 8)
 
         let one = #"{"latitude":1,"longitude":2,"utc_offset_seconds":0,"hourly":{"time":[1765180800],"wind_speed_10m":[5]}}"#
-        let single = await OpenMeteoSpotLoader.forecast(at: place, modelIDs: ["103"], provider: service(one))
-        XCTAssertEqual(single?.model, "103")
+        let single = await OpenMeteoSpotLoader.forecast(at: place, modelIDs: ["9004"], provider: service(one))
+        XCTAssertEqual(single?.model, "9004")
 
-        let failed = await OpenMeteoSpotLoader.forecast(at: place, modelIDs: ["3"], provider: service(nil))
+        let failed = await OpenMeteoSpotLoader.forecast(at: place, modelIDs: ["9001"], provider: service(nil))
         XCTAssertNil(failed)
     }
 
@@ -58,7 +58,7 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
     }
 
     func testModelNames() {
-        XCTAssertEqual(OpenMeteoSpotLoader.modelNames(for: ["101", "999"]).map(\.name), ["ECMWF IFS"])
+        XCTAssertEqual(OpenMeteoSpotLoader.modelNames(for: ["9002", "999"]).map(\.name), ["ECMWF IFS"])
         XCTAssertEqual(OpenMeteoSpotLoader.modelNames(for: []).map(\.id), OpenMeteoModel.defaultModels)
     }
 
