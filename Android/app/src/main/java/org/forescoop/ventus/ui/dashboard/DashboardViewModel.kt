@@ -52,9 +52,7 @@ sealed class DashboardUiState {
         val pressureUnit: PressureUnit,
         val freezingLevelUnit: FreezingLevelUnit,
         val waveHeightUnit: WaveHeightUnit,
-        val isFavorite: Boolean,
         val summary: String,
-        val isAuthenticated: Boolean,
         val selectedHour: String?,
         val isRefreshing: Boolean = false,
         val refreshError: String? = null
@@ -70,7 +68,6 @@ class DashboardViewModel(
     private val locationTracker: LocationTracker
 ) : AndroidViewModel(application) {
 
-    private val accountManager = (application as VentusApplication).accountManager
     private val preferenceStore = PreferenceStore(application)
     private val _spotForecast = MutableStateFlow<SpotForecast?>(null)
     private val _selectedHour = MutableStateFlow<String?>(null)
@@ -83,7 +80,6 @@ class DashboardViewModel(
     private val recentForecasts = RecentForecastCache<SpotForecast>()
     private var loadGeneration = 0
     private val recentForecastStore = RecentForecastStore(File(application.filesDir, "recent_forecasts"))
-    private var hasLoadedInitialUser = false
     private var retrySpotId: String? = null
 
     val windUnit = preferenceStore.getString(PreferenceStore.KEY_WIND_UNIT)
@@ -94,19 +90,8 @@ class DashboardViewModel(
         .map { TemperatureUnit.fromWindguruPreference(it) ?: TemperatureUnit.CELSIUS }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), TemperatureUnit.CELSIUS)
 
-    val favorites = preferenceStore.getFavorites()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
-
     val gridHourStep = preferenceStore.getInt(PreferenceStore.KEY_GRID_HOUR_STEP, 3)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 3)
-
-    val isAuthenticated = accountManager.currentUser
-        .map { it != null }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
-
-    val userColors = accountManager.currentUser
-        .map { it?.customColors.orEmpty() }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
     val precipitationUnit = preferenceStore.getString(PreferenceStore.KEY_PRECIP_UNIT)
         .map { if (it == "in") PrecipitationUnit.INCHES else PrecipitationUnit.MILLIMETERS }
@@ -163,7 +148,7 @@ class DashboardViewModel(
     val uiState: StateFlow<DashboardUiState> = combine(
         displayedForecast, _selectedHour, windUnit, tempUnit, 
         precipitationUnit, pressureUnit, freezingLevelUnit, waveHeightUnit,
-        favorites, isAuthenticated, _error, _loading
+        _error, _loading
     ) { args ->
         val forecast = args[0] as? SpotForecast
         val hourOverride = args[1] as? String
@@ -173,10 +158,8 @@ class DashboardViewModel(
         val pressure = args[5] as PressureUnit
         val freezing = args[6] as FreezingLevelUnit
         val wave = args[7] as WaveHeightUnit
-        val favs = args[8] as Set<String>
-        val auth = args[9] as Boolean
-        val error = args[10] as? String
-        val loading = args[11] as Boolean
+        val error = args[8] as? String
+        val loading = args[9] as Boolean
 
         when {
             forecast == null && error != null -> DashboardUiState.Error(error)
@@ -197,9 +180,7 @@ class DashboardViewModel(
                     pressureUnit = pressure,
                     freezingLevelUnit = freezing,
                     waveHeightUnit = wave,
-                    isFavorite = forecast.idSpot?.let { isFavoritable(it) && favs.contains(it) } ?: false,
                     summary = summary,
-                    isAuthenticated = auth,
                     selectedHour = hour,
                     isRefreshing = loading,
                     refreshError = error
@@ -232,26 +213,15 @@ class DashboardViewModel(
 
     init {
         viewModelScope.launch {
-            accountManager.initialize()
-            
-            // Reload forecast whenever auth state changes to ensure we use the right endpoint (PRO vs Public)
-            accountManager.currentUser.collect { user ->
-                val isAccountChange = hasLoadedInitialUser
-                hasLoadedInitialUser = true
-                if (isAccountChange) {
-                    recentForecasts.clear()
-                    withContext(Dispatchers.IO) { recentForecastStore.clear() }
-                }
-                val lastCoordinate = ForecastSelection.lastCoordinate(preferenceStore)
-                val lastSpotId = preferenceStore.getString("last_spot_id").first()
-                val requested = requestedSpotId.takeUnless { isAccountChange }
-                requestedSpotId = null
-                initialSelectionDone = true
-                if (requested == null && lastCoordinate != null) {
-                    loadForecastForCoordinate(lastCoordinate.latitude, lastCoordinate.longitude, lastCoordinate.name, forceRefresh = isAccountChange)
-                } else {
-                    loadForecast(requested ?: lastSpotId ?: "64141", forceRefresh = isAccountChange)
-                }
+            val lastCoordinate = ForecastSelection.lastCoordinate(preferenceStore)
+            val lastSpotId = preferenceStore.getString(ForecastSelection.KEY_LAST_SPOT).first()
+            val requested = requestedSpotId
+            requestedSpotId = null
+            initialSelectionDone = true
+            if (requested == null && lastCoordinate != null) {
+                loadForecastForCoordinate(lastCoordinate.latitude, lastCoordinate.longitude, lastCoordinate.name)
+            } else {
+                loadForecast(requested ?: lastSpotId ?: ForecastSelection.DEFAULT_SPOT)
             }
         }
     }
@@ -466,22 +436,6 @@ class DashboardViewModel(
         _loading.value = false
     }
 
-    private fun isFavoritable(spotId: String): Boolean = spotId.isNotBlank() && spotId != "0"
-
-    fun toggleFavorite() {
-        val currentForecast = _spotForecast.value ?: return
-        val spotId = currentForecast.idSpot?.takeIf(::isFavoritable) ?: return
-        viewModelScope.launch {
-            val willBeFavorite = !favorites.value.contains(spotId)
-            if (willBeFavorite) {
-                preferenceStore.addFavorite(spotId)
-            } else {
-                preferenceStore.removeFavorite(spotId)
-            }
-            analytics.log(AnalyticsEvent.FavoriteToggled(spotId, willBeFavorite))
-        }
-    }
-
     fun selectHour(hour: String) {
         _selectedHour.value = hour
     }
@@ -566,12 +520,6 @@ class DashboardViewModel(
 
     fun setWaveUnit(unit: WaveHeightUnit) {
         viewModelScope.launch { preferenceStore.saveString(PreferenceStore.KEY_WAVE_HEIGHT_UNIT, if (unit == WaveHeightUnit.FEET) "ft" else "m") }
-    }
-
-    fun logout() {
-        viewModelScope.launch {
-            accountManager.signOut()
-        }
     }
 }
 

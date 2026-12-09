@@ -131,13 +131,7 @@ fun ForecastOverviewScreen(
     onNavigateToGraph: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToSearch: () -> Unit,
-    onNavigateToLogin: () -> Unit,
-    onNavigateToProfile: () -> Unit,
-    onLogout: () -> Unit,
-    onToggleFavorite: () -> Unit,
     onCurrentLocationClick: () -> Unit,
-    isFavorite: Boolean,
-    isAuthenticated: Boolean
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -148,13 +142,7 @@ fun ForecastOverviewScreen(
                 onNavigateToGraph = onNavigateToGraph,
                 onNavigateToSettings = onNavigateToSettings,
                 onNavigateToSearch = onNavigateToSearch,
-                onNavigateToLogin = onNavigateToLogin,
-                onNavigateToProfile = onNavigateToProfile,
-                onLogout = onLogout,
-                onToggleFavorite = onToggleFavorite,
                 onCurrentLocationClick = onCurrentLocationClick,
-                isFavorite = isFavorite,
-                isAuthenticated = isAuthenticated
             )
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(

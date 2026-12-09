@@ -77,28 +77,15 @@ class PreferenceStore(private val context: Context) {
         }
     }
 
-    suspend fun addFavorite(spotId: String) {
+    suspend fun clearFavorites() {
         val prefKey = androidx.datastore.preferences.core.stringSetPreferencesKey(KEY_FAVORITES)
-        context.dataStore.edit { preferences ->
-            val current = preferences[prefKey] ?: emptySet()
-            preferences[prefKey] = current + spotId
-        }
-    }
-
-    suspend fun removeFavorite(spotId: String) {
-        val prefKey = androidx.datastore.preferences.core.stringSetPreferencesKey(KEY_FAVORITES)
-        context.dataStore.edit { preferences ->
-            val current = preferences[prefKey] ?: emptySet()
-            preferences[prefKey] = current - spotId
-        }
+        context.dataStore.edit { it.remove(prefKey) }
+        remove(KEY_FAVORITES_ORDER)
+        remove(KEY_FAVORITE_NAMES)
     }
 
     fun getFavoriteOrder(): Flow<List<String>> = getString(KEY_FAVORITES_ORDER).map { value ->
         value?.split(",")?.filter { it.isNotBlank() } ?: emptyList()
-    }
-
-    suspend fun saveFavoriteOrder(ids: List<String>) {
-        saveString(KEY_FAVORITES_ORDER, ids.joinToString(","))
     }
 
     fun getFavoriteNames(): Flow<Map<String, String>> = getString(KEY_FAVORITE_NAMES).map { value ->
@@ -106,10 +93,6 @@ class PreferenceStore(private val context: Context) {
             val type = object : com.google.gson.reflect.TypeToken<Map<String, String>>() {}.type
             com.google.gson.Gson().fromJson<Map<String, String>>(value, type)
         }.getOrDefault(emptyMap())
-    }
-
-    suspend fun saveFavoriteNames(names: Map<String, String>) {
-        saveString(KEY_FAVORITE_NAMES, com.google.gson.Gson().toJson(names))
     }
 
     companion object {

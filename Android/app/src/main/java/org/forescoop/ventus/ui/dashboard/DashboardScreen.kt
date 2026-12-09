@@ -97,8 +97,6 @@ fun DashboardScreen(
     onNavigateToGraph: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToSearch: () -> Unit,
-    onNavigateToLogin: () -> Unit,
-    onNavigateToProfile: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val gridHourStep by viewModel.gridHourStep.collectAsState()
@@ -178,10 +176,6 @@ fun DashboardScreen(
                         onNavigateToGraph = onNavigateToGraph,
                         onNavigateToSettings = onNavigateToSettings,
                         onNavigateToSearch = onNavigateToSearch,
-                        onNavigateToLogin = onNavigateToLogin,
-                        onNavigateToProfile = onNavigateToProfile,
-                        onLogout = { viewModel.logout() },
-                        onToggleFavorite = { viewModel.toggleFavorite() },
                         onCurrentLocationClick = {
                             if (locationPermissionState.status.isGranted) {
                                 viewModel.loadForecastForCurrentLocation()
@@ -189,8 +183,6 @@ fun DashboardScreen(
                                 locationPermissionState.launchPermissionRequest()
                             }
                         },
-                        isFavorite = state.isFavorite,
-                        isAuthenticated = state.isAuthenticated
                     )
 
                     ForecastContextHeader(

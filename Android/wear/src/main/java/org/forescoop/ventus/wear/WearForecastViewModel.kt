@@ -1,5 +1,6 @@
 package org.forescoop.ventus.wear
 
+import org.forescoop.ventus.data.local.LegacyCredentials
 import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
 import org.forescoop.ventus.data.remote.openmeteo.coordinateId
 import android.app.Application
@@ -26,7 +27,6 @@ data class WearUiState(
     val temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
     val searchResults: List<WearSpot>? = null,
     val searching: Boolean = false,
-    val account: WearAccountInfo? = null
 ) {
     val selectedSpot: WearSpot? get() = spots.firstOrNull { it.id == selectedId }
     val title: String get() = forecast?.locationDisplayName()?.takeIf { forecast.idSpot == selectedId && it.isNotBlank() } ?: selectedSpot?.name?.takeIf { it.isNotBlank() } ?: "#$selectedId"
@@ -48,22 +48,8 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
     val state: StateFlow<WearUiState> = _state
 
     init {
-        WearAccount.load(application)
-        viewModelScope.launch {
-            var first = true
-            WearAccount.account.collect { account ->
-                _state.update { it.copy(account = account) }
-                if (first) {
-                    first = false
-                    load()
-                } else {
-                    cache.clear()
-                    _state.update { it.copy(forecast = null) }
-                    load(force = true)
-                }
-            }
-        }
-        viewModelScope.launch { WearAccount.sync(application) }
+        LegacyCredentials.remove(application)
+        load()
     }
 
     fun load(force: Boolean = false) {
@@ -78,10 +64,8 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
         loadJob = viewModelScope.launch {
             _state.update { it.copy(loading = true, failed = false) }
             try {
-                val account = WearAccount.credentials(getApplication())
-                val forecast = WearForecastSource.forecast(getApplication(), spotId, account)
-                val entry = CachedForecast(forecast, System.currentTimeMillis(), account?.first.orEmpty())
-                if (entry.account != WearForecastSource.accountKey(getApplication())) return@launch
+                val forecast = WearForecastSource.forecast(getApplication(), spotId)
+                val entry = CachedForecast(forecast, System.currentTimeMillis())
                 cache[spotId] = entry
                 rememberName(spotId, entry.forecast.locationDisplayName())
                 if (_state.value.selectedId != spotId) return@launch
@@ -100,12 +84,11 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
     private fun publishSnapshot(entry: CachedForecast, spotId: String) {
         val context = getApplication<Application>()
         val stored = WearForecastSource.snapshot(context)
-        if (entry.account != WearForecastSource.accountKey(context)) return
         if (stored != null && stored.spotId == spotId && stored.fetchedAtMillis >= entry.fetchedAtMillis) {
             WearSurfaces.requestUpdate(context)
             return
         }
-        WearForecastSource.save(context, WearSnapshot.from(entry.forecast, spotId, entry.fetchedAtMillis, entry.account))
+        WearForecastSource.save(context, WearSnapshot.from(entry.forecast, spotId, entry.fetchedAtMillis))
     }
 
     fun selectHour(hour: String?) {
@@ -175,7 +158,7 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
     }
 }
 
-data class CachedForecast(val forecast: SpotForecast, val fetchedAtMillis: Long, val account: String = "") {
+data class CachedForecast(val forecast: SpotForecast, val fetchedAtMillis: Long) {
     fun isFresh(nowMillis: Long = System.currentTimeMillis()): Boolean =
         nowMillis - fetchedAtMillis in 0 until WearSnapshot.MAX_AGE_MILLIS
 }

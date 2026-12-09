@@ -52,13 +52,7 @@ fun ForecastGridScreen(
     onNavigateToGraph: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToSearch: () -> Unit,
-    onNavigateToLogin: () -> Unit,
-    onNavigateToProfile: () -> Unit,
-    onLogout: () -> Unit,
-    onToggleFavorite: () -> Unit,
     onCurrentLocationClick: () -> Unit,
-    isFavorite: Boolean,
-    isAuthenticated: Boolean,
     onNavigateBack: () -> Unit,
     lastUpdatedAt: Long? = null,
     onRefresh: () -> Unit = {},
@@ -156,10 +150,6 @@ fun ForecastGridScreen(
                 onNavigateToGraph = onNavigateToGraph,
                 onNavigateToSettings = onNavigateToSettings,
                 onNavigateToSearch = onNavigateToSearch,
-                onNavigateToLogin = onNavigateToLogin,
-                onNavigateToProfile = onNavigateToProfile,
-                onLogout = onLogout,
-                onToggleFavorite = onToggleFavorite,
                 onCurrentLocationClick = {
                     if (locationPermissionState.status.isGranted) {
                         onCurrentLocationClick()
@@ -167,8 +157,6 @@ fun ForecastGridScreen(
                         locationPermissionState.launchPermissionRequest()
                     }
                 },
-                isFavorite = isFavorite,
-                isAuthenticated = isAuthenticated
             )
             
             org.forescoop.ventus.ui.dashboard.ForecastContextHeader(

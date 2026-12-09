@@ -74,7 +74,7 @@ internal object TutorialSession {
 }
 
 @Composable
-fun VentusTutorial(onLogin: () -> Unit, onDismiss: () -> Unit) {
+fun VentusTutorial(onDismiss: () -> Unit) {
     val context = LocalContext.current
     val store = remember { PreferenceStore(context.applicationContext) }
     val scope = rememberCoroutineScope()
@@ -82,19 +82,18 @@ fun VentusTutorial(onLogin: () -> Unit, onDismiss: () -> Unit) {
     VentusTutorialDialog(
         automaticallyShows = automaticallyShows,
         onAutomaticallyShowsChange = { value -> scope.launch { store.saveBoolean(PreferenceStore.KEY_TUTORIAL_AUTOMATIC, value) } },
-        onLogin = onLogin,
         onDismiss = onDismiss
     )
 }
 
 @Composable
-fun AutomaticTutorial(onLogin: () -> Unit) {
+fun AutomaticTutorial() {
     val context = LocalContext.current
     val store = remember { PreferenceStore(context.applicationContext) }
     val automaticallyShows by store.getBoolean(PreferenceStore.KEY_TUTORIAL_AUTOMATIC, true).collectAsState(initial = false)
     var dismissed by rememberSaveable { mutableStateOf(TutorialSession.hasShown) }
     if (automaticallyShows && !dismissed) {
-        VentusTutorial(onLogin = onLogin, onDismiss = {
+        VentusTutorial(onDismiss = {
             dismissed = true
             TutorialSession.hasShown = true
         })
@@ -105,7 +104,6 @@ fun AutomaticTutorial(onLogin: () -> Unit) {
 fun VentusTutorialDialog(
     automaticallyShows: Boolean,
     onAutomaticallyShowsChange: (Boolean) -> Unit,
-    onLogin: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val navigationBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
@@ -120,7 +118,6 @@ fun VentusTutorialDialog(
                 VentusTutorialContent(
                     automaticallyShows = automaticallyShows,
                     onAutomaticallyShowsChange = onAutomaticallyShowsChange,
-                    onLogin = { onDismiss(); onLogin() },
                     onStart = onDismiss,
                     modifier = Modifier.widthIn(max = 720.dp),
                     scrollState = scrollState
@@ -137,7 +134,6 @@ fun VentusTutorialDialog(
 fun VentusTutorialContent(
     automaticallyShows: Boolean,
     onAutomaticallyShowsChange: (Boolean) -> Unit,
-    onLogin: () -> Unit,
     onStart: () -> Unit,
     modifier: Modifier = Modifier,
     scrollState: ScrollState = rememberScrollState()
@@ -178,21 +174,6 @@ fun VentusTutorialContent(
         }
         if (showsGuide) {
             org.forescoop.ventus.ui.guide.VentusGuideDialog(onDismiss = { showsGuide = false })
-        }
-
-        TutorialSection(Icons.Outlined.AccountCircle, stringResource(R.string.tutorial_account)) {
-            Text(stringResource(R.string.tutorial_account_detail), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedButton(onClick = onLogin) {
-                Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(VentusSpacing.s))
-                Text(stringResource(R.string.tutorial_sign_in))
-            }
-        }
-
-        TutorialSection(Icons.Outlined.AutoAwesome, stringResource(R.string.tutorial_free_pro)) {
-            TutorialRow(Icons.Outlined.CheckCircle, stringResource(R.string.tutorial_without_account), stringResource(R.string.tutorial_without_account_detail))
-            TutorialRow(Icons.Outlined.Key, stringResource(R.string.tutorial_regular_account), stringResource(R.string.tutorial_regular_account_detail))
-            TutorialRow(Icons.Outlined.Stars, stringResource(R.string.tutorial_pro_account), stringResource(R.string.tutorial_pro_account_detail))
         }
 
         Row(

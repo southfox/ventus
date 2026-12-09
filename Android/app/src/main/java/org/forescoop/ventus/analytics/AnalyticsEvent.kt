@@ -24,16 +24,10 @@ sealed class AnalyticsEvent(val name: String, val params: android.os.Bundle?) {
     class ForecastLoadFailed(spotId: String, reason: String) :
         AnalyticsEvent("forecast_load_failed", bundleOf("spot_id" to spotId, "reason" to reason))
 
-    class FavoriteToggled(spotId: String, isFavorite: Boolean) :
-        AnalyticsEvent("favorite_toggled", bundleOf("spot_id" to spotId, "is_favorite" to isFavorite))
 
     class UnitChanged(kind: String, value: String) :
         AnalyticsEvent("unit_changed", bundleOf("kind" to kind, "value" to value))
 
-    object LoginAttempted : AnalyticsEvent("login_attempted", null)
-    object LoginSucceeded : AnalyticsEvent("login", null)
-    class LoginFailed(reason: String) :
-        AnalyticsEvent("login_failed", bundleOf("reason" to reason))
 
     class SpotSearchPerformed(query: String, resultCount: Int) :
         AnalyticsEvent(
