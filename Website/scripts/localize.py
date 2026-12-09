@@ -14,7 +14,7 @@ LOCAL_LINKS = {"/": "", "/support/": "support/", "/privacy/": "privacy/", "/#dow
 ATTRIBUTES = ("alt", "title", "aria-label", "content", "placeholder")
 UNTRANSLATED = {
     "Ventus", "Windguru", "Bariloche", "App Store", "Mac App Store", "Mac", "Apple Watch", "Wear OS",
-    "Apple · Android · Wear OS", "ventus.ar/forecast/64141", "admin@ventus.ar", "#07131e", "noindex",
+    "Apple · Android · Wear OS", "ventus.ar/forecast/bariloche", "admin@ventus.ar", "#07131e", "noindex",
     "↗ 18 km/h", "32 km/h", "English", "Deutsch", "Español", "Français", "Português (Brasil)",
 }
 TEXT = re.compile(r">([^<>]*)<")

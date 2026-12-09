@@ -33,6 +33,11 @@ jobs:
         with:
           sparse-checkout: Website
 
+      - name: Check forecast links and translations
+        run: |
+          node --test Website/scripts/tests/forecast.test.cjs
+          python3 Website/scripts/localize.py --check
+
       - name: Check the Firebase credentials
         id: credentials
         env:
