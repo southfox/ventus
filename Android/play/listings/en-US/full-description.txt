@@ -1,17 +1,18 @@
-Ventus turns detailed Windguru forecasts into a clear picture of the conditions ahead, whether you're planning a ride, a sail or a day in the mountains.
+Ventus brings wind and weather forecasts for places around the world into a clear view to help you plan a ride, a sail or a day in the mountains. Forecasts and place search use Open-Meteo.
 
-• Dashboard: current conditions and the forecast for any hour at a glance
+• Dashboard: the forecast for now and any hour at a glance
 • Grid: hour-by-hour wind, gusts, direction, temperature, clouds, rain and pressure
-• Graph: wind, temperature and precipitation over the coming days
+• Graph: wind, gusts, temperature, rain, clouds and waves across the forecast
 • Overview: the days ahead summarised
-• Ventus Mix: several forecast models combined with Windguru's default weights, or compare the models side by side
-• Favorites with custom names and order, recent searches and your current location
+• Ventus Mix: an equal average of selected forecast models, or compare models side by side
+• Search places, save favorites on your device, revisit recent searches and use your current location
 • Sunrise, sunset and moon phases
 • Home-screen widgets in four sizes
+• Wear OS: a standalone forecast app, Tile and watch complications
 • Units for wind, temperature, rain, pressure, freezing level and waves
 • Light and dark themes, large text and TalkBack support
 • Keyboard shortcuts, mouse right-click menus and foldable layouts on tablets and Chromebooks
 
-Signing in is optional. With a Windguru account you bring your Windguru favorites into Ventus; a Windguru PRO account adds forecasts for your exact location and additional models where Windguru offers them.
+No account is needed. The coordinates of the place you choose (or your current location when you choose to use it) and place-search text are sent to Open-Meteo. Saved locations, preferences and recent forecasts stay on your device.
 
-Forecast data by Windguru. Ventus is not affiliated with Windguru.
+Weather data by Open-Meteo.com, with model providers identified in the app. Data are offered under CC BY 4.0. Forecasts are model estimates, not observations. Ventus is independent and is not endorsed by Open-Meteo or its providers.

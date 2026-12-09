@@ -57,6 +57,14 @@ jobs:
         with:
           build-root-directory: Android
 
+      - name: Require a release-candidate tag for production submission
+        if: ${{ inputs.track == 'production' }}
+        run: |
+          if [[ ! "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]; then
+            echo "::error title=Android release::Production submissions must run from a tagged release candidate (vMAJOR.MINOR.PATCH-rc.N)."
+            exit 1
+          fi
+
       - name: Check secrets
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

@@ -1,53 +1,93 @@
 # Google Play release
 
-Package `org.forescoop.ventus`, `versionName` 1.1.0 (same as the iOS release), target API 36, compiled against API 37.
+Android phone/tablet and Wear OS ship as version `1.0.0`, independently of
+Apple's `1.1.0`. The package is `org.forescoop.ventus`; phone/tablet require
+Android 8.0 (API 26) or later and Wear OS requires API 30 or later. Both target
+API 36 and compile against API 37.
 
-## What the repository does
+## Forecast data and privacy
 
-- **Release build**: R8 minification and resource shrinking (`app/proguard-rules.pro` and `wear/proguard-rules.pro` keep the Gson models and the view model constructors). Request logging is off in release builds, and debug logs mask Windguru usernames and passwords.
-- **Signing**: `app/build.gradle.kts` signs release builds with the upload key from `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without them, a local release build is signed with the debug key so it can be installed and tested; Play rejects such a bundle.
-- **Version code**: `ANDROID_VERSION_CODE` (CI uses 1000 + twice the workflow run number, an even number) for the phone app and one more (odd) for the Wear OS app. Each run reserves two codes, so no run reuses a code from an earlier one; local builds use 19 and 20.
-- **Credentials**: the Windguru password is encrypted with an Android Keystore key (AES-GCM) and excluded from cloud backup and device transfer.
-- **Workflow**: *Android release* (`.github/workflows/android-release.yml`, run by hand) runs the Android checks, builds the phone and Wear OS bundles and uploads each with its mapping file: the phone app to the chosen track (internal by default) and the Wear OS app to the matching Wear OS track (`wear:internal`, `wear:production`, …). Untick *Also build and upload the Wear OS app* to release only the phone app. The bundle and mapping are also kept as a workflow artifact.
-- **Store listing**: title, short and full description in en-US, de-DE, es-ES, fr-FR and pt-BR in `Android/play/listings/`.
-- **Privacy policy**: https://ventus.ar/privacy/ (covers the Android app).
+The Android app requests weather forecasts, marine forecasts and place search
+directly from Open-Meteo. It currently uses the public endpoints in
+`OpenMeteoTranslator.kt` without an API key. The app credits Open-Meteo and the
+forecast model providers; API data are offered under [CC BY 4.0](https://open-meteo.com/en/license).
 
-## One-time setup (Play Console and GitHub)
+Data licensing does not itself authorize use of an API endpoint. As checked for
+this release preparation, Open-Meteo's free API is for non-commercial use; its
+commercial plans provide a commercial-use licence and a customer endpoint. Review
+the current [terms](https://open-meteo.com/en/terms) and [pricing](https://open-meteo.com/en/pricing),
+and confirm that Ventus's distribution and request volume are authorized before
+public release. Record the provider decision and Android-specific sign-off in
+[#336](https://github.com/southfox/ventus/issues/336) and [#365](https://github.com/southfox/ventus/issues/365).
+Do not ship a reusable provider key in the Android app.
 
-1. Create the app in the Play Console with package `org.forescoop.ventus`, default language English (United States), app, free. Enrol in Play App Signing.
-2. Create the upload key locally and keep it out of the repository:
-   ```sh
-   keytool -genkeypair -v -keystore ventus-upload.jks -alias ventus-upload -keyalg RSA -keysize 4096 -validity 10000
-   base64 -i ventus-upload.jks | pbcopy
-   ```
-3. In Google Cloud, create a service account for the Play Developer API, download its JSON key, and invite it in Play Console → Users and permissions with release rights for this app.
-4. Add the repository secrets:
-   | Secret | Value |
-   |---|---|
-   | `ANDROID_KEYSTORE_BASE64` | base64 of `ventus-upload.jks` |
-   | `ANDROID_KEYSTORE_PASSWORD` | keystore password |
-   | `ANDROID_KEY_ALIAS` | `ventus-upload` |
-   | `ANDROID_KEY_PASSWORD` | key password |
-   | `PLAY_SERVICE_ACCOUNT_JSON` | service account JSON key |
-   | `GOOGLE_SERVICES_JSON_BASE64` | base64 of `Android/app/google-services.json` (optional, enables Remote Config) |
-5. The Play Developer API only accepts uploads after the first bundle has been uploaded by hand: run *Android release* once with status `draft`, download the `.aab` from the run's artifacts, and upload it in Play Console → Testing → Internal testing. Later runs upload automatically.
-6. Wear OS: in Play Console → Test and release → Advanced settings → Form factors, add **Wear OS**, then upload the first `wear-release.aab` by hand to the Wear OS internal testing track. Until then, run the workflow without the Wear OS option, or the Wear OS upload step fails after the phone app is uploaded.
+The [Ventus privacy policy](https://ventus.ar/privacy/) describes the Android
+data flows. Forecast coordinates (including a current location only when the
+user chooses it) and place-search text are sent to Open-Meteo. Saved locations,
+preferences and recent forecasts are stored on-device. Android has no account,
+analytics or advertising service; Firebase Remote Config may process a Firebase
+installation identifier when `google-services.json` is configured. Verify the
+Play Data safety answers against the exact release bundle and enabled Firebase
+configuration before submission.
 
-## Play Console forms
+## Build, signing and version codes
 
-- **Store listing**: paste the texts from `Android/play/listings/`; icon 512×512 (`Website/public/icon-512.png`), feature graphic 1024×500, phone screenshots (at least 2) and 7- and 10-inch tablet screenshots. For Wear OS, add at least one square 384×384 watch screenshot of the app (not a watch face) and opt in to Wear OS distribution.
-- **Privacy policy**: https://ventus.ar/privacy/
-- **Store settings → Store listing contact details → Website**: https://ventus.ar
-- **Data safety**:
-  - Location: approximate location, collected only when the user taps *Current location*, sent to Windguru to find nearby forecasts, not shared for other purposes, optional.
-  - Account: Windguru username and password, optional, sent to Windguru to sign in, stored encrypted on the device.
-  - App info and performance / device IDs: Firebase Remote Config uses a Firebase installation ID to deliver settings.
-  - Data is encrypted in transit; users can delete their data by signing out or uninstalling.
-- **Ads**: no ads. **Content rating**: questionnaire (utility, no user-generated content). **Target audience**: 18+ (or 13+), not designed for children. **News app**: no. **Government app**: no.
-- **Testing**: new personal developer accounts need a closed test with at least 12 testers opted in for 14 days before production access.
+- Release builds enable R8 minification and resource shrinking.
+- Release signing uses the upload key at `ANDROID_KEYSTORE_PATH` and the
+  `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and
+  `ANDROID_KEY_PASSWORD` environment variables. A local release build falls back
+  to the debug key when no upload key is configured; never upload that bundle.
+- The Android Release workflow checks the signing and Play service-account
+  secrets before building. Verify the phone and Wear AAB signatures against the
+  Play upload certificate before the first public rollout.
+- CI assigns the phone app version code `1000 + 2 * GITHUB_RUN_NUMBER` and the
+  Wear OS app the next odd number. Local builds default to 19 and 20; those are
+  for local installs, not Play uploads. Set `ANDROID_VERSION_CODE` to override
+  them.
+- `GOOGLE_SERVICES_JSON_BASE64` is optional. Without it, the build runs without
+  Firebase Remote Config and prints a workflow warning.
 
-## Before the public release
+The manual **Android release** workflow runs Android CI, builds signed AABs and
+uploads them to the selected phone and Wear OS tracks. First merge the reviewed
+release-preparation PR into `dev`. Then tag the approved RC snapshot on `dev` as
+`v1.0.0-rc.N` and dispatch the production submission from that tag. After Google
+approves the release, merge that same snapshot to `master` and tag it `v1.0.0`.
+These Android tags do not change Apple's release tags. See
+[#260](https://github.com/southfox/ventus/issues/260) and
+[#365](https://github.com/southfox/ventus/issues/365).
 
-- Confirm with Windguru that the `wgapp` client and the forecast and login endpoints may be used by a public app, and keep the "Forecast data by Windguru" attribution in the listing and the app.
-- Test the minified release on a phone and a tablet: forecasts, search, favorites, widgets, sign-in and Remote Config.
-- Test the minified Wear OS release on a watch: forecast, spots, settings, tile, complications, and the account from a paired phone.
+## Play Console setup and checks
+
+1. Create the Play app with package `org.forescoop.ventus` and enable Play App
+   Signing.
+2. Create an upload key and keep it outside the repository. Register its
+   certificate with Play App Signing.
+3. Create a Play Developer API service account and grant it release access to
+   this app. Store its JSON as `PLAY_SERVICE_ACCOUNT_JSON`.
+4. Add `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+   `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` and `PLAY_SERVICE_ACCOUNT_JSON`
+   as repository secrets. Add `GOOGLE_SERVICES_JSON_BASE64` only if this release
+   should use Firebase Remote Config.
+5. The Play Developer API may require an initial manual upload. Run the workflow
+   with status `draft`, then upload the phone AAB to the phone internal track.
+   If Wear OS distribution is enabled, configure the Wear OS form factor and
+   upload its first AAB to the Wear OS internal track. Later runs can upload to
+   the matching tracks (`internal` and `wear:internal`, for example).
+6. Verify the Play Console account's current testing eligibility. Personal
+   developer accounts created after November 13, 2023 require a closed test with
+   at least 12 opted-in testers continuously for 14 days before applying for
+   production access; confirm the account-specific state in Play Console and the
+   [official requirements](https://support.google.com/googleplay/android-developer/answer/14151465).
+7. Recheck the [current target API requirement](https://developer.android.com/google/play/requirements/target-sdk)
+   at submission time. The phone and Wear builds currently target API 36.
+
+Complete Play's privacy and Data safety forms, content rating, target-audience
+and ads declarations, and reviewer access. Set the privacy policy and website
+to `https://ventus.ar/privacy/` and `https://ventus.ar`. Store assets are in
+`Android/play/listings/`; prepare the feature graphic, phone/tablet screenshots
+and Wear OS screenshots in Play Console.
+
+Before production, record the candidate SHA, CI/security results, signed AAB
+version codes, upload-certificate checks, and phone/tablet/watch install and
+upgrade results. Follow the Open-Meteo, migration, link, accessibility, offline
+and regression checklist in [#365](https://github.com/southfox/ventus/issues/365).

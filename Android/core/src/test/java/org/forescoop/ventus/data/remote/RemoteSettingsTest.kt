@@ -13,8 +13,8 @@ class RemoteSettingsTest {
     @Test
     fun missingValuesKeepDefaults() {
         assertEquals(defaults, RemoteSettings.parse(emptyMap()))
-        assertEquals("3", defaults.defaultModelId)
-        assertEquals(setOf("100"), defaults.skippedModelIds)
+        assertEquals("9001", defaults.defaultModelId)
+        assertEquals(emptySet<String>(), defaults.skippedModelIds)
         assertEquals(30 * 60_000L, defaults.freshnessMillis)
     }
 
@@ -118,6 +118,6 @@ class RemoteSettingsTest {
         val fetched = RemoteSettings(minimumVersion = "9.0", defaultModelId = "45")
         val merged = defaults.withImmediateValues(fetched)
         assertEquals("9.0", merged.minimumVersion)
-        assertEquals("3", merged.defaultModelId)
+        assertEquals("9001", merged.defaultModelId)
     }
 }
