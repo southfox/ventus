@@ -48,7 +48,7 @@ public struct VentusTutorialView: View {
                         TutorialRow(
                             symbol: "mappin.and.ellipse",
                             title: "Choose a location".localized,
-                            detail: "Tap the location name at the top of the screen to search spots and places or pick a saved location, then tap Done. Viewing a new place doesn’t save it.".localized
+                            detail: "Tap the location name at the top of the screen to search places or pick a saved location, then tap Done. Viewing a new place doesn’t save it.".localized
                         )
                         TutorialRow(
                             symbol: "rectangle.3.group",

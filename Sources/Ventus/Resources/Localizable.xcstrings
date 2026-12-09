@@ -2806,31 +2806,31 @@
         }
       }
     },
-    "Select the location name to search spots and places or pick a saved location, then choose Done. Viewing a new place doesn’t save it." : {
+    "Select the location name to search places or pick a saved location, then choose Done. Viewing a new place doesn’t save it." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle den Ortsnamen, um Spots und Orte zu suchen oder einen gesicherten Ort zu nehmen, und wähle dann Fertig. Einen neuen Ort anzusehen sichert ihn nicht."
+            "value" : "Wähle den Ortsnamen, um Orte zu suchen oder einen gesicherten Ort zu nehmen, und wähle dann Fertig. Einen neuen Ort anzusehen sichert ihn nicht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elegí el nombre de la ubicación para buscar spots y lugares o elegir una guardada, y luego Listo. Ver un lugar nuevo no lo guarda."
+            "value" : "Elegí el nombre de la ubicación para buscar lugares o elegir una guardada, y luego Listo. Ver un lugar nuevo no lo guarda."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélectionnez le nom du lieu pour rechercher des spots et des lieux ou choisir un lieu enregistré, puis Terminé. Afficher un nouveau lieu ne l’enregistre pas."
+            "value" : "Sélectionnez le nom du lieu pour rechercher des lieux ou choisir un lieu enregistré, puis Terminé. Afficher un nouveau lieu ne l’enregistre pas."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecione o nome do local para pesquisar spots e lugares ou escolher um local salvo e depois Concluído. Ver um lugar novo não o salva."
+            "value" : "Selecione o nome do local para pesquisar lugares ou escolher um local salvo e depois Concluído. Ver um lugar novo não o salva."
           }
         }
       }
@@ -15001,30 +15001,30 @@
         }
       }
     },
-    "Search spots and places, or use Discover to find new forecasts. Viewing a location doesn’t save it: turn on Also save to Favorites or Also save to Map locations to keep it. Use Manage to rename, reorder or delete. A star marks a favorite and a checkmark the selected location." : {
+    "Search places, or use Discover to find new forecasts. Viewing a location doesn’t save it: turn on Also save to Map locations to keep it. Use Manage to rename, reorder or delete. A checkmark marks the selected location." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche Spots und Orte oder nutze Entdecken, um neue Vorhersagen zu finden. Das Ansehen eines Ortes speichert ihn nicht: Aktiviere Auch zu Favoriten hinzufügen oder Auch in Kartenorten speichern, um ihn zu behalten. Mit Verwalten kannst du umbenennen, sortieren oder löschen. Ein Stern markiert einen Favoriten, ein Häkchen den ausgewählten Ort."
+            "value" : "Suche Orte oder nutze Entdecken, um neue Vorhersagen zu finden. Das Ansehen eines Ortes speichert ihn nicht: Aktiviere Auch in Kartenorten speichern, um ihn zu behalten. Mit Verwalten kannst du umbenennen, sortieren oder löschen. Ein Häkchen markiert den ausgewählten Ort."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busca spots y lugares, o usa Descubrir para encontrar nuevos pronósticos. Ver una ubicación no la guarda: activa Guardar también en Favoritos o Guardar también en ubicaciones del mapa para conservarla. Usa Gestionar para renombrar, reordenar o eliminar. Una estrella marca un favorito y una marca de verificación la ubicación seleccionada."
+            "value" : "Busca lugares, o usa Descubrir para encontrar nuevos pronósticos. Ver una ubicación no la guarda: activa Guardar también en ubicaciones del mapa para conservarla. Usa Gestionar para renombrar, reordenar o eliminar. Una marca de verificación indica la ubicación seleccionada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherchez des spots et des lieux, ou utilisez Découvrir pour trouver de nouvelles prévisions. Consulter un lieu ne l’enregistre pas : activez Ajouter aussi aux favoris ou Enregistrer aussi dans les lieux de la carte pour le garder. Utilisez Gérer pour renommer, réordonner ou supprimer. Une étoile indique un favori et une coche le lieu sélectionné."
+            "value" : "Recherchez des lieux, ou utilisez Découvrir pour trouver de nouvelles prévisions. Consulter un lieu ne l’enregistre pas : activez Enregistrer aussi dans les lieux de la carte pour le garder. Utilisez Gérer pour renommer, réordonner ou supprimer. Une coche indique le lieu sélectionné."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busque spots e lugares ou use Descobrir para encontrar novas previsões. Ver um local não o salva: ative Salvar também nos Favoritos ou Salvar também nos locais do mapa para mantê-lo. Use Gerenciar para renomear, reordenar ou excluir. Uma estrela marca um favorito e uma marca de seleção o local selecionado."
+            "value" : "Busque lugares ou use Descobrir para encontrar novas previsões. Ver um local não o salva: ative Salvar também nos locais do mapa para mantê-lo. Use Gerenciar para renomear, reordenar ou excluir. Uma marca de seleção indica o local selecionado."
           }
         }
       }
@@ -16869,30 +16869,30 @@
         }
       }
     },
-    "Tap the location name at the top of the screen to search spots and places or pick a saved location, then tap Done. Viewing a new place doesn’t save it." : {
+    "Tap the location name at the top of the screen to search places or pick a saved location, then tap Done. Viewing a new place doesn’t save it." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippe oben auf den Ortsnamen, um Spots und Orte zu suchen oder einen gespeicherten Ort zu wählen, und tippe dann auf Fertig. Das Ansehen eines neuen Ortes speichert ihn nicht."
+            "value" : "Tippe oben auf den Ortsnamen, um Orte zu suchen oder einen gespeicherten Ort zu wählen, und tippe dann auf Fertig. Das Ansehen eines neuen Ortes speichert ihn nicht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca el nombre de la ubicación en la parte superior para buscar spots y lugares o elegir una ubicación guardada, y luego toca Listo. Ver un lugar nuevo no lo guarda."
+            "value" : "Toca el nombre de la ubicación en la parte superior para buscar lugares o elegir una ubicación guardada, y luego toca Listo. Ver un lugar nuevo no lo guarda."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez le nom du lieu en haut de l’écran pour rechercher des spots et des lieux ou choisir un lieu enregistré, puis touchez Terminé. Consulter un nouveau lieu ne l’enregistre pas."
+            "value" : "Touchez le nom du lieu en haut de l’écran pour rechercher des lieux ou choisir un lieu enregistré, puis touchez Terminé. Consulter un nouveau lieu ne l’enregistre pas."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque no nome do local no topo da tela para buscar spots e lugares ou escolher um local salvo e depois toque em Concluído. Ver um lugar novo não o salva."
+            "value" : "Toque no nome do local no topo da tela para buscar lugares ou escolher um local salvo e depois toque em Concluído. Ver um lugar novo não o salva."
           }
         }
       }

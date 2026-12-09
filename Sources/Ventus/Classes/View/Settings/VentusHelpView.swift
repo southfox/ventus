@@ -112,7 +112,7 @@ public struct VentusHelpView: View {
                         HelpFeature(symbol: "chart.xyaxis.line", title: "Graph".localized, detail: "Follow wind, gusts, clouds, temperature, rain and waves over time. Tap a legend item to hide or show it, long press it to show only that layer, and tap the chart to see the values for that hour.".localized)
                         HelpFeature(symbol: "square.grid.2x2", title: "Overview".localized, detail: "Shows the same large layout as the Home Screen widget, with a written analysis of current conditions and the days ahead — flagging strong wind and chill, refreeze or ice risk, extended rain or snow, temperature extremes, and swell when relevant.".localized)
                         HelpFeature(symbol: "cpu", title: "Forecast models".localized, detail: "Ventus combines the selected models into one forecast. Tap Forecast models to change the selected sources.".localized)
-                        HelpFeature(symbol: "map", title: "Maps and saved locations".localized, detail: "Search spots and places, or use Discover to find new forecasts. Viewing a location doesn’t save it: turn on Also save to Favorites or Also save to Map locations to keep it. Use Manage to rename, reorder or delete. A star marks a favorite and a checkmark the selected location.".localized)
+                        HelpFeature(symbol: "map", title: "Maps and saved locations".localized, detail: "Search places, or use Discover to find new forecasts. Viewing a location doesn’t save it: turn on Also save to Map locations to keep it. Use Manage to rename, reorder or delete. A checkmark marks the selected location.".localized)
                         HelpFeature(symbol: "circle.righthalf.filled", title: "Appearance and theme".localized, detail: "Choose System, Light, or Dark in Settings, plus a color theme that changes the palette and font design independently of light or dark mode.".localized)
                     }
                     .padding(.vertical, 4)
@@ -199,7 +199,7 @@ public struct VentusHelpView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 24), GridItem(.flexible(), spacing: 24)], spacing: 24) {
                     tvHelpCard("Quick guide", detail: "Choose a location, select a forecast view, and inspect each hour.", symbol: "list.number") {
                         tvHelpPage("Quick guide", items: [
-                            ("Choose a location", "Select the location name to search spots and places or pick a saved location, then choose Done. Viewing a new place doesn’t save it.", "mappin.and.ellipse"),
+                            ("Choose a location", "Select the location name to search places or pick a saved location, then choose Done. Viewing a new place doesn’t save it.", "mappin.and.ellipse"),
                             ("Pick the forecast view", "Switch between Dashboard, Grid, Graph, and Overview from the menu or Settings.", "rectangle.3.group"),
                             ("Read and compare", "Select a grid hour for the dashboard, adjust units from row labels, and compare forecast models.", "square.stack.3d.up")
                         ])
