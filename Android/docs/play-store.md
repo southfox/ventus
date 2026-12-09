@@ -48,12 +48,13 @@ configuration before submission.
   Firebase Remote Config and prints a workflow warning.
 
 The manual **Android release** workflow runs Android CI, builds signed AABs and
-uploads them to the selected phone and Wear OS tracks. Use `dev` for RC builds
-and internal or closed testing. Production uploads are restricted to `master`.
-Tag Android candidates as `v1.0.0-rc.N` on `dev`; after Android sign-off, promote
-the approved snapshot to `master` and tag `v1.0.0`. These Android tags do not
-change Apple's release tags. See [#260](https://github.com/southfox/ventus/issues/260)
-and [#365](https://github.com/southfox/ventus/issues/365).
+uploads them to the selected phone and Wear OS tracks. First merge the reviewed
+release-preparation PR into `dev`. Then tag the approved RC snapshot on `dev` as
+`v1.0.0-rc.N` and dispatch the production submission from that tag. After Google
+approves the release, merge that same snapshot to `master` and tag it `v1.0.0`.
+These Android tags do not change Apple's release tags. See
+[#260](https://github.com/southfox/ventus/issues/260) and
+[#365](https://github.com/southfox/ventus/issues/365).
 
 ## Play Console setup and checks
 

@@ -57,8 +57,9 @@ APK before installation.
 
 ## Release flow
 
-Android follows `dev` for development and uses Android-only `v1.0.0-rc.N` tags
-for release candidates. After Android sign-off, promote the approved snapshot to
-`master` and tag it `v1.0.0`. Keep this release independent of Apple's 1.1.0
-tags. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/southfox/ventus/issues/332),
+Android follows `dev` for development. First merge the reviewed release-preparation
+PR into `dev`; then tag the release candidate there as `v1.0.0-rc.N` and submit
+that snapshot to Google Play. After Google approves it, merge the same approved
+snapshot to `master` and tag it `v1.0.0`. Keep this release independent of Apple's
+1.1.0 tags. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/southfox/ventus/issues/332),
 [#364](https://github.com/southfox/ventus/issues/364) and [#365](https://github.com/southfox/ventus/issues/365).

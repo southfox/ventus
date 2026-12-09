@@ -57,11 +57,11 @@ jobs:
         with:
           build-root-directory: Android
 
-      - name: Restrict production uploads to master
+      - name: Require a release-candidate tag for production submission
         if: ${{ inputs.track == 'production' }}
         run: |
-          if [[ "$GITHUB_REF" != "refs/heads/master" ]]; then
-            echo "::error title=Android release::Production uploads must run from master."
+          if [[ ! "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]; then
+            echo "::error title=Android release::Production submissions must run from a tagged release candidate (vMAJOR.MINOR.PATCH-rc.N)."
             exit 1
           fi
 
