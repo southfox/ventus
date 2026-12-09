@@ -270,7 +270,7 @@ struct LaunchIntroView: View {
                     Text(verbatim: "Ventus")
                         .font(.system(size: 36, weight: .bold))
                         .padding(.top, 20)
-                    Text(verbatim: "Windguru forecasts\nWeather animations\niOS • watchOS • macOS")
+                    Text(verbatim: "Open weather models\nWeather animations\niOS • watchOS • macOS")
                         .font(.system(size: 14))
                         .multilineTextAlignment(.center)
                         .opacity(0.85)

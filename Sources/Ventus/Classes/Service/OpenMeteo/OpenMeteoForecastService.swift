@@ -62,7 +62,8 @@ public struct OpenMeteoForecastService: ForecastProviding {
             modelIDs: modelIDs,
             spotID: location.spotID ?? "0",
             name: location.name,
-            country: location.country
+            country: location.country,
+            coordinate: (location.latitude, location.longitude)
         )
     }
 

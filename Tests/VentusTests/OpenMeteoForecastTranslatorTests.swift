@@ -31,6 +31,14 @@ final class OpenMeteoForecastTranslatorTests: XCTestCase {
         """)
     }
 
+    func testKeepsTheRequestedPointInsteadOfTheGridCell() throws {
+        let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(
+            forecast: forecastJSON(), modelIDs: ["9001"], coordinate: (-38.0055, -57.5426)))
+        let spot = try XCTUnwrap(SpotForecast(map: map))
+        XCTAssertEqual(spot.latitude, -38.0055)
+        XCTAssertEqual(spot.longitude, -57.5426)
+    }
+
     func testTranslatesEveryModelIntoTheForecastFormat() throws {
         let map = try XCTUnwrap(OpenMeteoForecastTranslator.spotForecastMap(
             forecast: forecastJSON(), modelIDs: ["9001", "9002"], name: "Bariloche"))

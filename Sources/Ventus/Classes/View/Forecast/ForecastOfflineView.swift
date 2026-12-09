@@ -59,7 +59,7 @@ struct ForecastOfflineView: View {
                     .foregroundStyle(.white)
                     .symbolEffect(.pulse, options: .repeating, value: isAnimating)
 
-                Text("Can’t reach Windguru")
+                Text("Can’t reach the forecast service")
                     .font(.title2.weight(.bold))
                     .foregroundStyle(.white)
 

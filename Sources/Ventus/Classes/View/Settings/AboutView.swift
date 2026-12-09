@@ -74,11 +74,11 @@ public struct AboutView: View {
             }
 
             Section("Data sources") {
-                CreditLink(destination: URL(string: "https://www.windguru.cz")!) {
+                CreditLink(destination: URL(string: "https://open-meteo.com")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Powered by Windguru")
-                            Text("Forecasts, spots and forecast models")
+                            Text("Weather data by Open-Meteo.com")
+                            Text("Forecasts, waves and place search")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -86,10 +86,13 @@ public struct AboutView: View {
                         Image(systemName: "wind")
                     }
                 }
-                Text("Forecasts come from numerical weather models run by national weather services and other model providers, as compiled by Windguru. Grid and Compare models name the model behind each forecast. Ventus Mix is calculated by Ventus from those models.")
+                CreditLink(destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!) {
+                    Label("Data license: CC BY 4.0", systemImage: "doc.text")
+                }
+                Text("Forecasts come from numerical weather models run by national weather services and other providers, such as NOAA, ECMWF, DWD, Environment and Climate Change Canada, Météo-France, the UK Met Office and JMA, served by Open-Meteo.com. Waves come from Open-Meteo's marine models. Grid and Compare models name the model behind each forecast. Ventus Mix is calculated by Ventus as an equal average of those models.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                Text("Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.")
+                Text("Ventus is an independently developed application and is not affiliated with or endorsed by Open-Meteo or its forecast model providers.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Text("The MIT License covers the Ventus software only, not third-party weather data or trademarks.")

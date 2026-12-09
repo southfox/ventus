@@ -143,9 +143,9 @@ private struct VentusClipForecastView: View {
                 .controlSize(.large)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Powered by Windguru".localized)
+                    Text("Weather data by Open-Meteo.com".localized)
                         .font(.footnote.weight(.semibold))
-                    Text("Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.".localized)
+                    Text("Ventus is an independently developed application and is not affiliated with or endorsed by Open-Meteo or its forecast model providers.".localized)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
