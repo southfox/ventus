@@ -58,6 +58,15 @@ class RecentForecastStoreTest {
     }
 
     @Test
+    fun forecastsSavedBeforeOpenMeteoAreIgnored() {
+        val store = RecentForecastStore(folder.root)
+        store.save("spot:64141", forecast(), fetchedAt)
+        val file = folder.root.listFiles()!!.single()
+        file.writeText(file.readText().replace("\"source\":\"open-meteo\",", ""))
+        assertNull(store.load("spot:64141"))
+    }
+
+    @Test
     fun coordinateKeysAreStoredAsSafeFileNames() {
         val store = RecentForecastStore(folder.root)
         val key = RecentForecastCache.coordinateKey(-41.13191, -71.37728)

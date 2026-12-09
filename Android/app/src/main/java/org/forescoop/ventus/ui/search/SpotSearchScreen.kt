@@ -8,6 +8,7 @@
 
 package org.forescoop.ventus.ui.search
 
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -147,7 +148,7 @@ fun SpotSearchScreen(
 
     LaunchedEffect(currentForecast?.idSpot, currentForecast?.latitude, currentForecast?.longitude, state.savedLocations.size) {
         val forecast = currentForecast ?: return@LaunchedEffect
-        val isCoordinate = forecast.idSpot.isNullOrBlank() || forecast.idSpot == "0"
+        val isCoordinate = ForecastLocations.isMapPoint(forecast.idSpot)
         viewModel.setCurrent(
             spotId = forecast.idSpot.takeUnless { isCoordinate },
             latitude = forecast.latitude.takeIf { isCoordinate },

@@ -13,9 +13,14 @@ import org.forescoop.ventus.data.model.SpotForecast
 class RecentForecastStore(private val directory: File) {
     private val gson = Gson()
 
+    companion object {
+        const val SOURCE = "open-meteo"
+    }
+
     fun save(key: String, forecast: SpotForecast, fetchedAtMillis: Long = System.currentTimeMillis()) {
         val root = JsonObject().apply {
             addProperty("key", key)
+            addProperty("source", SOURCE)
             addProperty("fetchedAt", fetchedAtMillis)
             forecast.currentModel?.let { addProperty("currentModel", it) }
             add("forecast", encode(forecast))
@@ -29,6 +34,7 @@ class RecentForecastStore(private val directory: File) {
         if (!file.exists()) return null
         val root = JsonParser.parseString(file.readText()).asJsonObject
         if (root.get("key")?.asString != key) return null
+        if (root.get("source")?.asString != SOURCE) return null
         val forecast = gson.fromJson(root.get("forecast"), SpotForecast::class.java)
         root.get("currentModel")?.asString?.let { model ->
             if (forecast.forecasts.any { it.model == model }) forecast.currentModel = model
