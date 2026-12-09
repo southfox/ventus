@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
 import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.ui.R as UiR
 import org.forescoop.ventus.data.remote.RemoteSettings
@@ -260,11 +261,16 @@ class DashboardViewModel(
     private var initialSelectionDone = false
 
     fun openSpot(spotId: String) {
-        if (spotId.isBlank() || spotId == "0") {
+        if (ForecastLocations.isMapPoint(spotId)) {
             if (!initialSelectionDone) return
             viewModelScope.launch {
-                val coordinate = ForecastSelection.lastCoordinate(preferenceStore)
-                if (coordinate != null) loadForecastForCoordinate(coordinate.latitude, coordinate.longitude, coordinate.name)
+                val last = ForecastSelection.lastCoordinate(preferenceStore)
+                val point = ForecastLocations.coordinate(spotId)
+                when {
+                    point == null || (last != null && ForecastLocations.coordinateId(last.latitude, last.longitude) == spotId) ->
+                        last?.let { loadForecastForCoordinate(it.latitude, it.longitude, it.name) }
+                    else -> loadForecastForCoordinate(point.first, point.second, null)
+                }
             }
             return
         }
