@@ -200,7 +200,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                 }
                 Text(stringResource(R.string.about_launch_video_thanks), style = MaterialTheme.typography.bodySmall)
                 Text(stringResource(R.string.about_data_sources), style = MaterialTheme.typography.titleSmall)
-                TextButton(onClick = { runCatching { uriHandler.openUri("https://www.windguru.cz") } }) {
+                TextButton(onClick = { runCatching { uriHandler.openUri("https://open-meteo.com") } }) {
                     Text(stringResource(R.string.about_powered_by))
                 }
                 Text(stringResource(R.string.about_data_detail), style = MaterialTheme.typography.bodySmall)

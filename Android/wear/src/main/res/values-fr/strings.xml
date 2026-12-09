@@ -14,7 +14,7 @@
     <string name="wear_long_press_remove">Appui long pour retirer</string>
     <string name="wear_wind_unit">Unité de vent</string>
     <string name="wear_temperature_unit">Unité de température</string>
-    <string name="wear_attribution">Powered by Windguru</string>
+    <string name="wear_attribution">Données météo d’Open-Meteo.com</string>
     <string name="wear_tile_label">Ventus vent</string>
     <string name="wear_tile_empty">Ouvrez Ventus pour charger la prévision</string>
     <string name="wear_tile_gust_temperature">Rafales %1$s · %2$s</string>
@@ -22,7 +22,7 @@
     <string name="wear_complication_temperature">Température</string>
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, rafales %4$s</string>
     <string name="wear_also_apple">Aussi sur iPhone, iPad, Mac et Apple Watch.</string>
-    <string name="wear_independent">Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Windguru ou à ses fournisseurs de modèles de prévision, ni approuvée par eux.</string>
+    <string name="wear_independent">Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Open-Meteo ou à ses fournisseurs de modèles de prévision, ni approuvée par eux.</string>
     <string name="wear_tips">Utiliser Ventus</string>
     <string name="wear_tip_spots">Touchez l’épingle pour rechercher des spots ou en choisir un enregistré.</string>
     <string name="wear_tip_hours">Touchez l’horloge pour les 24 prochaines heures.</string>

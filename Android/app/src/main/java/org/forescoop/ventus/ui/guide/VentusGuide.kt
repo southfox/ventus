@@ -122,7 +122,6 @@ enum class GuideChapter(
         GuidePage(R.string.guide_settings_1_title, R.string.guide_settings_1_detail),
         GuidePage(R.string.guide_settings_2_title, R.string.guide_settings_2_detail),
         GuidePage(R.string.guide_settings_3_title, R.string.guide_settings_3_detail),
-        GuidePage(R.string.guide_settings_4_title, R.string.guide_settings_4_detail),
         GuidePage(R.string.guide_settings_5_title, R.string.guide_settings_5_detail)
     )),
     RAIN(R.string.guide_ch_rain, R.string.guide_sum_rain, Icons.Outlined.Umbrella, listOf(

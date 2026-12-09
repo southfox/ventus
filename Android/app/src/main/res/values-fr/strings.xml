@@ -167,7 +167,7 @@
     <string name="help_step3_title">Lire et comparer</string>
     <string name="help_models_title">Comprendre les modèles de prévision</string>
     <string name="help_models_location_title">Les modèles dépendent du lieu</string>
-    <string name="help_models_location_detail">Chaque spot présente les modèles de prévision qui le couvrent. La sélection disponible peut changer si vous choisissez un autre lieu ou si vous vous connectez avec un niveau de compte différent.</string>
+    <string name="help_models_location_detail">Chaque lieu propose les modèles de prévision qui le couvrent. La sélection peut changer quand vous choisissez un autre lieu.</string>
     <string name="help_models_mix_detail">Lorsque plusieurs sources sont sélectionnées, Ventus présente une prévision continue composée des données des modèles sélectionnés disponibles pour chaque heure.</string>
     <string name="help_models_choose_title">Choisir les sources</string>
     <string name="help_essentials">L\'essentiel des prévisions</string>
@@ -177,11 +177,11 @@
     <string name="help_icons">Comprendre les icônes</string>
     <string name="help_real_temp_title">Température réelle et brute</string>
     <string name="help_real_temp_detail">La température principale est la valeur réelle, corrigée en fonction de l\'altitude (TMPE), lorsque le modèle la fournit, avec un repli sur la température brute du modèle (TMP) sinon. Lorsque les deux valeurs sont affichées côte à côte, la seconde est toujours la valeur brute non corrigée.</string>
-    <string name="help_open_intro">Ouvrir l\'aide d\'introduction à Windguru</string>
-    <string name="help_open_models">Ouvrir l\'aide sur les modèles de prévision Windguru</string>
+    <string name="help_open_intro">Ouvrir l’assistance Ventus</string>
+    <string name="help_open_models">À propos de chaque modèle sur open-meteo.com</string>
     <string name="help_close">Fermer l’aide</string>
-    <string name="help_tagline">Un guide pratique des prévisions Windguru sur Android.</string>
-    <string name="help_step1_detail">Touchez le nom du lieu en haut du Tableau de bord, de la Grille ou du Graphique pour rechercher des spots Windguru et des lieux, choisir un lieu enregistré ou utiliser votre position. Touchez Terminé pour l’appliquer ou Annuler pour garder le lieu actuel.</string>
+    <string name="help_tagline">Un guide pratique des prévisions Ventus sur Android.</string>
+    <string name="help_step1_detail">Touchez le nom du lieu en haut du Tableau de bord, de la Grille ou du Graphique pour rechercher des lieux, choisir un lieu enregistré ou utiliser votre position actuelle. Touchez OK pour l’appliquer, ou Annuler pour garder le lieu actuel.</string>
     <string name="help_step2_detail">Passez du tableau de bord à la grille, au graphique ou à l’aperçu depuis le menu.</string>
     <string name="help_step3_detail">Touchez une heure de la grille pour l’examiner dans le tableau de bord. Choisissez les unités depuis les libellés bleutés et comparez les modèles de prévision dans la grille si disponibles.</string>
     <string name="help_models_choose_detail">Touchez Modèles de prévision pour choisir les sources : cochez les modèles, utilisez Tout sélectionner ou Rétablir les valeurs par défaut, puis touchez OK.</string>
@@ -206,10 +206,10 @@
         <item quantity="many">%1$d sur %2$d sélectionnés</item>
     </plurals>
     <string name="tutorial_title">Tutoriel</string>
-    <string name="tutorial_tagline">Des prévisions Windguru, organisées pour décider rapidement avant de partir.</string>
+    <string name="tutorial_tagline">Des prévisions des principaux modèles météo, organisées pour décider vite avant de partir.</string>
     <string name="tutorial_start_here">Commencez ici</string>
     <string name="tutorial_choose_location">Choisir un lieu</string>
-    <string name="tutorial_choose_location_detail">Touchez le nom du lieu en haut de l’écran, ou le bouton de recherche, pour trouver des spots et des lieux ou choisir un favori.</string>
+    <string name="tutorial_choose_location_detail">Touchez le nom du lieu en haut de l’écran, ou le bouton de recherche, pour trouver des lieux ou choisir un lieu enregistré.</string>
     <string name="tutorial_read_dashboard">Consultez le tableau de bord</string>
     <string name="tutorial_read_dashboard_detail">Consultez les conditions actuelles et les prévisions en un coup d’œil, puis choisissez une heure pour plus de détails.</string>
     <string name="tutorial_explore_views">Explorez les vues de prévision</string>
@@ -243,7 +243,7 @@
         <item quantity="other">%1$d heures</item>
         <item quantity="many">%1$d heures</item>
     </plurals>
-    <string name="search_failed">Impossible de rechercher sur Windguru. Vérifiez votre connexion et réessayez.</string>
+    <string name="search_failed">Impossible de rechercher des lieux. Vérifiez votre connexion et réessayez.</string>
     <string name="settings_layout">Disposition</string>
     <string name="settings_layout_footer">Choisissez la présentation par défaut des prévisions sur cet appareil.</string>
     <string name="settings_hourly">Toutes les heures</string>
@@ -279,7 +279,7 @@
     <string name="picker_current_location">Position actuelle</string>
     <string name="picker_use_gps">Utiliser le GPS</string>
     <string name="picker_discover_title">Découvrez de nouvelles prévisions</string>
-    <string name="picker_discover_detail">Recherchez une ville, un spot Windguru ou son ID. Consulter une prévision n’enregistre pas le lieu.</string>
+    <string name="picker_discover_detail">Recherchez une ville ou un lieu. Consulter une prévision n’enregistre pas le lieu.</string>
     <string name="picker_manage">Gérer</string>
     <string name="picker_map_locations">Emplacements sur la carte</string>
     <string name="picker_rename">Renommer</string>
@@ -315,7 +315,7 @@
     <string name="help_overview_detail">Affiche la même grande mise en page que le widget de l\'écran d\'accueil, avec une analyse écrite des conditions actuelles et des prochains jours — signalant vent fort et refroidissement éolien, risque de verglas, pluie ou neige prolongées, températures extrêmes et houle si pertinent.</string>
     <string name="help_forecast_models_detail">Ventus combine les modèles sélectionnés en une seule prévision. Touchez Modèles de prévision pour changer les sources.</string>
     <string name="help_maps_title">Cartes et lieux enregistrés</string>
-    <string name="help_maps_detail">Recherchez des spots et des lieux, ou utilisez Découvrir pour trouver de nouvelles prévisions. Consulter un lieu ne l’enregistre pas : activez Ajouter aussi aux favoris ou Enregistrer aussi dans les lieux de la carte pour le garder. Utilisez Gérer pour renommer, réordonner ou supprimer. Une étoile indique un favori et une coche le lieu sélectionné.</string>
+    <string name="help_maps_detail">Recherchez des lieux ou utilisez Découvrir pour trouver de nouvelles prévisions. Consulter un lieu ne l’enregistre pas : activez Enregistrer aussi dans Emplacements sur la carte pour le garder. Utilisez Gérer pour renommer, réordonner ou supprimer. Une coche marque le lieu choisi.</string>
     <string name="help_thermo_title">Forme et couleur de l\'icône du thermomètre</string>
     <string name="help_thermo_detail">Chaque icône de température reflète sa propre valeur : en dessous de 0 °C, un flocon de neige ; de 0 à 18 °C, un thermomètre ; de 18 à 28 °C, un soleil en contour ; et à partir de 28 °C, un soleil plein. Sa couleur passe du bleu glacé au cyan, au vert et au jaune, puis à l\'orange et au rouge à mesure que la valeur augmente.</string>
     <string name="help_wind_icon_title">L\'icône du vent suit l\'échelle de Beaufort</string>
@@ -332,9 +332,9 @@
     <string name="about_also_apple">iPhone, iPad, Mac et Apple Watch.</string>
     <string name="store_app_store">Télécharger dans l’App Store</string>
     <string name="about_data_sources">Sources des données</string>
-    <string name="about_powered_by">Powered by Windguru</string>
-    <string name="about_data_detail">Les prévisions proviennent de modèles météorologiques numériques de services météorologiques nationaux et d’autres fournisseurs de modèles, compilés par Windguru. Grille et Comparer les modèles indiquent le modèle de chaque prévision. Ventus Mix est calculé par Ventus à partir de ces modèles.</string>
-    <string name="about_independent">Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Windguru ou à ses fournisseurs de modèles de prévision, ni approuvée par eux.</string>
+    <string name="about_powered_by">Données météo d’Open-Meteo.com</string>
+    <string name="about_data_detail">Les prévisions proviennent de modèles météorologiques numériques de services météorologiques nationaux et d’autres fournisseurs, comme NOAA, ECMWF, DWD, Environnement et Changement climatique Canada, Météo-France, le UK Met Office et la JMA, fournis par Open-Meteo.com sous licence CC BY 4.0. Les vagues viennent des modèles marins d’Open-Meteo. Grille et Comparer les modèles indiquent le modèle de chaque prévision. Ventus Mix est calculé par Ventus comme la moyenne de ces modèles, chacun comptant autant.</string>
+    <string name="about_independent">Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Open-Meteo ou à ses fournisseurs de modèles de prévision, ni approuvée par eux.</string>
     <string name="about_license">La licence MIT couvre uniquement le logiciel Ventus, pas les données météorologiques ni les marques de tiers.</string>
     <string name="about_website">Site web de Ventus</string>
     <string name="help_open_website">Ouvrir le site web de Ventus</string>
@@ -379,13 +379,13 @@
     <string name="guide_locations_1_title">L’en-tête du lieu</string>
     <string name="guide_locations_1_detail">Le tableau de bord, la grille et le graphique partagent un en-tête : le nom du lieu, son pays et son numéro de spot ou ses coordonnées, l’heure de mise à jour, l’heure locale et un bouton de carte.</string>
     <string name="guide_locations_2_title">Trouver un lieu</string>
-    <string name="guide_locations_2_detail">Touchez le nom du lieu pour ouvrir le sélecteur. Recherchez, ou utilisez les filtres Tous, Favoris, Lieux de la carte et Découvrir. Les résultats sont regroupés en Vos lieux, Spots Windguru et Lieux géographiques.</string>
+    <string name="guide_locations_2_detail">Touchez le nom du lieu pour ouvrir le sélecteur. Recherchez une ville ou un lieu, ou utilisez les filtres Tous, Emplacements sur la carte et Découvrir. Les résultats sont regroupés en Vos lieux et Lieux géographiques.</string>
     <string name="guide_locations_3_title">Confirmer ou annuler</string>
-    <string name="guide_locations_3_detail">Touchez un lieu pour le choisir, puis Terminé pour l’afficher, ou Annuler pour garder le lieu actuel. Une coche indique le lieu choisi et une étoile un favori.</string>
+    <string name="guide_locations_3_detail">Touchez un lieu pour le choisir, puis OK pour l’afficher, ou Annuler pour garder le lieu actuel. Une coche marque le lieu choisi.</string>
     <string name="guide_locations_4_title">Enregistrer et gérer</string>
-    <string name="guide_locations_4_detail">Afficher un lieu ne l’enregistre pas. Activez Ajouter aussi aux favoris ou Enregistrer aussi dans les lieux de la carte pour le garder, et utilisez Gérer pour renommer, réordonner ou supprimer.</string>
+    <string name="guide_locations_4_detail">Consulter un lieu ne l’enregistre pas. Activez Enregistrer aussi dans Emplacements sur la carte pour le garder, et utilisez Gérer pour renommer, réordonner ou supprimer.</string>
     <string name="guide_locations_5_title">Position actuelle et carte</string>
-    <string name="guide_locations_5_detail">Avec un compte Windguru PRO, vous pouvez utiliser votre position actuelle ou tout lieu recherché. Le bouton de carte de l’en-tête ouvre le lieu dans votre app de cartes.</string>
+    <string name="guide_locations_5_detail">Utilisez votre position actuelle ou tout lieu recherché. Le bouton de carte de l’en-tête ouvre le lieu dans votre app de cartes.</string>
     <string name="guide_dashboard_1_title">Choisir une heure</string>
     <string name="guide_dashboard_1_detail">Utilisez les commandes de date et d’heure pour parcourir la prévision. L’heure choisie reste sélectionnée dans la grille et le graphique.</string>
     <string name="guide_dashboard_2_title">Conditions actuelles</string>
@@ -407,7 +407,7 @@
     <string name="guide_graph_3_title">Examiner une heure</string>
     <string name="guide_graph_3_detail">Touchez le graphique pour voir les valeurs de cette heure.</string>
     <string name="guide_models_1_title">Les modèles dépendent du lieu</string>
-    <string name="guide_models_1_detail">Les modèles atmosphériques prévoient le vent et la météo ; les modèles marins, les vagues. Les modèles proposés dépendent du lieu et de votre compte.</string>
+    <string name="guide_models_1_detail">Les modèles atmosphériques prévoient le vent et la météo ; les modèles marins, les vagues. Les modèles proposés dépendent du lieu.</string>
     <string name="guide_models_2_title">Choisir les modèles</string>
     <string name="guide_models_2_detail">Touchez Modèles de prévision, cochez les modèles, ou utilisez Tout sélectionner ou Rétablir les valeurs par défaut, puis touchez Terminé. Annuler abandonne le changement.</string>
     <string name="guide_models_3_title">Ventus Mix</string>
@@ -434,8 +434,6 @@
     <string name="guide_settings_2_detail">Choisissez Système, Clair ou Sombre, un thème de couleur et l’animation d’arrière-plan des prévisions.</string>
     <string name="guide_settings_3_title">Langue</string>
     <string name="guide_settings_3_detail">Système suit votre appareil. Choisissez une langue pour en utiliser une autre dans Ventus seulement.</string>
-    <string name="guide_settings_4_title">Compte Windguru</string>
-    <string name="guide_settings_4_detail">La connexion à Windguru est facultative. Un compte standard apporte vos favoris Windguru. PRO ajoute votre position actuelle, n’importe quelle coordonnée de la carte et des modèles supplémentaires là où Windguru les propose.</string>
     <string name="guide_settings_5_title">Affichage et heures</string>
     <string name="guide_settings_5_detail">Choisissez la vue à l\'ouverture de Ventus (Tableau de bord, Grille, Graphique ou Aperçu) et le pas horaire des prévisions : chaque heure, ou toutes les quelques heures pour voir plus loin.</string>
     <string name="guide_widgets_1_title">Ajouter un widget</string>
@@ -445,13 +443,13 @@
     <string name="guide_widgets_3_title">Mises à jour</string>
     <string name="guide_widgets_3_detail">Le système décide quand les widgets se mettent à jour ; ils peuvent donc être en retard sur l’app. Ouvrez Ventus pour charger la dernière prévision.</string>
     <string name="guide_widgets_4_title">Wear OS</string>
-    <string name="guide_widgets_4_detail">Installez Ventus sur votre montre Wear OS depuis Google Play. Elle affiche le vent, les rafales et la température pour l’heure choisie, les 24 prochaines heures et les spots enregistrés sur la montre. Connectez-vous sur le téléphone et la montre utilise le même compte Windguru.</string>
+    <string name="guide_widgets_4_detail">Installez Ventus sur votre montre Wear OS depuis Google Play. Elle affiche le vent, les rafales et la température pour l’heure choisie, les 24 prochaines heures et les lieux enregistrés sur la montre.</string>
     <string name="guide_widgets_5_title">Carte et complications</string>
     <string name="guide_widgets_5_detail">Ajoutez la carte Ventus pour le vent des trois prochaines heures, et des complications de vent ou de température à un cadran. Elles se mettent à jour environ toutes les 30 minutes.</string>
-    <string name="guide_sources_1_title">Powered by Windguru</string>
-    <string name="guide_sources_1_detail">Les prévisions, les spots et les modèles viennent de Windguru, qui rassemble des modèles de services météorologiques nationaux et d’autres fournisseurs.</string>
+    <string name="guide_sources_1_title">Données météo d’Open-Meteo.com</string>
+    <string name="guide_sources_1_detail">Les prévisions, les vagues et la recherche de lieux viennent d’Open-Meteo.com, qui fournit des modèles de services météorologiques nationaux et d’autres fournisseurs sous licence CC BY 4.0.</string>
     <string name="guide_sources_2_title">Indépendant</string>
-    <string name="guide_sources_2_detail">Ventus est une application développée de façon indépendante, qui n’est ni affiliée à Windguru ou à ses fournisseurs de modèles, ni approuvée par eux.</string>
+    <string name="guide_sources_2_detail">Ventus est une application développée de manière indépendante. Elle n’est ni affiliée à Open-Meteo ou à ses fournisseurs de modèles de prévision, ni approuvée par eux.</string>
     <string name="guide_sources_3_title">Vérifiez avant de partir</string>
     <string name="guide_sources_3_detail">Les prévisions peuvent être fausses. Vérifiez les alertes officielles et les conditions sur place avant de partir.</string>
 </resources>
