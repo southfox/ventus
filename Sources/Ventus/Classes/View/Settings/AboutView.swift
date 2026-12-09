@@ -46,18 +46,6 @@ public struct AboutView: View {
                 supportedDevice("watchOS", symbol: "applewatch")
             }
 
-            Section {
-                supportedDevice("Android phones and tablets", symbol: "candybarphone")
-                supportedDevice("Wear OS", symbol: "watch.analog")
-                if let googlePlay = VentusStoreLinks.googlePlay {
-                    CreditLink(destination: googlePlay) {
-                        Label("Get it on Google Play", systemImage: "arrow.down.app")
-                    }
-                }
-            } header: {
-                Text(VentusStoreLinks.googlePlay == nil ? LocalizedStringKey("Coming soon to Android") : LocalizedStringKey("Also on Android"))
-            }
-
             Section("External libraries") {
                 CreditLink(destination: URL(string: "https://github.com/airbnb/lottie-spm")!) {
                     Label {

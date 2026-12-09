@@ -77,21 +77,6 @@ public struct VentusHelpView: View {
                         .padding(.vertical, 2)
                     }
                     .scrollIndicators(.hidden)
-
-                    HelpFeature(
-                        symbol: "square.grid.2x2",
-                        title: (VentusStoreLinks.googlePlay == nil ? "Coming soon to Android" : "Also on Android").localized,
-                        detail: (VentusStoreLinks.googlePlay == nil
-                            ? "Ventus is coming soon to Android phones and tablets, and to Wear OS watches, with the same forecast views."
-                            : "Ventus is also available for Android phones and tablets, and for Wear OS watches, with the same forecast views.").localized
-                    )
-#if !os(watchOS) && !os(tvOS)
-                    if let googlePlay = VentusStoreLinks.googlePlay {
-                        Link(destination: googlePlay) {
-                            Label("Get it on Google Play".localized, systemImage: "arrow.down.app")
-                        }
-                    }
-#endif
                 }
 
                 HelpSection {
