@@ -143,4 +143,11 @@ private actor PerModelProvider: ForecastProviding {
         XCTAssertEqual(OpenMeteoSpotLoader.knownSpotID("tarifa"), "tarifa")
         XCTAssertEqual(OpenMeteoSpotLoader.knownSpotID("-38.0055, -57.5426"), "-38.0055, -57.5426")
     }
+
+    func testForecastNamesNeverShowAnID() throws {
+        let named = try Spot(map: ["id_spot": "bariloche", "spotname": "Bariloche"])
+        XCTAssertEqual(named?.displayName, "Bariloche")
+        let unnamed = try Spot(map: ["id_spot": "tarifa"])
+        XCTAssertEqual(unnamed?.displayName, "Tarifa")
+    }
 }
