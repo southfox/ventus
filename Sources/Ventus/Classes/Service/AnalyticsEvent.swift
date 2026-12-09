@@ -66,15 +66,15 @@ public enum AnalyticsEvent {
         case .screenView(let screenName):
             ["screen_name": screenName, "screen_class": screenName]
         case .spotSelected(let id):
-            ["spot_id": id]
+            ["spot_id": Self.loggedSpotID(id)]
         case .coordinateLocationSelected:
             nil
         case .viewModeChanged(let mode):
             ["mode": mode]
         case .forecastLoadSucceeded(let spotID, let modelCount):
-            ["spot_id": spotID, "model_count": modelCount]
+            ["spot_id": Self.loggedSpotID(spotID), "model_count": modelCount]
         case .forecastLoadFailed(let spotID, let reason):
-            ["spot_id": spotID, "reason": reason]
+            ["spot_id": Self.loggedSpotID(spotID), "reason": reason]
         case .modelToggled(let modelID, let isEnabled):
             ["model_id": modelID, "enabled": isEnabled]
         case .modelComparisonToggled(let isEnabled):
@@ -92,12 +92,16 @@ public enum AnalyticsEvent {
         case .loginFailed(let reason):
             ["reason": reason]
         case .favoriteAdded(let spotID), .favoriteRemoved(let spotID):
-            ["spot_id": spotID]
+            ["spot_id": Self.loggedSpotID(spotID)]
         case .alertCreated(let condition):
             ["condition": condition]
         case .loginAttempted, .loginSucceeded, .logoutTapped, .alertDeleted,
              .widgetAddRequested, .siriInsightRequested:
             nil
         }
+    }
+
+    static func loggedSpotID(_ id: String) -> String {
+        OpenMeteoSpotLoader.coordinateLocation(from: id) == nil ? id : "coordinate"
     }
 }
