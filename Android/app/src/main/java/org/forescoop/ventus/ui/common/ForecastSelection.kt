@@ -16,7 +16,7 @@ data class SelectedPlace(
     val spotId: String
 ) {
     val modelSelectionKey: String
-        get() = "selected_models_${spotId.takeIf { it.isNotBlank() && it != "0" } ?: "coordinate"}"
+        get() = "selected_models_${spotId.ifBlank { "coordinate" }}"
 }
 
 object ForecastSelection {
@@ -39,7 +39,10 @@ object ForecastSelection {
             ?.let { runCatching { gson.fromJson(it, SelectedCoordinate::class.java) }.getOrNull() }
 
     suspend fun current(store: PreferenceStore): Pair<String, SelectedPlace?> {
-        lastCoordinate(store)?.let { return "0" to SelectedPlace(it.latitude, it.longitude, it.name, null, "0") }
+        lastCoordinate(store)?.let {
+            val id = ForecastLocations.coordinateId(it.latitude, it.longitude)
+            return id to SelectedPlace(it.latitude, it.longitude, it.name, null, id)
+        }
         val spotId = store.getString(KEY_LAST_SPOT).first() ?: DEFAULT_SPOT
         return spotId to spot(store, spotId)
     }

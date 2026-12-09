@@ -31,6 +31,12 @@ object ForecastLocations {
 
     fun city(spotId: String): VentusCity? = cities.firstOrNull { it.spotId == spotId }
 
+    fun coordinateId(latitude: Double, longitude: Double): String =
+        String.format(java.util.Locale.US, "%.4f, %.4f", latitude, longitude)
+
+    fun isMapPoint(identifier: String?): Boolean =
+        identifier.isNullOrBlank() || identifier == "0" || coordinate(identifier) != null
+
     fun coordinate(identifier: String): Pair<Double, Double>? {
         val parts = identifier.split(",").map { it.trim().toDoubleOrNull() }
         if (parts.size != 2) return null
@@ -40,6 +46,3 @@ object ForecastLocations {
         return latitude to longitude
     }
 }
-
-fun ForecastLocations.coordinateId(latitude: Double, longitude: Double): String =
-    String.format(java.util.Locale.US, "%.4f, %.4f", latitude, longitude)

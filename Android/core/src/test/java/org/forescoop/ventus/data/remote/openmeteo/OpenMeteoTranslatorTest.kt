@@ -4,6 +4,7 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import kotlinx.coroutines.runBlocking
 import okhttp3.HttpUrl
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -165,6 +166,7 @@ class OpenMeteoTranslatorTest {
         assertEquals("64141", spot.idSpot)
         assertEquals(2, spot.forecasts.size)
         assertEquals(-41.1281, spot.latitude, 0.0)
+        assertEquals("-38.0055, -57.5426", OpenMeteoRepository(client).forecast(-38.00551, -57.54259, modelIds = listOf("9001")).idSpot)
         assertEquals(emptyList<ForecastPlace>(), OpenMeteoRepository(client).searchPlaces(" a ", "en"))
     }
 
@@ -173,6 +175,10 @@ class OpenMeteoTranslatorTest {
         assertEquals(-38.0055 to -57.5426, ForecastLocations.coordinate("-38.0055, -57.5426"))
         assertNull(ForecastLocations.coordinate("64141"))
         assertNull(ForecastLocations.coordinate("95, 10"))
+        assertEquals("-38.0055, -57.5426", ForecastLocations.coordinateId(-38.00551, -57.54259))
+        assertTrue(ForecastLocations.isMapPoint("-38.0055, -57.5426"))
+        assertTrue(ForecastLocations.isMapPoint("0"))
+        assertFalse(ForecastLocations.isMapPoint("64141"))
         assertEquals("Bariloche", ForecastLocations.city("64141")?.name)
         assertNull(ForecastLocations.city("1"))
     }
