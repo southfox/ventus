@@ -199,7 +199,7 @@ class DashboardViewModel(
                     pressureUnit = pressure,
                     freezingLevelUnit = freezing,
                     waveHeightUnit = wave,
-                    isFavorite = favs.contains(forecast.idSpot),
+                    isFavorite = forecast.idSpot?.let { isFavoritable(it) && favs.contains(it) } ?: false,
                     summary = summary,
                     isAuthenticated = auth,
                     selectedHour = hour,
@@ -471,9 +471,11 @@ class DashboardViewModel(
         _loading.value = false
     }
 
+    private fun isFavoritable(spotId: String): Boolean = spotId.isNotBlank() && spotId != "0"
+
     fun toggleFavorite() {
         val currentForecast = _spotForecast.value ?: return
-        val spotId = currentForecast.idSpot ?: return
+        val spotId = currentForecast.idSpot?.takeIf(::isFavoritable) ?: return
         viewModelScope.launch {
             val willBeFavorite = !favorites.value.contains(spotId)
             if (willBeFavorite) {
