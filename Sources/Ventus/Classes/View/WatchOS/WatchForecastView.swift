@@ -245,7 +245,9 @@ public struct WatchForecastView: View {
             let spotID = selectedSpotID
             let modelIDs = WatchForecastSettings.selectedModelIDs(forSpot: spotID)
             guard let location = OpenMeteoSpotLoader.location(forSpotID: spotID, name: selectedLocation?.name) else {
-                throw ForecastLocationError.needsReAdding
+                guard spotID != SavedMapLocationStore.primarySpotID else { throw ForecastLocationError.needsReAdding }
+                selectedSpotID = SavedMapLocationStore.primarySpotID
+                return
             }
             let loaded = await OpenMeteoSpotLoader.forecastWithModels(at: location, modelIDs: modelIDs)
             if loaded == nil { throw CustomError.notMappeable }

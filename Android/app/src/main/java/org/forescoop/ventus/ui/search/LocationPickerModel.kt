@@ -1,6 +1,7 @@
 package org.forescoop.ventus.ui.search
 
 import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+
 import java.util.Locale
 
 data class SearchSpot(val id: String, val name: String?, val country: String?)
@@ -45,8 +46,7 @@ sealed class PendingLocation {
 
     val subtitle: String
         get() = when (this) {
-            is Saved -> location.spotId?.let { id -> listOfNotNull(location.placeDescription, "#$id").joinToString(" · ") }
-                ?: location.placeDescription
+            is Saved -> location.placeDescription?.takeIf { it.isNotBlank() }
                 ?: LocationKeys.coordinateText(location.latitude ?: 0.0, location.longitude ?: 0.0)
             is Place -> detail
             CurrentLocation -> ""
@@ -74,6 +74,10 @@ object LocationKeys {
 }
 
 object LocationPickerRules {
+    fun canLocate(location: SavedLocation): Boolean =
+        (location.latitude != null && location.longitude != null) ||
+            location.spotId?.let { ForecastLocations.coordinate(it) != null || ForecastLocations.city(it) != null } == true
+
     const val MIN_REMOTE_QUERY = 2
     const val PLACE_LIMIT = 5
 
@@ -100,23 +104,4 @@ object LocationPickerRules {
         list.add(to, list.removeAt(from))
         return list
     }
-
-    fun migratingRecents(saved: List<SavedLocation>, recents: List<SearchSpot>): List<SavedLocation> =
-        recents.fold(saved) { list, spot ->
-            if (list.any { it.spotId == spot.id }) list
-            else list + SavedLocation(name = spot.name ?: "#${spot.id}", spotId = spot.id, placeDescription = spot.country)
-        }
-
-    fun migratingFavorites(saved: List<SavedLocation>, ids: List<String>, names: Map<String, String>): List<SavedLocation> =
-        ids.fold(saved) { list, id ->
-            if (list.any { it.spotId == id }) return@fold list
-            val city = ForecastLocations.city(id)
-            list + SavedLocation(
-                name = names[id] ?: city?.name ?: "#$id",
-                latitude = city?.latitude,
-                longitude = city?.longitude,
-                spotId = id,
-                placeDescription = city?.region
-            )
-        }
 }

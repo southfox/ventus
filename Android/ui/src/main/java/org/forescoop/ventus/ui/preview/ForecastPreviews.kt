@@ -68,7 +68,7 @@ internal object PreviewSamples {
     )
 
     val forecast = SpotForecast(
-        idSpot = "64141",
+        idSpot = "bariloche",
         spotName = "Bariloche",
         country = "Argentina",
         latitude = -41.13,

@@ -202,8 +202,7 @@ internal fun headerSubtitle(spotForecast: SpotForecast): String {
             .filterNotNull()
             .joinToString(" · ")
     }
-    val spotId = spotForecast.identifier?.takeUnless { ForecastLocations.isMapPoint(it) }?.let { "#$it" }
-    return listOfNotNull(spotForecast.countryName?.takeIf { it.isNotBlank() }, spotId).joinToString(" · ")
+    return listOfNotNull(spotForecast.countryName?.takeIf { it.isNotBlank() }).joinToString(" · ")
 }
 
 private fun localTimeZoneName(spotForecast: SpotForecast): String? {

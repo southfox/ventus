@@ -226,30 +226,14 @@ class SpotSearchViewModel(
     private suspend fun loadSavedLocations(): List<SavedLocation> {
         val saved = preferenceStore.getString(KEY_SAVED_LOCATIONS).first()?.let { raw ->
             runCatching { gson.fromJson<List<SavedLocation>>(raw, object : TypeToken<List<SavedLocation>>() {}.type) }.getOrNull()
-        }.orEmpty().filter { it.spotId != null || (it.latitude != null && it.longitude != null) }
-        val favoriteIds = preferenceStore.getFavorites().first()
-        if (favoriteIds.isNotEmpty()) {
-            val ordered = preferenceStore.getFavoriteOrder().first().filter { it in favoriteIds } + favoriteIds.filterNot { it in preferenceStore.getFavoriteOrder().first() }.sorted()
-            val migrated = LocationPickerRules.migratingFavorites(saved, ordered, preferenceStore.getFavoriteNames().first())
-            preferenceStore.saveString(KEY_SAVED_LOCATIONS, gson.toJson(migrated))
-            preferenceStore.clearFavorites()
-            return migrated
-        }
-        val recentsRaw = preferenceStore.getString(KEY_RECENTS).first() ?: return saved
-        val recents = runCatching {
-            gson.fromJson<List<SearchSpot>>(recentsRaw, object : TypeToken<List<SearchSpot>>() {}.type)
-        }.getOrNull().orEmpty().filter { it.id.isNotBlank() }
-        val migrated = LocationPickerRules.migratingRecents(saved, recents)
-        preferenceStore.saveString(KEY_SAVED_LOCATIONS, gson.toJson(migrated))
-        preferenceStore.remove(KEY_RECENTS)
-        return migrated
+        }.orEmpty().filter { LocationPickerRules.canLocate(it) }
+        return saved
     }
 
     private fun errorText(e: Exception): String =
         getApplication<Application>().getString(org.forescoop.ventus.R.string.search_failed)
 
     companion object {
-        const val KEY_RECENTS = "recent_spot_searches"
         const val KEY_SAVED_LOCATIONS = "saved_map_locations"
     }
 }

@@ -1,5 +1,6 @@
 package org.forescoop.ventus.wear
 
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
 import android.app.RemoteInput
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -336,7 +337,7 @@ private fun SpotsScreen(
                             secondaryLabel = if (state.spots.size > 1) {
                                 { Text(stringResource(R.string.wear_long_press_remove), maxLines = 1) }
                             } else null
-                        ) { Text(spot.name.ifBlank { "#${spot.id}" }, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+                        ) { Text(spot.name.ifBlank { ForecastLocations.city(spot.id)?.name ?: spot.id }, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                     }
                 }
             }

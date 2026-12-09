@@ -20,7 +20,7 @@ class RecentForecastStoreTest {
     private val fetchedAt = 1_796_018_400_000L
     private val minute = 60_000L
 
-    private fun forecast(spotId: String = "64141") = SpotForecast(
+    private fun forecast(spotId: String = "bariloche") = SpotForecast(
         idSpot = spotId, spotName = "Bariloche", country = "Argentina", idCountry = 32,
         latitude = -41.1281, longitude = -71.348, altitude = 770, gmtHourOffset = -3,
         sunrise = "06:10", sunset = "20:58", models = listOf(3, 45), tz = "America/Argentina/Mendoza",
@@ -39,12 +39,12 @@ class RecentForecastStoreTest {
     @Test
     fun savesAndLoadsAForecastByKey() {
         val store = RecentForecastStore(folder.root)
-        store.save(RecentForecastCache.spotKey("64141"), forecast(), fetchedAt)
+        store.save(RecentForecastCache.spotKey("bariloche"), forecast(), fetchedAt)
 
-        val entry = store.load(RecentForecastCache.spotKey("64141"))!!
+        val entry = store.load(RecentForecastCache.spotKey("bariloche"))!!
         assertEquals(fetchedAt, entry.fetchedAtMillis)
         val loaded = entry.value
-        assertEquals("64141", loaded.idSpot)
+        assertEquals("bariloche", loaded.idSpot)
         assertEquals("Bariloche", loaded.spotName)
         assertEquals(-41.1281, loaded.latitude, 0.0001)
         assertEquals(listOf(3, 45), loaded.models)
@@ -60,10 +60,10 @@ class RecentForecastStoreTest {
     @Test
     fun forecastsSavedBeforeOpenMeteoAreIgnored() {
         val store = RecentForecastStore(folder.root)
-        store.save("spot:64141", forecast(), fetchedAt)
+        store.save("spot:bariloche", forecast(), fetchedAt)
         val file = folder.root.listFiles()!!.single()
         file.writeText(file.readText().replace("\"source\":\"open-meteo\",", ""))
-        assertNull(store.load("spot:64141"))
+        assertNull(store.load("spot:bariloche"))
     }
 
     @Test
@@ -95,8 +95,8 @@ class RecentForecastStoreTest {
     @Test
     fun clearRemovesEverything() {
         val store = RecentForecastStore(folder.root)
-        store.save(RecentForecastCache.spotKey("64141"), forecast(), fetchedAt)
+        store.save(RecentForecastCache.spotKey("bariloche"), forecast(), fetchedAt)
         store.clear()
-        assertNull(store.load(RecentForecastCache.spotKey("64141")))
+        assertNull(store.load(RecentForecastCache.spotKey("bariloche")))
     }
 }

@@ -7,7 +7,7 @@ import org.junit.Test
 
 class CachedForecastTest {
     private val fetchedAt = 1_000_000_000L
-    private val entry = CachedForecast(SpotForecast(idSpot = "64141"), fetchedAt)
+    private val entry = CachedForecast(SpotForecast(idSpot = "bariloche"), fetchedAt)
 
     @Test
     fun freshWithinTheSnapshotWindow() {

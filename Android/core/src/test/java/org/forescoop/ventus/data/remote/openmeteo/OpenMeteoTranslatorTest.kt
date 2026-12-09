@@ -162,8 +162,8 @@ class OpenMeteoTranslatorTest {
             override suspend fun get(url: HttpUrl): JsonObject =
                 if (url.host.startsWith("marine")) throw OpenMeteoException(500, "HTTP 500") else forecastJson()
         }
-        val spot = OpenMeteoRepository(client).forecast(-41.1281, -71.348, "Bariloche", "Argentina", "64141", listOf("9001", "9002"))
-        assertEquals("64141", spot.idSpot)
+        val spot = OpenMeteoRepository(client).forecast(-41.1281, -71.348, "Bariloche", "Argentina", "bariloche", listOf("9001", "9002"))
+        assertEquals("bariloche", spot.idSpot)
         assertEquals(2, spot.forecasts.size)
         assertEquals(-41.1281, spot.latitude, 0.0)
         assertEquals("-38.0055, -57.5426", OpenMeteoRepository(client).forecast(-38.00551, -57.54259, modelIds = listOf("9001")).idSpot)
@@ -173,13 +173,13 @@ class OpenMeteoTranslatorTest {
     @Test
     fun locationsParseCoordinatesAndCities() {
         assertEquals(-38.0055 to -57.5426, ForecastLocations.coordinate("-38.0055, -57.5426"))
-        assertNull(ForecastLocations.coordinate("64141"))
+        assertNull(ForecastLocations.coordinate("bariloche"))
         assertNull(ForecastLocations.coordinate("95, 10"))
         assertEquals("-38.0055, -57.5426", ForecastLocations.coordinateId(-38.00551, -57.54259))
         assertTrue(ForecastLocations.isMapPoint("-38.0055, -57.5426"))
         assertTrue(ForecastLocations.isMapPoint("0"))
-        assertFalse(ForecastLocations.isMapPoint("64141"))
-        assertEquals("Bariloche", ForecastLocations.city("64141")?.name)
-        assertNull(ForecastLocations.city("1"))
+        assertFalse(ForecastLocations.isMapPoint("bariloche"))
+        assertEquals("Bariloche", ForecastLocations.city("bariloche")?.name)
+        assertNull(ForecastLocations.city("64141"))
     }
 }

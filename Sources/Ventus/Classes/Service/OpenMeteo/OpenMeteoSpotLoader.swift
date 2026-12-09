@@ -13,6 +13,10 @@ public enum OpenMeteoSpotLoader {
         }
     }
 
+    public static func knownSpotID(_ spotID: String, savedLocations: [SavedMapLocation] = [], name: String? = nil) -> String {
+        location(forSpotID: spotID, savedLocations: savedLocations, name: name) == nil ? SavedMapLocationStore.primarySpotID : spotID
+    }
+
     public static func location(for coordinate: SelectedForecastCoordinate) -> ForecastLocation {
         ForecastLocation(latitude: coordinate.latitude, longitude: coordinate.longitude, name: coordinate.locationName ?? "")
     }

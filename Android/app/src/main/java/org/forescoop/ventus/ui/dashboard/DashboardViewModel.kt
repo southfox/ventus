@@ -212,27 +212,31 @@ class DashboardViewModel(
         _error.value = null
     }
 
+    private var requestedSpotId: String? = null
+    private var initialSelectionDone = false
+
     init {
         viewModelScope.launch {
             val lastCoordinate = ForecastSelection.lastCoordinate(preferenceStore)
             val lastSpotId = preferenceStore.getString(ForecastSelection.KEY_LAST_SPOT).first()
+            val knownSpotId = ForecastSelection.knownSpotId(preferenceStore, lastSpotId)
             val requested = requestedSpotId
             requestedSpotId = null
             initialSelectionDone = true
-            if (requested == null && lastCoordinate != null) {
-                loadForecastForCoordinate(lastCoordinate.latitude, lastCoordinate.longitude, lastCoordinate.name)
-            } else {
-                loadForecast(requested ?: lastSpotId ?: ForecastSelection.DEFAULT_SPOT)
+            when {
+                requested != null -> openSpot(requested)
+                lastCoordinate != null -> loadForecastForCoordinate(lastCoordinate.latitude, lastCoordinate.longitude, lastCoordinate.name)
+                else -> loadForecast(knownSpotId)
             }
         }
     }
 
-    private var requestedSpotId: String? = null
-    private var initialSelectionDone = false
-
     fun openSpot(spotId: String) {
+        if (!initialSelectionDone) {
+            requestedSpotId = spotId
+            return
+        }
         if (ForecastLocations.isMapPoint(spotId)) {
-            if (!initialSelectionDone) return
             viewModelScope.launch {
                 val last = ForecastSelection.lastCoordinate(preferenceStore)
                 val point = ForecastLocations.coordinate(spotId)
@@ -244,7 +248,7 @@ class DashboardViewModel(
             }
             return
         }
-        if (initialSelectionDone) loadForecast(spotId) else requestedSpotId = spotId
+        loadForecast(spotId)
     }
 
     fun loadForecast(spotId: String, forceRefresh: Boolean = false) {
