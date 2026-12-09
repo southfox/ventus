@@ -116,7 +116,7 @@ class SpotSearchViewModel(
 
     fun setCurrent(spotId: String?, latitude: Double?, longitude: Double?, name: String?, country: String? = null) {
         val location = when {
-            spotId != null && spotId != "0" -> {
+            spotId != null && !ForecastLocations.isMapPoint(spotId) -> {
                 val saved = _state.value.savedLocations.firstOrNull { it.spotId == spotId }
                 saved?.let { PendingLocation.Saved(it) }
                     ?: _state.value.favorites.firstOrNull { it.id == spotId }?.let { PendingLocation.Favorite(it) }

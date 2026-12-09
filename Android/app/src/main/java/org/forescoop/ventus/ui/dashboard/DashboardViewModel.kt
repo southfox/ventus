@@ -160,7 +160,7 @@ class DashboardViewModel(
     fun modelShares(forecast: SpotForecast): Map<String, Double> = forecast.modelShares()
 
     private fun modelSelectionKey(forecast: SpotForecast): String =
-        "selected_models_${forecast.idSpot?.takeIf { it.isNotBlank() && it != "0" } ?: "coordinate"}"
+        "selected_models_${forecast.idSpot?.takeIf { it.isNotBlank() } ?: "coordinate"}"
 
     val uiState: StateFlow<DashboardUiState> = combine(
         displayedForecast, _selectedHour, windUnit, tempUnit, 
@@ -471,7 +471,7 @@ class DashboardViewModel(
         _loading.value = false
     }
 
-    private fun isFavoritable(spotId: String): Boolean = spotId.isNotBlank() && spotId != "0"
+    private fun isFavoritable(spotId: String): Boolean = !ForecastLocations.isMapPoint(spotId)
 
     fun toggleFavorite() {
         val currentForecast = _spotForecast.value ?: return

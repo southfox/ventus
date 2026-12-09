@@ -29,7 +29,7 @@ class OpenMeteoRepository(private val client: OpenMeteoClient = OpenMeteoClient(
         longitude: Double,
         name: String? = null,
         country: String? = null,
-        spotId: String = "0",
+        spotId: String? = null,
         modelIds: List<String> = OpenMeteoModel.catalog.map { it.id }
     ): SpotForecast = coroutineScope {
         val marine = async {
@@ -43,7 +43,7 @@ class OpenMeteoRepository(private val client: OpenMeteoClient = OpenMeteoClient(
         }
         val forecast = client.get(OpenMeteoTranslator.forecastUrl(latitude, longitude, modelIds))
         val json = OpenMeteoTranslator.spotForecastJson(
-            forecast, marine.await(), modelIds, spotId, name, country, latitude, longitude
+            forecast, marine.await(), modelIds, spotId ?: ForecastLocations.coordinateId(latitude, longitude), name, country, latitude, longitude
         ) ?: throw OpenMeteoException(null, "No forecast data for this location")
         spotForecast(json)
     }
