@@ -260,6 +260,14 @@ class DashboardViewModel(
     private var initialSelectionDone = false
 
     fun openSpot(spotId: String) {
+        if (spotId.isBlank() || spotId == "0") {
+            if (!initialSelectionDone) return
+            viewModelScope.launch {
+                val coordinate = ForecastSelection.lastCoordinate(preferenceStore)
+                if (coordinate != null) loadForecastForCoordinate(coordinate.latitude, coordinate.longitude, coordinate.name)
+            }
+            return
+        }
         if (initialSelectionDone) loadForecast(spotId) else requestedSpotId = spotId
     }
 
