@@ -15,6 +15,7 @@ const VENTUS_I18N = {
       "Primary navigation": "Hauptnavigation",
       "Privacy": "Datenschutz",
       "See the spot on Windguru": "Spot bei Windguru ansehen",
+      "Spot": "Spot",
       "Spot forecast": "Spot-Vorhersage",
       "Spot forecast — Ventus": "Spot-Vorhersage — Ventus",
       "Support": "Support",
@@ -22,7 +23,6 @@ const VENTUS_I18N = {
       "Ventus for Android phones, tablets and Wear OS is coming soon to Google Play.": "Ventus für Android-Smartphones, -Tablets und Wear OS kommt bald zu Google Play.",
       "Ventus home": "Ventus-Startseite",
       "Ventus ·": "Ventus ·",
-      "Windguru spot": "Windguru-Spot",
       "get support": "Hilfe erhalten",
       "or": "oder",
       "{city} forecast — Ventus": "Vorhersage für {city} — Ventus"
@@ -56,6 +56,7 @@ const VENTUS_I18N = {
       "Primary navigation": "Navegación principal",
       "Privacy": "Privacidad",
       "See the spot on Windguru": "Ver el lugar en Windguru",
+      "Spot": "Lugar",
       "Spot forecast": "Pronóstico del lugar",
       "Spot forecast — Ventus": "Pronóstico del lugar — Ventus",
       "Support": "Soporte",
@@ -63,7 +64,6 @@ const VENTUS_I18N = {
       "Ventus for Android phones, tablets and Wear OS is coming soon to Google Play.": "Ventus para teléfonos y tablets Android y Wear OS llega pronto a Google Play.",
       "Ventus home": "Inicio de Ventus",
       "Ventus ·": "Ventus ·",
-      "Windguru spot": "Lugar de Windguru",
       "get support": "pedir ayuda",
       "or": "o",
       "{city} forecast — Ventus": "Pronóstico de {city} — Ventus"
@@ -97,6 +97,7 @@ const VENTUS_I18N = {
       "Primary navigation": "Navigation principale",
       "Privacy": "Confidentialité",
       "See the spot on Windguru": "Voir le spot sur Windguru",
+      "Spot": "Spot",
       "Spot forecast": "Prévision du spot",
       "Spot forecast — Ventus": "Prévision du spot — Ventus",
       "Support": "Assistance",
@@ -104,7 +105,6 @@ const VENTUS_I18N = {
       "Ventus for Android phones, tablets and Wear OS is coming soon to Google Play.": "Ventus pour téléphones et tablettes Android et Wear OS arrive bientôt sur Google Play.",
       "Ventus home": "Accueil Ventus",
       "Ventus ·": "Ventus ·",
-      "Windguru spot": "Spot Windguru",
       "get support": "obtenir de l’aide",
       "or": "ou",
       "{city} forecast — Ventus": "Prévision pour {city} — Ventus"
@@ -138,6 +138,7 @@ const VENTUS_I18N = {
       "Primary navigation": "Navegação principal",
       "Privacy": "Privacidade",
       "See the spot on Windguru": "Ver o local no Windguru",
+      "Spot": "Local",
       "Spot forecast": "Previsão do local",
       "Spot forecast — Ventus": "Previsão do local — Ventus",
       "Support": "Suporte",
@@ -145,7 +146,6 @@ const VENTUS_I18N = {
       "Ventus for Android phones, tablets and Wear OS is coming soon to Google Play.": "O Ventus para celulares e tablets Android e Wear OS chega em breve ao Google Play.",
       "Ventus home": "Início do Ventus",
       "Ventus ·": "Ventus ·",
-      "Windguru spot": "Local do Windguru",
       "get support": "pedir ajuda",
       "or": "ou",
       "{city} forecast — Ventus": "Previsão de {city} — Ventus"
