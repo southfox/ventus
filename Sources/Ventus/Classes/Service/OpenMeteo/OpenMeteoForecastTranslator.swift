@@ -65,7 +65,8 @@ public enum OpenMeteoForecastTranslator {
         modelIDs: [String],
         spotID: String = "0",
         name: String? = nil,
-        country: String? = nil
+        country: String? = nil,
+        coordinate: (latitude: Double, longitude: Double)? = nil
     ) -> [String: Any]? {
         guard let hourly = forecast["hourly"] as? [String: Any],
               let times = (hourly["time"] as? [Any])?.compactMap(number),
@@ -99,8 +100,8 @@ public enum OpenMeteoForecastTranslator {
             "id_spot": spotID,
             "spotname": name ?? "",
             "country": country ?? "",
-            "lat": number(forecast["latitude"] as Any) ?? 0,
-            "lon": number(forecast["longitude"] as Any) ?? 0,
+            "lat": coordinate?.latitude ?? number(forecast["latitude"] as Any) ?? 0,
+            "lon": coordinate?.longitude ?? number(forecast["longitude"] as Any) ?? 0,
             "alt": Int(number(forecast["elevation"] as Any) ?? 0),
             "gmt_hour_offset": offsetSeconds / 3600,
             "models": models.keys.compactMap { Int($0) }.sorted(),
