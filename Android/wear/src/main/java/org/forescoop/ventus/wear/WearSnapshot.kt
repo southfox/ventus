@@ -8,8 +8,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.withMix
-import org.forescoop.ventus.data.remote.RetrofitClient
-import org.forescoop.ventus.domain.repository.WindguruRepository
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoException
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoModel
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
 
 data class WearSnapshotHour(
     val label: String,
@@ -26,11 +28,8 @@ data class WearSnapshot(
     val spotId: String,
     val spotName: String,
     val fetchedAtMillis: Long,
-    val hours: List<WearSnapshotHour>,
-    val account: String? = null
+    val hours: List<WearSnapshotHour>
 ) {
-    fun belongsTo(accountKey: String): Boolean = (account ?: "") == accountKey
-
     val current: WearSnapshotHour? get() = hours.firstOrNull()
 
     fun isFresh(nowMillis: Long = System.currentTimeMillis()): Boolean =
@@ -43,11 +42,9 @@ data class WearSnapshot(
             forecast: SpotForecast,
             spotId: String,
             fetchedAtMillis: Long = System.currentTimeMillis(),
-            account: String = "",
             limit: Int = 8
         ): WearSnapshot =
             WearSnapshot(
-                account = account,
                 spotId = spotId,
                 spotName = forecast.locationDisplayName(),
                 fetchedAtMillis = fetchedAtMillis,
@@ -70,16 +67,18 @@ data class WearSnapshot(
 object WearForecastSource {
     private const val KEY_SNAPSHOT = "snapshot"
     private val gson = Gson()
-    private val repository by lazy { WindguruRepository(RetrofitClient().windguruService) }
-
-    fun accountKey(context: Context): String = WearAccount.credentials(context)?.first.orEmpty()
+    private val repository by lazy { OpenMeteoRepository() }
 
     suspend fun forecast(
         context: Context,
-        spotId: String,
-        account: Pair<String, String>? = WearAccount.credentials(context)
+        spotId: String
     ): SpotForecast = withContext(Dispatchers.IO) {
-        repository.getForecastAllModels(spotId, account?.first, account?.second).withMix()
+        val city = ForecastLocations.city(spotId)
+        val (latitude, longitude) = ForecastLocations.coordinate(spotId)
+            ?: city?.let { it.latitude to it.longitude }
+            ?: throw OpenMeteoException(null, "No coordinates for $spotId")
+        val name = city?.name ?: WearStore(context).spots.firstOrNull { it.id == spotId }?.name?.takeIf { it.isNotBlank() }
+        repository.forecast(latitude, longitude, name, city?.region, spotId, OpenMeteoModel.defaultModels).withMix()
     }
 
     fun clear(context: Context) {
@@ -87,12 +86,11 @@ object WearForecastSource {
         WearSurfaces.requestUpdate(context)
     }
 
-    suspend fun searchSpots(query: String) = withContext(Dispatchers.IO) { repository.searchSpots(query) }
+    suspend fun searchPlaces(query: String) = repository.searchPlaces(query, java.util.Locale.getDefault().language)
 
     fun snapshot(context: Context): WearSnapshot? =
         context.getSharedPreferences(WearStore.PREFS, Context.MODE_PRIVATE).getString(KEY_SNAPSHOT, null)
             ?.let { runCatching { gson.fromJson(it, WearSnapshot::class.java) }.getOrNull() }
-            ?.takeIf { it.belongsTo(accountKey(context)) }
 
     @Synchronized
     fun save(context: Context, snapshot: WearSnapshot) {
@@ -104,7 +102,7 @@ object WearForecastSource {
     }
 
     fun isCurrent(context: Context, snapshot: WearSnapshot): Boolean =
-        snapshot.belongsTo(accountKey(context)) && snapshot.spotId == WearStore(context).selectedId
+        snapshot.spotId == WearStore(context).selectedId
 
     fun selectedSnapshot(context: Context): WearSnapshot? =
         snapshot(context)?.takeIf { it.spotId == WearStore(context).selectedId }
@@ -113,10 +111,8 @@ object WearForecastSource {
         val spotId = WearStore(context).selectedId
         val stored = snapshot(context)
         if (stored != null && stored.spotId == spotId && stored.isFresh()) return stored
-        val account = WearAccount.credentials(context)
-        val accountKey = account?.first.orEmpty()
         return try {
-            val fresh = WearSnapshot.from(forecast(context, spotId, account), spotId, account = accountKey)
+            val fresh = WearSnapshot.from(forecast(context, spotId), spotId)
             if (!isCurrent(context, fresh)) return selectedSnapshot(context)
             fresh.also { save(context, it) }
         } catch (e: CancellationException) {

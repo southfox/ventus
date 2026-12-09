@@ -15,27 +15,24 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.forescoop.ventus.analytics.AnalyticsLogging
 import org.forescoop.ventus.analytics.DebugAnalyticsLogger
-import org.forescoop.ventus.data.AccountManager
 import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.data.model.PrecipitationMixMode
 import org.forescoop.ventus.data.remote.RemoteConfigSync
-import org.forescoop.ventus.data.remote.RetrofitClient
-import org.forescoop.ventus.data.remote.WindguruService
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
 
 class VentusApplication : Application() {
     val analytics: AnalyticsLogging by lazy { DebugAnalyticsLogger() }
-    val windguruService: WindguruService by lazy { RetrofitClient().windguruService }
-    val accountManager: AccountManager by lazy { AccountManager.getInstance(this, windguruService) }
+    val openMeteoRepository: OpenMeteoRepository by lazy { OpenMeteoRepository() }
 
     override fun onCreate() {
         super.onCreate()
         RemoteConfigSync.start(this)
-        org.forescoop.ventus.sync.WearAccountSync.start(this)
         
         // Apply settings on startup
         val prefs = PreferenceStore(this)
         MainScope().launch {
+            launch { org.forescoop.ventus.sync.LegacyAccountCleanup.run(this@VentusApplication) }
             val mode = prefs.getString(PreferenceStore.KEY_APPEARANCE_MODE).first()
             when(mode) {
                 "Light" -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)

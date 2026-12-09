@@ -41,7 +41,7 @@
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "_XCAppClipURL"
-            value = "https://ventus-52c5b.web.app/forecast/bariloche-dina-huapi"
+            value = "https://ventus.ar/forecast/bariloche/"
             isEnabled = "YES">
          </EnvironmentVariable>
       </EnvironmentVariables>

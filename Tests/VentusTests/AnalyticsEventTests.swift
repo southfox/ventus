@@ -17,7 +17,7 @@ final class AnalyticsEventTests: XCTestCase {
     }
 
     func testCityAndSavedIDsAreKept() {
-        XCTAssertEqual(AnalyticsEvent.spotSelected(id: "64141").parameters?["spot_id"] as? String, "64141")
+        XCTAssertEqual(AnalyticsEvent.spotSelected(id: "bariloche").parameters?["spot_id"] as? String, "bariloche")
         XCTAssertEqual(AnalyticsEvent.loggedSpotID("bariloche-dina-huapi"), "bariloche-dina-huapi")
     }
 }

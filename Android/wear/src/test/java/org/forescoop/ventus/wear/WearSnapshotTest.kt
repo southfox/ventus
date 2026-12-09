@@ -23,15 +23,4 @@ class WearSnapshotTest {
         assertEquals(hour, WearSnapshot("43", "Tarifa", 0, listOf(hour, hour.copy(label = "later"))).current)
         assertNull(WearSnapshot("43", "Tarifa", 0, emptyList()).current)
     }
-
-    @Test
-    fun snapshotsBelongToTheAccountThatFetchedThem() {
-        val signedOut = WearSnapshot("43", "Tarifa", 0L, emptyList())
-        assertTrue(signedOut.belongsTo(""))
-        assertFalse(signedOut.belongsTo("rider"))
-        val pro = signedOut.copy(account = "rider")
-        assertTrue(pro.belongsTo("rider"))
-        assertFalse(pro.belongsTo(""))
-        assertFalse(pro.belongsTo("other"))
-    }
 }

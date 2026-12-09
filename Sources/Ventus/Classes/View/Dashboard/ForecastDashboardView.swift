@@ -66,7 +66,10 @@ public struct ForecastDashboardView: View {
         self.environment = environment
         self.analytics = environment.analytics
         usesPreviewForecast = previewForecast != nil
-        let initialSpotID = previewForecast?.identifier ?? environment.selectedSpotStore.load()
+        let initialSpotID = previewForecast?.identifier ?? OpenMeteoSpotLoader.knownSpotID(
+            environment.selectedSpotStore.load(),
+            savedLocations: environment.savedMapLocationStore.load()
+        )
         _selectedSpotID = State(initialValue: initialSpotID)
         _selectedCoordinate = State(initialValue: previewForecast == nil ? environment.selectedSpotStore.selectedCoordinate : nil)
         _weatherBackgroundStyle = State(

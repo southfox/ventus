@@ -6,7 +6,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LocationPickerRulesTest {
-    private val spot = SearchSpot("64141", "Bariloche", "Argentina")
     private val saved = SavedLocation("Home", latitude = -41.1335, longitude = -71.3103)
 
     @Test
@@ -19,18 +18,10 @@ class LocationPickerRulesTest {
     }
 
     @Test
-    fun statusPrefersFavoritesThenSavedLocations() {
+    fun statusFindsSavedLocations() {
         val keys = setOf(saved.key)
-        assertEquals(SavedStatus.FAVORITE, LocationPickerRules.status(PendingLocation.Result(spot), setOf("64141"), keys))
-        assertEquals(SavedStatus.MAP_LOCATION, LocationPickerRules.status(PendingLocation.Place(-41.13351, -71.31029, "Home", ""), emptySet(), keys))
-        assertEquals(SavedStatus.NEW, LocationPickerRules.status(PendingLocation.Result(spot), emptySet(), keys))
-    }
-
-    @Test
-    fun freeAccountsOnlySeeSavedSpots() {
-        val spotLocation = SavedLocation("Bariloche", spotId = "64141")
-        assertEquals(listOf(spotLocation), LocationPickerRules.visibleSaved(listOf(saved, spotLocation), isPro = false))
-        assertEquals(2, LocationPickerRules.visibleSaved(listOf(saved, spotLocation), isPro = true).size)
+        assertEquals(SavedStatus.MAP_LOCATION, LocationPickerRules.status(PendingLocation.Place(-41.13351, -71.31029, "Home", ""), keys))
+        assertEquals(SavedStatus.NEW, LocationPickerRules.status(PendingLocation.Place(-38.0, -57.5, "Mar del Plata", ""), keys))
     }
 
     @Test
@@ -44,25 +35,25 @@ class LocationPickerRulesTest {
 
     @Test
     fun matchingUsesNameDescriptionAndExactId() {
-        assertTrue(LocationPickerRules.matches(spot, "bari"))
-        assertTrue(LocationPickerRules.matches(spot, "argentina"))
-        assertTrue(LocationPickerRules.matches(spot, "64141"))
-        assertFalse(LocationPickerRules.matches(spot, "6414"))
+        val bariloche = SavedLocation("Bariloche", spotId = "bariloche", placeDescription = "Argentina")
+        assertTrue(LocationPickerRules.matches(bariloche, "bari"))
+        assertTrue(LocationPickerRules.matches(bariloche, "argentina"))
+        assertTrue(LocationPickerRules.matches(bariloche, "bariloche"))
+        assertFalse(LocationPickerRules.matches(bariloche, "64141"))
         assertTrue(LocationPickerRules.matches(SavedLocation("x", spotId = "9", placeDescription = "Chubut"), "chub"))
     }
 
     @Test
-    fun recentsMigrateWithoutDuplicates() {
-        val existing = listOf(SavedLocation("Bariloche", spotId = "64141"))
-        val migrated = LocationPickerRules.migratingRecents(existing, listOf(spot, SearchSpot("2", null, "Chile")))
-        assertEquals(listOf("64141", "2"), migrated.map { it.spotId })
-        assertEquals("#2", migrated.last().name)
+    fun subtitlesMatchTheApplePicker() {
+        assertEquals("-41.1335, -71.3103", PendingLocation.Saved(saved).subtitle)
+        assertEquals("Chubut", PendingLocation.Saved(SavedLocation("x", spotId = "9", placeDescription = "Chubut")).subtitle)
     }
 
     @Test
-    fun subtitlesMatchTheApplePicker() {
-        assertEquals("Argentina · #64141", PendingLocation.Favorite(spot).subtitle)
-        assertEquals("-41.1335, -71.3103", PendingLocation.Saved(saved).subtitle)
-        assertEquals("Chubut · #9", PendingLocation.Saved(SavedLocation("x", spotId = "9", placeDescription = "Chubut")).subtitle)
+    fun savedPlacesWithoutCoordinatesNeedAKnownCity() {
+        assertTrue(LocationPickerRules.canLocate(SavedLocation("Tarifa", spotId = "tarifa")))
+        assertTrue(LocationPickerRules.canLocate(SavedLocation("Point", spotId = "-38.0055, -57.5426")))
+        assertTrue(LocationPickerRules.canLocate(SavedLocation("Home", latitude = -38.0, longitude = -57.5, spotId = "533502")))
+        assertFalse(LocationPickerRules.canLocate(SavedLocation("Old", spotId = "64141")))
     }
 }

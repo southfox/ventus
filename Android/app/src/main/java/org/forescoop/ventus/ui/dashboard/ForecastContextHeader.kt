@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
 import android.content.Intent
 import android.net.Uri
 import android.text.format.DateUtils
@@ -201,8 +202,7 @@ internal fun headerSubtitle(spotForecast: SpotForecast): String {
             .filterNotNull()
             .joinToString(" · ")
     }
-    val spotId = spotForecast.identifier?.takeIf { it.isNotEmpty() && it != "0" }?.let { "#$it" }
-    return listOfNotNull(spotForecast.countryName?.takeIf { it.isNotBlank() }, spotId).joinToString(" · ")
+    return listOfNotNull(spotForecast.countryName?.takeIf { it.isNotBlank() }).joinToString(" · ")
 }
 
 private fun localTimeZoneName(spotForecast: SpotForecast): String? {

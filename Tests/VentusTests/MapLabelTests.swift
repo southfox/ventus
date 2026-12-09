@@ -7,10 +7,10 @@ final class MapLabelTests: XCTestCase {
         SavedMapLocation(name: name, coordinate: CLLocationCoordinate2D(latitude: -41.13, longitude: -71.35), spotID: spotID)
     }
 
-    func testSpotUsesItsID() {
-        let spot = location("Estación Costera Municipal Villa Gesell, Buenos Aires, MeteoStar", spotID: "533502")
-        XCTAssertEqual(spot.mapLabel, "#533502")
-        XCTAssertEqual(spot.displayName, "Estación Costera Municipal Villa Gesell, Buenos Aires, MeteoStar #533502")
+    func testCitiesShowTheirNameWithoutAnID() {
+        let city = location("Tarifa", spotID: "tarifa")
+        XCTAssertEqual(city.mapLabel, "Tarifa")
+        XCTAssertEqual(city.displayName, "Tarifa")
     }
 
     func testAddressUsesTextBeforeFirstCommaTruncated() {

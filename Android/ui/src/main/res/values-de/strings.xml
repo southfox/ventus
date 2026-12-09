@@ -3,7 +3,7 @@
     <string name="accessibility_rain_label">Regen %1$.1f Millimeter</string>
     <string name="accessibility_temp_label">Temperatur %1$d Grad Celsius</string>
     <string name="accessibility_wind_label">Wind %1$d Knoten</string>
-    <string name="cant_reach_windguru">Windguru nicht erreichbar</string>
+    <string name="cant_reach_forecast_service">Vorhersagedienst nicht erreichbar</string>
     <string name="check_connection_try_again">Überprüfe dein WLAN oder deine Mobilfunkdaten und versuche es erneut.</string>
     <string name="forecast_date_hour">Vorhersagedatum und -stunde</string>
     <string name="forecast_date_hour_hint">Nutze Zurück und Weiter oder öffne die Liste, um eine Vorhersagestunde zu wählen.</string>

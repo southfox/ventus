@@ -32,17 +32,15 @@ data class RemoteBanner(
 data class RemoteSettings(
     val minimumVersion: String? = null,
     val banner: RemoteBanner? = null,
-    val windguruBaseUrl: String = DEFAULT_BASE_URL,
-    val windguruClient: String = DEFAULT_CLIENT,
-    val skippedModelIds: Set<String> = setOf("100"),
-    val defaultModelId: String = "3",
+    val skippedModelIds: Set<String> = emptySet(),
+    val defaultModelId: String = "9001",
     val hiddenModelIds: Set<String> = emptySet(),
     val ventusMixEnabled: Boolean = true,
     val forecastFreshnessMinutes: Int = 30,
     val storedMaxAgeHours: Int = 24,
     val recentForecastsKept: Int = 20,
-    val helpUrl: String = "https://www.windguru.cz/help.php",
-    val modelsHelpUrl: String = "https://www.windguru.cz/help.php?sec=models",
+    val helpUrl: String = "https://ventus.ar/support/",
+    val modelsHelpUrl: String = "https://open-meteo.com/en/docs",
     val storeUrl: String = "https://play.google.com/store/apps/details?id=org.forescoop.ventus",
     val appStoreUrl: String = "https://apps.apple.com/app/id6799129931",
     val websiteUrl: String = "https://ventus.ar"
@@ -60,17 +58,14 @@ data class RemoteSettings(
 
     companion object {
         const val PLATFORM = "android"
-        const val DEFAULT_BASE_URL = "https://www.windguru.cz/"
-        const val DEFAULT_CLIENT = "wgapp"
         const val KEY_MINIMUM_VERSION = "minimum_version"
         const val KEY_MESSAGE_BANNER = "message_banner"
-        const val KEY_WINDGURU_API = "windguru_api"
         const val KEY_FORECAST_MODELS = "forecast_models"
         const val KEY_FEATURES = "features"
         const val KEY_TUNING = "tuning"
         const val KEY_LINKS = "links"
         val KEYS = listOf(
-            KEY_MINIMUM_VERSION, KEY_MESSAGE_BANNER, KEY_WINDGURU_API,
+            KEY_MINIMUM_VERSION, KEY_MESSAGE_BANNER,
             KEY_FORECAST_MODELS, KEY_FEATURES, KEY_TUNING, KEY_LINKS
         )
 
@@ -87,7 +82,6 @@ data class RemoteSettings(
         fun parse(values: Map<String, String>): RemoteSettings {
             val defaults = RemoteSettings()
             val minimum = json(values[KEY_MINIMUM_VERSION])?.string(PLATFORM)?.takeIf(::isVersion)
-            val api = json(values[KEY_WINDGURU_API])
             val models = json(values[KEY_FORECAST_MODELS])
             val features = json(values[KEY_FEATURES])
             val tuning = json(values[KEY_TUNING])
@@ -95,10 +89,6 @@ data class RemoteSettings(
             return RemoteSettings(
                 minimumVersion = minimum,
                 banner = json(values[KEY_MESSAGE_BANNER])?.let(::banner),
-                windguruBaseUrl = api?.string("baseUrl")?.takeIf(::isHttps)?.let { if (it.endsWith("/")) it else "$it/" }
-                    ?: defaults.windguruBaseUrl,
-                windguruClient = api?.string("client")?.takeIf { it.matches(Regex("[A-Za-z0-9_.-]{1,32}")) }
-                    ?: defaults.windguruClient,
                 skippedModelIds = models?.ids("skip") ?: defaults.skippedModelIds,
                 defaultModelId = models?.string("default")?.takeIf(::isModelId) ?: defaults.defaultModelId,
                 hiddenModelIds = models?.ids("hidden") ?: defaults.hiddenModelIds,

@@ -11,14 +11,12 @@ enum class VentusShortcut(@StringRes val label: Int, val keyCode: Int, val needs
     GRID(R.string.menu_grid, KeyEvent.KEYCODE_2),
     GRAPH(R.string.menu_graph, KeyEvent.KEYCODE_3),
     OVERVIEW(R.string.menu_overview, KeyEvent.KEYCODE_4),
-    FAVORITES(R.string.menu_favorites, KeyEvent.KEYCODE_B),
-    TOGGLE_FAVORITE(R.string.shortcut_toggle_favorite, KeyEvent.KEYCODE_D),
     CURRENT_LOCATION(R.string.current_location, KeyEvent.KEYCODE_L),
     SETTINGS(R.string.menu_settings, KeyEvent.KEYCODE_COMMA),
     PREVIOUS_HOUR(R.string.shortcut_previous_hour, KeyEvent.KEYCODE_DPAD_LEFT),
     NEXT_HOUR(R.string.shortcut_next_hour, KeyEvent.KEYCODE_DPAD_RIGHT);
 
-    val forecastOnly: Boolean get() = this in setOf(REFRESH, TOGGLE_FAVORITE, PREVIOUS_HOUR, NEXT_HOUR)
+    val forecastOnly: Boolean get() = this in setOf(REFRESH, PREVIOUS_HOUR, NEXT_HOUR)
 
     companion object {
         const val COMMAND_MODIFIER = KeyEvent.META_CTRL_ON

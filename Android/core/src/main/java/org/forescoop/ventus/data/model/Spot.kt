@@ -7,6 +7,7 @@
 //
 package org.forescoop.ventus.data.model
 
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
 import com.google.gson.annotations.SerializedName
 
 open class Spot(
@@ -22,13 +23,13 @@ open class Spot(
 
     val displayName: String
         get() {
-            if (identifier.isNullOrEmpty() || identifier == "0") {
+            if (ForecastLocations.isMapPoint(identifier)) {
                 return if (!spot.isNullOrEmpty()) spot!! else "Unknown location"
             }
-            return "Spot #$identifier"
+            return ForecastLocations.city(identifier!!)?.name ?: identifier!!
         }
 
-    val isCoordinateLocation: Boolean get() = identifier == "0"
+    val isCoordinateLocation: Boolean get() = ForecastLocations.isMapPoint(identifier)
 
     override fun toString(): String {
         return listOfNotNull("Spot", idSpot, spotName, country, nickname).joinToString(", ")

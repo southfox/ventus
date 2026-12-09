@@ -1,26 +1,38 @@
-const query = new URLSearchParams(location.search).get("spot");
-if (query && /^\d{1,9}$/.test(query)) {
-  const known = ventusCityById(query);
-  location.replace(known ? ventusCityPath(known) : "/forecast/" + query + "/");
-}
+const params = new URLSearchParams(location.search);
+const parts = location.pathname.split("/").filter(Boolean);
+const hasPoint = parts.length === 1 && (params.has("lat") || params.has("lon"));
+const coordinateValue = (name) => {
+  const value = params.get(name)?.trim() || "";
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value) ? Number(value) : NaN;
+};
+const latitude = coordinateValue("lat");
+const longitude = coordinateValue("lon");
+const isPoint = hasPoint && Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180;
+const segment = (parts[1] ?? params.get("city") ?? "bariloche").toLowerCase();
+const city = !hasPoint && parts.length <= 2 ? ventusCityById(segment) : null;
+const translate = typeof ventusTranslate === "function" ? ventusTranslate : (text) => text;
+const windguru = document.getElementById("windguru-link");
 
-const segment = location.pathname.split("/").filter(Boolean)[1] || "";
-const match = segment.match(/^(\d{1,9})(?:-|$)/);
-const spotId = match ? match[1] : "64141";
-const city = ventusCityById(spotId);
-
-document.getElementById("windguru-link").href = "https://www.windguru.cz/" + spotId;
 if (city) {
   document.getElementById("spot-title").textContent = city.name;
-  const translate = typeof ventusTranslate === "function" ? ventusTranslate : (text) => text;
   document.getElementById("spot-region").textContent = typeof ventusRegion === "function" ? ventusRegion(city.region) : city.region;
   document.title = translate("{city} forecast — Ventus").replace("{city}", city.name);
-} else if (match) {
-  document.getElementById("spot-id").textContent = spotId;
+  windguru.href = "https://www.windguru.cz/" + city.windguru;
+} else if (isPoint) {
+  const label = latitude.toFixed(4) + ", " + longitude.toFixed(4);
+  document.getElementById("spot-title").textContent = label;
+  document.title = translate("{city} forecast — Ventus").replace("{city}", label);
+  windguru.remove();
+} else {
+  document.getElementById("spot-title").textContent = translate("Page not found");
+  document.querySelector(".lede").textContent = translate("This page doesn't exist. It may have moved, or the link may be mistyped.");
+  document.title = translate("Page not found — Ventus");
+  document.querySelector('meta[name="apple-itunes-app"]')?.remove();
+  windguru.remove();
 }
 
 const cityForm = document.getElementById("city-form");
 if (cityForm) {
-  ventusFillCitySelect(cityForm.querySelector("select"), city ? city.id : 64141);
+  ventusFillCitySelect(cityForm.querySelector("select"), city ? city.id : "bariloche");
   ventusConnectCityPicker(cityForm);
 }

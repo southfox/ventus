@@ -23,17 +23,6 @@
             android:name="com.google.android.wearable.standalone"
             android:value="true" />
 
-        <service
-            android:name=".WearAccountListenerService"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
-                <data
-                    android:host="*"
-                    android:path="/windguru_account"
-                    android:scheme="wear" />
-            </intent-filter>
-        </service>
 
         <activity
             android:name=".WearActivity"

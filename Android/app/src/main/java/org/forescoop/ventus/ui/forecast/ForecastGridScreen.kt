@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.forecast
 
+import org.forescoop.ventus.ui.dashboard.OpenMeteoModels
 import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.semantics.onClick
@@ -52,13 +53,7 @@ fun ForecastGridScreen(
     onNavigateToGraph: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToSearch: () -> Unit,
-    onNavigateToLogin: () -> Unit,
-    onNavigateToProfile: () -> Unit,
-    onLogout: () -> Unit,
-    onToggleFavorite: () -> Unit,
     onCurrentLocationClick: () -> Unit,
-    isFavorite: Boolean,
-    isAuthenticated: Boolean,
     onNavigateBack: () -> Unit,
     lastUpdatedAt: Long? = null,
     onRefresh: () -> Unit = {},
@@ -156,10 +151,6 @@ fun ForecastGridScreen(
                 onNavigateToGraph = onNavigateToGraph,
                 onNavigateToSettings = onNavigateToSettings,
                 onNavigateToSearch = onNavigateToSearch,
-                onNavigateToLogin = onNavigateToLogin,
-                onNavigateToProfile = onNavigateToProfile,
-                onLogout = onLogout,
-                onToggleFavorite = onToggleFavorite,
                 onCurrentLocationClick = {
                     if (locationPermissionState.status.isGranted) {
                         onCurrentLocationClick()
@@ -167,8 +158,6 @@ fun ForecastGridScreen(
                         locationPermissionState.launchPermissionRequest()
                     }
                 },
-                isFavorite = isFavorite,
-                isAuthenticated = isAuthenticated
             )
             
             org.forescoop.ventus.ui.dashboard.ForecastContextHeader(
@@ -296,8 +285,9 @@ private fun GridModelBar(
                 label = { Text(model.info?.modelName ?: id, maxLines = 1) }
             )
         }
-        if (effective != allIds) {
-            androidx.compose.material3.TextButton(onClick = { onSelectionChange(allIds) }) {
+        val defaultIds = OpenMeteoModels.defaults(allIds)
+        if (effective != defaultIds) {
+            androidx.compose.material3.TextButton(onClick = { onSelectionChange(defaultIds) }) {
                 Text(stringResource(R.string.models_reset_defaults))
             }
         }

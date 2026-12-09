@@ -10,9 +10,9 @@ final class SpotCoordinateMigrationTests: XCTestCase {
     }
 
     func testAddsCachedWindguruSpotsOnce() throws {
-        let existing = [SavedMapLocation(name: "Bariloche", coordinate: CLLocationCoordinate2D(latitude: -41.1, longitude: -71.3), spotID: "64141", placeDescription: "Argentina")]
+        let existing = [SavedMapLocation(name: "Bariloche", coordinate: CLLocationCoordinate2D(latitude: -41.1, longitude: -71.3), spotID: "bariloche", placeDescription: "Argentina")]
         let forecasts = [
-            try spot("64141", "Bariloche", lat: -41.1, lon: -71.3),
+            try spot("bariloche", "Bariloche", lat: -41.1, lon: -71.3),
             try spot("208", "Dina Huapi", lat: -41.07, lon: -71.16),
             try spot("208", "Dina Huapi again", lat: -41.07, lon: -71.16),
             try spot("0", "Map point", lat: 1, lon: 2),

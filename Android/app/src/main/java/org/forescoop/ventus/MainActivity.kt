@@ -37,9 +37,6 @@ import org.forescoop.ventus.ui.dashboard.DashboardUiState
 import org.forescoop.ventus.ui.settings.SettingsScreen
 import org.forescoop.ventus.ui.search.SpotSearchScreen
 import org.forescoop.ventus.ui.forecast.ForecastGraphScreen
-import org.forescoop.ventus.ui.login.LoginScreen
-import org.forescoop.ventus.ui.profile.ProfileScreen
-import org.forescoop.ventus.domain.repository.WindguruRepository
 import androidx.appcompat.app.AppCompatActivity
 import org.forescoop.ventus.ui.common.LambdaViewModelFactory
 import org.forescoop.ventus.ui.search.PickerResult
@@ -90,9 +87,7 @@ class MainActivity : AppCompatActivity() {
             VentusShortcut.GRID -> openForecastView("grid")
             VentusShortcut.GRAPH -> openForecastView("graph")
             VentusShortcut.OVERVIEW -> openForecastView("overview")
-            VentusShortcut.FAVORITES -> navController.navigate("favorites") { launchSingleTop = true }
             VentusShortcut.SETTINGS -> navController.navigate("settings") { launchSingleTop = true }
-            VentusShortcut.TOGGLE_FAVORITE -> viewModel.toggleFavorite()
             VentusShortcut.CURRENT_LOCATION -> {
                 val permission = android.Manifest.permission.ACCESS_COARSE_LOCATION
                 if (androidx.core.content.ContextCompat.checkSelfPermission(this, permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -136,7 +131,7 @@ class MainActivity : AppCompatActivity() {
                         DashboardViewModel(
                             app, 
                             analytics, 
-                            WindguruRepository(app.windguruService),
+                            app.openMeteoRepository,
                             locationTracker
                         ) 
                     }
@@ -196,7 +191,6 @@ class MainActivity : AppCompatActivity() {
                     } ?: org.forescoop.ventus.ui.common.FoldLayout.Flat
                 androidx.compose.runtime.CompositionLocalProvider(
                     org.forescoop.ventus.ui.common.LocalFoldLayout provides foldLayout,
-                    org.forescoop.ventus.ui.common.LocalNavigateToFavorites provides { navController.navigate("favorites") },
                     org.forescoop.ventus.ui.common.LocalNavigateToOverview provides {
                         navController.navigate("overview") {
                             popUpTo("dashboard") { saveState = true }
@@ -241,12 +235,6 @@ class MainActivity : AppCompatActivity() {
                             onNavigateToSearch = {
                                 navController.navigate("search")
                             },
-                            onNavigateToLogin = {
-                                navController.navigate("login")
-                            },
-                            onNavigateToProfile = {
-                                navController.navigate("profile")
-                            }
                         )
                     }
                     composable("grid") {
@@ -290,17 +278,7 @@ class MainActivity : AppCompatActivity() {
                                 onNavigateToSearch = {
                                     navController.navigate("search")
                                 },
-                                onNavigateToLogin = {
-                                    navController.navigate("login")
-                                },
-                                onNavigateToProfile = {
-                                    navController.navigate("profile")
-                                },
-                                onLogout = { dashboardViewModel.logout() },
-                                onToggleFavorite = { dashboardViewModel.toggleFavorite() },
                                 onCurrentLocationClick = { dashboardViewModel.loadForecastForCurrentLocation() },
-                                isFavorite = success.isFavorite,
-                                isAuthenticated = success.isAuthenticated,
                                 onNavigateBack = {
                                     navController.popBackStack()
                                 }
@@ -312,15 +290,6 @@ class MainActivity : AppCompatActivity() {
                             onNavigateBack = {
                                 navController.popBackStack()
                             }
-                        )
-                    }
-                    composable("favorites") {
-                        org.forescoop.ventus.ui.favorites.FavoritesScreen(
-                            onSpotSelected = { spotId ->
-                                dashboardViewModel.loadForecast(spotId)
-                                navController.popBackStack()
-                            },
-                            onNavigateBack = { navController.popBackStack() }
                         )
                     }
                     composable("search") {
@@ -335,20 +304,6 @@ class MainActivity : AppCompatActivity() {
                                 }
                                 navController.popBackStack()
                             },
-                            onNavigateBack = {
-                                navController.popBackStack()
-                            }
-                        )
-                    }
-                    composable("login") {
-                        LoginScreen(
-                            onNavigateBack = {
-                                navController.popBackStack()
-                            }
-                        )
-                    }
-                    composable("profile") {
-                        ProfileScreen(
                             onNavigateBack = {
                                 navController.popBackStack()
                             }
@@ -392,13 +347,7 @@ class MainActivity : AppCompatActivity() {
                                 },
                                 onNavigateToSettings = { navController.navigate("settings") },
                                 onNavigateToSearch = { navController.navigate("search") },
-                                onNavigateToLogin = { navController.navigate("login") },
-                                onNavigateToProfile = { navController.navigate("profile") },
-                                onLogout = { dashboardViewModel.logout() },
-                                onToggleFavorite = { dashboardViewModel.toggleFavorite() },
                                 onCurrentLocationClick = { dashboardViewModel.loadForecastForCurrentLocation() },
-                                isFavorite = success.isFavorite,
-                                isAuthenticated = success.isAuthenticated
                             )
                         }
                     }
@@ -406,7 +355,6 @@ class MainActivity : AppCompatActivity() {
                         val state by dashboardViewModel.uiState.collectAsState()
                         if (state is DashboardUiState.Success) {
                             val success = state as DashboardUiState.Success
-                            val graphColors by dashboardViewModel.userColors.collectAsState()
                             val graphHourStep by dashboardViewModel.gridHourStep.collectAsState()
                             val graphLastUpdated by dashboardViewModel.lastUpdatedAt.collectAsState()
                             ForecastGraphScreen(
@@ -414,8 +362,6 @@ class MainActivity : AppCompatActivity() {
                                 onRefresh = { dashboardViewModel.retry() },
                                 spotForecast = success.spotForecast,
                                 tempUnit = success.tempUnit,
-                                windColors = graphColors["wind"].orEmpty(),
-                                temperatureColors = graphColors["temp"].orEmpty(),
                                 hourStep = graphHourStep,
                                 onNavigateToDashboard = {
                                     navController.navigate("dashboard") {
@@ -436,17 +382,7 @@ class MainActivity : AppCompatActivity() {
                                 onNavigateToSearch = {
                                     navController.navigate("search")
                                 },
-                                onNavigateToLogin = {
-                                    navController.navigate("login")
-                                },
-                                onNavigateToProfile = {
-                                    navController.navigate("profile")
-                                },
-                                onLogout = { dashboardViewModel.logout() },
-                                onToggleFavorite = { dashboardViewModel.toggleFavorite() },
                                 onCurrentLocationClick = { dashboardViewModel.loadForecastForCurrentLocation() },
-                                isFavorite = success.isFavorite,
-                                isAuthenticated = success.isAuthenticated,
                                 onNavigateBack = {
                                     navController.popBackStack()
                                 }
@@ -455,7 +391,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
                 }
-                org.forescoop.ventus.ui.common.AutomaticTutorial(onLogin = { navController.navigate("login") })
+                org.forescoop.ventus.ui.common.AutomaticTutorial()
                 org.forescoop.ventus.ui.common.LaunchIntroOverlay()
                 org.forescoop.ventus.ui.common.RemoteNotices()
                 }

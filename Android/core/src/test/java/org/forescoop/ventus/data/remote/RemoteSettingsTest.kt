@@ -13,8 +13,8 @@ class RemoteSettingsTest {
     @Test
     fun missingValuesKeepDefaults() {
         assertEquals(defaults, RemoteSettings.parse(emptyMap()))
-        assertEquals("3", defaults.defaultModelId)
-        assertEquals(setOf("100"), defaults.skippedModelIds)
+        assertEquals("9001", defaults.defaultModelId)
+        assertEquals(emptySet<String>(), defaults.skippedModelIds)
         assertEquals(30 * 60_000L, defaults.freshnessMillis)
     }
 
@@ -22,15 +22,12 @@ class RemoteSettingsTest {
     fun validValuesOverrideDefaults() {
         val settings = RemoteSettings.parse(mapOf(
             RemoteSettings.KEY_MINIMUM_VERSION to """{"android":"0.2","ios":"1.1"}""",
-            RemoteSettings.KEY_WINDGURU_API to """{"baseUrl":"https://api.example.com","client":"wgapp2","appVersion":"1.1.11"}""",
             RemoteSettings.KEY_FORECAST_MODELS to """{"skip":["100","101"],"default":"45","hidden":["69"]}""",
             RemoteSettings.KEY_FEATURES to """{"ventusMix":false}""",
             RemoteSettings.KEY_TUNING to """{"forecastFreshnessMinutes":15,"storedMaxAgeHours":12,"recentForecastsKept":10}""",
             RemoteSettings.KEY_LINKS to """{"help":"https://example.com/help","playStore":"https://example.com/store"}"""
         ))
         assertEquals("0.2", settings.minimumVersion)
-        assertEquals("https://api.example.com/", settings.windguruBaseUrl)
-        assertEquals("wgapp2", settings.windguruClient)
         assertEquals(setOf("100", "101"), settings.skippedModelIds)
         assertEquals("45", settings.defaultModelId)
         assertEquals(setOf("69"), settings.hiddenModelIds)
@@ -68,7 +65,6 @@ class RemoteSettingsTest {
     fun invalidValuesAreIgnored() {
         val settings = RemoteSettings.parse(mapOf(
             RemoteSettings.KEY_MINIMUM_VERSION to """{"android":"latest"}""",
-            RemoteSettings.KEY_WINDGURU_API to """{"baseUrl":"http://insecure.example.com","client":"bad client"}""",
             RemoteSettings.KEY_FORECAST_MODELS to """{"skip":["abc"],"default":"","hidden":"69"}""",
             RemoteSettings.KEY_FEATURES to """{"ventusMix":"no"}""",
             RemoteSettings.KEY_TUNING to """{"forecastFreshnessMinutes":0,"storedMaxAgeHours":1000,"recentForecastsKept":2.5}""",
@@ -82,19 +78,14 @@ class RemoteSettingsTest {
     fun malformedUrlsKeepDefaults() {
         listOf("https:///", "https://example.com:bad/", "https://exa mple.com/", "https://", "ftp://example.com/").forEach { url ->
             val settings = RemoteSettings.parse(mapOf(
-                RemoteSettings.KEY_WINDGURU_API to """{"baseUrl":"$url"}""",
                 RemoteSettings.KEY_LINKS to """{"help":"$url","models":"$url","playStore":"$url"}""",
                 RemoteSettings.KEY_MESSAGE_BANNER to """{"title":"Hi","link":"$url"}"""
             ))
-            assertEquals(url, defaults.windguruBaseUrl, settings.windguruBaseUrl)
             assertEquals(url, defaults.helpUrl, settings.helpUrl)
             assertEquals(url, defaults.modelsHelpUrl, settings.modelsHelpUrl)
             assertEquals(url, defaults.storeUrl, settings.storeUrl)
             assertNull(url, settings.banner?.link)
         }
-        assertEquals("https://example.com:8443/api/", RemoteSettings.parse(mapOf(
-            RemoteSettings.KEY_WINDGURU_API to """{"baseUrl":"https://example.com:8443/api"}"""
-        )).windguruBaseUrl)
     }
 
     @Test
@@ -127,6 +118,6 @@ class RemoteSettingsTest {
         val fetched = RemoteSettings(minimumVersion = "9.0", defaultModelId = "45")
         val merged = defaults.withImmediateValues(fetched)
         assertEquals("9.0", merged.minimumVersion)
-        assertEquals("3", merged.defaultModelId)
+        assertEquals("9001", merged.defaultModelId)
     }
 }

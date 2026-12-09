@@ -3,7 +3,7 @@
     <string name="accessibility_rain_label">rain %1$.1f millimeters</string>
     <string name="accessibility_temp_label">temperature %1$d degrees Celsius</string>
     <string name="accessibility_wind_label">wind %1$d knots</string>
-    <string name="cant_reach_windguru">Can’t reach Windguru</string>
+    <string name="cant_reach_forecast_service">Can’t reach the forecast service</string>
     <string name="check_connection_try_again">Check your Wi-Fi or mobile data, then try again.</string>
     <string name="forecast_date_hour">Forecast date and hour</string>
     <string name="forecast_date_hour_hint">Use previous and next, or open the list to choose a forecast hour.</string>

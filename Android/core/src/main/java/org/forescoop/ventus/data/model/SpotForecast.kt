@@ -294,7 +294,7 @@ class SpotForecastDeserializer : JsonDeserializer<SpotForecast> {
         
         // Check for Windguru API errors
         if (jsonObject.has("return") && jsonObject.get("return").asString == "error") {
-            val msg = jsonObject.get("error_message")?.asString ?: "Windguru API Error"
+            val msg = jsonObject.get("error_message")?.asString ?: "Forecast error"
             throw RuntimeException(msg)
         }
 

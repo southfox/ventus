@@ -5,19 +5,21 @@ folder of the [ventus](https://github.com/southfox/ventus) repository, next to t
 Swift/SwiftUI apps, as its own Gradle project. It was imported from the former
 `forescoop-android` repository with its full git history.
 
-## Status: Advanced Features (Step 8-10)
+## Android 1.0 scope
 
-The project now includes Home Screen Widgets and a custom Graph View.
+The phone, tablet and standalone Wear OS apps ship as version 1.0.0, independently
+of Apple's 1.1.0 release. Android TV is out of scope. The Android 1.0 release
+candidate and readiness checklist are tracked in [#260](https://github.com/southfox/ventus/issues/260)
+and [#365](https://github.com/southfox/ventus/issues/365).
 
-- **Home Screen Widgets**: Glance-based widgets for current weather and wind.
-- **Graph View**: A dense, custom-drawn graph using Compose Canvas, showing wind, gusts, temperature, rain, humidity, and clouds.
-- **Forecast Intelligence**: Implemented a "Smart Overview" that provides human-readable summaries and highlights key trends.
-- **Spot Search & Favorites**: Fully functional spot discovery and local persistence.
+The app includes dashboard, grid, graph and overview forecasts; saved locations,
+search, widgets and Wear OS tiles and complications. Forecasts and place search
+use Open-Meteo. Provider attribution appears in the apps.
 - **Tech Stack**:
     - Kotlin + Jetpack Compose + Material3
     - Jetpack Glance for widgets
     - Compose Canvas for custom charts
-    - Retrofit + Gson for networking
+    - OkHttp + Gson for Open-Meteo requests
     - Android DataStore for local persistence
 
 ## Build and checks
@@ -47,27 +49,17 @@ These builds use a temporary debug signing key. Different runs may have differen
 keys, so installing an update can require uninstalling the previous build and
 losing its local data. They are for testing, not Play Store distribution.
 
-For a TestFlight-like tester experience, [Firebase App Distribution](https://firebase.google.com/products/app-distribution)
-is a no-cost option with tester invitations and a web console. Create a Firebase
-project and register `org.forescoop.ventus`, establish a securely stored stable
-signing key, and configure authenticated CI uploads and tester groups before
-automating distribution. Until then the Actions APK is the available web download.
+For release-candidate testers, use Google Play internal or closed testing through
+the **Android release** workflow, as described in [docs/play-store.md](docs/play-store.md).
+The Actions debug APK is for quick smoke tests only; it is not signed for Play
+distribution and a build from a different run may require uninstalling the prior
+APK before installation.
 
-## Planned steps (roughly in order)
+## Release flow
 
-1. **Bare scaffold** [x]
-2. **Windguru API + data layer** [x]
-3. **First real screen (Dashboard)** [x]
-4. **Grid view** [x]
-5. **Weather Background** [x]
-6. **Settings & Units** [x]
-7. **Spot Search & Favorites** [x]
-8. **Forecast Intelligence (AI overview)** [x]
-9. **Widgets** [x]
-10. **Graph View** [x]
-11. **Forecast Accessibility & Refinements** - Port advanced accessibility logic and polish the UI.
-12. **Windguru PRO Features** - Authenticated exact-coordinate forecasts.
-
-Each step should land as its own reviewable change, matching how the Swift
-side of this session progressed feature-by-feature rather than as one large
-port.
+Android follows `dev` for development. First merge the reviewed release-preparation
+PR into `dev`; then tag the release candidate there as `v1.0.0-rc.N` and submit
+that snapshot to Google Play. After Google approves it, merge the same approved
+snapshot to `master` and tag it `v1.0.0`. Keep this release independent of Apple's
+1.1.0 tags. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/southfox/ventus/issues/332),
+[#364](https://github.com/southfox/ventus/issues/364) and [#365](https://github.com/southfox/ventus/issues/365).

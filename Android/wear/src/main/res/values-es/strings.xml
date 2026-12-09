@@ -14,20 +14,17 @@
     <string name="wear_long_press_remove">Mantén pulsado para quitar</string>
     <string name="wear_wind_unit">Unidad de viento</string>
     <string name="wear_temperature_unit">Unidad de temperatura</string>
-    <string name="wear_attribution">Powered by Windguru</string>
+    <string name="wear_attribution">Datos meteorológicos de Open-Meteo.com</string>
     <string name="wear_tile_label">Ventus viento</string>
     <string name="wear_tile_empty">Abre Ventus para cargar el pronóstico</string>
     <string name="wear_tile_gust_temperature">Ráfagas %1$s · %2$s</string>
     <string name="wear_complication_wind">Viento</string>
     <string name="wear_complication_temperature">Temperatura</string>
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, ráfagas %4$s</string>
-    <string name="wear_account">Cuenta de Windguru</string>
-    <string name="wear_account_signed_out">Inicia sesión en tu teléfono</string>
     <string name="wear_also_apple">También en iPhone, iPad, Mac y Apple Watch.</string>
-    <string name="wear_independent">Ventus es una aplicación desarrollada de forma independiente y no está afiliada ni respaldada por Windguru ni por sus proveedores de modelos de pronóstico.</string>
+    <string name="wear_independent">Ventus es una aplicación desarrollada de forma independiente y no está afiliada ni respaldada por Open-Meteo ni por sus proveedores de modelos de pronóstico.</string>
     <string name="wear_tips">Cómo usar Ventus</string>
     <string name="wear_tip_spots">Tocá el pin para buscar spots o elegir uno guardado.</string>
     <string name="wear_tip_hours">Tocá el reloj para ver las próximas 24 horas.</string>
     <string name="wear_tip_tile">Agregá la tarjeta de Ventus a tus tarjetas, y complicaciones de viento o temperatura al editar una esfera.</string>
-    <string name="wear_tip_account">Iniciá sesión en el teléfono para usar acá tu cuenta de Windguru.</string>
 </resources>
