@@ -8,8 +8,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.withMix
-import org.forescoop.ventus.data.remote.RetrofitClient
-import org.forescoop.ventus.domain.repository.WindguruRepository
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoException
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoModel
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
 
 data class WearSnapshotHour(
     val label: String,
@@ -70,7 +72,7 @@ data class WearSnapshot(
 object WearForecastSource {
     private const val KEY_SNAPSHOT = "snapshot"
     private val gson = Gson()
-    private val repository by lazy { WindguruRepository(RetrofitClient().windguruService) }
+    private val repository by lazy { OpenMeteoRepository() }
 
     fun accountKey(context: Context): String = WearAccount.credentials(context)?.first.orEmpty()
 
@@ -79,7 +81,11 @@ object WearForecastSource {
         spotId: String,
         account: Pair<String, String>? = WearAccount.credentials(context)
     ): SpotForecast = withContext(Dispatchers.IO) {
-        repository.getForecastAllModels(spotId, account?.first, account?.second).withMix()
+        val city = ForecastLocations.city(spotId)
+        val (latitude, longitude) = ForecastLocations.coordinate(spotId)
+            ?: city?.let { it.latitude to it.longitude }
+            ?: throw OpenMeteoException(null, "No coordinates for $spotId")
+        repository.forecast(latitude, longitude, city?.name, city?.region, spotId, OpenMeteoModel.defaultModels).withMix()
     }
 
     fun clear(context: Context) {
@@ -87,7 +93,7 @@ object WearForecastSource {
         WearSurfaces.requestUpdate(context)
     }
 
-    suspend fun searchSpots(query: String) = withContext(Dispatchers.IO) { repository.searchSpots(query) }
+    suspend fun searchPlaces(query: String) = repository.searchPlaces(query, java.util.Locale.getDefault().language)
 
     fun snapshot(context: Context): WearSnapshot? =
         context.getSharedPreferences(WearStore.PREFS, Context.MODE_PRIVATE).getString(KEY_SNAPSHOT, null)

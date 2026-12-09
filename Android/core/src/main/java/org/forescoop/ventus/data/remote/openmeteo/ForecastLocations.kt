@@ -40,3 +40,6 @@ object ForecastLocations {
         return latitude to longitude
     }
 }
+
+fun ForecastLocations.coordinateId(latitude: Double, longitude: Double): String =
+    String.format(java.util.Locale.US, "%.4f, %.4f", latitude, longitude)

@@ -33,11 +33,9 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.forescoop.ventus.data.model.RecentForecastCache
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.ui.common.ForecastSelection
 import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoModel
 import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
-import org.forescoop.ventus.ui.search.SavedLocation
-import org.forescoop.ventus.ui.search.SpotSearchViewModel
 import org.forescoop.ventus.ui.common.*
 import org.forescoop.ventus.analytics.AnalyticsEvent
 import org.forescoop.ventus.analytics.AnalyticsLogging
@@ -244,8 +242,7 @@ class DashboardViewModel(
                     recentForecasts.clear()
                     withContext(Dispatchers.IO) { recentForecastStore.clear() }
                 }
-                val lastCoordinate = preferenceStore.getString(KEY_LAST_COORDINATE).first()
-                    ?.let { runCatching { com.google.gson.Gson().fromJson(it, SelectedCoordinate::class.java) }.getOrNull() }
+                val lastCoordinate = ForecastSelection.lastCoordinate(preferenceStore)
                 val lastSpotId = preferenceStore.getString("last_spot_id").first()
                 val requested = requestedSpotId.takeUnless { isAccountChange }
                 requestedSpotId = null
@@ -290,7 +287,7 @@ class DashboardViewModel(
                 return@launch
             }
             try {
-                val location = resolveSpot(spotId)
+                val location = ForecastSelection.spot(preferenceStore, spotId)
                 if (location == null) {
                     _error.value = string(R.string.location_saved_with_old_source)
                     return@launch
@@ -334,6 +331,7 @@ class DashboardViewModel(
             _selectedHour.value = null
             try {
                 preferenceStore.saveString(KEY_LAST_COORDINATE, com.google.gson.Gson().toJson(selection))
+                runCatching { org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.refresh(getApplication()) }
                 val recentKey = RecentForecastCache.coordinateKey(latitude, longitude)
                 if (!forceRefresh) {
                     recentForecasts.fresh(recentKey)?.let { entry ->
@@ -410,17 +408,6 @@ class DashboardViewModel(
                 }
             }
         }
-    }
-
-    private data class SpotLocation(val latitude: Double, val longitude: Double, val name: String?, val country: String?)
-
-    private suspend fun resolveSpot(spotId: String): SpotLocation? {
-        ForecastLocations.coordinate(spotId)?.let { (lat, lon) -> return SpotLocation(lat, lon, null, null) }
-        val saved = preferenceStore.getString(SpotSearchViewModel.KEY_SAVED_LOCATIONS).first()?.let { raw ->
-            runCatching { com.google.gson.Gson().fromJson(raw, Array<SavedLocation>::class.java).toList() }.getOrNull()
-        }.orEmpty().firstOrNull { it.spotId == spotId && it.latitude != null && it.longitude != null }
-        if (saved != null) return SpotLocation(saved.latitude!!, saved.longitude!!, saved.name, saved.placeDescription)
-        return ForecastLocations.city(spotId)?.let { SpotLocation(it.latitude, it.longitude, it.name, it.region) }
     }
 
     fun retry() {
@@ -580,7 +567,7 @@ class DashboardViewModel(
 
 data class SelectedCoordinate(val latitude: Double, val longitude: Double, val name: String?)
 
-private const val KEY_LAST_COORDINATE = "last_coordinate"
+private const val KEY_LAST_COORDINATE = ForecastSelection.KEY_LAST_COORDINATE
 
 internal object OpenMeteoModels {
     private val defaults = OpenMeteoModel.defaultModels.toSet()
