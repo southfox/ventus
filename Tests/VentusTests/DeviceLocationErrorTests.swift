@@ -16,7 +16,7 @@ final class DeviceLocationErrorTests: XCTestCase {
     func testSettingsLinkOnlyForLocationAccessMessages() {
         XCTAssertTrue(DeviceLocationError.isLocationMessage(DeviceLocationError.permissionDenied.errorDescription ?? ""))
         XCTAssertTrue(DeviceLocationError.isLocationMessage(DeviceLocationError.locationUnavailable.errorDescription ?? ""))
-        XCTAssertFalse(DeviceLocationError.isLocationMessage(DeviceLocationError.noWindguruSpot.errorDescription ?? ""))
+        XCTAssertFalse(DeviceLocationError.isLocationMessage(DeviceLocationError.noPlacemark.errorDescription ?? ""))
         XCTAssertFalse(DeviceLocationError.isLocationMessage("This location has no map position."))
     }
 

@@ -1457,14 +1457,12 @@ public struct WindguruForecastGridView: View {
 
     private func windColor(_ cell: GridCell) -> Color {
         let kilometersPerHour = cell.colorValue ?? cell.value
-        return profileColor(viewModel.userProfile?.windColor, value: kilometersPerHour)
-            ?? .cyan.opacity(min((kilometersPerHour ?? 0) / 80, 1) * 0.55)
+        return .cyan.opacity(min((kilometersPerHour ?? 0) / 80, 1) * 0.55)
     }
 
     private func gustColor(_ cell: GridCell) -> Color {
         let kilometersPerHour = cell.colorValue ?? cell.value
-        return profileColor(viewModel.userProfile?.windColor, value: kilometersPerHour)
-            ?? .mint.opacity(min((kilometersPerHour ?? 0) / 100, 1) * 0.65)
+        return .mint.opacity(min((kilometersPerHour ?? 0) / 100, 1) * 0.65)
     }
 
     private func temperatureColor(_ cell: GridCell) -> Color {
@@ -1472,52 +1470,18 @@ public struct WindguruForecastGridView: View {
         let celsius = cell.colorValue ?? (viewModel.temperatureUnit == .celsius
             ? displayedTemperature
             : (displayedTemperature - 32) * 5 / 9)
-        if let profileColor = profileColor(viewModel.userProfile?.temperatureColor, value: celsius) {
-            return profileColor
-        }
         let intensity = min(max((celsius + 10) / 40, 0), 1)
         return .yellow.opacity(0.08 + (intensity * 0.62))
     }
-    private func cloudColor(_ cell: GridCell) -> Color { profileColor(viewModel.userProfile?.cloudColor, value: cell.value) ?? .gray.opacity(min((cell.value ?? 0) / 100, 1) * 0.65) }
+    private func cloudColor(_ cell: GridCell) -> Color { .gray.opacity(min((cell.value ?? 0) / 100, 1) * 0.65) }
     private func precipitationColor(_ cell: GridCell) -> Color {
-        let profile = cell.usesAccumulatedPrecipitation
-            ? viewModel.userProfile?.precipitationColor
-            : viewModel.userProfile?.precip1Color
         let millimeters = cell.colorValue ?? cell.value
-        return profileColor(profile, value: millimeters) ?? .blue.opacity(min((millimeters ?? 0) / 5, 1) * 0.5)
+        return .blue.opacity(min((millimeters ?? 0) / 5, 1) * 0.5)
     }
-    private func humidityColor(_ cell: GridCell) -> Color { profileColor(viewModel.userProfile?.rhColor, value: cell.value) ?? .yellow.opacity(min((cell.value ?? 0) / 100, 1) * 0.4) }
-    private func pressureColor(_ cell: GridCell) -> Color { profileColor(viewModel.userProfile?.pressureColor, value: cell.value) ?? .clear }
-    private func waveColor(_ cell: GridCell) -> Color { profileColor(viewModel.userProfile?.waveHeightColor, value: cell.value) ?? .cyan.opacity(min((cell.value ?? 0) / 4, 1) * 0.5) }
-    private func wavePeriodColor(_ cell: GridCell) -> Color { profileColor(viewModel.userProfile?.wavePeriodColor, value: cell.value) ?? .clear }
-
-    private func profileColor(_ colors: [CustomColor]?, value: Double?) -> Color? {
-        guard let value, let colors, !colors.isEmpty else { return nil }
-        let palette = colors.compactMap { color -> (threshold: Double, color: CustomColor)? in
-            guard let threshold = Double(color.info ?? "") else { return nil }
-            return (threshold, color)
-        }
-        guard let selected = palette
-            .sorted(by: { $0.threshold < $1.threshold })
-            .last(where: { value >= $0.threshold }) ?? palette.min(by: { $0.threshold < $1.threshold }) else {
-            return nil
-        }
-        let red = Double(selected.color.red / 255)
-        let green = Double(selected.color.green / 255)
-        let blue = Double(selected.color.blue / 255)
-        let sourceOpacity = Double(selected.color.alpha)
-        let opacity: Double
-        if colorScheme == .dark {
-            let luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
-            opacity = luminance > 0.72
-                ? min(sourceOpacity, 0.30)
-                : min(sourceOpacity, 0.78)
-        } else {
-            opacity = sourceOpacity
-        }
-
-        return Color(red: red, green: green, blue: blue, opacity: opacity)
-    }
+    private func humidityColor(_ cell: GridCell) -> Color { .yellow.opacity(min((cell.value ?? 0) / 100, 1) * 0.4) }
+    private func pressureColor(_ cell: GridCell) -> Color { .clear }
+    private func waveColor(_ cell: GridCell) -> Color { .cyan.opacity(min((cell.value ?? 0) / 4, 1) * 0.5) }
+    private func wavePeriodColor(_ cell: GridCell) -> Color { .clear }
 
     private struct GridCell {
         let value: Double?
@@ -1640,11 +1604,10 @@ private struct WindguruForecastGridPreview: View {
     @StateObject private var viewModel: ForecastDashboardViewModel
 
     init() {
-        let mockup = ForecastWindguruMockup()
-        let models = mockup.dashboardPreviewForecasts
+        let models = ForecastPreviewData.forecasts
         self.models = models
         forecast = models.first
-        let viewModel = ForecastDashboardViewModel(forecastService: mockup, environment: .preview)
+        let viewModel = ForecastDashboardViewModel(environment: .preview)
         if let forecast = models.first {
             viewModel.usePreviewForecast(forecast, spotID: forecast.identifier ?? SavedMapLocationStore.primarySpotID, modelForecasts: models)
         }

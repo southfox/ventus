@@ -18,14 +18,11 @@ public struct VentusTutorialView: View {
 
     @Binding private var automaticallyShowsTutorial: Bool
     @State private var showsGuide = false
-    private let onLogin: () -> Void
 
     public init(
-        automaticallyShowsTutorial: Binding<Bool>,
-        onLogin: @escaping () -> Void = {}
+        automaticallyShowsTutorial: Binding<Bool>
     ) {
         _automaticallyShowsTutorial = automaticallyShowsTutorial
-        self.onLogin = onLogin
     }
 
     public var body: some View {
@@ -73,35 +70,6 @@ public struct VentusTutorialView: View {
                     }
                     .buttonStyle(.bordered)
                     .accessibilityHint("Illustrated chapters for every screen".localized)
-
-                    TutorialSection(title: "Windguru account".localized, symbol: "person.crop.circle", isFocusable: false) {
-                        Text("Signing in is optional. Use your existing Windguru username and password to access account-based features, including your Windguru favorites.".localized)
-                            .foregroundStyle(.secondary)
-
-                        Button("Sign in to Windguru".localized, systemImage: "person.crop.circle") {
-                            dismiss()
-                            onLogin()
-                        }
-                        .buttonStyle(.bordered)
-                    }
-
-                    TutorialSection(title: "Free and PRO".localized, symbol: "sparkles") {
-                        TutorialRow(
-                            symbol: "checkmark.circle.fill",
-                            title: "Without an account".localized,
-                            detail: "Browse locations and use Ventus’s Dashboard, Grid, Graph, Overview, weather details, units, and saved on-device locations.".localized
-                        )
-                        TutorialRow(
-                            symbol: "person.badge.key.fill",
-                            title: "Windguru regular account".localized,
-                            detail: "Sign in to bring your Windguru account and favorites into Ventus.".localized
-                        )
-                        TutorialRow(
-                            symbol: "star.circle.fill",
-                            title: "Windguru PRO account".localized,
-                            detail: "Adds forecasts for an exact map coordinate or your current location, plus additional forecast model sources where Windguru makes them available.".localized
-                        )
-                    }
 
                     Toggle("Don’t show this tutorial automatically again".localized, isOn: Binding(
                         get: { !automaticallyShowsTutorial },

@@ -147,7 +147,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         environment.analytics.configure()
         environment.syncRemoteConfig()
 #if os(iOS)
-        WatchAccountSync.shared.activate(credentialStore: environment.windguruCredentialStore)
+        WatchAccountSync.shared.activate()
 #endif
         ForecastAlertBackgroundRefresh.register()
         ForecastAlertBackgroundRefresh.schedule()

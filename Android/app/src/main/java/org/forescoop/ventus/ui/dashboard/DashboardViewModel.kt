@@ -22,7 +22,6 @@ import kotlinx.coroutines.launch
 import org.forescoop.ventus.VentusApplication
 import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.model.SpotForecast
-import org.forescoop.ventus.data.model.WindguruFineTune
 import org.forescoop.ventus.data.model.withMix
 import org.forescoop.ventus.R
 import org.forescoop.ventus.data.model.ForecastModel
@@ -72,7 +71,6 @@ class DashboardViewModel(
     private val accountManager = (application as VentusApplication).accountManager
     private val preferenceStore = PreferenceStore(application)
     private val _spotForecast = MutableStateFlow<SpotForecast?>(null)
-    private val fineTune get() = WindguruFineTune.load(getApplication())
     private val _selectedHour = MutableStateFlow<String?>(null)
     private val _error = MutableStateFlow<String?>(null)
     private val _loading = MutableStateFlow(true)
@@ -142,7 +140,7 @@ class DashboardViewModel(
     private val displayedForecast: StateFlow<SpotForecast?> = combine(
         _spotForecast, selectedModelIds, ForecastPrecipitationSettings.mixMode
     ) { forecast, ids, mode ->
-        forecast?.restrictedTo(ids, fineTune)?.withMix(fineTune, mode)
+        forecast?.restrictedTo(ids)?.withMix(mode)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val availableModels: StateFlow<List<ForecastModel>> = _spotForecast
@@ -156,7 +154,7 @@ class DashboardViewModel(
         viewModelScope.launch { preferenceStore.saveString(modelSelectionKey(forecast), value) }
     }
 
-    fun modelShares(forecast: SpotForecast): Map<String, Double> = forecast.modelShares(fineTune)
+    fun modelShares(forecast: SpotForecast): Map<String, Double> = forecast.modelShares()
 
     private fun modelSelectionKey(forecast: SpotForecast): String =
         "selected_models_${forecast.idSpot?.takeIf { it.isNotBlank() && it != "0" } ?: "coordinate"}"
@@ -293,7 +291,7 @@ class DashboardViewModel(
                 val password = accountManager.getPassword()()
                 
                 val loaded = repository.getForecastAllModels(spotId, username, password)
-                val forecast = loaded.withMix(fineTune)
+                val forecast = loaded.withMix()
                 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
@@ -345,7 +343,7 @@ class DashboardViewModel(
                     longitude = longitude,
                     username = username,
                     password = password
-                ).named(name).withMix(fineTune)
+                ).named(name).withMix()
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
                 rememberForecast(recentKey, forecast)
@@ -408,7 +406,7 @@ class DashboardViewModel(
                     longitude = location.longitude,
                     username = username,
                     password = password
-                ).withMix(fineTune)
+                ).withMix()
 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
@@ -444,7 +442,7 @@ class DashboardViewModel(
         val stored = withContext(Dispatchers.IO) { recentForecastStore.load(key) } ?: return false
         val age = System.currentTimeMillis() - stored.fetchedAtMillis
         if (age < 0 || age >= RemoteSettings.current.storedMaxAgeMillis) return false
-        val forecast = stored.value.withMix(fineTune)
+        val forecast = stored.value.withMix()
         _spotForecast.value = forecast
         _lastUpdatedAt.value = stored.fetchedAtMillis
         _error.value = null

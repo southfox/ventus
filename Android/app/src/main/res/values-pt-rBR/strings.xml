@@ -162,8 +162,8 @@
     <string name="models_select_one">Selecione pelo menos um modelo.</string>
     <string name="models_tap_done">Toque em Concluído para atualizar a previsão.</string>
     <string name="models_up_to_date">Sua seleção está atualizada.</string>
-    <string name="models_mix_explanation">O Ventus combina os modelos selecionados em uma única previsão com o ajuste padrão do Windguru. Cada hora é uma média ponderada dos modelos que têm um valor para essa hora. O Ventus usa esses pesos como o Windguru os define e não os altera.</string>
-    <string name="models_default_fine_tune">Ajuste padrão do Windguru</string>
+    <string name="models_mix_explanation">O Ventus combina os modelos selecionados em uma única previsão. Cada hora é a média dos modelos que têm um valor para essa hora, e todos os modelos contam igual.</string>
+    <string name="models_about_link">Sobre os modelos de previsão</string>
     <string name="models_selected_models">Modelos selecionados</string>
     <string name="models_share_footer">A participação é o peso de cada modelo nas horas mais próximas. As horas em que um modelo não tem valor são divididas entre os demais.</string>
     <string name="compare_models">Comparar modelos</string>
@@ -384,8 +384,8 @@
     <string name="settings_rain_agreement">Mostrar concordância dos modelos sobre chuva</string>
     <string name="settings_rain_mix">Chuva na combinação</string>
     <string name="settings_rain_mix_median">Mediana dos modelos</string>
-    <string name="settings_rain_mix_fine_tune">Ajuste fino do Windguru</string>
-    <string name="settings_rain_footer">A concordância dos modelos sobre chuva é a parcela dos modelos selecionados que preveem pelo menos 0,1 mm naquela hora. Não é uma probabilidade oficial de chuva. A mediana ignora a chuva prevista por apenas um ou dois modelos; o ajuste fino do Windguru pondera cada modelo como o resto da combinação. ≤ indica chuva prevista por apenas alguns modelos.</string>
+    <string name="settings_rain_mix_average">Média dos modelos</string>
+    <string name="settings_rain_footer">A concordância dos modelos sobre chuva é a parcela dos modelos selecionados que preveem pelo menos 0,1 mm naquela hora. Não é uma probabilidade oficial de chuva. A mediana ignora a chuva prevista por apenas um ou dois modelos; a média conta todos os modelos igualmente. ≤ indica chuva prevista por apenas alguns modelos.</string>
     <string name="precipitation_agreement_short">%1$d%% dos modelos</string>
     <string name="help_also_apple_title">Também em dispositivos Apple</string>
     <string name="help_also_apple_detail">O Ventus também está disponível para iPhone, iPad, Mac e Apple Watch, com as mesmas visualizações de previsão.</string>
@@ -471,7 +471,7 @@
     <string name="guide_models_2_title">Escolher modelos</string>
     <string name="guide_models_2_detail">Toque em Modelos de previsão, marque os modelos ou use Selecionar tudo ou Restaurar padrões e depois toque em Concluído. Cancelar descarta a alteração.</string>
     <string name="guide_models_3_title">Ventus Mix</string>
-    <string name="guide_models_3_detail">Com vários modelos escolhidos, o Ventus os combina em uma só previsão. Cada horário é uma média ponderada dos modelos com dados para esse horário, usando os pesos padrão do ajuste fino do Windguru.</string>
+    <string name="guide_models_3_detail">Com vários modelos selecionados, o Ventus os combina em uma única previsão. Cada hora é a média dos modelos com dados para essa hora, e todos os modelos contam igual.</string>
     <string name="guide_models_4_title">Concordância não é certeza</string>
     <string name="guide_models_4_detail">Modelos que concordam ainda podem errar, e um modelo que discorda pode acertar. Compare os modelos quando as condições importam.</string>
     <string name="guide_overview_1_title">Os dias num relance</string>
@@ -487,7 +487,7 @@
     <string name="guide_rain_3_title">Chuva de alguns modelos</string>
     <string name="guide_rain_3_detail">Quando a combinação está seca, mas alguns modelos preveem pelo menos 0,1 mm, a grade mostra ≤ e a maior dessas quantidades em cinza.</string>
     <string name="guide_rain_4_title">Ajustes de chuva</string>
-    <string name="guide_rain_4_detail">Nos Ajustes, Mostrar concordância dos modelos sobre chuva adiciona a parcela de modelos que preveem pelo menos 0,1 mm. Não é uma probabilidade de chuva. Chuva na combinação escolhe entre Mediana dos modelos e Ajuste fino do Windguru.</string>
+    <string name="guide_rain_4_detail">Nos Ajustes, Mostrar concordância dos modelos sobre chuva adiciona a parcela de modelos que preveem pelo menos 0,1 mm. Não é uma probabilidade de chuva. Chuva na combinação escolhe entre Mediana dos modelos e Média dos modelos.</string>
     <string name="guide_settings_1_title">Unidades</string>
     <string name="guide_settings_1_detail">Mude as unidades de temperatura, vento, pressão, precipitação, ondas e isoterma zero pelos rótulos no Painel e na Grade.</string>
     <string name="guide_settings_2_title">Aparência</string>

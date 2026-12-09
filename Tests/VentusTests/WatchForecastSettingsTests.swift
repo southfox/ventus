@@ -4,17 +4,18 @@ import XCTest
 final class WatchForecastSettingsTests: XCTestCase {
     private var defaults: UserDefaults!
     private var previous: UserDefaults!
+    private var suiteName = ""
 
     override func setUp() {
-        defaults = UserDefaults(suiteName: "WatchForecastSettingsTests")
-        defaults.removePersistentDomain(forName: "WatchForecastSettingsTests")
+        suiteName = "WatchForecastSettingsTests.\(UUID().uuidString)"
+        defaults = UserDefaults(suiteName: suiteName)
         previous = WatchForecastSettings.store
         WatchForecastSettings.store = defaults
     }
 
     override func tearDown() {
         WatchForecastSettings.store = previous
-        defaults.removePersistentDomain(forName: "WatchForecastSettingsTests")
+        defaults.removePersistentDomain(forName: suiteName)
     }
 
     func testRemembersTheLatestSelectionPerSpot() {
@@ -37,33 +38,10 @@ final class WatchForecastSettingsTests: XCTestCase {
     func testAppliesTheContextSentByThePhone() {
         WatchForecastSettings.remember(["3", "45"], forSpot: "64141")
         let context = WatchForecastSettings.contextValue()
-        defaults.removePersistentDomain(forName: "WatchForecastSettingsTests")
+        defaults.removePersistentDomain(forName: suiteName)
         WatchForecastSettings.apply(contextValue: context)
         XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "64141"), ["3", "45"])
         WatchForecastSettings.apply(contextValue: "invalid")
         XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "64141"), ["3", "45"])
     }
-
-    @MainActor
-    func testSigningInOrOutClearsTheSyncedSelections() {
-        let account = WindguruAccount(username: "", credentialStore: StubCredentials())
-        WatchForecastSettings.remember(["3", "45"], forSpot: "64141")
-        account.signIn(username: "someone", isProUser: false)
-        XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "64141"), [])
-        WatchForecastSettings.remember(["3", "45"], forSpot: "64141")
-        account.signOut()
-        XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "64141"), [])
-    }
-}
-
-private final class StubCredentials: WindguruCredentialStoring, @unchecked Sendable {
-    func activeUsername() -> String? { nil }
-    func saveActiveUsername(_ username: String) throws {}
-    func removeActiveUsername() {}
-    func activeProUser() -> Bool { false }
-    func saveActiveProUser(_ isProUser: Bool) throws {}
-    func removeActiveProUser() {}
-    func password(for username: String) -> String? { nil }
-    func save(password: String, for username: String) throws {}
-    func removePassword(for username: String) {}
 }

@@ -27,8 +27,8 @@ public struct AboutView: View {
 
                 LabeledContent("Created by", value: "Javier Fuchs")
                 LabeledContent("Version", value: versionDescription)
-                CreditLink(destination: URL(string: "mailto:javier.fuchs@gmail.com")!) {
-                    Label("javier.fuchs@gmail.com", systemImage: "envelope")
+                CreditLink(destination: URL(string: "mailto:admin@ventus.ar")!) {
+                    Label("admin@ventus.ar", systemImage: "envelope")
                 }
                 CreditLink(destination: VentusStoreLinks.website) {
                     Label("Ventus website", systemImage: "globe")

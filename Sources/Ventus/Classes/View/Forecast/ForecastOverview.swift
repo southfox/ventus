@@ -40,7 +40,7 @@ public struct ForecastOverview: View {
         showsLocationHeader: Bool = true,
         showsModelSummary: Bool = true,
         isCompact: Bool = false,
-        modelInfoURL: URL = URL(string: "https://www.windguru.cz/help.php?sec=models")!,
+        modelInfoURL: URL = URL(string: "https://open-meteo.com/en/docs")!,
         onSelectLocation: @escaping () -> Void,
         onSelectModel: @escaping () -> Void,
         onShowMap: @escaping () -> Void = {},
@@ -364,7 +364,7 @@ public struct ForecastOverview: View {
 }
 
 #Preview("Forecast overview") {
-    if let forecast = ForecastWindguruMockup().dashboardPreviewForecast {
+    if let forecast = ForecastPreviewData.forecast {
         ForecastOverview(
             forecast: forecast,
             selectedHour: "29",

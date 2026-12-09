@@ -166,8 +166,8 @@
     <string name="models_select_one">Select at least one model.</string>
     <string name="models_tap_done">Tap Done to update the forecast.</string>
     <string name="models_up_to_date">Your selection is up to date.</string>
-    <string name="models_mix_explanation">Ventus combines the selected models into one forecast with Windguru\'s default fine-tune. Each hour is a weighted average of the models that have a value for that hour. Ventus uses these weights as Windguru sets them and doesn\'t change them.</string>
-    <string name="models_default_fine_tune">Windguru\'s default fine-tune</string>
+    <string name="models_mix_explanation">Ventus combines the selected models into one forecast. Each hour is the average of the models that have a value for that hour, and every model counts the same.</string>
+    <string name="models_about_link">About the forecast models</string>
     <string name="models_selected_models">Selected models</string>
     <string name="models_share_footer">The share is each model\'s weight for the newest hours. Hours where a model has no value are shared among the others.</string>
     <string name="compare_models">Compare models</string>
@@ -380,8 +380,8 @@
     <string name="settings_rain_agreement">Show rain model agreement</string>
     <string name="settings_rain_mix">Rain in the mix</string>
     <string name="settings_rain_mix_median">Median of models</string>
-    <string name="settings_rain_mix_fine_tune">Windguru fine-tune</string>
-    <string name="settings_rain_footer">Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn\'t an official chance of rain. The median ignores rain that only one or two models forecast; the Windguru fine-tune weights each model like the rest of the mix. ≤ marks rain that only some models forecast.</string>
+    <string name="settings_rain_mix_average">Average of models</string>
+    <string name="settings_rain_footer">Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn\'t an official chance of rain. The median ignores rain that only one or two models forecast; the average counts every model the same. ≤ marks rain that only some models forecast.</string>
     <string name="precipitation_agreement_short">%1$d%% of models</string>
     <string name="help_also_apple_title">Also on Apple devices</string>
     <string name="help_also_apple_detail">Ventus is also available for iPhone, iPad, Mac and Apple Watch, with the same forecast views.</string>
@@ -467,7 +467,7 @@
     <string name="guide_models_2_title">Choose models</string>
     <string name="guide_models_2_detail">Tap Forecast models, check the models, or use Select all or Reset to defaults, then tap Done. Cancel discards the change.</string>
     <string name="guide_models_3_title">Ventus Mix</string>
-    <string name="guide_models_3_detail">With several models selected, Ventus combines them into one forecast. Each hour is a weighted average of the models with data for that hour, using Windguru\'s default fine-tune weights.</string>
+    <string name="guide_models_3_detail">With several models selected, Ventus combines them into one forecast. Each hour is the average of the models with data for that hour, and every model counts the same.</string>
     <string name="guide_models_4_title">Agreement isn\'t certainty</string>
     <string name="guide_models_4_detail">Models that agree can still be wrong, and a model that disagrees can be right. Compare the models when conditions matter.</string>
     <string name="guide_overview_1_title">Days at a glance</string>
@@ -483,7 +483,7 @@
     <string name="guide_rain_3_title">Rain from some models</string>
     <string name="guide_rain_3_detail">When the mix is dry but some models forecast at least 0.1 mm, the grid shows ≤ and the largest of those amounts in grey.</string>
     <string name="guide_rain_4_title">Rain settings</string>
-    <string name="guide_rain_4_detail">In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn\'t a chance of rain. Rain in the mix chooses Median of models or Windguru fine-tune.</string>
+    <string name="guide_rain_4_detail">In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn\'t a chance of rain. Rain in the mix chooses Median of models or Average of models.</string>
     <string name="guide_settings_1_title">Units</string>
     <string name="guide_settings_1_detail">Change units for temperature, wind, pressure, precipitation, waves and freezing level from their labels in Dashboard and Grid.</string>
     <string name="guide_settings_2_title">Look and feel</string>

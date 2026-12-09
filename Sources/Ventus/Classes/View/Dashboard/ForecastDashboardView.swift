@@ -11,8 +11,6 @@ public struct ForecastDashboardView: View {
     private enum DashboardSheet: String, Identifiable, Equatable {
         case spotPicker
         case modelPicker
-        case login
-        case favorites
         case forecastMap
         case weatherBackgroundSettings
         case tutorial
@@ -23,12 +21,8 @@ public struct ForecastDashboardView: View {
         var id: String { rawValue }
     }
 
-    private let forecastService: ForecastWindguruProtocol
     private let environment: AppEnvironment
     private let analytics: AnalyticsLogging
-    private let spotSearch: @MainActor (String) async throws -> SpotResult?
-    private let favoriteSpotsLoader: @MainActor (String, String) async throws -> SpotResult?
-    private let spotInfoLoader: @MainActor (String) async throws -> SpotInfo?
     private let usesPreviewForecast: Bool
 #if !os(macOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -40,7 +34,6 @@ public struct ForecastDashboardView: View {
     @Environment(\.dynamicTypeSize) private var deviceDynamicTypeSize
     @State private var selectedSpotID: String
     @State private var selectedCoordinate: SelectedForecastCoordinate?
-    @StateObject private var account: WindguruAccount
     @StateObject private var viewModel: ForecastDashboardViewModel
     @State private var windDirectionDisplayMode: WindDirectionDisplayMode = .arrow
     @State private var gridHourStep: Int
@@ -55,7 +48,6 @@ public struct ForecastDashboardView: View {
     @State private var preferredReadingSize: PreferredReadingSize
     @State private var showsDashboardModelComparison = false
     @State private var showsLocationTitle = false
-    @State private var favoriteMapLocations = [SavedMapLocation]()
     @State private var cachedSnapshot: SharedForecastSnapshot?
     @State private var forecastLoadTask: Task<Void, Never>?
     @StateObject private var networkConnection: NetworkConnectionMonitor
@@ -65,14 +57,12 @@ public struct ForecastDashboardView: View {
 #endif
 
     public init(
-        forecastService: ForecastWindguruProtocol = ForecastWindguruService(),
         initialViewMode: ForecastViewMode? = nil,
         initialWeatherBackgroundStyle: WeatherBackgroundStyle? = nil,
         previewForecast: SpotForecast? = nil,
         previewModelForecasts: [SpotForecast] = [],
         environment: AppEnvironment
     ) {
-        self.forecastService = forecastService
         self.environment = environment
         self.analytics = environment.analytics
         usesPreviewForecast = previewForecast != nil
@@ -89,7 +79,7 @@ public struct ForecastDashboardView: View {
         _appAppearanceMode = State(initialValue: environment.appAppearanceModeStore.load())
         _preferredReadingSize = State(initialValue: environment.preferredReadingSizeStore.load())
         let cachedSnapshot = environment.sharedForecastSnapshotStore.load()
-        let viewModel = ForecastDashboardViewModel(forecastService: forecastService, environment: environment)
+        let viewModel = ForecastDashboardViewModel(environment: environment)
         let restoredCurrentForecast: Bool
         if let previewForecast {
             viewModel.usePreviewForecast(previewForecast, spotID: initialSpotID, modelForecasts: previewModelForecasts)
@@ -107,10 +97,6 @@ public struct ForecastDashboardView: View {
         _viewModel = StateObject(wrappedValue: viewModel)
         _networkConnection = StateObject(wrappedValue: NetworkConnectionMonitor())
         _showsDashboardModelComparison = State(initialValue: false)
-        _account = StateObject(wrappedValue: WindguruAccount(credentialStore: environment.windguruCredentialStore))
-        spotSearch = { try await forecastService.searchSpots(byLocation: $0) }
-        favoriteSpotsLoader = { try await forecastService.favoriteSpots(withUsername: $0, password: $1) }
-        spotInfoLoader = { try await forecastService.spotInfo(bySpotId: $0) }
     }
 
     private var forecast: SpotForecast? { get { viewModel.forecast } nonmutating set { viewModel.forecast = newValue } }
@@ -141,10 +127,6 @@ public struct ForecastDashboardView: View {
 #endif
     }
 
-    private var isProUser: Bool {
-        account.isProUser && account.isAuthenticated
-    }
-
     private func sheetBinding(_ sheet: DashboardSheet) -> Binding<Bool> {
         Binding(
             get: { activeSheet == sheet },
@@ -164,7 +146,6 @@ public struct ForecastDashboardView: View {
             isShowingGraph: content == .graph,
             isShowingOverview: content == .overview,
             showsOverviewOption: ForecastViewMode.overview.isAvailable,
-            isLoggedIn: !account.username.isEmpty,
             onShowDashboard: { setContent(.dashboard) },
             onShowGrid: { setContent(.grid) },
             onShowGraph: { setContent(.graph) },
@@ -173,10 +154,7 @@ public struct ForecastDashboardView: View {
             onShowTutorial: { activeSheet = .tutorial },
             onShowGuide: { activeSheet = .guide },
             onShowHelp: { activeSheet = .help },
-            onShowAbout: { activeSheet = .about },
-            onShowAccount: { activeSheet = .login },
-            onShowFavorites: { activeSheet = .favorites },
-            onLogout: logout
+            onShowAbout: { activeSheet = .about }
         )
     }
 
@@ -197,16 +175,6 @@ public struct ForecastDashboardView: View {
                     tvMenuButton("Ventus Guide", symbol: "book") { presentTVMenuSheet(.guide) }
                     tvMenuButton("Help", symbol: "questionmark.circle") { presentTVMenuSheet(.help) }
                     tvMenuButton("About", symbol: "info.circle") { presentTVMenuSheet(.about) }
-
-                    Divider()
-
-                    if account.username.isEmpty {
-                        tvMenuButton("Login", symbol: "person.crop.circle") { presentTVMenuSheet(.login) }
-                    } else {
-                        tvMenuButton("Profile", symbol: "person.crop.circle") { presentTVMenuSheet(.login) }
-                        tvMenuButton("Favorites", symbol: "star") { presentTVMenuSheet(.favorites) }
-                        tvMenuButton("Logout", symbol: "rectangle.portrait.and.arrow.right", role: .destructive, action: logout)
-                    }
                 }
                 .frame(maxWidth: 700, alignment: .leading)
                 .padding(48)
@@ -256,31 +224,6 @@ public struct ForecastDashboardView: View {
         analytics.log(.viewModeChanged(mode.rawValue))
     }
 
-    private func logout() {
-        analytics.log(.logoutTapped)
-        account.signOut()
-        selectedSpotID = SavedMapLocationStore.primarySpotID
-        selectedCoordinate = nil
-        viewModel.resetSessionForecastState()
-        viewModel.clearPersistedSessionData()
-        favoriteMapLocations = []
-
-        applyDevicePreferences()
-
-        activeSheet = nil
-        startForecastLoad { await refreshForecast() }
-    }
-
-    private func startSession(username: String, isProUser: Bool) {
-        account.signIn(username: username, isProUser: isProUser)
-        viewModel.resetSessionForecastState()
-        activeSheet = nil
-        startForecastLoad {
-            await loadFavoriteMapLocations()
-            await loadPreferredForecast()
-        }
-    }
-
     public var body: some View {
         NavigationStack {
             Group {
@@ -296,8 +239,8 @@ public struct ForecastDashboardView: View {
                                 windSpeedUnit: $viewModel.windSpeedUnit,
                                 waveHeightUnit: $viewModel.waveHeightUnit,
                                 temperatureUnit: $viewModel.temperatureUnit,
-                                windColors: viewModel.userProfile?.windColor ?? [],
-                                temperatureColors: viewModel.userProfile?.temperatureColor ?? [],
+                                windColors: [],
+                                temperatureColors: [],
                                 hourStep: gridHourStep,
                                 showsLocationHeader: !usesGlobalLocationHeader,
                                 onSelectLocation: { activeSheet = .spotPicker },
@@ -440,23 +383,10 @@ public struct ForecastDashboardView: View {
 #endif
             .sheet(isPresented: sheetBinding(.spotPicker), onDismiss: {
                 refreshSavedMapLocations()
-                Task { await loadFavoriteMapLocations() }
             }) {
-                WindguruSpotPicker(
-                    forecastService: forecastService,
-                    account: account,
+                LocationPicker(
                     environment: environment,
-                    onSpotSelected: { spot in
-                        guard let spotId = spot.identifier else { return }
-                        activeSheet = nil
-                        startForecastLoad { await selectSpot(spotId) }
-                    },
                     onSpotIDSelected: { spotID in
-                        activeSheet = nil
-                        startForecastLoad { await selectSpot(spotID) }
-                    },
-                    onFavoriteSelected: { spot in
-                        guard let spotID = spot.identifier else { return }
                         activeSheet = nil
                         startForecastLoad { await selectSpot(spotID) }
                     },
@@ -479,11 +409,9 @@ public struct ForecastDashboardView: View {
                 let storedModelIDs = selectedModelIDsBySpot[forecastSpotID] ?? []
                 let selectedForecastModelIDs = shownModelIDs.isEmpty ? (storedModelIDs.isEmpty ? availableModelIDs : storedModelIDs) : shownModelIDs
                 ForecastModelPicker(
-                    forecastService: forecastService,
                     spotID: forecastSpotID,
                     selectedModelIDs: Set(selectedForecastModelIDs),
-                    usableModelIDs: Set(availableModelIDs),
-                    isProUser: isProUser
+                    usableModelIDs: Set(availableModelIDs)
                 ) { modelIDs in
                     activeSheet = nil
                     startForecastLoad {
@@ -495,40 +423,6 @@ public struct ForecastDashboardView: View {
                     }
                 }
             }
-            .sheet(isPresented: sheetBinding(.login)) {
-                WindguruLoginView(
-                    forecastService: forecastService,
-                    username: account.username,
-                    onLoggedIn: { username, isProUser in
-                        if username.isEmpty {
-                            logout()
-                            return
-                        }
-                        startSession(username: username, isProUser: isProUser)
-                    },
-                    onProfileLoaded: applyUserPreferences
-                )
-                .preferredReadingSize(preferredReadingSize)
-#if os(macOS)
-                .macSheetFrame(widthFraction: 0.4, minWidth: 520, heightFraction: 0.45, minHeight: 420)
-#endif
-            }
-            .sheet(isPresented: sheetBinding(.favorites), onDismiss: {
-                Task { await loadFavoriteMapLocations() }
-            }) {
-                WindguruFavoritesView(
-                    forecastService: forecastService,
-                    account: account,
-                    onSpotSelected: { spot in
-                        guard let spotID = spot.identifier else { return }
-                        activeSheet = nil
-                        startForecastLoad { await selectSpot(spotID) }
-                    }
-                )
-#if os(macOS)
-                .macSheetFrame(widthFraction: 0.45, minWidth: 560, heightFraction: 0.55, minHeight: 520)
-#endif
-            }
             .sheet(isPresented: sheetBinding(.weatherBackgroundSettings)) {
                 SettingsView(
                     weatherBackgroundStyle: $weatherBackgroundStyle,
@@ -538,8 +432,6 @@ public struct ForecastDashboardView: View {
                     appAppearanceMode: $appAppearanceMode,
                     preferredReadingSize: $preferredReadingSize,
                     gridHourStep: $gridHourStep,
-                    forecastService: forecastService,
-                    account: account,
                     environment: environment
                 )
                 // Keep Settings stable while its own reading-size controls
@@ -550,10 +442,7 @@ public struct ForecastDashboardView: View {
 #endif
             }
             .sheet(isPresented: sheetBinding(.tutorial)) {
-                VentusTutorialView(
-                    automaticallyShowsTutorial: $automaticallyShowsTutorial,
-                    onLogin: { activeSheet = .login }
-                )
+                VentusTutorialView(automaticallyShowsTutorial: $automaticallyShowsTutorial)
                 .preferredReadingSize(preferredReadingSize)
 #if os(tvOS)
                 .presentationSizing(.page)
@@ -591,13 +480,7 @@ public struct ForecastDashboardView: View {
             .onAppear(perform: presentInitialTutorialIfNeeded)
 #endif
             .sheet(isPresented: $showsInitialTutorial) {
-                VentusTutorialView(
-                    automaticallyShowsTutorial: $automaticallyShowsTutorial,
-                    onLogin: {
-                        showsInitialTutorial = false
-                        activeSheet = .login
-                    }
-                )
+                VentusTutorialView(automaticallyShowsTutorial: $automaticallyShowsTutorial)
                 .preferredReadingSize(preferredReadingSize)
 #if os(tvOS)
                 .presentationSizing(.page)
@@ -609,7 +492,6 @@ public struct ForecastDashboardView: View {
                     initialCoordinate: forecast?.location?.coordinate,
                     isSelectionEnabled: false,
                     savedLocations: savedMapLocations,
-                    favoriteLocations: favoriteMapLocations,
                     forecast: forecast,
                     selectedForecastHour: selectedHour,
                     environment: environment,
@@ -930,73 +812,8 @@ public struct ForecastDashboardView: View {
     }
 
     @MainActor
-    private func loadFavoriteMapLocations() async {
-        guard !account.username.isEmpty, let password = account.password else {
-            favoriteMapLocations = []
-            return
-        }
-
-        guard let spots = try? await favoriteSpotsLoader(account.username, password)?.allSpots else {
-            favoriteMapLocations = []
-            return
-        }
-
-        var locations = [SavedMapLocation]()
-        for spot in spots {
-            guard let spotID = spot.identifier,
-                  let info = try? await spotInfoLoader(spotID),
-                  let coordinate = info.location?.coordinate else { continue }
-            let location = SavedMapLocation(
-                name: spot.name?.isEmpty == false ? spot.name! : info.name ?? "Windguru spot",
-                coordinate: coordinate,
-                spotID: spotID,
-                placeDescription: spot.countryName ?? info.countryName
-            )
-            guard !locations.contains(where: { SavedMapLocationStore.isSameLocation($0, location) }) else { continue }
-            locations.append(location)
-        }
-        favoriteMapLocations = locations
-    }
-
-    private func reverseGeocodedSearchTerm(for location: CLLocation) async throws -> String? {
-        guard let request = MKReverseGeocodingRequest(location: location),
-              let mapItem = try await request.mapItems.first else {
-            return nil
-        }
-
-        return mapItem.addressRepresentations?.cityName
-            ?? mapItem.address?.shortAddress
-            ?? mapItem.address?.fullAddress
-    }
-
-    @MainActor
-    private func loadUserPreferences() async {
-        guard !account.username.isEmpty,
-              let password = account.password,
-              let user = await viewModel.loadUserProfile(username: account.username, password: password) else {
-            viewModel.applyPersistedUnitPreferences()
-            return
-        }
-        applyUserPreferences(user)
-    }
-
-    private func applyUserPreferences(_ user: User) {
-        account.update(profile: user)
-        viewModel.applyUserProfile(user)
-    }
-
-    private func applyDevicePreferences() {
-        viewModel.applyDeviceUnitPreferences()
-    }
-
-    @MainActor
     private func loadPreferredForecast() async {
         if environment.selectedSpotStore.usesCurrentLocation {
-            guard isProUser else {
-                environment.selectedSpotStore.saveUsesCurrentLocation(false)
-                await loadDefaultForecast()
-                return
-            }
             await loadCurrentLocationForecast()
             return
         }
@@ -1016,25 +833,13 @@ public struct ForecastDashboardView: View {
 
     @MainActor
     private func loadDefaultForecast() async {
-        let preferredSpotID: String
-        if !account.username.isEmpty,
-           let password = account.password,
-           let favoriteSpotID = try? await favoriteSpotsLoader(account.username, password)?.allSpots.first?.identifier {
-            preferredSpotID = favoriteSpotID
-        } else {
-            preferredSpotID = SavedMapLocationStore.primarySpotID
-        }
-        await loadForecast(spotId: preferredSpotID, modelIDs: [])
+        await loadForecast(spotId: SavedMapLocationStore.primarySpotID, modelIDs: [])
     }
 
     @MainActor
     private func loadCurrentLocationForecast(forceRefresh: Bool = false) async {
         do {
             let location = try await CurrentLocationProvider().location()
-            guard !account.username.isEmpty, account.password != nil else {
-                await loadDefaultForecast()
-                return
-            }
             let placeName = try? await resolvePlaceDescription(for: location)
             await loadForecast(coordinate: location.coordinate, locationName: placeName, forceRefresh: forceRefresh)
         } catch {
@@ -1056,8 +861,7 @@ public struct ForecastDashboardView: View {
             modelIDs: modelIDs,
             isChangingSpot: isChangingSpot,
             persistSelection: persistSelection,
-            forceRefresh: forceRefresh,
-            account: account
+            forceRefresh: forceRefresh
         )
         if didLoad, persistSelection {
             selectedSpotID = requestedSpotID
@@ -1097,9 +901,7 @@ public struct ForecastDashboardView: View {
 
     private func startInitialForecastLoad() {
         startForecastLoad {
-            await loadUserPreferences()
-            guard !Task.isCancelled else { return }
-            await loadFavoriteMapLocations()
+            viewModel.applyPersistedUnitPreferences()
             guard !Task.isCancelled else { return }
             await loadPreferredForecast()
         }
@@ -1239,8 +1041,7 @@ public struct ForecastDashboardView: View {
             coordinate: coordinate,
             locationName: locationName,
             modelIDs: modelIDs,
-            forceRefresh: forceRefresh,
-            account: account
+            forceRefresh: forceRefresh
         )
         if let forecast {
             VentusSpotlightIndexer.index(forecast: forecast, savedLocations: savedMapLocations)
@@ -1256,25 +1057,21 @@ public struct ForecastDashboardView: View {
 }
 
 #Preview("Preview") {
-    let mockup = ForecastWindguruMockup()
     ForecastDashboardView(
-        forecastService: mockup,
         initialViewMode: .dashboard,
         initialWeatherBackgroundStyle: .animated,
-        previewForecast: mockup.dashboardPreviewForecast,
-        previewModelForecasts: mockup.dashboardPreviewForecasts,
+        previewForecast: ForecastPreviewData.forecast,
+        previewModelForecasts: ForecastPreviewData.forecasts,
         environment: .preview
     )
 }
 
 #Preview("Forecast Dashboard · macOS", traits: .fixedLayout(width: 1_280, height: 900)) {
-    let mockup = ForecastWindguruMockup()
     ForecastDashboardView(
-        forecastService: mockup,
         initialViewMode: .dashboard,
         initialWeatherBackgroundStyle: .animated,
-        previewForecast: mockup.dashboardPreviewForecast,
-        previewModelForecasts: mockup.dashboardPreviewForecasts,
+        previewForecast: ForecastPreviewData.forecast,
+        previewModelForecasts: ForecastPreviewData.forecasts,
         environment: .preview
     )
 }

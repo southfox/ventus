@@ -6,11 +6,10 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PrecipitationMixTest {
-    private val equalWeights = WindguruFineTune(models = emptyList())
 
     @Test
     fun medianHidesASingleWetModelButKeepsItsCeiling() {
-        val mix = blendForecasts(models(0.4, 0.0, 0.0, 0.0, 0.0), equalWeights, PrecipitationMixMode.MEDIAN)!!
+        val mix = blendForecasts(models(0.4, 0.0, 0.0, 0.0, 0.0), PrecipitationMixMode.MEDIAN)!!
         assertEquals(0.0, mix.precipitationPerHour("0")!!, 1e-4)
         assertEquals(0.4, mix.precipitationCeilingPerHour("0")!!, 1e-4)
         val display = ForecastPrecipitationDisplay.make(mix.precipitationPerHour("0"), mix.precipitationCeilingPerHour("0"), PrecipitationUnit.MILLIMETERS)
@@ -19,15 +18,15 @@ class PrecipitationMixTest {
     }
 
     @Test
-    fun fineTuneAveragesEveryModel() {
-        val mix = blendForecasts(models(0.4, 0.0, 0.0, 0.0, 0.0), equalWeights, PrecipitationMixMode.FINE_TUNE)!!
+    fun averageModeAveragesEveryModel() {
+        val mix = blendForecasts(models(0.4, 0.0, 0.0, 0.0, 0.0), PrecipitationMixMode.AVERAGE)!!
         assertEquals(0.08, mix.precipitationPerHour("0")!!, 1e-4)
         assertEquals("0.1", ForecastPrecipitationDisplay.make(0.08, null, PrecipitationUnit.MILLIMETERS).text)
     }
 
     @Test
     fun missingModelsAreLeftOut() {
-        val mix = blendForecasts(models(0.6, null, null), equalWeights, PrecipitationMixMode.MEDIAN)!!
+        val mix = blendForecasts(models(0.6, null, null), PrecipitationMixMode.MEDIAN)!!
         assertEquals(0.6, mix.precipitationPerHour("0")!!, 1e-4)
         assertNull(mix.precipitationPerHour("3"))
     }
@@ -40,7 +39,7 @@ class PrecipitationMixTest {
                 TypeOfWeather.APCP.name to TimeWeather(mapOf("0" to amount))
             )))
         }
-        val mix = blendForecasts(sources, equalWeights, PrecipitationMixMode.MEDIAN)!!
+        val mix = blendForecasts(sources, PrecipitationMixMode.MEDIAN)!!
         assertEquals(0.0, mix.precipitationPerHour("0")!!, 1e-4)
         assertEquals(0.4, mix.precipitationCeilingPerHour("0")!!, 1e-4)
     }
@@ -76,7 +75,7 @@ class PrecipitationMixTest {
     @Test
     fun settingsDefaultToHiddenAgreementAndMedian() {
         assertEquals(PrecipitationMixMode.MEDIAN, PrecipitationMixMode.from(null))
-        assertEquals(PrecipitationMixMode.FINE_TUNE, PrecipitationMixMode.from("fineTune"))
+        assertEquals(PrecipitationMixMode.AVERAGE, PrecipitationMixMode.from("fineTune"))
         assertEquals(false, ForecastPrecipitationSettings.showsRainAgreement.value)
     }
 

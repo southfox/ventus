@@ -2,14 +2,14 @@ import Foundation
 
 public enum PrecipitationMixMode: String, CaseIterable, Identifiable, Sendable {
     case median
-    case fineTune
+    case average = "fineTune"
 
     public var id: Self { self }
 
     public var title: String {
         switch self {
         case .median: "Median of models"
-        case .fineTune: "Windguru fine-tune"
+        case .average: "Average of models"
         }
     }
 }

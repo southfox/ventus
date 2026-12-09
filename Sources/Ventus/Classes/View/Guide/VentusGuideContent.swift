@@ -171,7 +171,7 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
             [
                 .init(symbol: "cpu", title: "Atmospheric and marine", detail: "Atmospheric models forecast wind and weather; marine models forecast waves. The models offered depend on the location and your account."),
                 .init(symbol: "checklist", title: "Choose models", detail: "Tap Forecast models, select tiles, or use Select all or Reset to defaults, then tap Done. Cancel discards the change. The grid's model list has the same reset."),
-                .init(symbol: "circle.hexagongrid", title: "Ventus Mix", detail: "With several models selected, Ventus combines them into one forecast. Each hour is a weighted average of the models with data for that hour, using Windguru's default fine-tune weights."),
+                .init(symbol: "circle.hexagongrid", title: "Ventus Mix", detail: "With several models selected, Ventus combines them into one forecast. Each hour is the average of the models with data for that hour, and every model counts the same."),
                 .init(symbol: "exclamationmark.triangle", title: "Agreement isn't certainty", detail: "Models that agree can still be wrong, and a model that disagrees can be right. Compare the models when conditions matter."),
             ]
         case .overview:
@@ -185,7 +185,7 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
                 .init(symbol: "drop", title: "Amounts per hour", detail: "Rain is shown per hour, in millimeters or inches. Models that report three- or six-hour totals are spread evenly over those hours."),
                 .init(symbol: "minus", title: "Missing isn't zero", detail: "Ventus never fills missing rain data with 0: an hour without data simply has no value. Rain below 0.1 mm shows as <0.1."),
                 .init(symbol: "lessthanorequalto", title: "Rain from some models", detail: "When the mix is dry but some models forecast at least 0.1 mm, the grid shows ≤ and the largest of those amounts in grey."),
-                .init(symbol: "slider.horizontal.3", title: "Rain settings", detail: "In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn't a chance of rain. Rain in the mix chooses Median of models or Windguru fine-tune."),
+                .init(symbol: "slider.horizontal.3", title: "Rain settings", detail: "In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn't a chance of rain. Rain in the mix chooses Median of models or Average of models."),
             ]
         case .settings:
             [

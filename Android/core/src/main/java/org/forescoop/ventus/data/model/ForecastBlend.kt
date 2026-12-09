@@ -16,25 +16,16 @@ private val integerKeys = setOf(
 )
 private val compassNames = listOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW")
 
-fun fineTuneWeights(sources: List<ForecastModel>, fineTune: WindguruFineTune): List<Double> {
-    val stamps = sources.map { it.info?.initStamp ?: 0L }
-    val newest = stamps.maxOrNull() ?: 0L
-    val weights = sources.zip(stamps).map { (source, stamp) ->
-        val age = if (stamp > 0 && newest > 0) (newest - stamp) / 3_600.0 else 0.0
-        fineTune.weight(source.model, source.info?.modelName, age)
-    }
-    return if (weights.any { it > 0 }) weights else List(sources.size) { 1.0 }
-}
+fun mixWeights(sources: List<ForecastModel>): List<Double> = List(sources.size) { 1.0 }
 
 fun blendForecasts(
     sources: List<ForecastModel>,
-    fineTune: WindguruFineTune,
     precipitationMode: PrecipitationMixMode = ForecastPrecipitationSettings.mixMode.value
 ): Forecast? {
     val usable = sources.filter { it.model != MIX_MODEL_ID && it.info != null && it.info.initStamp > 0 }
     if (usable.size < 2) return null
     val base = usable.first().info ?: return null
-    val weights = fineTuneWeights(usable, fineTune)
+    val weights = mixWeights(usable)
     val hourMaps = usable.map { source ->
         val info = source.info ?: return@map emptyMap<String, String>()
         val delta = info.initStamp - base.initStamp
@@ -62,7 +53,7 @@ fun blendForecasts(
             val average = when (key) {
                 in directionKeys -> circularMean(samples)
                 in precipitationKeys -> (
-                    if (precipitationMode == PrecipitationMixMode.FINE_TUNE && total > 0) samples.sumOf { it.first * it.second } / total
+                    if (precipitationMode == PrecipitationMixMode.AVERAGE && total > 0) samples.sumOf { it.first * it.second } / total
                     else median(samples.map { it.first })
                 ).also { ceilings[hour] = samples.maxOf { it.first } }
                 else -> if (total > 0) samples.sumOf { it.first * it.second } / total else samples.map { it.first }.average()
@@ -84,12 +75,11 @@ fun blendForecasts(
 }
 
 fun SpotForecast.withMix(
-    fineTune: WindguruFineTune,
     precipitationMode: PrecipitationMixMode = ForecastPrecipitationSettings.mixMode.value
 ): SpotForecast {
     if (!RemoteSettings.current.ventusMixEnabled) return this
     val sources = forecasts.filter { it.model != MIX_MODEL_ID }
-    val mix = blendForecasts(sources, fineTune, precipitationMode) ?: return this
+    val mix = blendForecasts(sources, precipitationMode) ?: return this
     val selected = if (currentModel == null || currentModel == MIX_MODEL_ID || forecasts.none { it.model == MIX_MODEL_ID }) MIX_MODEL_ID else currentModel
     return SpotForecast(
         idSpot = idSpot, spotName = spotName, country = country, nickname = nickname,
@@ -123,7 +113,7 @@ private fun circularMean(samples: List<Pair<Double, Double>>): Double {
 private fun compassName(degrees: Double): String =
     compassNames[(((degrees % 360) + 360) % 360 / 22.5).roundToInt() % 16]
 
-fun SpotForecast.restrictedTo(modelIds: Set<String>, fineTune: WindguruFineTune): SpotForecast {
+fun SpotForecast.restrictedTo(modelIds: Set<String>): SpotForecast {
     val sources = forecasts.filter { it.model != MIX_MODEL_ID }
     val chosen = sources.filter { it.model in modelIds }
     if (chosen.isEmpty() || chosen.size == sources.size) return this
@@ -139,14 +129,14 @@ fun SpotForecast.restrictedTo(modelIds: Set<String>, fineTune: WindguruFineTune)
         tides = tides, tz = tz, currentModel = current, forecasts = chosen
     )
     if (chosen.size == 1) return restricted
-    val mixed = restricted.withMix(fineTune)
+    val mixed = restricted.withMix()
     return if (current != null && current != MIX_MODEL_ID) mixed.selectingModel(current) ?: mixed else mixed
 }
 
-fun SpotForecast.modelShares(fineTune: WindguruFineTune): Map<String, Double> {
+fun SpotForecast.modelShares(): Map<String, Double> {
     val sources = forecasts.filter { it.model != MIX_MODEL_ID && it.info != null }
     if (sources.size < 2) return emptyMap()
-    val weights = fineTuneWeights(sources, fineTune)
+    val weights = mixWeights(sources)
     val total = weights.sum()
     if (total <= 0) return emptyMap()
     return sources.zip(weights).mapNotNull { (source, weight) -> source.model?.let { it to weight / total } }.toMap()

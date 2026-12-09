@@ -10,8 +10,7 @@ import Foundation
 import SwiftUI
 
 /// Everything the app needs from an analytics/crash-reporting backend.
-/// View models take a conformer through their initializer (matching how
-/// `forecastService: ForecastWindguruProtocol` is already injected), and
+/// View models take a conformer through their initializer, and
 /// views read one from `@Environment(\.analytics)` — this is what makes
 /// `VentusFirebase` swappable for a spy/no-op in tests and previews instead
 /// of every call site being hardwired to Firebase.

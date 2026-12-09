@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct WatchForecastAlertFormView: View {
-    let forecastService: ForecastWindguruProtocol
     let existingAlert: ForecastAlert?
 
     @Environment(\.dismiss) private var dismiss
@@ -16,14 +15,12 @@ struct WatchForecastAlertFormView: View {
     @State private var draft: ForecastAlert
     @State private var isPresentingSpotPicker = false
     @State private var availableModels = [(identifier: String, name: String)]()
-    @State private var isLoadingModels = false
 
     private static let weekdayOrder: [(symbol: String, value: Int)] = [
         ("Mo", 2), ("Tu", 3), ("We", 4), ("Th", 5), ("Fr", 6), ("Sa", 7), ("Su", 1)
     ]
 
-    init(forecastService: ForecastWindguruProtocol, alert: ForecastAlert?) {
-        self.forecastService = forecastService
+    init(alert: ForecastAlert?) {
         existingAlert = alert
         var initial = alert ?? ForecastAlert(spotID: "", spotDisplayName: "")
         if initial.conditions.isEmpty { initial.conditions = [ForecastAlertCondition()] }
@@ -41,9 +38,7 @@ struct WatchForecastAlertFormView: View {
 
                 if !draft.spotID.isEmpty {
                     Section("Models") {
-                        if isLoadingModels {
-                            ProgressView()
-                        } else if availableModels.isEmpty {
+                        if availableModels.isEmpty {
                             Text("No models found.").font(.caption2).foregroundStyle(.secondary)
                         } else {
                             ForEach(availableModels, id: \.identifier) { model in
@@ -96,7 +91,6 @@ struct WatchForecastAlertFormView: View {
                 WatchLocationPicker(
                     locations: environment.watchLocationStore.load(),
                     selectedSpotID: draft.spotID,
-                    forecastService: forecastService,
                     select: { location in
                         selectSpot(location)
                         isPresentingSpotPicker = false
@@ -183,19 +177,13 @@ struct WatchForecastAlertFormView: View {
             availableModels = []
             return
         }
-        isLoadingModels = true
-        defer { isLoadingModels = false }
-        let forecast = try? await forecastService.forecast(bySpotId: draft.spotID, model: nil)
-        availableModels = (forecast?.forecasts ?? []).compactMap { model in
-            guard let identifier = model.model else { return nil }
-            return (identifier, model.forecast?.modelName ?? "Model \(identifier)")
-        }
+        availableModels = OpenMeteoModel.catalog.map { ($0.id, $0.name) }
     }
 }
 
 #if DEBUG
 #Preview("Add watch alert") {
-    WatchForecastAlertFormView(forecastService: ForecastWindguruMockup(), alert: nil)
+    WatchForecastAlertFormView(alert: nil)
 }
 #endif
 #endif

@@ -3,10 +3,9 @@ import XCTest
 
 final class PrecipitationMixTests: XCTestCase {
     private let initStamp = 1_796_018_400
-    private let equalWeights = WindguruFineTune(version: 1, ageScaleHours: 12, cutoffHours: 30, models: [])
 
     func testMedianHidesASingleWetModelButKeepsItsCeiling() throws {
-        let mix = try XCTUnwrap(SpotForecast.blended(models([0.4, 0, 0, 0, 0]), fineTune: equalWeights, precipitationMode: .median)?.forecast)
+        let mix = try XCTUnwrap(SpotForecast.blended(models([0.4, 0, 0, 0, 0]), precipitationMode: .median)?.forecast)
         XCTAssertEqual(try XCTUnwrap(mix.precipitationPerHour(hh: "0")), 0, accuracy: 0.0001)
         XCTAssertEqual(try XCTUnwrap(mix.precipitationCeilingPerHour(hh: "0")), 0.4, accuracy: 0.0001)
         let display = ForecastPrecipitationDisplay.make(
@@ -19,13 +18,13 @@ final class PrecipitationMixTests: XCTestCase {
     }
 
     func testFineTuneAveragesEveryModel() throws {
-        let mix = try XCTUnwrap(SpotForecast.blended(models([0.4, 0, 0, 0, 0]), fineTune: equalWeights, precipitationMode: .fineTune)?.forecast)
+        let mix = try XCTUnwrap(SpotForecast.blended(models([0.4, 0, 0, 0, 0]), precipitationMode: .average)?.forecast)
         XCTAssertEqual(try XCTUnwrap(mix.precipitationPerHour(hh: "0")), 0.08, accuracy: 0.0001)
         XCTAssertEqual(ForecastPrecipitationDisplay.make(millimetersPerHour: 0.08, unit: .millimeters).text, "0.1")
     }
 
     func testMissingModelsAreLeftOutOfTheMix() throws {
-        let mix = try XCTUnwrap(SpotForecast.blended(models([0.6, nil, nil]), fineTune: equalWeights, precipitationMode: .median)?.forecast)
+        let mix = try XCTUnwrap(SpotForecast.blended(models([0.6, nil, nil]), precipitationMode: .median)?.forecast)
         XCTAssertEqual(try XCTUnwrap(mix.precipitationPerHour(hh: "0")), 0.6, accuracy: 0.0001)
         XCTAssertNil(mix.precipitationPerHour(hh: "3"))
     }
@@ -33,7 +32,7 @@ final class PrecipitationMixTests: XCTestCase {
     func testThreeHourAmountsArePerHour() throws {
         let mix = try XCTUnwrap(SpotForecast.blended(
             [model("3", ["APCP": ["0": 1.2]]), model("45", ["APCP": ["0": 0.0]]), model("59", ["APCP": ["0": 0.0]])],
-            fineTune: equalWeights, precipitationMode: .median
+            precipitationMode: .median
         )?.forecast)
         XCTAssertEqual(try XCTUnwrap(mix.precipitationPerHour(hh: "0")), 0, accuracy: 0.0001)
         XCTAssertEqual(try XCTUnwrap(mix.precipitationCeilingPerHour(hh: "0")), 0.4, accuracy: 0.0001)
@@ -43,13 +42,13 @@ final class PrecipitationMixTests: XCTestCase {
     func testRestoredForecastUsesTheCurrentRainMix() throws {
         let sources = models([0.4, 0, 0, 0, 0])
         let cachedMedian = try XCTUnwrap(SpotForecast.blended(sources, precipitationMode: .median))
-        let restored = ForecastDashboardViewModel.restoredForecast(cachedMedian, modelForecasts: sources, precipitationMode: .fineTune)
-        let expected = try XCTUnwrap(SpotForecast.blended(sources, precipitationMode: .fineTune))
+        let restored = ForecastDashboardViewModel.restoredForecast(cachedMedian, modelForecasts: sources, precipitationMode: .average)
+        let expected = try XCTUnwrap(SpotForecast.blended(sources, precipitationMode: .average))
         XCTAssertEqual(try XCTUnwrap(restored.forecast?.precipitationPerHour(hh: "0")), try XCTUnwrap(expected.forecast?.precipitationPerHour(hh: "0")), accuracy: 0.0001)
         XCTAssertGreaterThan(try XCTUnwrap(restored.forecast?.precipitationPerHour(hh: "0")), 0)
 
         let single = sources[0]
-        XCTAssertTrue(ForecastDashboardViewModel.restoredForecast(single, modelForecasts: [single], precipitationMode: .fineTune) === single)
+        XCTAssertTrue(ForecastDashboardViewModel.restoredForecast(single, modelForecasts: [single], precipitationMode: .average) === single)
     }
 
     func testDisplayStates() {
@@ -88,8 +87,8 @@ final class PrecipitationMixTests: XCTestCase {
         store.removeObject(forKey: ForecastPrecipitationPreferences.mixModeKey)
         XCTAssertFalse(ForecastPrecipitationPreferences.showsRainAgreement)
         XCTAssertEqual(ForecastPrecipitationPreferences.mixMode, .median)
-        ForecastPrecipitationPreferences.mixMode = .fineTune
-        XCTAssertEqual(ForecastPrecipitationPreferences.mixMode, .fineTune)
+        ForecastPrecipitationPreferences.mixMode = .average
+        XCTAssertEqual(ForecastPrecipitationPreferences.mixMode, .average)
     }
 
     private func models(_ amounts: [Double?]) -> [SpotForecast] {

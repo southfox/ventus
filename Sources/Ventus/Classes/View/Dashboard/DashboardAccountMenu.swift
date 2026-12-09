@@ -14,7 +14,6 @@ struct DashboardAccountMenu: View {
     let isShowingGraph: Bool
     let isShowingOverview: Bool
     let showsOverviewOption: Bool
-    let isLoggedIn: Bool
     let onShowDashboard: () -> Void
     let onShowGrid: () -> Void
     let onShowGraph: () -> Void
@@ -24,9 +23,6 @@ struct DashboardAccountMenu: View {
     let onShowGuide: () -> Void
     let onShowHelp: () -> Void
     let onShowAbout: () -> Void
-    let onShowAccount: () -> Void
-    let onShowFavorites: () -> Void
-    let onLogout: () -> Void
 
     var body: some View {
         Menu {
@@ -50,17 +46,6 @@ struct DashboardAccountMenu: View {
             Button("Ventus Guide", systemImage: "book", action: onShowGuide)
             Button("Help", systemImage: "questionmark.circle", action: onShowHelp)
             Button("About", systemImage: "info.circle", action: onShowAbout)
-
-            Divider()
-
-            if isLoggedIn {
-                Button("Profile", systemImage: "person.crop.circle", action: onShowAccount)
-                Button("Favorites", systemImage: "star", action: onShowFavorites)
-                Divider()
-                Button("Logout", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive, action: onLogout)
-            } else {
-                Button("Login", systemImage: "person.crop.circle", action: onShowAccount)
-            }
         } label: {
             Label("Menu", systemImage: "line.3.horizontal")
                 .labelStyle(.iconOnly)
@@ -76,7 +61,6 @@ struct DashboardAccountMenu: View {
         isShowingGraph: false,
         isShowingOverview: false,
         showsOverviewOption: true,
-        isLoggedIn: true,
         onShowDashboard: {},
         onShowGrid: {},
         onShowGraph: {},
@@ -85,10 +69,7 @@ struct DashboardAccountMenu: View {
         onShowTutorial: {},
         onShowGuide: {},
         onShowHelp: {},
-        onShowAbout: {},
-        onShowAccount: {},
-        onShowFavorites: {},
-        onLogout: {}
+        onShowAbout: {}
     )
     .padding()
 }

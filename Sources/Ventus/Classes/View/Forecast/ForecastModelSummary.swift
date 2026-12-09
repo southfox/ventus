@@ -21,7 +21,7 @@ struct ForecastModelSummary: View {
     init(
         title: String,
         isActive: Bool = false,
-        modelInfoURL: URL = URL(string: "https://www.windguru.cz/help.php?sec=models")!,
+        modelInfoURL: URL = URL(string: "https://open-meteo.com/en/docs")!,
         models: [SpotForecast] = [],
         modelNamesByID: [String: String] = [:],
         onSelect: @escaping () -> Void
@@ -80,8 +80,7 @@ struct ForecastMixInfoView: View {
     }
 
     private var rows: [Row] {
-        let fineTune = WindguruFineTune.current
-        let weights = models.count > 1 ? fineTuneWeights(for: models, fineTune: fineTune) : []
+        let weights = models.count > 1 ? mixWeights(for: models) : []
         let total = weights.reduce(0, +)
         return models.enumerated().map { index, source in
             let name = source.model.flatMap { modelNamesByID[$0] } ?? source.forecast?.modelName ?? "Model \(source.model ?? "")"
@@ -101,13 +100,10 @@ struct ForecastMixInfoView: View {
             List {
                 if models.count > 1 {
                     Section {
-                        Text("Ventus combines the selected models into one forecast with Windguru's default fine-tune. Each hour is a weighted average of the models that have a value for that hour. Ventus uses these weights as Windguru sets them and doesn't change them.")
-                        explanation("square.grid.3x3", "Resolution", "Finer models count more: a 3 km model weighs about four times a 13 km one.")
-                        explanation("clock.arrow.circlepath", "Freshness", "Older runs count less. A run 12 hours behind the newest weighs half; after \(Int(WindguruFineTune.current.cutoffHours)) hours it is left out.")
-                        explanation("slider.horizontal.3", "Preference", "Windguru's own preference for each model, as set in its default fine-tune.")
+                        Text("Ventus combines the selected models into one forecast. Each hour is the average of the models that have a value for that hour, and every model counts the same.")
                         explanation("location.north.line", "Directions and rain", "Wind and wave directions are averaged as vectors. Rain uses the median of the models, and the highest value is kept as the maximum.")
                     } header: {
-                        Text("Windguru's default fine-tune")
+                        Text("Ventus Mix")
                     }
                 }
 
@@ -136,7 +132,7 @@ struct ForecastMixInfoView: View {
                     Text(models.count > 1 ? "Selected models" : "Forecast model")
                 } footer: {
                     if models.count > 1 {
-                        Text("The share is each model's weight for the newest hours. Hours where a model has no value are shared among the others.")
+                        Text("Each model has the same share. Hours where a model has no value are shared among the others.")
                             .fixedSize(horizontal: false, vertical: true)
                             .lineLimit(nil)
                     }
@@ -144,7 +140,7 @@ struct ForecastMixInfoView: View {
 
                 Section {
                     CreditLink(destination: modelInfoURL) {
-                        Label("About each model on windguru.cz", systemImage: "safari")
+                        Label("About each model on open-meteo.com", systemImage: "safari")
                     }
                 }
             }

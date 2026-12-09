@@ -255,7 +255,7 @@ fun SettingsScreen(
                     )
                     listOf(
                         PrecipitationMixMode.MEDIAN to R.string.settings_rain_mix_median,
-                        PrecipitationMixMode.FINE_TUNE to R.string.settings_rain_mix_fine_tune
+                        PrecipitationMixMode.AVERAGE to R.string.settings_rain_mix_average
                     ).forEach { (mode, resId) ->
                         SettingsOptionRow(
                             title = stringResource(resId),

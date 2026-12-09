@@ -31,8 +31,6 @@ public struct SettingsView: View {
     private var precipitationMixMode: PrecipitationMixMode = .median
 #if !os(watchOS)
     @Binding private var gridHourStep: Int
-    private let forecastService: ForecastWindguruProtocol
-    private let account: WindguruAccount
 #endif
 
 #if !os(watchOS)
@@ -44,8 +42,6 @@ public struct SettingsView: View {
         appAppearanceMode: Binding<AppAppearanceMode>,
         preferredReadingSize: Binding<PreferredReadingSize>,
         gridHourStep: Binding<Int>,
-        forecastService: ForecastWindguruProtocol,
-        account: WindguruAccount,
         environment: AppEnvironment
     ) {
         _weatherBackgroundStyle = weatherBackgroundStyle
@@ -55,8 +51,6 @@ public struct SettingsView: View {
         _appAppearanceMode = appAppearanceMode
         _preferredReadingSize = preferredReadingSize
         _gridHourStep = gridHourStep
-        self.forecastService = forecastService
-        self.account = account
         _notificationsEnabled = State(initialValue: environment.forecastSevereWeatherNotificationsStore.load())
         _moonPhasesEnabled = State(initialValue: ForecastMoonPreference.isEnabled)
     }
@@ -159,7 +153,7 @@ public struct SettingsView: View {
         .onChange(of: precipitationMixMode) { _, _ in
             NotificationCenter.default.post(name: ForecastPrecipitationPreferences.didChange, object: nil)
 #if os(iOS) && canImport(WatchConnectivity)
-            WatchAccountSync.shared.sendAccount()
+            WatchAccountSync.shared.sendSettings()
 #endif
         }
 #if !os(watchOS)
@@ -692,7 +686,7 @@ public struct SettingsView: View {
     }
 
     private var rainFooter: String {
-        "Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn't an official chance of rain. The median ignores rain that only one or two models forecast; the Windguru fine-tune weights each model like the rest of the mix. ≤ marks rain that only some models forecast.".localized
+        "Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn't an official chance of rain. The median ignores rain that only one or two models forecast; the average counts every model the same. ≤ marks rain that only some models forecast.".localized
     }
 
     @ViewBuilder
@@ -773,7 +767,7 @@ public struct SettingsView: View {
 #if !os(watchOS)
         if FeatureFlags.forecastAlerts {
             NavigationLink {
-                ForecastAlertsListView(forecastService: forecastService, account: account, environment: environment)
+                ForecastAlertsListView(environment: environment)
             } label: {
                 Label("Forecast Alerts".localized, systemImage: "bell.badge")
             }
@@ -814,8 +808,6 @@ public struct SettingsView: View {
         appAppearanceMode: .constant(.system),
         preferredReadingSize: .constant(.standard),
         gridHourStep: .constant(1),
-        forecastService: ForecastWindguruMockup(),
-        account: WindguruAccount(credentialStore: AppEnvironment.preview.windguruCredentialStore),
         environment: .preview
     )
 }

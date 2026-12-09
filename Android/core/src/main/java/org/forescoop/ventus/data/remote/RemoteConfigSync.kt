@@ -6,15 +6,15 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import org.forescoop.ventus.data.model.WindguruFineTune
+import java.io.File
 
 object RemoteConfigSync {
-    const val KEY_FINE_TUNE = "windguru_fine_tune"
     private const val PREFS = "remote_settings"
     private const val KEY_VALUES = "values"
 
     fun start(context: Context) {
         val appContext = context.applicationContext
+        File(appContext.filesDir, "WindguruFineTuneRemote.json").delete()
         val cached = RemoteSettings.parse(storedValues(appContext))
         RemoteSettings.current = cached
         RemoteSettings.publish(cached)
@@ -23,8 +23,6 @@ object RemoteConfigSync {
         }.getOrNull() ?: return
         val config = runCatching { FirebaseRemoteConfig.getInstance(app) }.getOrNull() ?: return
         config.fetchAndActivate().addOnCompleteListener {
-            val fineTune = config.getString(KEY_FINE_TUNE)
-            if (fineTune.isNotBlank()) WindguruFineTune.applyRemote(appContext, fineTune)
             val values = RemoteSettings.KEYS.associateWith { config.getString(it) }.filterValues { it.isNotBlank() }
             store(appContext, values)
             RemoteSettings.publish(RemoteSettings.current.withImmediateValues(RemoteSettings.parse(values)))

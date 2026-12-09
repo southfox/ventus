@@ -321,6 +321,7 @@ public extension SharedForecastSnapshot {
 public protocol SharedForecastSnapshotStoring: Sendable {
     func save(_ snapshot: SharedForecastSnapshot)
     func load() -> SharedForecastSnapshot?
+    func clear()
 }
 
 public final class SharedForecastSnapshotStore: SharedForecastSnapshotStoring {
@@ -345,5 +346,13 @@ public final class SharedForecastSnapshotStore: SharedForecastSnapshotStoring {
     public func load() -> SharedForecastSnapshot? {
         guard let fileURL, let data = try? Data(contentsOf: fileURL) else { return nil }
         return try? JSONDecoder().decode(SharedForecastSnapshot.self, from: data)
+    }
+
+    public func clear() {
+        guard let fileURL else { return }
+        try? FileManager.default.removeItem(at: fileURL)
+#if canImport(WidgetKit)
+        WidgetCenter.shared.reloadAllTimelines()
+#endif
     }
 }

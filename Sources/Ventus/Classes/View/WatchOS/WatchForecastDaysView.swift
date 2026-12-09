@@ -118,7 +118,7 @@ private struct WatchForecastDay: Identifiable {
 #Preview("Watch 10-day forecast") {
     NavigationStack {
         WatchForecastDaysView(
-            forecast: ForecastWindguruMockup().dashboardPreviewForecast,
+            forecast: ForecastPreviewData.forecast,
             temperatureUnit: .celsius,
             selectHour: { _ in }
         )

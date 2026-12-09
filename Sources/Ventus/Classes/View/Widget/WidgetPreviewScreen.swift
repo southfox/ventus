@@ -74,7 +74,7 @@ struct WidgetPreviewScreen: View {
 private struct WidgetPreviewScreenPreview: View {
     @ViewBuilder var body: some View {
         NavigationStack {
-            if let forecast = ForecastWindguruMockup().dashboardPreviewForecast {
+            if let forecast = ForecastPreviewData.forecast {
                 WidgetPreviewScreen(forecast: forecast, coordinateLocationName: nil, theme: .ocean)
             } else {
                 ContentUnavailableView("Preview forecast unavailable", systemImage: "exclamationmark.triangle")

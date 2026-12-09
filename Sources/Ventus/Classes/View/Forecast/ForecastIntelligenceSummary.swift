@@ -137,7 +137,7 @@ extension String {
 }
 
 #Preview("Forecast intelligence") {
-    if let forecast = ForecastWindguruMockup().dashboardPreviewForecast {
+    if let forecast = ForecastPreviewData.forecast {
         ForecastIntelligenceSummary(forecast: forecast, hour: "29")
             .padding()
             .modifier(VentusThemeModifier(theme: .ocean))

@@ -205,7 +205,7 @@ fun ForecastModelInfoSheet(
                         .clickable(role = Role.Button) { uriHandler.openUri(RemoteSettings.current.modelsHelpUrl) }
                         .padding(vertical = VentusSpacing.xs)
                 ) {
-                    Text(stringResource(R.string.models_default_fine_tune), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(R.string.models_about_link), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(VentusSpacing.xs))
                     Icon(Icons.Outlined.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
                 }

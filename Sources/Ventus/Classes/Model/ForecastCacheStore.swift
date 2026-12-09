@@ -40,6 +40,8 @@ protocol ForecastCacheStoring: Sendable {
     func loadRecent(for key: String) -> StoredRecentForecast?
     func pruneRecent(keeping limit: Int, maxAge: TimeInterval, now: Date)
     func clearRecent()
+    func recentForecasts() -> [SpotForecast]
+    func clearCurrent()
 }
 
 final class ForecastCacheStore: ForecastCacheStoring, @unchecked Sendable {
@@ -60,6 +62,14 @@ final class ForecastCacheStore: ForecastCacheStoring, @unchecked Sendable {
         } else {
             context.insert(ForecastCacheRecord(payload: payload, coordinateLocationName: coordinateLocationName))
         }
+        try? context.save()
+    }
+
+    func clearCurrent() {
+        let context = ModelContext(container)
+        (try? context.fetch(FetchDescriptor<ForecastCacheRecord>()))?
+            .filter { $0.key == "current" }
+            .forEach(context.delete)
         try? context.save()
     }
 
@@ -143,6 +153,16 @@ extension ForecastCacheStore {
         let context = ModelContext(container)
         recentRecords(in: context).forEach { context.delete($0) }
         try? context.save()
+    }
+
+    func recentForecasts() -> [SpotForecast] {
+        let context = ModelContext(container)
+        return recentRecords(in: context)
+            .sorted { $0.savedAt > $1.savedAt }
+            .compactMap { record in
+                (try? JSONDecoder().decode(RecentPayload.self, from: record.payload))
+                    .flatMap { ForecastCacheCodec.decode($0.forecast) }
+            }
     }
 
     private func recentRecords(in context: ModelContext) -> [ForecastCacheRecord] {

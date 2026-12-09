@@ -1,5 +1,5 @@
 //
-//  WindguruSpotPicker.swift
+//  LocationPicker.swift
 //  Ventus
 //
 //  Created by Javier on 23/07/2026.
@@ -10,25 +10,17 @@ import CoreLocation
 @preconcurrency import MapKit
 import SwiftUI
 
-public struct WindguruSpotPicker: View {
-    public enum Purpose {
-        case chooseLocation
-        case addFavorite
-    }
-
-    private let purpose: Purpose
-    let account: WindguruAccount
-    private var username: String { account.username }
-    private var isProUser: Bool { account.isProUser }
-    let onSpotSelected: (SpotOwner) -> Void
+public struct LocationPicker: View {
     let onSpotIDSelected: (String) -> Void
-    let onFavoriteSelected: (SpotOwner) -> Void
     let onCoordinateSelected: (CLLocationCoordinate2D, String?) -> Void
-    let onFavoriteAdded: () -> Void
+    private let savedMapLocationStore: SavedMapLocationStoring
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.appEnvironment) private var environment
-    @StateObject private var viewModel: WindguruSpotPickerViewModel
+    @State private var query = ""
+    @State private var isLoading = false
+    @State private var errorMessage: String?
+    @State private var savedLocations: [SavedMapLocation]
     @State private var showsMap = false
     @State private var mapCoordinateToShow: CLLocationCoordinate2D?
     @State private var locationToRename: SavedMapLocation?
@@ -41,49 +33,25 @@ public struct WindguruSpotPicker: View {
     @State private var filter: LocationFilter = .all
     @State private var showsManage = false
     @State private var placeResults = [PendingLocation]()
-    @State private var coordinatesBySpotID = [String: CLLocationCoordinate2D]()
     @State private var mapPosition: MapCameraPosition = .automatic
     @State private var isApplying = false
     @State private var usesSplitLayout = false
-    @State private var spotsQuery = ""
     @State private var currentLocation: PendingLocation?
     @FocusState private var isSearchFocused: Bool
     @State private var placesQuery = ""
-    @State private var isSearchingSpots = false
     @State private var isSearchingPlaces = false
     @State private var savesNewLocation = false
 
     public init(
-        forecastService: ForecastWindguruProtocol,
-        account: WindguruAccount,
         environment: AppEnvironment,
-        onSpotSelected: @escaping (SpotOwner) -> Void,
-        onSpotIDSelected: @escaping (String) -> Void = { _ in },
-        onFavoriteSelected: @escaping (SpotOwner) -> Void = { _ in },
-        onCoordinateSelected: @escaping (CLLocationCoordinate2D, String?) -> Void,
-        purpose: Purpose = .chooseLocation,
-        onFavoriteAdded: @escaping () -> Void = {}
+        onSpotIDSelected: @escaping (String) -> Void,
+        onCoordinateSelected: @escaping (CLLocationCoordinate2D, String?) -> Void
     ) {
-        _viewModel = StateObject(wrappedValue: WindguruSpotPickerViewModel(forecastService: forecastService, environment: environment))
-        self.purpose = purpose
-        self.account = account
-        self.onSpotSelected = onSpotSelected
+        savedMapLocationStore = environment.savedMapLocationStore
+        _savedLocations = State(initialValue: environment.savedMapLocationStore.load())
         self.onSpotIDSelected = onSpotIDSelected
-        self.onFavoriteSelected = onFavoriteSelected
         self.onCoordinateSelected = onCoordinateSelected
-        self.onFavoriteAdded = onFavoriteAdded
     }
-
-    private var query: String { get { viewModel.query } nonmutating set { viewModel.query = newValue } }
-    private var spots: [SpotOwner] { get { viewModel.spots } nonmutating set { viewModel.spots = newValue } }
-    private var favoriteSpots: [SpotOwner] { get { viewModel.favoriteSpots } nonmutating set { viewModel.favoriteSpots = newValue } }
-    private var isLoading: Bool { get { viewModel.isLoading } nonmutating set { viewModel.isLoading = newValue } }
-    private var isLoadingFavorites: Bool { get { viewModel.isLoadingFavorites } nonmutating set { viewModel.isLoadingFavorites = newValue } }
-    private var errorMessage: String? { get { viewModel.errorMessage } nonmutating set { viewModel.errorMessage = newValue } }
-    private var favoritesErrorMessage: String? { get { viewModel.favoritesErrorMessage } nonmutating set { viewModel.favoritesErrorMessage = newValue } }
-    private var favoriteIDsBeingRemoved: Set<String> { get { viewModel.favoriteIDsBeingRemoved } nonmutating set { viewModel.favoriteIDsBeingRemoved = newValue } }
-    private var favoriteIDsBeingAdded: Set<String> { get { viewModel.favoriteIDsBeingAdded } nonmutating set { viewModel.favoriteIDsBeingAdded = newValue } }
-    private var savedLocations: [SavedMapLocation] { get { viewModel.savedLocations } nonmutating set { viewModel.savedLocations = newValue } }
 
     private var lastSavedCoordinate: CLLocationCoordinate2D? { savedLocations.last?.coordinate }
 
@@ -110,16 +78,16 @@ public struct WindguruSpotPicker: View {
                 .onAppear { usesSplitLayout = isWide }
                 .onChange(of: isWide) { _, wide in usesSplitLayout = wide }
             }
-            .navigationTitle(purpose == .addFavorite ? "Add Favorite" : "Choose location")
+            .navigationTitle("Choose location")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $viewModel.query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search city, spot or ID"))
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search places"))
             .searchFocused($isSearchFocused)
 #else
-            .searchable(text: $viewModel.query, prompt: Text("Search city, spot or ID"))
+            .searchable(text: $query, prompt: Text("Search places"))
 #endif
             .onSubmit(of: .search) { Task { await submitSearchField() } }
-            .task(id: viewModel.query) { await searchAsYouType() }
+            .task(id: query) { await searchAsYouType() }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -129,13 +97,10 @@ public struct WindguruSpotPicker: View {
                         .labelStyle(.iconOnly)
                 }
             }
-            .sheet(isPresented: $showsManage, onDismiss: { Task { await loadFavorites() } }) {
+            .sheet(isPresented: $showsManage) {
                 manageSheet
             }
 #endif
-        }
-        .task {
-            await loadFavorites()
         }
 #if !os(tvOS)
         .task {
@@ -147,15 +112,11 @@ public struct WindguruSpotPicker: View {
             WindguruMapSpotPicker(initialCoordinate: lastSavedCoordinate) { coordinate in
                 showsMap = false
                 Task {
-                    if purpose == .addFavorite {
-                        await selectMapCoordinate(coordinate)
-                    } else {
-                        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-                        let name = (try? await placeDescription(for: location)) ?? "Selected map location"
-                        let place = PendingLocation(place: coordinate, name: name, subtitle: "")
-                        withAnimation(.easeInOut(duration: 0.15)) { pending = place }
-                        await focusMap(on: place)
-                    }
+                    let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+                    let name = (try? await placeDescription(for: location)) ?? "Selected map location"
+                    let place = PendingLocation(place: coordinate, name: name, subtitle: "")
+                    withAnimation(.easeInOut(duration: 0.15)) { pending = place }
+                    await focusMap(on: place)
                 }
             }
 #if os(macOS)
@@ -193,7 +154,7 @@ public struct WindguruSpotPicker: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 28) {
                 HStack {
-                    Text(purpose == .addFavorite ? "Add Favorite" : "Choose location")
+                    Text("Choose location")
                         .font(.title2.weight(.semibold))
                     Spacer()
                     Button(action: dismiss.callAsFunction) {
@@ -205,35 +166,26 @@ public struct WindguruSpotPicker: View {
                     .accessibilityLabel("Close")
                 }
 
-                if isProUser {
-                    Button("Use Current Location", systemImage: "location.fill") {
-                        Task { await searchCurrentLocation() }
-                    }
-                    .buttonStyle(.plain)
-                    .frame(height: 58)
-                    .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .disabled(isLoading)
-                } else {
-                    Text("Enter a Windguru spot ID, or sign in with Windguru PRO to use your current location.")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
+                Button("Use Current Location", systemImage: "location.fill") {
+                    Task { await searchCurrentLocation() }
                 }
+                .buttonStyle(.plain)
+                .frame(height: 58)
+                .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .disabled(isLoading)
 
-                if purpose == .chooseLocation {
-                    let locations = isProUser ? savedLocations : savedLocations.filter { $0.spotID != nil }
-                    if !locations.isEmpty {
-                        tvSectionTitle("Map locations")
-                        LazyVStack(spacing: 10) {
-                            ForEach(locations) { location in
-                                tvSavedLocationRow(location)
-                            }
+                if !savedLocations.isEmpty {
+                    tvSectionTitle("Map locations")
+                    LazyVStack(spacing: 10) {
+                        ForEach(savedLocations) { location in
+                            tvSavedLocationRow(location)
                         }
                     }
                 }
 
-                tvSectionTitle("Search Windguru spots")
+                tvSectionTitle("Search places")
                 HStack(spacing: 14) {
-                    TextField("City or spot", text: $viewModel.query)
+                    TextField("Place name", text: $query)
                         .textInputAutocapitalization(.words)
                         .onSubmit { Task { await submitSearch() } }
                         .padding(.horizontal, 18)
@@ -251,20 +203,19 @@ public struct WindguruSpotPicker: View {
                     .accessibilityLabel("Search")
                 }
 
-                if isLoading {
-                    ProgressView("Searching spots…")
+                if isLoading || isSearchingPlaces {
+                    ProgressView("Searching places…")
                 } else if let errorMessage {
                     ContentUnavailableView("Location unavailable", systemImage: "location.slash", description: Text(errorMessage))
-                } else if !spots.isEmpty {
-                    tvSectionTitle("Windguru spots")
+                } else if !discoveredPlaces.isEmpty {
+                    tvSectionTitle("Geographic places")
                     LazyVStack(spacing: 10) {
-                        ForEach(spots.indices, id: \.self) { index in
-                            let spot = spots[index]
+                        ForEach(discoveredPlaces, id: \.rowID) { place in
                             Button {
-                                clearCurrentLocationMode()
-                                Task { await selectSpot(spot) }
+                                guard let coordinate = place.coordinate else { return }
+                                Task { await selectMapCoordinate(coordinate) }
                             } label: {
-                                tvSpotRow(name: spot.displayName, subtitle: spot.countryName ?? "", symbol: "mappin.and.ellipse")
+                                tvSpotRow(name: place.title, subtitle: place.subtitle, symbol: "mappin.and.ellipse")
                             }
                             .buttonStyle(.plain)
                         }
@@ -291,7 +242,7 @@ public struct WindguruSpotPicker: View {
             tvSpotRow(name: location.displayName, subtitle: location.placeDescription ?? "", symbol: "mappin.and.ellipse")
         }
         .buttonStyle(.plain)
-        .disabled(isLoading || favoriteIDsBeingAdded.contains(location.spotID ?? ""))
+        .disabled(isLoading)
     }
 
     private func tvSpotRow(name: String, subtitle: String, symbol: String) -> some View {
@@ -318,7 +269,7 @@ public struct WindguruSpotPicker: View {
 
     private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var isSearching: Bool { !trimmedQuery.isEmpty }
-    private var visibleSavedLocations: [SavedMapLocation] { isProUser ? savedLocations : savedLocations.filter { $0.spotID != nil } }
+    private var visibleSavedLocations: [SavedMapLocation] { savedLocations }
 
     private var currentKey: String {
         if let coordinate = environment.selectedSpotStore.selectedCoordinate {
@@ -330,13 +281,11 @@ public struct WindguruSpotPicker: View {
     private var selectedKey: String { pending?.key ?? currentLocation?.key ?? currentKey }
     private var canApply: Bool { pending != nil && !isApplying }
 
-    private var favoriteKeys: Set<String> { Set(favoriteSpots.compactMap { $0.identifier.map(PendingLocation.spotKey) }) }
     private var savedKeys: Set<String> { Set(visibleSavedLocations.map { PendingLocation(saved: $0).key }) }
 
-    private enum SavedStatus { case favorite, mapLocation, new }
+    private enum SavedStatus { case mapLocation, new }
 
     private func status(of location: PendingLocation) -> SavedStatus {
-        if favoriteKeys.contains(location.key) { return .favorite }
         if savedKeys.contains(location.key) { return .mapLocation }
         return .new
     }
@@ -349,50 +298,31 @@ public struct WindguruSpotPicker: View {
         }
     }
 
-    private var favoriteMatches: [SpotOwner] {
-        favoriteSpots.filter {
-            ($0.name ?? "").localizedStandardContains(trimmedQuery)
-                || ($0.countryName ?? "").localizedStandardContains(trimmedQuery)
-                || ($0.identifier ?? "") == trimmedQuery
-        }
-    }
-
-    private var discoveredSpots: [SpotOwner] {
-        guard spotsQuery == trimmedQuery else { return [] }
-        let known = favoriteKeys.union(savedKeys)
-        return spots.filter { !known.contains(PendingLocation.spotKey($0.identifier ?? "")) }
-    }
-
     private var discoveredPlaces: [PendingLocation] {
         placesQuery == trimmedQuery ? placeResults : []
     }
 
-    private var isNumericQuery: Bool { trimmedQuery.allSatisfy(\.isNumber) }
-
     private var shownInBar: PendingLocation? {
-        guard purpose == .chooseLocation else { return nil }
-        return pending ?? currentLocation
+        pending ?? currentLocation
     }
 
     private var selectionList: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                if purpose == .chooseLocation {
-                    Picker("Show", selection: $filter) {
-                        ForEach(LocationFilter.allCases) { filter in
-                            Text(filter.title).tag(filter)
-                        }
+                Picker("Show", selection: $filter) {
+                    ForEach(LocationFilter.allCases) { filter in
+                        Text(filter.title).tag(filter)
                     }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
                 }
+                .pickerStyle(.segmented)
+                .labelsHidden()
                 if isSearching {
                     searchResults
                 } else {
                     browseContent
                 }
                 if isLoading {
-                    ProgressView(isSearching ? "Searching spots…" : "Finding your location…")
+                    ProgressView(isSearching ? "Searching places…" : "Finding your location…")
                         .frame(maxWidth: .infinity)
                 }
                 if let errorMessage, shownInBar == nil {
@@ -502,20 +432,15 @@ public struct WindguruSpotPicker: View {
     private func barCaption(for location: PendingLocation, status: SavedStatus) -> LocalizedStringKey {
         if status != .new { return "Selected location" }
         switch location.kind {
-        case .result: return "New Windguru spot"
         case .place: return "Geographic place"
         case .currentLocation: return "Current location"
-        case .saved, .favorite: return "Selected location"
+        case .saved: return "Selected location"
         }
     }
 
     @ViewBuilder
     private func statusLabel(_ status: SavedStatus) -> some View {
         switch status {
-        case .favorite:
-            Label("Saved favorite", systemImage: "star.fill")
-                .font(.caption)
-                .foregroundStyle(.secondary)
         case .mapLocation:
             Label("Saved location", systemImage: "bookmark.fill")
                 .font(.caption)
@@ -536,13 +461,7 @@ public struct WindguruSpotPicker: View {
     private func saveOption(for location: PendingLocation, status: SavedStatus) -> SaveOption? {
         guard status == .new, location.key == pending?.key else { return nil }
         switch location.kind {
-        case .result where !username.isEmpty && account.password != nil:
-            return SaveOption(
-                title: "Also save to Favorites",
-                symbol: "star",
-                footnote: "View this forecast without saving the location, or add it to your favorites."
-            )
-        case .place where isProUser:
+        case .place:
             return SaveOption(
                 title: "Also save to Map locations",
                 symbol: "bookmark",
@@ -563,20 +482,14 @@ public struct WindguruSpotPicker: View {
 
     @ViewBuilder
     private var quickActions: some View {
-        if isProUser {
-            HStack(spacing: 10) {
-                quickActionTile(title: "Current location", subtitle: "Use GPS", symbol: "location.fill") {
-                    Task { await searchCurrentLocation() }
-                }
-                .disabled(isLoading)
-                quickActionTile(title: "Pick on map", subtitle: "Any coordinate", symbol: "map") {
-                    showsMap = true
-                }
+        HStack(spacing: 10) {
+            quickActionTile(title: "Current location", subtitle: "Use GPS", symbol: "location.fill") {
+                Task { await searchCurrentLocation() }
             }
-        } else {
-            Text("Search a Windguru spot or type its ID. Sign in with Windguru PRO to use your current location or any coordinate.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            .disabled(isLoading)
+            quickActionTile(title: "Pick on map", subtitle: "Any coordinate", symbol: "map") {
+                showsMap = true
+            }
         }
     }
 
@@ -604,35 +517,30 @@ public struct WindguruSpotPicker: View {
 
     @ViewBuilder
     private var browseContent: some View {
-        if purpose == .addFavorite {
+        switch filter {
+        case .discover:
             quickActions
-        } else {
-            switch filter {
-            case .discover:
-                quickActions
-                VStack(alignment: .leading, spacing: 6) {
-                    Label("Discover new forecasts", systemImage: "globe")
-                        .font(.headline)
-                    Text("Search a city, a Windguru spot or its ID. Viewing a forecast doesn’t save the location.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.top, 4)
-            case .all:
-                quickActions
-                savedContent
-            case .favorites, .mapSpots:
-                savedContent
+            VStack(alignment: .leading, spacing: 6) {
+                Label("Discover new forecasts", systemImage: "globe")
+                    .font(.headline)
+                Text("Search a city or place. Viewing a forecast doesn’t save the location.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
+            .padding(.top, 4)
+        case .all:
+            quickActions
+            savedContent
+        case .mapSpots:
+            savedContent
         }
     }
 
     @ViewBuilder
     private var savedContent: some View {
-        let locations = filter == .favorites ? [] : visibleSavedLocations
-        let favorites = filter == .mapSpots ? [SpotOwner]() : favoriteSpots
+        let locations = visibleSavedLocations
         HStack {
-            Text("\(locations.count + favorites.count) saved locations")
+            Text("\(locations.count) saved locations")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Spacer()
@@ -647,22 +555,7 @@ public struct WindguruSpotPicker: View {
                     .contextMenu { savedLocationMenu(location) }
             }
         }
-        if filter != .mapSpots, isLoadingFavorites {
-            ProgressView("Loading favorites…").frame(maxWidth: .infinity)
-        } else if filter != .mapSpots, let favoritesErrorMessage {
-            Text(favoritesErrorMessage).font(.footnote).foregroundStyle(.secondary)
-        } else if !favorites.isEmpty {
-            sectionHeader("Favorites", symbol: "star", count: favorites.count)
-            ForEach(favorites, id: \.favoriteRowID) { spot in
-                locationRow(PendingLocation(favorite: spot), symbol: "star")
-                    .disabled(favoriteIDsBeingRemoved.contains(spot.identifier ?? ""))
-                    .contextMenu {
-                        Button("Remove from Favorites", systemImage: "star.slash", role: .destructive) {
-                            Task { await removeFavorite(spot) }
-                        }
-                    }
-            }
-        } else if locations.isEmpty, !isLoadingFavorites {
+        if locations.isEmpty {
             noMatches
         }
     }
@@ -672,11 +565,6 @@ public struct WindguruSpotPicker: View {
         if !location.isPrimaryLocation {
             Button("Rename", systemImage: "pencil") { beginRenaming(location) }
         }
-        if location.spotID != nil, !location.isPrimaryLocation {
-            Button("Move to Favorites", systemImage: "star") {
-                Task { await moveToFavorites(location) }
-            }
-        }
         if !location.isPrimaryLocation {
             Button("Delete", systemImage: "trash", role: .destructive) { delete(location) }
         }
@@ -684,40 +572,14 @@ public struct WindguruSpotPicker: View {
 
     @ViewBuilder
     private var searchResults: some View {
-        let includesLocal = purpose == .chooseLocation && filter != .discover
-        let includesRemote = purpose == .addFavorite || filter == .all || filter == .discover
-        let saved = includesLocal && filter != .favorites ? savedMatches.map(PendingLocation.init(saved:)) : []
-        let favorites = includesLocal && filter != .mapSpots ? favoriteMatches.map(PendingLocation.init(favorite:)) : []
-        let local = saved + favorites
-        let remoteSpots = includesRemote ? discoveredSpots.map(PendingLocation.init(result:)) : []
-        let places = includesRemote && purpose == .chooseLocation ? discoveredPlaces : []
-        let loadsSpots = includesRemote && isSearchingSpots
-        let loadsPlaces = includesRemote && purpose == .chooseLocation && isSearchingPlaces
+        let local = filter != .discover ? savedMatches.map(PendingLocation.init(saved:)) : []
+        let includesPlaces = filter == .all || filter == .discover
+        let places = includesPlaces ? discoveredPlaces : []
+        let loadsPlaces = includesPlaces && isSearchingPlaces
 
-        if includesRemote, isNumericQuery {
-            sectionHeader("Windguru spot ID", symbol: "number", count: nil)
-            Button {
-                Task { await chooseSpotID() }
-            } label: {
-                Label("Open spot #\(trimmedQuery)", systemImage: "arrow.up.right.circle")
-                    .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-                    .background(rowBackground(isSelected: false))
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(Color.accentColor)
-            .disabled(isLoading)
-        }
         if !local.isEmpty {
             sectionHeader(localSectionTitle, symbol: "bookmark", count: local.count)
             groupedRows(local)
-        }
-        if loadsSpots || !remoteSpots.isEmpty {
-            sectionHeader("Windguru spots", symbol: "globe", count: remoteSpots.count, isLoading: loadsSpots)
-            if !remoteSpots.isEmpty {
-                groupedRows(remoteSpots)
-            }
         }
         if loadsPlaces || !places.isEmpty {
             sectionHeader("Geographic places", symbol: "mappin.and.ellipse", count: places.count, isLoading: loadsPlaces)
@@ -725,14 +587,13 @@ public struct WindguruSpotPicker: View {
                 groupedRows(places)
             }
         }
-        if local.isEmpty, remoteSpots.isEmpty, places.isEmpty, !loadsSpots, !loadsPlaces, !isLoading, !(includesRemote && isNumericQuery) {
+        if local.isEmpty, places.isEmpty, !loadsPlaces, !isLoading {
             noMatches
         }
     }
 
     private var localSectionTitle: LocalizedStringKey {
         switch filter {
-        case .favorites: "Favorites"
         case .mapSpots: "Map locations"
         default: "Your locations"
         }
@@ -782,8 +643,6 @@ public struct WindguruSpotPicker: View {
     private func symbol(for location: PendingLocation) -> String {
         switch location.kind {
         case .saved: "mappin.circle"
-        case .favorite: "star"
-        case .result: "globe"
         case .place: "mappin.and.ellipse"
         case .currentLocation: "location"
         }
@@ -804,7 +663,7 @@ public struct WindguruSpotPicker: View {
     }
 
     private func compactRow(_ location: PendingLocation, showsDivider: Bool) -> some View {
-        let isSelected = purpose == .chooseLocation && location.key == selectedKey
+        let isSelected = location.key == selectedKey
         return HStack(spacing: 10) {
             Button {
                 choose(location)
@@ -813,7 +672,7 @@ public struct WindguruSpotPicker: View {
                     title: location.title,
                     subtitle: location.subtitle,
                     symbol: symbol(for: location),
-                    isFavorite: status(of: location) == .favorite,
+                    isFavorite: false,
                     isSelected: isSelected
                 )
                 .frame(maxHeight: .infinity)
@@ -837,7 +696,7 @@ public struct WindguruSpotPicker: View {
     }
 
     private func locationRow(_ location: PendingLocation, symbol: String) -> some View {
-        let isSelected = purpose == .chooseLocation && location.key == selectedKey
+        let isSelected = location.key == selectedKey
         return HStack(spacing: 12) {
             Button {
                 choose(location)
@@ -846,7 +705,7 @@ public struct WindguruSpotPicker: View {
                     title: location.title,
                     subtitle: location.subtitle,
                     symbol: symbol,
-                    isFavorite: status(of: location) == .favorite,
+                    isFavorite: false,
                     isSelected: isSelected
                 )
             }
@@ -866,7 +725,7 @@ public struct WindguruSpotPicker: View {
     private var mapPreview: some View {
         let shown = previewLocation ?? pending ?? currentLocation
         return Map(position: $mapPosition) {
-            if let shown, let coordinate = shown.coordinate ?? shown.spotID.flatMap({ coordinatesBySpotID[$0] }) {
+            if let shown, let coordinate = shown.coordinate {
                 Marker(shown.title, coordinate: coordinate)
             }
         }
@@ -903,33 +762,12 @@ public struct WindguruSpotPicker: View {
                 if !visibleSavedLocations.isEmpty {
                     Section("Map locations") {
                         ForEach(savedLocations) { location in
-                            if isProUser || location.spotID != nil {
-                                manageRow(location)
-                                    .deleteDisabled(location.isPrimaryLocation)
-                                    .moveDisabled(location.isPrimaryLocation)
-                            }
+                            manageRow(location)
+                                .deleteDisabled(location.isPrimaryLocation)
+                                .moveDisabled(location.isPrimaryLocation)
                         }
                         .onDelete(perform: delete)
                         .onMove(perform: move)
-                    }
-                }
-                if !favoriteSpots.isEmpty {
-                    Section("Favorites") {
-                        ForEach(favoriteSpots.indices, id: \.self) { index in
-                            let spot = favoriteSpots[index]
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(spot.name ?? spot.displayName)
-                                Text(PendingLocation(favorite: spot).subtitle)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            .contextMenu {
-                                Button("Remove from Favorites", systemImage: "star.slash", role: .destructive) {
-                                    Task { await removeFavorite(spot) }
-                                }
-                            }
-                        }
-                        .onDelete(perform: removeFavorites)
                     }
                 }
             }
@@ -962,25 +800,11 @@ public struct WindguruSpotPicker: View {
                     .labelStyle(.iconOnly)
                     .buttonStyle(.borderless)
             }
-            if location.spotID != nil, !location.isPrimaryLocation {
-                Button("Move \(location.name) to Favorites", systemImage: "star") {
-                    Task { await moveToFavorites(location) }
-                }
-                .labelStyle(.iconOnly)
-                .buttonStyle(.borderless)
-                .disabled(favoriteIDsBeingAdded.contains(location.spotID ?? ""))
-            }
         }
         .contextMenu { savedLocationMenu(location) }
     }
 
     private func choose(_ location: PendingLocation) {
-        if purpose == .addFavorite {
-            if case .result(let spot) = location.kind {
-                Task { await selectSpot(spot) }
-            }
-            return
-        }
         isSearchFocused = false
         if location.key != pending?.key {
             savesNewLocation = false
@@ -1008,7 +832,6 @@ public struct WindguruSpotPicker: View {
 
     @MainActor
     private func showCurrentLocationOnMap() async {
-        guard purpose == .chooseLocation else { return }
         let key = currentKey
         let location: PendingLocation
         if let coordinate = environment.selectedSpotStore.selectedCoordinate {
@@ -1023,17 +846,14 @@ public struct WindguruSpotPicker: View {
             }
         } else if let saved = savedLocations.first(where: { PendingLocation(saved: $0).key == key }) {
             location = PendingLocation(saved: saved)
-        } else if let favorite = favoriteSpots.first(where: { PendingLocation(favorite: $0).key == key }) {
-            location = PendingLocation(favorite: favorite)
         } else {
             let spotID = environment.selectedSpotStore.load()
-            guard let info = try? await viewModel.spotInfo(spotID), let coordinate = info.location?.coordinate else { return }
-            coordinatesBySpotID[spotID] = coordinate
+            guard let place = OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: savedLocations) else { return }
             location = PendingLocation(saved: SavedMapLocation(
-                name: info.name ?? "Windguru spot",
-                coordinate: coordinate,
+                name: place.name,
+                coordinate: CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude),
                 spotID: spotID,
-                placeDescription: info.countryName
+                placeDescription: place.region
             ))
         }
         currentLocation = location
@@ -1051,12 +871,7 @@ public struct WindguruSpotPicker: View {
 
     @MainActor
     private func coordinate(for location: PendingLocation) async -> CLLocationCoordinate2D? {
-        if let coordinate = location.coordinate { return coordinate }
-        guard let spotID = location.spotID else { return nil }
-        if let cached = coordinatesBySpotID[spotID] { return cached }
-        guard let coordinate = try? await viewModel.spotInfo(spotID)?.location?.coordinate else { return nil }
-        coordinatesBySpotID[spotID] = coordinate
-        return coordinate
+        location.coordinate
     }
 
     private func applyPending() {
@@ -1065,26 +880,11 @@ public struct WindguruSpotPicker: View {
         switch pending.kind {
         case .saved(let location):
             selectSavedLocation(location)
-        case .favorite(let spot):
-            clearCurrentLocationMode()
-            onFavoriteSelected(spot)
-        case .result(let spot):
-            clearCurrentLocationMode()
-            let savesFavorite = savesNewLocation && status(of: pending) == .new
-            Task {
-                if savesFavorite, let spotID = spot.identifier {
-                    guard await saveFavorite(spotID) else {
-                        isApplying = false
-                        return
-                    }
-                }
-                onSpotSelected(spot)
-            }
         case .currentLocation(let coordinate, let name):
             environment.selectedSpotStore.saveUsesCurrentLocation(true)
             onCoordinateSelected(coordinate, name)
         case .place(let coordinate, _):
-            let savesLocation = savesNewLocation && isProUser && status(of: pending) == .new
+            let savesLocation = savesNewLocation && status(of: pending) == .new
             Task {
                 if savesLocation {
                     await saveMapCoordinate(coordinate)
@@ -1100,9 +900,8 @@ public struct WindguruSpotPicker: View {
     private func searchAsYouType() async {
         let term = trimmedQuery
         errorMessage = nil
-        let runsRemote = term.count >= 2 && !term.allSatisfy(\.isNumber)
-        isSearchingSpots = runsRemote
-        isSearchingPlaces = runsRemote && purpose == .chooseLocation
+        let runsRemote = term.count >= 2
+        isSearchingPlaces = runsRemote
         guard runsRemote else { return }
         try? await Task.sleep(for: .milliseconds(350))
         guard !Task.isCancelled, term == trimmedQuery else { return }
@@ -1113,34 +912,18 @@ public struct WindguruSpotPicker: View {
     private func submitSearchField() async {
         let term = trimmedQuery
         guard !term.isEmpty else { return }
-        if term.allSatisfy(\.isNumber) {
-            await chooseSpotID()
-        } else {
-            isSearchingSpots = true
-            isSearchingPlaces = purpose == .chooseLocation
-            await runRemoteSearch(term)
-        }
+        isSearchingPlaces = true
+        await runRemoteSearch(term)
     }
 
     @MainActor
     private func runRemoteSearch(_ term: String) async {
-        if purpose == .chooseLocation {
-            Task { await searchPlaces(term) }
-        }
-        do {
-            let results = try await viewModel.searchSpots(term)?.allSpots ?? []
-            guard term == trimmedQuery else { return }
-            spots = results
-            spotsQuery = term
-        } catch {
-            guard term == trimmedQuery else { return }
-            spots = []
-            spotsQuery = term
-            if !(error is CancellationError), (error as? URLError)?.code != .cancelled {
-                errorMessage = error.localizedDescription
-            }
-        }
-        isSearchingSpots = false
+        await searchPlaces(term)
+    }
+
+    @MainActor
+    private func submitSearch() async {
+        await submitSearchField()
     }
 
     @MainActor
@@ -1162,114 +945,6 @@ public struct WindguruSpotPicker: View {
     }
 
     @MainActor
-    private func chooseSpotID() async {
-        guard purpose == .chooseLocation else {
-            await openSpotID()
-            return
-        }
-        let spotID = trimmedQuery
-        guard !spotID.isEmpty, spotID.allSatisfy(\.isNumber) else { return }
-        isLoading = true
-        errorMessage = nil
-        defer { isLoading = false }
-        do {
-            guard let info = try await viewModel.spotInfo(spotID),
-                  let spot = try SpotOwner(map: [
-                    "id_spot": spotID,
-                    "spotname": info.name ?? "Windguru spot",
-                    "country": info.countryName ?? ""
-                  ]) else { throw DeviceLocationError.noWindguruSpot }
-            if let coordinate = info.location?.coordinate {
-                coordinatesBySpotID[spotID] = coordinate
-            }
-            let location = favoriteSpots.first { $0.identifier == spotID }.map(PendingLocation.init(favorite:))
-                ?? savedLocations.first { $0.spotID == spotID }.map(PendingLocation.init(saved:))
-                ?? PendingLocation(result: spot)
-            choose(location)
-        } catch {
-            errorMessage = error.localizedDescription
-        }
-    }
-
-    @MainActor
-    private func saveFavorite(_ spotID: String) async -> Bool {
-        guard !username.isEmpty, let password = account.password else {
-            errorMessage = "Sign in to add Windguru favorites."
-            return false
-        }
-        favoriteIDsBeingAdded.insert(spotID)
-        defer { favoriteIDsBeingAdded.remove(spotID) }
-        do {
-            _ = try await viewModel.addFavorite(spotID: spotID, username: username, password: password)
-            return true
-        } catch {
-            errorMessage = "Couldn’t add this spot to Favorites."
-            return false
-        }
-    }
-
-    @MainActor
-    private func loadFavorites() async {
-        guard !username.isEmpty,
-              let password = account.password else {
-            return
-        }
-
-        isLoadingFavorites = true
-        favoritesErrorMessage = nil
-        defer { isLoadingFavorites = false }
-        do {
-            favoriteSpots = try await viewModel.favorites(username: username, password: password)?.allSpots ?? []
-        } catch {
-            favoritesErrorMessage = "Favorites are unavailable right now."
-        }
-    }
-
-    private func removeFavorites(at offsets: IndexSet) {
-        let spotsToRemove = offsets.map { favoriteSpots[$0] }
-        for spot in spotsToRemove {
-            Task { await removeFavorite(spot) }
-        }
-    }
-
-    @MainActor
-    private func removeFavorite(_ spot: SpotOwner) async {
-        guard let identifier = spot.identifier,
-              !username.isEmpty,
-              let password = account.password else {
-            return
-        }
-        favoriteIDsBeingRemoved.insert(identifier)
-        defer { favoriteIDsBeingRemoved.remove(identifier) }
-        do {
-            _ = try await viewModel.removeFavorite(spotID: identifier, username: username, password: password)
-            favoriteSpots.removeAll { $0.identifier == identifier }
-        } catch {
-            favoritesErrorMessage = "Couldn’t remove this favorite."
-        }
-    }
-
-    @MainActor
-    private func moveToFavorites(_ location: SavedMapLocation) async {
-        guard !location.isPrimaryLocation,
-              let spotID = location.spotID,
-              !username.isEmpty,
-              let password = account.password else {
-            return
-        }
-        favoriteIDsBeingAdded.insert(spotID)
-        defer { favoriteIDsBeingAdded.remove(spotID) }
-        do {
-            _ = try await viewModel.addFavorite(spotID: spotID, username: username, password: password)
-            savedLocations.removeAll { $0.id == location.id }
-            saveLocations()
-            await loadFavorites()
-        } catch {
-            favoritesErrorMessage = "Couldn’t add this spot to Favorites."
-        }
-    }
-
-    @MainActor
     private func searchCurrentLocation() async {
         isLoading = true
         errorMessage = nil
@@ -1277,86 +952,10 @@ public struct WindguruSpotPicker: View {
 
         do {
             let location = try await CurrentLocationProvider().location()
-            if purpose == .chooseLocation,
-               !username.isEmpty,
-               account.password != nil {
-                let placeName = try? await placeDescription(for: location)
-                let current = PendingLocation(currentLocation: location.coordinate, name: placeName)
-                withAnimation(.easeInOut(duration: 0.15)) { pending = current }
-                await focusMap(on: current)
-                return
-            }
-            guard let searchTerm = try await searchTerm(for: location) else {
-                throw DeviceLocationError.noPlacemark
-            }
-            query = searchTerm
-            spots = try await viewModel.searchSpots(searchTerm)?.allSpots ?? []
-            spotsQuery = searchTerm
-            guard let closestSpot = spots.first else { throw DeviceLocationError.noWindguruSpot }
-            if purpose == .chooseLocation {
-                environment.selectedSpotStore.saveUsesCurrentLocation(true)
-            }
-            await selectSpot(closestSpot)
-        } catch {
-            errorMessage = error.localizedDescription
-        }
-    }
-
-    @MainActor
-    private func search() async {
-        let searchTerm = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !searchTerm.isEmpty else { return }
-
-        isLoading = true
-        errorMessage = nil
-        defer { isLoading = false }
-
-        do {
-            let results = try await viewModel.searchSpots(searchTerm)?.allSpots ?? []
-            guard searchTerm == trimmedQuery else { return }
-            spots = results
-            spotsQuery = searchTerm
-        } catch {
-            guard searchTerm == trimmedQuery else { return }
-            spots = []
-            spotsQuery = searchTerm
-            errorMessage = error.localizedDescription
-        }
-    }
-
-    @MainActor
-    private func submitSearch() async {
-        await search()
-    }
-
-    @MainActor
-    private func openSpotID() async {
-        let spotID = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !spotID.isEmpty, spotID.allSatisfy(\.isNumber) else { return }
-        isLoading = true
-        errorMessage = nil
-        defer { isLoading = false }
-        do {
-            guard let info = try await viewModel.spotInfo(spotID) else { throw DeviceLocationError.noWindguruSpot }
-            if let coordinate = info.location?.coordinate {
-                appendSavedLocation(SavedMapLocation(
-                    name: info.name ?? "Windguru spot",
-                    coordinate: coordinate,
-                    spotID: spotID,
-                    placeDescription: info.countryName
-                ))
-            }
-            if purpose == .addFavorite {
-                guard let spot = try SpotOwner(map: [
-                    "id_spot": spotID,
-                    "spotname": info.name ?? "Windguru spot",
-                    "country": info.countryName ?? ""
-                ]) else { throw DeviceLocationError.noWindguruSpot }
-                await addFavorite(spot)
-            } else {
-                clearCurrentLocationMode()
-                onSpotIDSelected(spotID)
-            }
+            let placeName = try? await placeDescription(for: location)
+            let current = PendingLocation(currentLocation: location.coordinate, name: placeName)
+            withAnimation(.easeInOut(duration: 0.15)) { pending = current }
+            await focusMap(on: current)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -1377,120 +976,30 @@ public struct WindguruSpotPicker: View {
 
     @MainActor
     private func selectMapCoordinate(_ coordinate: CLLocationCoordinate2D) async {
-        if purpose == .chooseLocation, isProUser,
-           !username.isEmpty,
-           account.password != nil {
-            let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-            let placeName = try? await placeDescription(for: location)
-            clearCurrentLocationMode()
-            onCoordinateSelected(coordinate, placeName)
-            return
-        }
-        isLoading = true
-        errorMessage = nil
-        defer { isLoading = false }
-        do {
-            let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-            guard let term = try await searchTerm(for: location) else { throw DeviceLocationError.noPlacemark }
-            guard let spot = try await spotForMapCoordinate(coordinate, placeName: term) else {
-                throw DeviceLocationError.noWindguruSpot
-            }
-            clearCurrentLocationMode()
-            await selectSpot(spot)
-        } catch {
-            errorMessage = error.localizedDescription
-        }
+        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        let placeName = try? await placeDescription(for: location)
+        clearCurrentLocationMode()
+        onCoordinateSelected(coordinate, placeName)
     }
 
     @MainActor
     private func saveMapCoordinate(_ coordinate: CLLocationCoordinate2D) async {
-        var name = "Selected map location"
-        var resolvedPlaceDescription: String?
-        var spotID: String?
-        var savedCoordinate = coordinate
-        do {
-            let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-            resolvedPlaceDescription = try await placeDescription(for: location)
-            guard let term = try await searchTerm(for: location) else { return }
-            if let spot = try await spotForMapCoordinate(coordinate, placeName: term) {
-                name = spot.name ?? name
-                spotID = spot.identifier
-                resolvedPlaceDescription = spot.countryName ?? resolvedPlaceDescription
-                if let spotID,
-                   let spotCoordinate = try await viewModel.spotInfo(spotID)?.location?.coordinate {
-                    savedCoordinate = spotCoordinate
-                }
-            }
-        } catch {
-            // The coordinate remains usable even if a public spot cannot be resolved.
-        }
-        let isCoordinateOnly = spotID == nil || spotID == "0"
+        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        let resolvedPlaceDescription = try? await placeDescription(for: location)
         let savedLocation = SavedMapLocation(
-            name: isCoordinateOnly ? (resolvedPlaceDescription ?? name) : name,
-            coordinate: savedCoordinate,
-            spotID: isCoordinateOnly ? nil : spotID,
-            placeDescription: isCoordinateOnly ? nil : resolvedPlaceDescription
+            name: resolvedPlaceDescription ?? String(localized: "Selected map location"),
+            coordinate: coordinate,
+            spotID: nil,
+            placeDescription: nil
         )
         appendSavedLocation(savedLocation)
-
         clearCurrentLocationMode()
-        if let spotID, spotID != "0" {
-            onSpotIDSelected(spotID)
-        } else {
-            onCoordinateSelected(
-                savedLocation.coordinate,
-                savedLocation.placeDescription?.isEmpty == false
-                    ? savedLocation.placeDescription
-                    : savedLocation.name
-            )
-        }
+        onCoordinateSelected(savedLocation.coordinate, savedLocation.name)
     }
 
     @MainActor
     private func clearCurrentLocationMode() {
-        guard purpose == .chooseLocation else { return }
         environment.selectedSpotStore.saveUsesCurrentLocation(false)
-    }
-
-    @MainActor
-    private func selectSpot(_ spot: SpotOwner) async {
-        if purpose == .addFavorite {
-            await addFavorite(spot)
-            return
-        }
-#if os(tvOS)
-        if let identifier = spot.identifier,
-           let spotInfo = try? await viewModel.spotInfo(identifier),
-           let coordinate = spotInfo.location?.coordinate {
-            appendSavedLocation(SavedMapLocation(
-                name: spot.name ?? "Windguru spot",
-                coordinate: coordinate,
-                spotID: identifier,
-                placeDescription: spot.countryName
-            ))
-        }
-#endif
-        onSpotSelected(spot)
-    }
-
-    @MainActor
-    private func addFavorite(_ spot: SpotOwner) async {
-        guard let spotID = spot.identifier,
-              !username.isEmpty,
-              let password = account.password else {
-            errorMessage = "Sign in to add Windguru favorites."
-            return
-        }
-
-        favoriteIDsBeingAdded.insert(spotID)
-        defer { favoriteIDsBeingAdded.remove(spotID) }
-        do {
-            _ = try await viewModel.addFavorite(spotID: spotID, username: username, password: password)
-            onFavoriteAdded()
-            dismiss()
-        } catch {
-            errorMessage = "Couldn’t add this spot to Favorites."
-        }
     }
 
     private func beginRenaming(_ location: SavedMapLocation) {
@@ -1524,7 +1033,8 @@ public struct WindguruSpotPicker: View {
     }
 
     private func saveLocations() {
-        viewModel.saveLocations()
+        savedMapLocationStore.save(savedLocations)
+        savedLocations = savedMapLocationStore.load()
     }
 
     private func appendSavedLocation(_ location: SavedMapLocation) {
@@ -1533,70 +1043,19 @@ public struct WindguruSpotPicker: View {
         saveLocations()
     }
 
-    @MainActor
-    private func showMap(for spot: SpotOwner) async {
-        guard let spotID = spot.identifier,
-              let coordinate = try? await viewModel.spotInfo(spotID)?.location?.coordinate else {
-            errorMessage = "This favorite has no map location."
-            return
-        }
-        mapCoordinateToShow = coordinate
-    }
-
-    @MainActor
-    private func spotForMapCoordinate(
-        _ coordinate: CLLocationCoordinate2D,
-        placeName: String
-    ) async throws -> SpotOwner? {
-        let placeMatches = (try? await viewModel.searchSpots(placeName))?.allSpots ?? []
-        let matches: [SpotOwner]
-        if placeMatches.isEmpty {
-            let coordinateQuery = "\(coordinate.latitude),\(coordinate.longitude)"
-            matches = (try? await viewModel.searchSpots(coordinateQuery))?.allSpots ?? []
-        } else {
-            matches = placeMatches
-        }
-
-        var nearest: (spot: SpotOwner, distance: CLLocationDistance)?
-        for spot in matches.prefix(12) {
-            guard let spotID = spot.identifier,
-                  let spotCoordinate = try? await viewModel.spotInfo(spotID)?.location?.coordinate else {
-                continue
-            }
-            let distance = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-                .distance(from: CLLocation(latitude: spotCoordinate.latitude, longitude: spotCoordinate.longitude))
-            if nearest == nil || distance < nearest!.distance {
-                nearest = (spot, distance)
-            }
-        }
-        return nearest?.spot ?? bestSpot(in: matches, matching: placeName)
-    }
-
-    private func bestSpot(in spots: [SpotOwner], matching searchTerm: String) -> SpotOwner? {
-        let normalizedTerm = searchTerm.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return spots.first(where: {
-            $0.name?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == normalizedTerm
-        }) ?? spots.first
-    }
-
-    private func searchTerm(for location: CLLocation) async throws -> String? {
-        try await resolvePlaceSearchTerm(for: location)
-    }
-
     private func placeDescription(for location: CLLocation) async throws -> String? {
         try await resolvePlaceDescription(for: location)
     }
 }
 
 private enum LocationFilter: String, CaseIterable, Identifiable {
-    case all, favorites, mapSpots, discover
+    case all, mapSpots, discover
 
     var id: String { rawValue }
 
     var title: LocalizedStringKey {
         switch self {
         case .all: "All"
-        case .favorites: "Favorites"
         case .mapSpots: "Map spots"
         case .discover: "Discover"
         }
@@ -1606,8 +1065,6 @@ private enum LocationFilter: String, CaseIterable, Identifiable {
 private struct PendingLocation: Identifiable {
     enum Kind {
         case saved(SavedMapLocation)
-        case favorite(SpotOwner)
-        case result(SpotOwner)
         case currentLocation(CLLocationCoordinate2D, String?)
         case place(CLLocationCoordinate2D, String)
 
@@ -1625,8 +1082,6 @@ private struct PendingLocation: Identifiable {
     var rowID: String {
         switch kind {
         case .saved(let location): "saved:\(location.id)"
-        case .favorite: "favorite:\(key)"
-        case .result: "result:\(key)"
         case .currentLocation: "current:\(key)"
         case .place: "place:\(key):\(title)"
         }
@@ -1648,7 +1103,7 @@ private struct PendingLocation: Identifiable {
         let parts = location.name.split(separator: ",", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
         if hasSpot {
             title = location.name
-            subtitle = Self.detail([location.placeDescription, "#\(location.spotID!)"])
+            subtitle = location.placeDescription?.isEmpty == false ? location.placeDescription! : location.coordinateText
         } else {
             title = parts.first ?? location.name
             subtitle = parts.count > 1 ? parts[1] : location.coordinateText
@@ -1656,24 +1111,6 @@ private struct PendingLocation: Identifiable {
         coordinate = location.coordinate
         spotID = hasSpot ? location.spotID : nil
         kind = .saved(location)
-    }
-
-    init(favorite spot: SpotOwner) {
-        key = Self.spotKey(spot.identifier ?? "")
-        title = spot.name ?? spot.displayName
-        subtitle = Self.detail([spot.countryName, spot.identifier.map { "#\($0)" }])
-        coordinate = nil
-        spotID = spot.identifier
-        kind = .favorite(spot)
-    }
-
-    init(result spot: SpotOwner) {
-        key = Self.spotKey(spot.identifier ?? "")
-        title = spot.name ?? spot.displayName
-        subtitle = Self.detail([spot.countryName, spot.identifier.map { "#\($0)" }])
-        coordinate = nil
-        spotID = spot.identifier
-        kind = .result(spot)
     }
 
     init(currentLocation coordinate: CLLocationCoordinate2D, name: String?) {
@@ -1782,7 +1219,6 @@ final class CurrentLocationProvider: NSObject, @preconcurrency CLLocationManager
 enum DeviceLocationError: LocalizedError {
     case permissionDenied
     case noPlacemark
-    case noWindguruSpot
     case locationUnavailable
 
     var errorDescription: String? {
@@ -1790,7 +1226,6 @@ enum DeviceLocationError: LocalizedError {
         case .locationUnavailable: "Ventus couldn't get your current location. Check that Location Services are on for Ventus in System Settings.".localized
         case .permissionDenied: "Allow location access to use the Device's current location.".localized
         case .noPlacemark: "The current coordinate could not be resolved to a city.".localized
-        case .noWindguruSpot: "Windguru has no public spot matching this location.".localized
         }
     }
 
@@ -1818,12 +1253,10 @@ enum DeviceLocationError: LocalizedError {
     }
 }
 
-#Preview("Windguru spot picker") {
-    WindguruSpotPicker(
-        forecastService: ForecastWindguruMockup(),
-        account: WindguruAccount(credentialStore: AppEnvironment.preview.windguruCredentialStore),
+#Preview("Location picker") {
+    LocationPicker(
         environment: .preview,
-        onSpotSelected: { _ in },
+        onSpotIDSelected: { _ in },
         onCoordinateSelected: { _, _ in }
     )
 }
@@ -1835,6 +1268,3 @@ enum DeviceLocationError: LocalizedError {
 #endif
 #endif
 
-private extension SpotOwner {
-    var favoriteRowID: String { identifier ?? name ?? displayName }
-}

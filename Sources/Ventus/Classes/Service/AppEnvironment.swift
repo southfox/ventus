@@ -21,9 +21,7 @@ public final class AppEnvironment: Sendable {
     public let ventusForecastUnitStore: VentusForecastUnitStoring
     public let sharedForecastSnapshotStore: SharedForecastSnapshotStoring
     let forecastCacheStore: ForecastCacheStoring
-    public let windguruCredentialStore: WindguruCredentialStoring
     let severeWeatherNotifier: ForecastSevereWeatherNotifier
-    let fineTuneStore: WindguruFineTuneStore?
 
     /// An inert environment for previews and tests uses in-memory SwiftData
     /// containers, an ephemeral (not `.standard`) UserDefaults suite, a
@@ -46,9 +44,6 @@ public final class AppEnvironment: Sendable {
         let selectedSpotStore = SelectedWindguruSpotStore(container: persistence.mapLocationsContainer)
         let forecastAlertStore = ForecastAlertStore(container: persistence.alertsContainer)
         let forecastSevereWeatherNotificationsStore = ForecastSevereWeatherNotificationsStore(preferenceStore: preferenceStore)
-        let fineTuneStore = WindguruFineTuneStore(container: persistence.mapLocationsContainer)
-        fineTuneStore.activate()
-        self.fineTuneStore = fineTuneStore
 
         self.analytics = analytics
         self.selectedSpotStore = selectedSpotStore
@@ -73,7 +68,7 @@ public final class AppEnvironment: Sendable {
         self.ventusForecastUnitStore = VentusForecastUnitStore(defaults: groupDefaults)
         self.sharedForecastSnapshotStore = SharedForecastSnapshotStore()
         self.forecastCacheStore = ForecastCacheStore(container: persistence.mapLocationsContainer)
-        self.windguruCredentialStore = WindguruCredentialStore()
+        LegacyWindguruCredentials.removeAll()
     }
 
     init(preview: Void) {
@@ -106,17 +101,11 @@ public final class AppEnvironment: Sendable {
         self.ventusForecastUnitStore = VentusForecastUnitStore(defaults: ephemeralDefaults)
         self.sharedForecastSnapshotStore = NoOpSharedForecastSnapshotStore()
         self.forecastCacheStore = ForecastCacheStore(container: persistence.mapLocationsContainer)
-        self.windguruCredentialStore = NoOpWindguruCredentialStore()
-        self.fineTuneStore = nil
     }
 
     public func syncRemoteConfig() {
         guard let provider = analytics as? RemoteConfigProviding else { return }
-        let fineTuneStore = fineTuneStore
         Task.detached(priority: .utility) {
-            if let fineTuneStore {
-                fineTuneStore.applyRemote(await provider.fetchValue(forKey: "windguru_fine_tune"))
-            }
             VentusStoreLinks.applyRemoteLinks(await provider.fetchValue(forKey: "links"))
         }
     }
@@ -127,18 +116,7 @@ public final class AppEnvironment: Sendable {
 private final class NoOpSharedForecastSnapshotStore: SharedForecastSnapshotStoring {
     func save(_ snapshot: SharedForecastSnapshot) {}
     func load() -> SharedForecastSnapshot? { nil }
-}
-
-private final class NoOpWindguruCredentialStore: WindguruCredentialStoring {
-    func activeUsername() -> String? { nil }
-    func saveActiveUsername(_ username: String) throws {}
-    func removeActiveUsername() {}
-    func activeProUser() -> Bool { false }
-    func saveActiveProUser(_ isProUser: Bool) throws {}
-    func removeActiveProUser() {}
-    func password(for username: String) -> String? { nil }
-    func save(password: String, for username: String) throws {}
-    func removePassword(for username: String) {}
+    func clear() {}
 }
 
 private struct AppEnvironmentKey: EnvironmentKey {

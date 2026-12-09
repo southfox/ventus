@@ -26,18 +26,6 @@ android {
     }
 }
 
-val fineTuneAssets = layout.projectDirectory.dir("build/generated/fineTuneAssets").asFile.also { it.mkdirs() }
-val copyFineTune by tasks.registering(Copy::class) {
-    from(rootProject.file("../Sources/Ventus/Resources/WindguruFineTune.json"))
-    into(fineTuneAssets)
-}
-androidComponents {
-    onVariants { variant ->
-        variant.sources.assets?.addStaticSourceDirectory(fineTuneAssets.path)
-    }
-}
-tasks.named("preBuild") { dependsOn(copyFineTune) }
-
 dependencies {
     api(libs.androidx.core.ktx)
     api(libs.androidx.datastore.preferences)

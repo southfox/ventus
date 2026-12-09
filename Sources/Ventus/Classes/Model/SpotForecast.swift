@@ -51,7 +51,9 @@ public class SpotForecast: SpotInfo, @unchecked Sendable {
             }
             return try ForecastModel(map: ["model": model, "info": info, "gmt_hour_offset": gmtHourOffset])
         }
-        currentModel = forecasts.first(where: { $0.model == Model.defaultModel })?.model ?? forecasts.first?.model
+        let preferred = [Model.defaultModel] + OpenMeteoModel.defaultModels
+        currentModel = preferred.lazy.compactMap { id in self.forecasts.first(where: { $0.model == id })?.model }.first
+            ?? forecasts.first?.model
     }
     
     override public var description : String {
