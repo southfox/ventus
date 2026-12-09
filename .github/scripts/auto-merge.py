@@ -10,7 +10,6 @@ MERGER_JOBS = {"Auto-merge", "Update the Codex review status", "Merge when green
 IGNORED_CHECKS = re.compile(r"^(CodeQL|Analyze \(.*\)|github-advanced-security|Code scanning.*)$")
 PASSING = {"success", "skipped", "neutral"}
 OPT_OUT_LABEL = "no-automerge"
-PROTECTED_BRANCHES = {"dev", "master", "main"}
 WORKFLOW_PATH = ".github/workflows/"
 
 
@@ -118,30 +117,6 @@ def decide(pull, check_runs, own_ok, bases, codex=("success", ""), blockers=()):
     return "merge", "all checks passed, Codex found no major issues and there are no conflicts"
 
 
-def branch_to_delete(pull):
-    head = pull.get("head") or {}
-    ref = head.get("ref")
-    if not ref or ref in PROTECTED_BRANCHES:
-        return None
-    if head.get("repo") is None or head["repo"].get("full_name") != pull["base"]["repo"]["full_name"]:
-        return None
-    return ref
-
-
-def delete_branch(api, repo, pull):
-    ref = branch_to_delete(pull)
-    if not ref:
-        return None
-    try:
-        api.request("DELETE", f"/repos/{repo}/git/refs/heads/{ref}")
-        return ref
-    except urllib.error.HTTPError as error:
-        if error.code in (404, 422):
-            return ref
-        print(f"Could not delete branch {ref} ({error.code})")
-        return None
-
-
 def close_issues(api, repo, numbers, pull):
     closed, failed = [], []
     for number in numbers:
@@ -238,10 +213,7 @@ def main():
 
     linked = api.linked_issues(args.repo, pull)
     closed, failed = close_issues(api, args.repo, linked, pull)
-    deleted = delete_branch(api, args.repo, pull)
     lines = [f"Merged into `{pull['base']['ref']}`: {reason}."]
-    if deleted:
-        lines.append(f"Branch `{deleted}` deleted.")
     if closed:
         lines.append("Closed " + ", ".join(f"#{number}" for number in closed) + ".")
     if failed:
