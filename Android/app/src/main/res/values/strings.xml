@@ -176,7 +176,7 @@
     <string name="forecast_updating_a11y">Forecast is updating</string>
     <string name="forecast_update_unavailable_a11y">Forecast update unavailable. %1$s</string>
     <string name="current_location_unavailable">Could not retrieve current location</string>
-    <string name="current_location_pro_only">Current location forecasts are only available for PRO users. Please log in.</string>
+    <string name="location_saved_with_old_source">This location was saved with the old forecast source. Search for it again to add it back.</string>
     <string name="forecast_load_failed">The forecast couldn’t be loaded. Try again.</string>
     <string name="help_welcome">Welcome to Ventus</string>
     <string name="help_quick_guide">Quick guide</string>
@@ -323,7 +323,6 @@
     <string name="picker_filter_discover">Discover</string>
     <string name="picker_current_location">Current location</string>
     <string name="picker_use_gps">Use GPS</string>
-    <string name="picker_free_hint">Search a Windguru spot or type its ID. Sign in with Windguru PRO to use your current location or any coordinate.</string>
     <string name="picker_discover_title">Discover new forecasts</string>
     <string name="picker_discover_detail">Search a city, a Windguru spot or its ID. Viewing a forecast doesn’t save the location.</string>
     <string name="picker_manage">Manage</string>
@@ -334,10 +333,7 @@
     <string name="picker_rename">Rename</string>
     <string name="picker_move_to_favorites">Move to Favorites</string>
     <string name="picker_delete">Delete</string>
-    <string name="picker_spot_id">Windguru spot ID</string>
-    <string name="picker_open_spot">Open spot #%1$s</string>
     <string name="picker_your_locations">Your locations</string>
-    <string name="picker_windguru_spots">Windguru spots</string>
     <string name="picker_geographic_places">Geographic places</string>
     <string name="picker_no_matches">No matching locations</string>
     <string name="picker_no_matches_detail">Try another search or filter.</string>

@@ -173,7 +173,7 @@
     <string name="forecast_updating_a11y">El pronóstico se está actualizando</string>
     <string name="forecast_update_unavailable_a11y">No se pudo actualizar el pronóstico. %1$s</string>
     <string name="current_location_unavailable">No se pudo obtener la ubicación actual</string>
-    <string name="current_location_pro_only">Los pronósticos para la ubicación actual solo están disponibles para usuarios PRO. Inicia sesión.</string>
+    <string name="location_saved_with_old_source">Esta ubicación se guardó con la fuente de pronóstico anterior. Búscala de nuevo para volver a agregarla.</string>
     <string name="forecast_load_failed">No se pudo cargar el pronóstico. Inténtalo de nuevo.</string>
     <string name="help_welcome">Bienvenido a Ventus</string>
     <string name="help_quick_guide">Guía rápida</string>
@@ -326,7 +326,6 @@
     <string name="picker_filter_discover">Descubrir</string>
     <string name="picker_current_location">Ubicación actual</string>
     <string name="picker_use_gps">Usar GPS</string>
-    <string name="picker_free_hint">Busca un spot de Windguru o escribe su ID. Inicia sesión con Windguru PRO para usar tu ubicación actual o cualquier coordenada.</string>
     <string name="picker_discover_title">Descubre nuevos pronósticos</string>
     <string name="picker_discover_detail">Busca una ciudad, un spot de Windguru o su ID. Ver un pronóstico no guarda la ubicación.</string>
     <string name="picker_manage">Gestionar</string>
@@ -337,10 +336,7 @@
     <string name="picker_rename">Renombrar</string>
     <string name="picker_move_to_favorites">Mover a Favoritos</string>
     <string name="picker_delete">Eliminar</string>
-    <string name="picker_spot_id">ID de spot de Windguru</string>
-    <string name="picker_open_spot">Abrir spot #%1$s</string>
     <string name="picker_your_locations">Tus ubicaciones</string>
-    <string name="picker_windguru_spots">Spots de Windguru</string>
     <string name="picker_geographic_places">Lugares geográficos</string>
     <string name="picker_no_matches">No hay ubicaciones coincidentes</string>
     <string name="picker_no_matches_detail">Prueba otra búsqueda u otro filtro.</string>

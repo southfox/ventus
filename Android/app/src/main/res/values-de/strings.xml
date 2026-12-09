@@ -171,7 +171,7 @@
     <string name="forecast_updating_a11y">Vorhersage wird aktualisiert</string>
     <string name="forecast_update_unavailable_a11y">Vorhersage-Aktualisierung nicht verfügbar. %1$s</string>
     <string name="current_location_unavailable">Der aktuelle Standort konnte nicht ermittelt werden</string>
-    <string name="current_location_pro_only">Vorhersagen für den aktuellen Standort gibt es nur für PRO-Nutzer. Bitte melde dich an.</string>
+    <string name="location_saved_with_old_source">Dieser Ort wurde mit der alten Vorhersagequelle gespeichert. Suche ihn erneut, um ihn wieder hinzuzufügen.</string>
     <string name="forecast_load_failed">Die Vorhersage konnte nicht geladen werden. Versuche es erneut.</string>
     <string name="help_welcome">Willkommen bei Ventus</string>
     <string name="help_quick_guide">Kurzanleitung</string>
@@ -322,7 +322,6 @@
     <string name="picker_filter_discover">Entdecken</string>
     <string name="picker_current_location">Aktueller Standort</string>
     <string name="picker_use_gps">GPS verwenden</string>
-    <string name="picker_free_hint">Suche einen Windguru-Spot oder gib seine ID ein. Melde dich mit Windguru PRO an, um deinen Standort oder beliebige Koordinaten zu nutzen.</string>
     <string name="picker_discover_title">Neue Vorhersagen entdecken</string>
     <string name="picker_discover_detail">Suche eine Stadt, einen Windguru-Spot oder seine ID. Das Ansehen einer Vorhersage speichert den Ort nicht.</string>
     <string name="picker_manage">Verwalten</string>
@@ -333,10 +332,7 @@
     <string name="picker_rename">Umbenennen</string>
     <string name="picker_move_to_favorites">Zu Favoriten verschieben</string>
     <string name="picker_delete">Löschen</string>
-    <string name="picker_spot_id">Windguru-Spot-ID</string>
-    <string name="picker_open_spot">Spot #%1$s öffnen</string>
     <string name="picker_your_locations">Deine Orte</string>
-    <string name="picker_windguru_spots">Windguru-Spots</string>
     <string name="picker_geographic_places">Geografische Orte</string>
     <string name="picker_no_matches">Keine passenden Orte</string>
     <string name="picker_no_matches_detail">Versuche eine andere Suche oder einen anderen Filter.</string>

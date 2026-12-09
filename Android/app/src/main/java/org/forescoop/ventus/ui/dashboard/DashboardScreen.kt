@@ -68,7 +68,6 @@ import org.forescoop.ventus.VentusApplication
 import org.forescoop.ventus.data.model.*
 import org.forescoop.ventus.data.model.precipitationAgreement
 import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
-import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.*
 import org.forescoop.ventus.ui.theme.SystemCyan
 import org.forescoop.ventus.util.LocationTracker
@@ -83,7 +82,7 @@ private fun rememberDashboardViewModel(): DashboardViewModel {
         DashboardViewModel(
             application, 
             application.analytics, 
-            WindguruRepository(application.windguruService),
+            application.openMeteoRepository,
             LocationTracker(application)
         )
     })
@@ -429,7 +428,7 @@ fun DashboardScreen(
 @Composable
 internal fun ForecastUnavailable(message: String? = null, onRetry: () -> Unit, onSearch: () -> Unit) {
     if (message != null) {
-        val networkMessage = "${stringResource(UiR.string.cant_reach_windguru)}. ${stringResource(UiR.string.check_connection_try_again)}"
+        val networkMessage = "${stringResource(UiR.string.cant_reach_forecast_service)}. ${stringResource(UiR.string.check_connection_try_again)}"
         ForecastOfflineView(onRetry = onRetry, onSearch = onSearch, errorMessage = message.takeIf { it != networkMessage })
     } else {
         ForecastEmptyView(onRetry = onRetry, onSearch = onSearch, message = message)

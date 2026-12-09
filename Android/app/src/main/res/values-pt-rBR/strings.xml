@@ -172,7 +172,7 @@
     <string name="forecast_updating_a11y">A previsão está sendo atualizada</string>
     <string name="forecast_update_unavailable_a11y">Atualização da previsão indisponível. %1$s</string>
     <string name="current_location_unavailable">Não foi possível obter a localização atual</string>
-    <string name="current_location_pro_only">Previsões para a localização atual estão disponíveis apenas para usuários PRO. Faça login.</string>
+    <string name="location_saved_with_old_source">Este local foi salvo com a fonte de previsão anterior. Pesquise-o novamente para adicioná-lo de volta.</string>
     <string name="forecast_load_failed">Não foi possível carregar a previsão. Tente novamente.</string>
     <string name="help_welcome">Bem-vindo ao Ventus</string>
     <string name="help_quick_guide">Guia rápido</string>
@@ -326,7 +326,6 @@
     <string name="picker_filter_discover">Descobrir</string>
     <string name="picker_current_location">Localização atual</string>
     <string name="picker_use_gps">Usar GPS</string>
-    <string name="picker_free_hint">Busque um spot do Windguru ou digite o ID. Entre com o Windguru PRO para usar sua localização ou qualquer coordenada.</string>
     <string name="picker_discover_title">Descubra novas previsões</string>
     <string name="picker_discover_detail">Busque uma cidade, um spot do Windguru ou o ID. Ver uma previsão não salva o local.</string>
     <string name="picker_manage">Gerenciar</string>
@@ -337,10 +336,7 @@
     <string name="picker_rename">Renomear</string>
     <string name="picker_move_to_favorites">Mover para Favoritos</string>
     <string name="picker_delete">Excluir</string>
-    <string name="picker_spot_id">ID do spot do Windguru</string>
-    <string name="picker_open_spot">Abrir spot #%1$s</string>
     <string name="picker_your_locations">Seus locais</string>
-    <string name="picker_windguru_spots">Spots do Windguru</string>
     <string name="picker_geographic_places">Lugares geográficos</string>
     <string name="picker_no_matches">Nenhum local correspondente</string>
     <string name="picker_no_matches_detail">Tente outra busca ou outro filtro.</string>

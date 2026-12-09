@@ -3,7 +3,7 @@
     <string name="accessibility_rain_label">pluie %1$.1f millimètres</string>
     <string name="accessibility_temp_label">température %1$d degrés Celsius</string>
     <string name="accessibility_wind_label">vent %1$d nœuds</string>
-    <string name="cant_reach_windguru">Impossible de joindre Windguru</string>
+    <string name="cant_reach_forecast_service">Impossible de joindre le service de prévisions</string>
     <string name="check_connection_try_again">Vérifiez votre Wi-Fi ou vos données mobiles, puis réessayez.</string>
     <string name="forecast_date_hour">Date et heure de prévision</string>
     <string name="forecast_date_hour_hint">Utilisez précédent et suivant, ou ouvrez la liste pour choisir une heure de prévision.</string>
