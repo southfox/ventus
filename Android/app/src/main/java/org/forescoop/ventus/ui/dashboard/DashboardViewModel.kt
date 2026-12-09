@@ -222,7 +222,7 @@ class DashboardViewModel(
             if (requested == null && lastCoordinate != null) {
                 loadForecastForCoordinate(lastCoordinate.latitude, lastCoordinate.longitude, lastCoordinate.name)
             } else {
-                loadForecast(requested ?: lastSpotId ?: ForecastSelection.DEFAULT_SPOT)
+                loadForecast(requested ?: ForecastSelection.knownSpotId(preferenceStore, lastSpotId))
             }
         }
     }

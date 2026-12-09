@@ -135,4 +135,12 @@ private actor PerModelProvider: ForecastProviding {
     }
 
     func searchPlaces(_ query: String) async throws -> [ForecastLocation] { [] }
+
+    func testUnknownSavedPlacesFallBackToTheDefaultCity() {
+        let saved = SavedMapLocation(name: "Home", coordinate: CLLocationCoordinate2D(latitude: -38.0, longitude: -57.5), spotID: "533502")
+        XCTAssertEqual(OpenMeteoSpotLoader.knownSpotID("64141"), SavedMapLocationStore.primarySpotID)
+        XCTAssertEqual(OpenMeteoSpotLoader.knownSpotID("533502", savedLocations: [saved]), "533502")
+        XCTAssertEqual(OpenMeteoSpotLoader.knownSpotID("tarifa"), "tarifa")
+        XCTAssertEqual(OpenMeteoSpotLoader.knownSpotID("-38.0055, -57.5426"), "-38.0055, -57.5426")
+    }
 }

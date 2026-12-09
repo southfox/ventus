@@ -48,4 +48,12 @@ class LocationPickerRulesTest {
         assertEquals("-41.1335, -71.3103", PendingLocation.Saved(saved).subtitle)
         assertEquals("Chubut", PendingLocation.Saved(SavedLocation("x", spotId = "9", placeDescription = "Chubut")).subtitle)
     }
+
+    @Test
+    fun savedPlacesWithoutCoordinatesNeedAKnownCity() {
+        assertTrue(LocationPickerRules.canLocate(SavedLocation("Tarifa", spotId = "tarifa")))
+        assertTrue(LocationPickerRules.canLocate(SavedLocation("Point", spotId = "-38.0055, -57.5426")))
+        assertTrue(LocationPickerRules.canLocate(SavedLocation("Home", latitude = -38.0, longitude = -57.5, spotId = "533502")))
+        assertFalse(LocationPickerRules.canLocate(SavedLocation("Old", spotId = "64141")))
+    }
 }

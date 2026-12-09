@@ -1,5 +1,7 @@
 package org.forescoop.ventus.ui.search
 
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+
 import java.util.Locale
 
 data class SearchSpot(val id: String, val name: String?, val country: String?)
@@ -72,6 +74,10 @@ object LocationKeys {
 }
 
 object LocationPickerRules {
+    fun canLocate(location: SavedLocation): Boolean =
+        (location.latitude != null && location.longitude != null) ||
+            location.spotId?.let { ForecastLocations.coordinate(it) != null || ForecastLocations.city(it) != null } == true
+
     const val MIN_REMOTE_QUERY = 2
     const val PLACE_LIMIT = 5
 

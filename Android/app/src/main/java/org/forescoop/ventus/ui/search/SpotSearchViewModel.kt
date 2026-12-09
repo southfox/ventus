@@ -226,7 +226,7 @@ class SpotSearchViewModel(
     private suspend fun loadSavedLocations(): List<SavedLocation> {
         val saved = preferenceStore.getString(KEY_SAVED_LOCATIONS).first()?.let { raw ->
             runCatching { gson.fromJson<List<SavedLocation>>(raw, object : TypeToken<List<SavedLocation>>() {}.type) }.getOrNull()
-        }.orEmpty().filter { it.spotId != null || (it.latitude != null && it.longitude != null) }
+        }.orEmpty().filter { LocationPickerRules.canLocate(it) }
         return saved
     }
 

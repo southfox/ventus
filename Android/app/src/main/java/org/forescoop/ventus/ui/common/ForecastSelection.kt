@@ -34,6 +34,9 @@ object ForecastSelection {
         return ForecastLocations.city(spotId)?.let { SelectedPlace(it.latitude, it.longitude, it.name, it.region, spotId) }
     }
 
+    suspend fun knownSpotId(store: PreferenceStore, spotId: String?): String =
+        spotId?.takeIf { spot(store, it) != null } ?: DEFAULT_SPOT
+
     suspend fun lastCoordinate(store: PreferenceStore): SelectedCoordinate? =
         store.getString(KEY_LAST_COORDINATE).first()
             ?.let { runCatching { gson.fromJson(it, SelectedCoordinate::class.java) }.getOrNull() }
@@ -43,7 +46,8 @@ object ForecastSelection {
             val id = ForecastLocations.coordinateId(it.latitude, it.longitude)
             return id to SelectedPlace(it.latitude, it.longitude, it.name, null, id)
         }
-        val spotId = store.getString(KEY_LAST_SPOT).first() ?: DEFAULT_SPOT
-        return spotId to spot(store, spotId)
+        val stored = store.getString(KEY_LAST_SPOT).first()
+        stored?.let { id -> spot(store, id)?.let { return id to it } }
+        return DEFAULT_SPOT to spot(store, DEFAULT_SPOT)
     }
 }

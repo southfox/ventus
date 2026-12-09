@@ -58,7 +58,10 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
     }
 
     private func fetchLiveEntry() async -> ForecastWidgetEntry? {
-        let spotID = environment.selectedSpotStore.load()
+        let spotID = OpenMeteoSpotLoader.knownSpotID(
+            environment.selectedSpotStore.load(),
+            savedLocations: environment.savedMapLocationStore.load()
+        )
         let savedLocationName = environment.savedMapLocationStore.load().first(where: { $0.spotID == spotID })?.name
 
         let selectedCoordinate = environment.selectedSpotStore.selectedCoordinate
