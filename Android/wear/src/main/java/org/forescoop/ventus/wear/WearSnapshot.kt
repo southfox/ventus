@@ -77,7 +77,8 @@ object WearForecastSource {
         val (latitude, longitude) = ForecastLocations.coordinate(spotId)
             ?: city?.let { it.latitude to it.longitude }
             ?: throw OpenMeteoException(null, "No coordinates for $spotId")
-        repository.forecast(latitude, longitude, city?.name, city?.region, spotId, OpenMeteoModel.defaultModels).withMix()
+        val name = city?.name ?: WearStore(context).spots.firstOrNull { it.id == spotId }?.name?.takeIf { it.isNotBlank() }
+        repository.forecast(latitude, longitude, name, city?.region, spotId, OpenMeteoModel.defaultModels).withMix()
     }
 
     fun clear(context: Context) {
