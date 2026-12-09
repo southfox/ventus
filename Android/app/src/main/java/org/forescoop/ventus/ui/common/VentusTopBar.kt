@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import org.forescoop.ventus.R
 
 val LocalNavigateToOverview = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
-val LocalNavigateToFavorites = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
 
 @Composable
 fun VentusTopBar(
@@ -39,13 +38,7 @@ fun VentusTopBar(
     onNavigateToGraph: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToSearch: () -> Unit,
-    onNavigateToLogin: () -> Unit,
-    onNavigateToProfile: () -> Unit,
-    onLogout: () -> Unit,
-    onToggleFavorite: () -> Unit,
-    onCurrentLocationClick: () -> Unit,
-    isFavorite: Boolean,
-    isAuthenticated: Boolean
+    onCurrentLocationClick: () -> Unit
 ) {
     var showMenu by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
@@ -57,7 +50,7 @@ fun VentusTopBar(
         org.forescoop.ventus.ui.guide.VentusGuideDialog(initialChapter = guideChapter, onDismiss = { showGuide = false })
     }
     if (showTutorial) {
-        VentusTutorial(onLogin = onNavigateToLogin, onDismiss = { showTutorial = false })
+        VentusTutorial(onDismiss = { showTutorial = false })
     }
     if (showAbout) {
         AboutDialog(onDismiss = { showAbout = false })
@@ -108,7 +101,6 @@ fun VentusTopBar(
                         )
                     }
                     val navigateToOverview = LocalNavigateToOverview.current
-                    val navigateToFavorites = LocalNavigateToFavorites.current
                     if (currentRoute != "overview" && navigateToOverview != null) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.menu_overview)) },
@@ -142,31 +134,6 @@ fun VentusTopBar(
                         onClick = { showMenu = false; showAbout = true },
                         leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) }
                     )
-                    HorizontalDivider()
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.menu_favorites)) },
-                        onClick = { showMenu = false; (navigateToFavorites ?: onNavigateToSearch)() },
-                        leadingIcon = { Icon(Icons.Default.StarBorder, contentDescription = null) }
-                    )
-                    if (isAuthenticated) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_profile)) },
-                            onClick = { showMenu = false; onNavigateToProfile() },
-                            leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = null) }
-                        )
-                        HorizontalDivider()
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_logout), color = org.forescoop.ventus.ui.theme.SystemRed) },
-                            onClick = { showMenu = false; onLogout() },
-                            leadingIcon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = org.forescoop.ventus.ui.theme.SystemRed) }
-                        )
-                    } else {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_login)) },
-                            onClick = { showMenu = false; onNavigateToLogin() },
-                            leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = null) }
-                        )
-                    }
                 }
             }
 
@@ -182,17 +149,6 @@ fun VentusTopBar(
                 colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f))
             ) {
                 Icon(imageVector = Icons.Default.MyLocation, contentDescription = stringResource(R.string.current_location), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-
-            IconButton(
-                onClick = onToggleFavorite,
-                colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f))
-            ) {
-                Icon(
-                    imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
-                    contentDescription = stringResource(R.string.favorite),
-                    tint = if (isFavorite) org.forescoop.ventus.ui.theme.SystemYellow else MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
 
             val routeChapter = when (currentRoute) {

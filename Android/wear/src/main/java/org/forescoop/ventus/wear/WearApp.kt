@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Place
@@ -365,23 +364,8 @@ private fun SettingsScreen(state: WearUiState, onWind: () -> Unit, onTemperature
                     secondaryLabel = { Text(state.temperatureUnit.label) }
                 ) { Text(stringResource(R.string.wear_temperature_unit)) }
             }
-            item {
-                val account = state.account
-                FilledTonalButton(
-                    onClick = {},
-                    modifier = Modifier.fillMaxWidth(),
-                    icon = { Icon(Icons.Outlined.AccountCircle, contentDescription = null) },
-                    secondaryLabel = {
-                        Text(
-                            if (account == null) stringResource(R.string.wear_account_signed_out)
-                            else account.username + if (account.isPro) " · PRO" else "",
-                            maxLines = 2
-                        )
-                    }
-                ) { Text(stringResource(R.string.wear_account)) }
-            }
             item { ListHeader { Text(stringResource(R.string.wear_tips)) } }
-            listOf(R.string.wear_tip_spots, R.string.wear_tip_hours, R.string.wear_tip_tile, R.string.wear_tip_account).forEach { tip ->
+            listOf(R.string.wear_tip_spots, R.string.wear_tip_hours, R.string.wear_tip_tile).forEach { tip ->
                 item {
                     Text(
                         stringResource(tip),

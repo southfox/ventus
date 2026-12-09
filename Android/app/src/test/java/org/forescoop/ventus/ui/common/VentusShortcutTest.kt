@@ -57,7 +57,6 @@ class VentusShortcutTest {
         assertFalse(VentusShortcut.isAvailable(VentusShortcut.NEXT_HOUR, "search"))
         assertFalse(VentusShortcut.isAvailable(VentusShortcut.SEARCH, "search"))
         assertTrue(VentusShortcut.isAvailable(VentusShortcut.DASHBOARD, "search"))
-        assertTrue(VentusShortcut.isAvailable(VentusShortcut.SETTINGS, "favorites"))
-        assertFalse(VentusShortcut.isAvailable(VentusShortcut.TOGGLE_FAVORITE, "favorites"))
+        assertFalse(VentusShortcut.isAvailable(VentusShortcut.REFRESH, "settings"))
     }
 }

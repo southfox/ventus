@@ -74,16 +74,7 @@
     <string name="clear">klar</string>
     <string name="fog">Nebel</string>
 
-    <string name="profile_title">Windguru-Profil</string>
     <string name="cancel">Abbrechen</string>
-    <string name="account">Konto</string>
-    <string name="membership">Mitgliedschaft</string>
-    <string name="pro_member">Windguru PRO</string>
-    <string name="public_member">Öffentlich</string>
-    <string name="ad_free_account">Werbefreies Konto</string>
-    <string name="forecast_preferences">Vorhersageeinstellungen</string>
-    <string name="visible_hours">Sichtbare Stunden</string>
-    <string name="wind_ratings">Windbewertung</string>
 
     <string name="system">System</string>
     <string name="light">Hell</string>
@@ -105,12 +96,7 @@
     <string name="menu_settings">Einstellungen</string>
     <string name="menu_help">Hilfe</string>
     <string name="menu_about">Info</string>
-    <string name="menu_profile">Profil</string>
-    <string name="menu_logout">Abmelden</string>
-    <string name="menu_login">Anmelden</string>
 
-    <string name="no_spots_found">Keine Orte gefunden</string>
-    <string name="favorite">Favorit</string>
     <string name="menu">Menü</string>
 
     <string name="accessibility_detail_row_template">%1$s: %2$s</string>
@@ -192,7 +178,6 @@
     <string name="help_real_temp_detail">Die Haupttemperatur ist die reale, höhenkorrigierte Messung (TMPE), sofern das Modell sie liefert, andernfalls wird auf die rohe Modelltemperatur (TMP) zurückgegriffen. Werden beide Werte nebeneinander angezeigt, ist der zweite Wert immer die unkorrigierte Rohmessung.</string>
     <string name="help_open_intro">Windguru-Einführungshilfe öffnen</string>
     <string name="help_open_models">Windguru-Hilfe zu Vorhersagemodellen öffnen</string>
-    <string name="menu_favorites">Favoriten</string>
     <string name="help_close">Hilfe schließen</string>
     <string name="help_tagline">Ein praktischer Leitfaden für Windguru-Vorhersagen auf Android.</string>
     <string name="help_step1_detail">Tippe oben in Dashboard, Tabelle oder Diagramm auf den Ortsnamen, um Windguru-Spots und Orte zu suchen, einen gespeicherten Ort zu wählen oder deinen aktuellen Standort zu nutzen. Tippe auf Fertig, um ihn zu übernehmen, oder auf Abbrechen, um den aktuellen zu behalten.</string>
@@ -208,12 +193,6 @@
     <string name="current_location">Aktueller Standort</string>
     <string name="graph_unavailable">Diagramm nicht verfügbar</string>
     <string name="clear_search">Suche löschen</string>
-    <string name="pro_account">PRO-Konto</string>
-    <string name="windguru_login">Windguru-Anmeldung</string>
-    <string name="back">Zurück</string>
-    <string name="username">Benutzername</string>
-    <string name="password">Passwort</string>
-    <string name="login_footer">Mit der Anmeldung erhältst du Zugriff auf deine Favoriten und die Windguru-PRO-Funktionen.</string>
     <string name="change_unit">Einheit ändern</string>
     <plurals name="degrees_value">
         <item quantity="one">%1$d Grad</item>
@@ -232,16 +211,6 @@
     <string name="tutorial_read_dashboard_detail">Sieh dir die aktuellen Bedingungen und die Vorhersage auf einen Blick an und wähle dann eine Stunde für mehr Details.</string>
     <string name="tutorial_explore_views">Vorhersageansichten entdecken</string>
     <string name="tutorial_explore_views_detail">Das Menü öffnet Dashboard, Tabelle, Diagramm, Übersicht und Einstellungen. Ort, gewählte Stunde und Einheiten bleiben synchron.</string>
-    <string name="tutorial_account">Windguru-Konto</string>
-    <string name="tutorial_account_detail">Die Anmeldung ist optional. Verwende deinen bestehenden Windguru-Benutzernamen und dein Passwort, um kontobasierte Funktionen zu nutzen, darunter deine Windguru-Favoriten.</string>
-    <string name="tutorial_sign_in">Bei Windguru anmelden</string>
-    <string name="tutorial_free_pro">Kostenlos und PRO</string>
-    <string name="tutorial_without_account">Ohne Konto</string>
-    <string name="tutorial_without_account_detail">Durchsuche Standorte und nutze in Ventus Dashboard, Tabelle, Diagramm, Übersicht, Wetterdetails, Einheiten und auf dem Gerät gespeicherte Standorte.</string>
-    <string name="tutorial_regular_account">Normales Windguru-Konto</string>
-    <string name="tutorial_regular_account_detail">Melde dich an, um dein Windguru-Konto und deine Favoriten in Ventus zu nutzen.</string>
-    <string name="tutorial_pro_account">Windguru-PRO-Konto</string>
-    <string name="tutorial_pro_account_detail">Ergänzt Vorhersagen für eine genaue Kartenkoordinate oder deinen aktuellen Standort sowie zusätzliche Vorhersagemodelle, sofern Windguru sie anbietet.</string>
     <string name="tutorial_dont_show">Dieses Tutorial nicht mehr automatisch anzeigen</string>
     <string name="tutorial_start_exploring">Los geht’s</string>
     <string name="menu_tutorial">Tutorial</string>
@@ -270,20 +239,6 @@
         <item quantity="one">%1$d Stunde</item>
         <item quantity="other">%1$d Stunden</item>
     </plurals>
-    <string name="favorites_title">Favoriten</string>
-    <string name="favorites_manage">Verwalten</string>
-    <string name="favorites_rename">Umbenennen</string>
-    <string name="favorites_rename_title">Standort umbenennen</string>
-    <string name="favorites_name">Name</string>
-    <string name="favorites_save">Speichern</string>
-    <string name="favorites_remove">Aus Favoriten entfernen</string>
-    <string name="favorites_empty_title">Keine Favoriten-Spots</string>
-    <string name="favorites_empty_detail">Tippe bei einer Vorhersage auf den Stern, um den Spot hier zu speichern.</string>
-    <string name="favorites_loading">Favoriten werden geladen…</string>
-    <string name="favorites_move_up">Nach oben</string>
-    <string name="favorites_move_down">Nach unten</string>
-    <string name="favorites_selected">Ausgewählter Ort</string>
-    <string name="favorites_reset_name">Spotnamen verwenden</string>
     <string name="search_failed">Die Windguru-Suche ist fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="settings_layout">Layout</string>
     <string name="settings_layout_footer">Wähle die Standarddarstellung für Vorhersagen auf diesem Gerät.</string>
@@ -308,16 +263,13 @@
     <string name="remote_update_message">Diese Version von Ventus wird nicht mehr unterstützt. Installiere die neueste Version, um weiterhin Vorhersagen zu erhalten.</string>
     <string name="remote_update_action">Aktualisieren</string>
     <string name="remote_banner_more">Mehr Infos</string>
-    <string name="context_open">Öffnen</string>
     <string name="shortcut_refresh">Aktualisieren</string>
     <string name="shortcut_search">Orte suchen</string>
-    <string name="shortcut_toggle_favorite">Favorit hinzufügen oder entfernen</string>
     <string name="shortcut_previous_hour">Vorherige Stunde</string>
     <string name="shortcut_next_hour">Nächste Stunde</string>
     <string name="picker_choose_location">Standort wählen</string>
     <string name="picker_search_prompt">Stadt, Spot oder ID suchen</string>
     <string name="picker_filter_all">Alle</string>
-    <string name="picker_filter_favorites">Favoriten</string>
     <string name="picker_filter_map_spots">Kartenorte</string>
     <string name="picker_filter_discover">Entdecken</string>
     <string name="picker_current_location">Aktueller Standort</string>
@@ -326,26 +278,18 @@
     <string name="picker_discover_detail">Suche eine Stadt, einen Windguru-Spot oder seine ID. Das Ansehen einer Vorhersage speichert den Ort nicht.</string>
     <string name="picker_manage">Verwalten</string>
     <string name="picker_map_locations">Kartenstandorte</string>
-    <string name="picker_favorites">Favoriten</string>
-    <string name="picker_loading_favorites">Favoriten werden geladen…</string>
-    <string name="picker_remove_favorite">Aus Favoriten entfernen</string>
     <string name="picker_rename">Umbenennen</string>
-    <string name="picker_move_to_favorites">Zu Favoriten verschieben</string>
     <string name="picker_delete">Löschen</string>
     <string name="picker_your_locations">Deine Orte</string>
     <string name="picker_geographic_places">Geografische Orte</string>
     <string name="picker_no_matches">Keine passenden Orte</string>
     <string name="picker_no_matches_detail">Versuche eine andere Suche oder einen anderen Filter.</string>
     <string name="picker_selected_location">Ausgewählter Standort</string>
-    <string name="picker_new_spot">Neuer Windguru-Spot</string>
     <string name="picker_geographic_place">Geografischer Ort</string>
-    <string name="picker_saved_favorite">Gespeicherter Favorit</string>
     <string name="picker_saved_location">Gespeicherter Standort</string>
     <string name="picker_not_saved">Nicht in deinen gespeicherten Orten</string>
     <string name="picker_done">Fertig</string>
     <string name="picker_cancel">Abbrechen</string>
-    <string name="picker_save_favorite">Auch zu Favoriten hinzufügen</string>
-    <string name="picker_save_favorite_footnote">Sieh dir die Vorhersage an, ohne den Ort zu speichern, oder füge ihn zu deinen Favoriten hinzu.</string>
     <string name="picker_save_map_location">Auch in Kartenorten speichern</string>
     <string name="picker_save_map_location_footnote">Sieh dir die Vorhersage an, ohne den Ort zu speichern, oder behalte ihn in deinen Kartenorten.</string>
     <string name="picker_manage_locations">Standorte verwalten</string>

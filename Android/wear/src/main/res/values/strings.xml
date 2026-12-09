@@ -22,13 +22,10 @@
     <string name="wear_complication_wind">Wind</string>
     <string name="wear_complication_temperature">Temperature</string>
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, gusts %4$s</string>
-    <string name="wear_account">Windguru account</string>
-    <string name="wear_account_signed_out">Sign in on your phone</string>
     <string name="wear_also_apple">Also on iPhone, iPad, Mac and Apple Watch.</string>
     <string name="wear_independent">Ventus is an independently developed application and is not affiliated with or endorsed by Windguru or its forecast model providers.</string>
     <string name="wear_tips">How to use Ventus</string>
     <string name="wear_tip_spots">Tap the pin to search spots or pick a saved one.</string>
     <string name="wear_tip_hours">Tap the clock for the next 24 hours.</string>
     <string name="wear_tip_tile">Add the Ventus tile to your tiles, and wind or temperature complications when you edit a watch face.</string>
-    <string name="wear_tip_account">Sign in on your phone to use your Windguru account here.</string>
 </resources>

@@ -26,47 +26,31 @@ import kotlinx.coroutines.launch
 import org.forescoop.ventus.analytics.AnalyticsEvent
 import org.forescoop.ventus.analytics.AnalyticsLogging
 import org.forescoop.ventus.analytics.log
-import org.forescoop.ventus.data.AccountManager
 import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
 import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
-import org.forescoop.ventus.ui.favorites.FavoritesOrder
 
 data class SpotSearchState(
     val query: String = "",
     val filter: LocationFilter = LocationFilter.ALL,
-    val spotResults: List<SearchSpot> = emptyList(),
-    val spotsQuery: String = "",
     val placeResults: List<PendingLocation.Place> = emptyList(),
     val placesQuery: String = "",
-    val searchingSpots: Boolean = false,
     val searchingPlaces: Boolean = false,
     val loading: Boolean = false,
-    val favorites: List<SearchSpot> = emptyList(),
-    val favoritesLoaded: Boolean = false,
     val savedLocations: List<SavedLocation> = emptyList(),
     val pending: PendingLocation? = null,
     val current: PendingLocation? = null,
     val saveNew: Boolean = false,
-    val isPro: Boolean = false,
     val error: String? = null
 ) {
     val trimmedQuery: String get() = query.trim()
     val isSearching: Boolean get() = trimmedQuery.isNotEmpty()
-    val favoriteIds: Set<String> get() = favorites.map { it.id }.toSet()
     val visibleSaved: List<SavedLocation> get() = savedLocations
     val savedKeys: Set<String> get() = visibleSaved.map { it.key }.toSet()
     val shownInBar: PendingLocation? get() = pending ?: current
     val selectedKey: String? get() = (pending ?: current)?.key
 
-    fun status(location: PendingLocation): SavedStatus = LocationPickerRules.status(location, favoriteIds, savedKeys)
-
-    val discoveredSpots: List<SearchSpot>
-        get() {
-            if (spotsQuery != trimmedQuery) return emptyList()
-            val known = savedKeys + favoriteIds.map { LocationKeys.spot(it) }
-            return spotResults.filterNot { LocationKeys.spot(it.id) in known }
-        }
+    fun status(location: PendingLocation): SavedStatus = LocationPickerRules.status(location, savedKeys)
 
     val discoveredPlaces: List<PendingLocation.Place>
         get() = if (placesQuery == trimmedQuery) placeResults else emptyList()
@@ -75,15 +59,14 @@ data class SpotSearchState(
         get() {
             val location = pending ?: return false
             if (status(location) != SavedStatus.NEW) return false
-            return location is PendingLocation.Result || location is PendingLocation.Place
+            return location is PendingLocation.Place
         }
 }
 
 class SpotSearchViewModel(
     application: Application,
     private val analytics: AnalyticsLogging,
-    private val repository: OpenMeteoRepository,
-    private val accountManager: AccountManager
+    private val repository: OpenMeteoRepository
 ) : AndroidViewModel(application) {
 
     private val preferenceStore = PreferenceStore(application)
@@ -96,20 +79,6 @@ class SpotSearchViewModel(
 
     init {
         viewModelScope.launch {
-            combine(preferenceStore.getFavorites(), preferenceStore.getFavoriteOrder(), preferenceStore.getFavoriteNames()) { ids, order, names ->
-                Triple(ids, order, names)
-            }.collect { (ids, order, names) ->
-                val favorites = FavoritesOrder.ordered(ids, order).map { id ->
-                    val info = spotInfo(id)
-                    SearchSpot(id, names[id] ?: info?.name, info?.country)
-                }
-                _state.update { it.copy(favorites = favorites, favoritesLoaded = true) }
-            }
-        }
-        viewModelScope.launch {
-            accountManager.isPro.collect { pro -> _state.update { it.copy(isPro = pro) } }
-        }
-        viewModelScope.launch {
             _state.update { it.copy(savedLocations = loadSavedLocations()) }
         }
     }
@@ -119,7 +88,6 @@ class SpotSearchViewModel(
             spotId != null && spotId != "0" -> {
                 val saved = _state.value.savedLocations.firstOrNull { it.spotId == spotId }
                 saved?.let { PendingLocation.Saved(it) }
-                    ?: _state.value.favorites.firstOrNull { it.id == spotId }?.let { PendingLocation.Favorite(it) }
                     ?: PendingLocation.Saved(SavedLocation(name = name ?: "#$spotId", spotId = spotId, placeDescription = country))
             }
             latitude != null && longitude != null -> {
@@ -198,11 +166,6 @@ class SpotSearchViewModel(
         return when (location) {
             is PendingLocation.Saved -> location.location.spotId?.let { PickerResult.Spot(it) }
                 ?: PickerResult.Coordinate(location.location.latitude ?: 0.0, location.location.longitude ?: 0.0, location.location.name)
-            is PendingLocation.Favorite -> PickerResult.Spot(location.spot.id)
-            is PendingLocation.Result -> {
-                if (saves) persist { preferenceStore.addFavorite(location.spot.id) }
-                PickerResult.Spot(location.spot.id)
-            }
             is PendingLocation.Place -> {
                 if (saves) {
                     val saved = SavedLocation(location.name, location.latitude, location.longitude, placeDescription = location.detail.ifBlank { null })
@@ -212,16 +175,6 @@ class SpotSearchViewModel(
             }
             PendingLocation.CurrentLocation -> PickerResult.CurrentLocation
         }
-    }
-
-    fun removeFavorite(spot: SearchSpot) {
-        persist { preferenceStore.removeFavorite(spot.id) }
-    }
-
-    fun moveToFavorites(location: SavedLocation) {
-        val id = location.spotId ?: return
-        persist { preferenceStore.addFavorite(id) }
-        updateSaved(_state.value.savedLocations.filterNot { it.key == location.key })
     }
 
     fun rename(location: SavedLocation, name: String) {
@@ -274,6 +227,14 @@ class SpotSearchViewModel(
         val saved = preferenceStore.getString(KEY_SAVED_LOCATIONS).first()?.let { raw ->
             runCatching { gson.fromJson<List<SavedLocation>>(raw, object : TypeToken<List<SavedLocation>>() {}.type) }.getOrNull()
         }.orEmpty().filter { it.spotId != null || (it.latitude != null && it.longitude != null) }
+        val favoriteIds = preferenceStore.getFavorites().first()
+        if (favoriteIds.isNotEmpty()) {
+            val ordered = preferenceStore.getFavoriteOrder().first().filter { it in favoriteIds } + favoriteIds.filterNot { it in preferenceStore.getFavoriteOrder().first() }.sorted()
+            val migrated = LocationPickerRules.migratingFavorites(saved, ordered, preferenceStore.getFavoriteNames().first())
+            preferenceStore.saveString(KEY_SAVED_LOCATIONS, gson.toJson(migrated))
+            preferenceStore.clearFavorites()
+            return migrated
+        }
         val recentsRaw = preferenceStore.getString(KEY_RECENTS).first() ?: return saved
         val recents = runCatching {
             gson.fromJson<List<SearchSpot>>(recentsRaw, object : TypeToken<List<SearchSpot>>() {}.type)

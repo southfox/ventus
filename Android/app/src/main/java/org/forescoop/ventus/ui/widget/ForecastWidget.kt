@@ -124,7 +124,7 @@ class ForecastWidget : GlanceAppWidget() {
                 .restrictedTo(selectedModels)
                 .withMix(mixMode)
             val built = ForecastWidgetEntryBuilder.build(context, forecast, ForecastUnitPreferences(temperatureUnit = tempUnit, windSpeedUnit = windUnit))
-            val name = prefs.getFavoriteNames().first()[spotId] ?: place.name?.takeIf { it.isNotBlank() }
+            val name = place.name?.takeIf { it.isNotBlank() }
             if (name != null) built.copy(locationName = name, insight = built.insight.replace(built.locationName, name)) else built
         } catch (e: Exception) {
             ForecastWidgetEntry.placeholder.copy(errorMessage = context.getString(UiR.string.forecast_unavailable), spotId = spotId)

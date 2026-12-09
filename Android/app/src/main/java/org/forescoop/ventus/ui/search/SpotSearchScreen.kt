@@ -113,7 +113,6 @@ import org.forescoop.ventus.ui.common.ContextMenuAction
 import org.forescoop.ventus.ui.common.ContextMenuArea
 import org.forescoop.ventus.ui.common.LambdaViewModelFactory
 
-private val FavoriteTint = Color(0xFFFF9500)
 
 @Composable
 private fun rememberSpotSearchViewModel(): SpotSearchViewModel {
@@ -122,8 +121,7 @@ private fun rememberSpotSearchViewModel(): SpotSearchViewModel {
         SpotSearchViewModel(
             application,
             application.analytics,
-            application.openMeteoRepository,
-            application.accountManager
+            application.openMeteoRepository
         )
     })
 }
@@ -147,7 +145,7 @@ fun SpotSearchScreen(
     val noMapPosition = stringResource(R.string.picker_no_map_position)
     val locationPermission = rememberPermissionState(android.Manifest.permission.ACCESS_COARSE_LOCATION)
 
-    LaunchedEffect(currentForecast?.idSpot, currentForecast?.latitude, currentForecast?.longitude, state.favoritesLoaded, state.savedLocations.size) {
+    LaunchedEffect(currentForecast?.idSpot, currentForecast?.latitude, currentForecast?.longitude, state.savedLocations.size) {
         val forecast = currentForecast ?: return@LaunchedEffect
         val isCoordinate = forecast.idSpot.isNullOrBlank() || forecast.idSpot == "0"
         viewModel.setCurrent(
@@ -199,7 +197,6 @@ fun SpotSearchScreen(
 
     val actions = RowActions(
         isSelected = { it.key == state.selectedKey },
-        isFavorite = { state.status(it) == SavedStatus.FAVORITE },
         onChoose = ::choose,
         onMap = ::showOnMap,
         currentLocationTitle = currentLocationTitle
@@ -282,7 +279,6 @@ fun SpotSearchScreen(
 
 private class RowActions(
     val isSelected: (PendingLocation) -> Boolean,
-    val isFavorite: (PendingLocation) -> Boolean,
     val onChoose: (PendingLocation) -> Unit,
     val onMap: (PendingLocation) -> Unit,
     val currentLocationTitle: String
@@ -293,7 +289,6 @@ private class RowActions(
 private fun FilterRow(filter: LocationFilter, onChange: (LocationFilter) -> Unit) {
     val labels = listOf(
         LocationFilter.ALL to R.string.picker_filter_all,
-        LocationFilter.FAVORITES to R.string.picker_filter_favorites,
         LocationFilter.MAP_SPOTS to R.string.picker_filter_map_spots,
         LocationFilter.DISCOVER to R.string.picker_filter_discover
     )
@@ -338,7 +333,7 @@ private fun LazyListScope.browseContent(
             item { QuickActions(onCurrentLocation) }
             savedContent(state, actions, viewModel, onManage, onRename)
         }
-        LocationFilter.FAVORITES, LocationFilter.MAP_SPOTS -> savedContent(state, actions, viewModel, onManage, onRename)
+        LocationFilter.MAP_SPOTS -> savedContent(state, actions, viewModel, onManage, onRename)
     }
 }
 
@@ -349,11 +344,10 @@ private fun LazyListScope.savedContent(
     onManage: () -> Unit,
     onRename: (SavedLocation) -> Unit
 ) {
-    val locations = if (state.filter == LocationFilter.FAVORITES) emptyList() else state.visibleSaved
-    val favorites = if (state.filter == LocationFilter.MAP_SPOTS) emptyList() else state.favorites
+    val locations = state.visibleSaved
     item {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            val count = locations.size + favorites.size
+            val count = locations.size
             Text(
                 pluralStringResource(R.plurals.picker_saved_count, count, count),
                 style = MaterialTheme.typography.bodyMedium,
@@ -373,17 +367,7 @@ private fun LazyListScope.savedContent(
             )
         }
     }
-    if (state.filter != LocationFilter.MAP_SPOTS && !state.favoritesLoaded) {
-        item { ProgressLabel(stringResource(R.string.picker_loading_favorites)) }
-    } else if (favorites.isNotEmpty()) {
-        item { PickerSectionHeader(stringResource(R.string.picker_favorites), Icons.Outlined.StarOutline, favorites.size) }
-        items(favorites, key = { "favorite:" + it.id }) { spot ->
-            LocationRow(
-                PendingLocation.Favorite(spot), Icons.Outlined.StarOutline, actions, grouped = false,
-                menu = listOf(removeFavoriteAction(spot, viewModel))
-            )
-        }
-    } else if (locations.isEmpty()) {
+    if (locations.isEmpty()) {
         item { NoMatches() }
     }
 }
@@ -392,19 +376,15 @@ private fun LazyListScope.searchResults(state: SpotSearchState, actions: RowActi
     val query = state.trimmedQuery
     val includesLocal = state.filter != LocationFilter.DISCOVER
     val includesRemote = state.filter == LocationFilter.ALL || state.filter == LocationFilter.DISCOVER
-    val saved = if (includesLocal && state.filter != LocationFilter.FAVORITES) {
+    val saved = if (includesLocal) {
         state.visibleSaved.filter { LocationPickerRules.matches(it, query) }.map { PendingLocation.Saved(it) }
     } else emptyList()
-    val favorites = if (includesLocal && state.filter != LocationFilter.MAP_SPOTS) {
-        state.favorites.filter { LocationPickerRules.matches(it, query) }.map { PendingLocation.Favorite(it) }
-    } else emptyList()
-    val local: List<PendingLocation> = saved + favorites
+    val local: List<PendingLocation> = saved
     val places = if (includesRemote) state.discoveredPlaces else emptyList()
     val loadsPlaces = includesRemote && state.searchingPlaces
 
     if (local.isNotEmpty()) {
         val title = when (state.filter) {
-            LocationFilter.FAVORITES -> R.string.picker_favorites
             LocationFilter.MAP_SPOTS -> R.string.picker_map_locations
             else -> R.string.picker_your_locations
         }
@@ -461,8 +441,6 @@ private fun PickerSectionHeader(title: String, icon: ImageVector, count: Int?, i
 
 private fun symbolFor(location: PendingLocation): ImageVector = when (location) {
     is PendingLocation.Saved -> Icons.Outlined.Place
-    is PendingLocation.Favorite -> Icons.Outlined.StarOutline
-    is PendingLocation.Result -> Icons.Outlined.Public
     is PendingLocation.Place -> Icons.Outlined.PinDrop
     PendingLocation.CurrentLocation -> Icons.Outlined.MyLocation
 }
@@ -493,7 +471,6 @@ private fun LocationRow(
     menu: List<ContextMenuAction> = emptyList()
 ) {
     val isSelected = actions.isSelected(location)
-    val isFavorite = actions.isFavorite(location)
     val title = location.title(actions.currentLocationTitle)
     val accent = MaterialTheme.colorScheme.primary
     val shape = RoundedCornerShape(14.dp)
@@ -518,9 +495,9 @@ private fun LocationRow(
                     .semantics(mergeDescendants = true) { selected = isSelected }
             ) {
                 Icon(
-                    if (isFavorite) Icons.Outlined.StarOutline else symbol,
+                    symbol,
                     contentDescription = null,
-                    tint = if (isFavorite) FavoriteTint else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(Modifier.width(12.dp))
@@ -558,17 +535,8 @@ private fun LocationRow(
 private fun savedLocationMenu(location: SavedLocation, viewModel: SpotSearchViewModel, onRename: (SavedLocation) -> Unit): List<ContextMenuAction> =
     listOfNotNull(
         ContextMenuAction(stringResource(R.string.picker_rename), Icons.Outlined.Edit) { onRename(location) },
-        if (location.spotId != null) ContextMenuAction(stringResource(R.string.picker_move_to_favorites), Icons.Outlined.StarOutline) {
-            viewModel.moveToFavorites(location)
-        } else null,
         ContextMenuAction(stringResource(R.string.picker_delete), Icons.Outlined.Delete, destructive = true) { viewModel.delete(location) }
     )
-
-@Composable
-private fun removeFavoriteAction(spot: SearchSpot, viewModel: SpotSearchViewModel) =
-    ContextMenuAction(stringResource(R.string.picker_remove_favorite), Icons.Outlined.StarOutline, destructive = true) {
-        viewModel.removeFavorite(spot)
-    }
 
 @Composable
 private fun ConfirmationBar(
@@ -581,17 +549,12 @@ private fun ConfirmationBar(
     val status = state.status(location)
     val caption = when {
         status != SavedStatus.NEW -> R.string.picker_selected_location
-        location is PendingLocation.Result -> R.string.picker_new_spot
         location is PendingLocation.Place -> R.string.picker_geographic_place
         location is PendingLocation.CurrentLocation -> R.string.picker_current_location
         else -> R.string.picker_selected_location
     }
     val saveOption = if (state.canSaveNew && location.key == state.pending?.key) {
-        if (location is PendingLocation.Result) {
-            Triple(R.string.picker_save_favorite, Icons.Outlined.StarOutline, R.string.picker_save_favorite_footnote)
-        } else {
-            Triple(R.string.picker_save_map_location, Icons.Outlined.BookmarkBorder, R.string.picker_save_map_location_footnote)
-        }
+        Triple(R.string.picker_save_map_location, Icons.Outlined.BookmarkBorder, R.string.picker_save_map_location_footnote)
     } else null
     Surface(
         shape = RoundedCornerShape(18.dp),
@@ -650,7 +613,6 @@ private fun ConfirmationBar(
 @Composable
 private fun StatusLabel(status: SavedStatus) {
     when (status) {
-        SavedStatus.FAVORITE -> StatusText(Icons.Filled.Star, stringResource(R.string.picker_saved_favorite))
         SavedStatus.MAP_LOCATION -> StatusText(Icons.Outlined.Bookmark, stringResource(R.string.picker_saved_location))
         SavedStatus.NEW -> Text(
             stringResource(R.string.picker_not_saved),
@@ -728,11 +690,6 @@ private fun ManageSheet(state: SpotSearchState, viewModel: SpotSearchViewModel, 
                         IconButton(onClick = { onRename(location) }) {
                             Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.picker_rename))
                         }
-                        if (location.spotId != null) {
-                            IconButton(onClick = { viewModel.moveToFavorites(location) }) {
-                                Icon(Icons.Outlined.StarOutline, contentDescription = stringResource(R.string.picker_move_to_favorites))
-                            }
-                        }
                         IconButton(onClick = { viewModel.move(location, -1) }, enabled = index > 0) {
                             Icon(Icons.Outlined.ArrowUpward, contentDescription = null)
                         }
@@ -745,17 +702,7 @@ private fun ManageSheet(state: SpotSearchState, viewModel: SpotSearchViewModel, 
                     }
                 }
             }
-            if (state.favorites.isNotEmpty()) {
-                item { ManageHeader(stringResource(R.string.picker_favorites)) }
-                items(state.favorites, key = { "f:" + it.id }) { spot ->
-                    ManageRow(spot.name ?: "#${spot.id}", PendingLocation.Favorite(spot).subtitle) {
-                        IconButton(onClick = { viewModel.removeFavorite(spot) }) {
-                            Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.picker_remove_favorite), tint = MaterialTheme.colorScheme.error)
-                        }
-                    }
-                }
-            }
-            if (saved.isEmpty() && state.favorites.isEmpty()) {
+            if (saved.isEmpty()) {
                 item { NoMatches() }
             }
         }
