@@ -67,6 +67,7 @@ fun ForecastModelPickerSheet(
     var selection by remember(models, selectedIds) { mutableStateOf(initial) }
     val accent = MaterialTheme.colorScheme.primary
     val allSelected = selection.containsAll(allIds)
+    val defaultIds = OpenMeteoModels.defaults(allIds)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -150,10 +151,10 @@ fun ForecastModelPickerSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.surface, VentusShapes.card)
-                    .clickable(enabled = !allSelected, role = Role.Button) { selection = allIds.toSet() }
+                    .clickable(enabled = selection != defaultIds, role = Role.Button) { selection = defaultIds }
                     .padding(horizontal = VentusSpacing.l, vertical = 14.dp)
             ) {
-                val tint = if (allSelected) MaterialTheme.colorScheme.outline else accent
+                val tint = if (selection == defaultIds) MaterialTheme.colorScheme.outline else accent
                 Icon(Icons.Outlined.Restore, contentDescription = null, tint = tint)
                 Spacer(Modifier.width(VentusSpacing.s))
                 Text(stringResource(R.string.models_reset_defaults), style = MaterialTheme.typography.labelLarge, color = tint)

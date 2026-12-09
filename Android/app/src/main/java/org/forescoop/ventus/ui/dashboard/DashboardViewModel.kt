@@ -590,6 +590,9 @@ internal object OpenMeteoModels {
     fun selection(raw: String?): Set<String> =
         raw.orEmpty().split(",").filter { OpenMeteoModel.model(it.trim()) != null }.map { it.trim() }.toSet().ifEmpty { defaults }
 
+    fun defaults(available: Collection<String>): Set<String> =
+        defaults.intersect(available.toSet()).ifEmpty { available.toSet() }
+
     fun stored(ids: Set<String>): String {
         val known = ids.filter { OpenMeteoModel.model(it) != null }.toSet()
         return if (known.isEmpty() || known == defaults) "" else known.sorted().joinToString(",")
