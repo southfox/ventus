@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.forescoop.ventus.data.local.PreferenceStore
-import org.forescoop.ventus.domain.repository.WindguruRepository
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
 
 data class FavoriteItem(
     val id: String,
@@ -29,8 +29,7 @@ data class FavoritesUiState(
 )
 
 class FavoritesViewModel(
-    application: Application,
-    private val repository: WindguruRepository
+    application: Application
 ) : AndroidViewModel(application) {
 
     private val store = PreferenceStore(application)
@@ -56,8 +55,8 @@ class FavoritesViewModel(
         viewModelScope.launch {
             store.getFavorites().collect { ids ->
                 ids.filterNot { it in spotInfo.value }.forEach { id ->
-                    val info = runCatching { repository.getSpotInfo(id) }.getOrNull()
-                    spotInfo.value = spotInfo.value + (id to (info?.spotName to info?.country))
+                    val city = ForecastLocations.city(id)
+                    spotInfo.value = spotInfo.value + (id to (city?.name to city?.region))
                 }
                 loading.value = false
             }

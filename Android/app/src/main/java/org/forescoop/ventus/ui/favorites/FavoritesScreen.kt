@@ -58,7 +58,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.forescoop.ventus.R
 import org.forescoop.ventus.VentusApplication
-import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.LambdaViewModelFactory
 import org.forescoop.ventus.ui.theme.VentusShapes
 import org.forescoop.ventus.ui.theme.VentusSpacing
@@ -68,7 +67,7 @@ import androidx.compose.foundation.background
 private fun rememberFavoritesViewModel(): FavoritesViewModel {
     val application = LocalContext.current.applicationContext as VentusApplication
     return viewModel(factory = LambdaViewModelFactory {
-        FavoritesViewModel(application, WindguruRepository(application.windguruService))
+        FavoritesViewModel(application)
     })
 }
 

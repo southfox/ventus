@@ -22,10 +22,12 @@ import org.forescoop.ventus.data.model.PrecipitationMixMode
 import org.forescoop.ventus.data.remote.RemoteConfigSync
 import org.forescoop.ventus.data.remote.RetrofitClient
 import org.forescoop.ventus.data.remote.WindguruService
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
 
 class VentusApplication : Application() {
     val analytics: AnalyticsLogging by lazy { DebugAnalyticsLogger() }
     val windguruService: WindguruService by lazy { RetrofitClient().windguruService }
+    val openMeteoRepository: OpenMeteoRepository by lazy { OpenMeteoRepository() }
     val accountManager: AccountManager by lazy { AccountManager.getInstance(this, windguruService) }
 
     override fun onCreate() {

@@ -126,7 +126,7 @@ fun ForecastOfflineView(
             )
 
             Text(
-                text = stringResource(R.string.cant_reach_windguru),
+                text = stringResource(R.string.cant_reach_forecast_service),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,

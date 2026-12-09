@@ -1,5 +1,7 @@
 package org.forescoop.ventus.wear
 
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.remote.openmeteo.coordinateId
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -134,8 +136,8 @@ class WearForecastViewModel(application: Application) : AndroidViewModel(applica
         viewModelScope.launch {
             _state.update { it.copy(searching = true, searchResults = null) }
             val results = try {
-                WearForecastSource.searchSpots(text).spots
-                    .mapNotNull { spot -> spot.idSpot?.takeIf { it.isNotBlank() && it != "0" }?.let { WearSpot(it, listOfNotNull(spot.spotName?.takeIf { n -> n.isNotBlank() }, spot.country?.takeIf { c -> c.isNotBlank() }).joinToString(", ").ifBlank { spot.displayName }) } }
+                WearForecastSource.searchPlaces(text)
+                    .map { place -> WearSpot(ForecastLocations.coordinateId(place.latitude, place.longitude), listOfNotNull(place.name, place.country).distinct().joinToString(", ")) }
                     .distinctBy { it.id }
             } catch (e: CancellationException) {
                 throw e

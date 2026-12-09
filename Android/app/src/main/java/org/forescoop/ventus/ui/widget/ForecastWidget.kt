@@ -57,7 +57,8 @@ import org.forescoop.ventus.data.model.restrictedTo
 import org.forescoop.ventus.data.model.withMix
 import org.forescoop.ventus.data.model.ForecastWidgetEntry
 import org.forescoop.ventus.data.model.ForecastWidgetHour
-import org.forescoop.ventus.domain.repository.WindguruRepository
+import org.forescoop.ventus.ui.common.ForecastSelection
+import org.forescoop.ventus.ui.dashboard.OpenMeteoModels
 import org.forescoop.ventus.ui.common.ForecastUnitPreferences
 import org.forescoop.ventus.ui.common.TemperatureUnit
 import org.forescoop.ventus.ui.common.WeatherColorScale
@@ -107,26 +108,23 @@ class ForecastWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val app = context.applicationContext as VentusApplication
-        val repo = WindguruRepository(app.windguruService)
+        val repo = app.openMeteoRepository
         val prefs = PreferenceStore(context)
-        val spotId = prefs.getString("last_spot_id").first() ?: "64141"
+        val (spotId, place) = ForecastSelection.current(prefs)
         val windUnit = WindSpeedUnit.fromWindguruPreference(prefs.getString(PreferenceStore.KEY_WIND_UNIT).first()) ?: WindSpeedUnit.KNOTS
         val tempUnit = TemperatureUnit.fromWindguruPreference(prefs.getString(PreferenceStore.KEY_TEMP_UNIT).first()) ?: TemperatureUnit.CELSIUS
         val palette = VentusPalette.from(prefs.getString(PreferenceStore.KEY_THEME_TYPE).first())
 
         val entry = try {
-            val username = app.accountManager.getUsername()?.takeIf { it.isNotBlank() }
-            val password = username?.let { app.accountManager.getPassword()() }
+            requireNotNull(place)
             val mixMode = PrecipitationMixMode.from(prefs.getString(ForecastPrecipitationSettings.KEY_MIX_MODE).first())
-            val selectedModels = prefs.getString("selected_models_$spotId").first()
-                ?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
-            val forecast = repo.getForecastAllModels(spotId, username, password)
+            val selectedModels = OpenMeteoModels.selection(prefs.getString(place.modelSelectionKey).first())
+            val forecast = repo.forecast(place.latitude, place.longitude, place.name, place.country, place.spotId)
                 .withMix(mixMode)
                 .restrictedTo(selectedModels)
                 .withMix(mixMode)
             val built = ForecastWidgetEntryBuilder.build(context, forecast, ForecastUnitPreferences(temperatureUnit = tempUnit, windSpeedUnit = windUnit))
-            val name = prefs.getFavoriteNames().first()[spotId]
-                ?: runCatching { repo.getSpotInfo(spotId).spotName }.getOrNull()?.takeIf { it.isNotBlank() }
+            val name = prefs.getFavoriteNames().first()[spotId] ?: place.name?.takeIf { it.isNotBlank() }
             if (name != null) built.copy(locationName = name, insight = built.insight.replace(built.locationName, name)) else built
         } catch (e: Exception) {
             ForecastWidgetEntry.placeholder.copy(errorMessage = context.getString(UiR.string.forecast_unavailable), spotId = spotId)

@@ -9,14 +9,10 @@
 package org.forescoop.ventus.ui.search
 
 import android.app.Application
-import android.location.Address
-import android.location.Geocoder
-import android.os.Build
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
@@ -27,16 +23,14 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
 import org.forescoop.ventus.analytics.AnalyticsEvent
 import org.forescoop.ventus.analytics.AnalyticsLogging
 import org.forescoop.ventus.analytics.log
 import org.forescoop.ventus.data.AccountManager
 import org.forescoop.ventus.data.local.PreferenceStore
-import org.forescoop.ventus.domain.repository.WindguruRepository
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
 import org.forescoop.ventus.ui.favorites.FavoritesOrder
-import kotlin.coroutines.resume
 
 data class SpotSearchState(
     val query: String = "",
@@ -60,7 +54,7 @@ data class SpotSearchState(
     val trimmedQuery: String get() = query.trim()
     val isSearching: Boolean get() = trimmedQuery.isNotEmpty()
     val favoriteIds: Set<String> get() = favorites.map { it.id }.toSet()
-    val visibleSaved: List<SavedLocation> get() = LocationPickerRules.visibleSaved(savedLocations, isPro)
+    val visibleSaved: List<SavedLocation> get() = savedLocations
     val savedKeys: Set<String> get() = visibleSaved.map { it.key }.toSet()
     val shownInBar: PendingLocation? get() = pending ?: current
     val selectedKey: String? get() = (pending ?: current)?.key
@@ -81,14 +75,14 @@ data class SpotSearchState(
         get() {
             val location = pending ?: return false
             if (status(location) != SavedStatus.NEW) return false
-            return location is PendingLocation.Result || (location is PendingLocation.Place && isPro)
+            return location is PendingLocation.Result || location is PendingLocation.Place
         }
 }
 
 class SpotSearchViewModel(
     application: Application,
     private val analytics: AnalyticsLogging,
-    private val repository: WindguruRepository,
+    private val repository: OpenMeteoRepository,
     private val accountManager: AccountManager
 ) : AndroidViewModel(application) {
 
@@ -147,7 +141,7 @@ class SpotSearchViewModel(
         searchJob?.cancel()
         val term = query.trim()
         if (!LocationPickerRules.runsRemoteSearch(term)) {
-            _state.update { it.copy(searchingSpots = false, searchingPlaces = false) }
+            _state.update { it.copy(searchingPlaces = false) }
             return
         }
         searchJob = viewModelScope.launch {
@@ -158,85 +152,30 @@ class SpotSearchViewModel(
 
     fun submit() {
         val term = _state.value.trimmedQuery
-        if (LocationPickerRules.isNumeric(term)) {
-            openSpotId()
-            return
-        }
         if (!LocationPickerRules.runsRemoteSearch(term)) return
         searchJob?.cancel()
         searchJob = viewModelScope.launch { runSearch(term) }
     }
 
     private suspend fun runSearch(term: String) {
-        _state.update { it.copy(searchingSpots = true, searchingPlaces = true) }
-        val spots = viewModelScope.launch { searchSpots(term) }
-        val places = viewModelScope.launch { searchPlaces(term) }
-        spots.join()
-        places.join()
+        _state.update { it.copy(searchingPlaces = true) }
+        searchPlaces(term)
     }
 
-    private suspend fun searchSpots(term: String) {
+    private suspend fun searchPlaces(term: String) {
         try {
-            val spots = repository.searchSpots(term).spots.mapNotNull { owner ->
-                owner.idSpot?.let { SearchSpot(it, owner.spotName, owner.country) }
+            val places = repository.searchPlaces(term, java.util.Locale.getDefault().language).map { place ->
+                val subtitle = listOfNotNull(place.region, place.country).filter { it != place.name }.distinct().joinToString(", ")
+                PendingLocation.Place(place.latitude, place.longitude, place.name, subtitle)
             }
-            analytics.log(AnalyticsEvent.SpotSearchPerformed(term, spots.size))
-            _state.update { if (it.trimmedQuery == term) it.copy(spotResults = spots, spotsQuery = term, searchingSpots = false) else it }
+            analytics.log(AnalyticsEvent.SpotSearchPerformed(term, places.size))
+            _state.update { if (it.trimmedQuery == term) it.copy(placeResults = places, placesQuery = term, searchingPlaces = false) else it }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
             analytics.recordException(e)
             _state.update {
-                if (it.trimmedQuery == term) it.copy(spotResults = emptyList(), spotsQuery = term, searchingSpots = false, error = errorText(e)) else it
-            }
-        }
-    }
-
-    private suspend fun searchPlaces(term: String) {
-        val places = geocode(term).map { address ->
-            val name = address.featureName?.takeUnless { it.isBlank() || it.all(Char::isDigit) } ?: address.locality ?: term
-            val subtitle = listOfNotNull(address.locality, address.adminArea, address.countryName)
-                .filter { it != name }
-                .distinct()
-                .joinToString(", ")
-            PendingLocation.Place(address.latitude, address.longitude, name, subtitle)
-        }
-        _state.update { if (it.trimmedQuery == term) it.copy(placeResults = places, placesQuery = term, searchingPlaces = false) else it }
-    }
-
-    @Suppress("DEPRECATION")
-    private suspend fun geocode(term: String): List<Address> {
-        val context = getApplication<Application>()
-        if (!Geocoder.isPresent()) return emptyList()
-        val geocoder = Geocoder(context)
-        return runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                suspendCancellableCoroutine { continuation ->
-                    geocoder.getFromLocationName(term, LocationPickerRules.PLACE_LIMIT, object : Geocoder.GeocodeListener {
-                        override fun onGeocode(addresses: MutableList<Address>) {
-                            if (continuation.isActive) continuation.resume(addresses.toList())
-                        }
-
-                        override fun onError(errorMessage: String?) {
-                            if (continuation.isActive) continuation.resume(emptyList())
-                        }
-                    })
-                }
-            } else {
-                withContext(Dispatchers.IO) { geocoder.getFromLocationName(term, LocationPickerRules.PLACE_LIMIT).orEmpty() }
-            }
-        }.getOrDefault(emptyList()).filter { it.hasLatitude() && it.hasLongitude() }
-    }
-
-    fun openSpotId() {
-        val id = _state.value.trimmedQuery
-        if (!LocationPickerRules.isNumeric(id)) return
-        viewModelScope.launch {
-            _state.update { it.copy(loading = true, error = null) }
-            val info = spotInfo(id)
-            _state.update {
-                if (info == null) it.copy(loading = false, error = getApplication<Application>().getString(org.forescoop.ventus.R.string.no_spots_found))
-                else it.copy(loading = false).choosing(PendingLocation.Result(info))
+                if (it.trimmedQuery == term) it.copy(placeResults = emptyList(), placesQuery = term, searchingPlaces = false, error = errorText(e)) else it
             }
         }
     }
@@ -317,9 +256,9 @@ class SpotSearchViewModel(
 
     private suspend fun spotInfo(id: String): SearchSpot? {
         spotNames[id]?.let { return it }
-        val info = runCatching { repository.getSpotInfo(id) }.getOrNull() ?: return null
-        if (info.latitude != 0.0 || info.longitude != 0.0) coordinates[id] = info.latitude to info.longitude
-        return SearchSpot(id, info.spotName, info.country).also { spotNames[id] = it }
+        val city = ForecastLocations.city(id) ?: return null
+        coordinates[id] = city.latitude to city.longitude
+        return SearchSpot(id, city.name, city.region).also { spotNames[id] = it }
     }
 
     private fun updateSaved(locations: List<SavedLocation>) {

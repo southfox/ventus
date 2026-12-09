@@ -33,7 +33,9 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.forescoop.ventus.data.model.RecentForecastCache
-import org.forescoop.ventus.domain.repository.WindguruRepository
+import org.forescoop.ventus.ui.common.ForecastSelection
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoModel
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
 import org.forescoop.ventus.ui.common.*
 import org.forescoop.ventus.analytics.AnalyticsEvent
 import org.forescoop.ventus.analytics.AnalyticsLogging
@@ -64,7 +66,7 @@ sealed class DashboardUiState {
 class DashboardViewModel(
     application: Application,
     private val analytics: AnalyticsLogging,
-    private val repository: WindguruRepository,
+    private val repository: OpenMeteoRepository,
     private val locationTracker: LocationTracker
 ) : AndroidViewModel(application) {
 
@@ -134,7 +136,7 @@ class DashboardViewModel(
         .map { it?.let(::modelSelectionKey) }
         .distinctUntilChanged()
         .flatMapLatest { key -> if (key == null) flowOf(null) else preferenceStore.getString(key) }
-        .map { raw -> raw?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty() }
+        .map { raw -> OpenMeteoModels.selection(raw) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
     private val displayedForecast: StateFlow<SpotForecast?> = combine(
@@ -149,8 +151,7 @@ class DashboardViewModel(
 
     fun setModelSelection(ids: Set<String>) {
         val forecast = _spotForecast.value ?: return
-        val all = availableModels.value.mapNotNull { it.model }.toSet()
-        val value = if (ids.isEmpty() || ids.containsAll(all)) "" else ids.sorted().joinToString(",")
+        val value = OpenMeteoModels.stored(ids)
         viewModelScope.launch { preferenceStore.saveString(modelSelectionKey(forecast), value) }
     }
 
@@ -196,7 +197,7 @@ class DashboardViewModel(
                     pressureUnit = pressure,
                     freezingLevelUnit = freezing,
                     waveHeightUnit = wave,
-                    isFavorite = favs.contains(forecast.idSpot),
+                    isFavorite = forecast.idSpot?.let { isFavoritable(it) && favs.contains(it) } ?: false,
                     summary = summary,
                     isAuthenticated = auth,
                     selectedHour = hour,
@@ -220,8 +221,8 @@ class DashboardViewModel(
 
     private fun loadErrorMessage(error: Exception): String = when (error) {
         is java.net.UnknownHostException, is java.net.ConnectException, is java.net.SocketTimeoutException, is java.io.InterruptedIOException ->
-            "${string(UiR.string.cant_reach_windguru)}. ${string(UiR.string.check_connection_try_again)}"
-        is java.io.IOException -> string(UiR.string.cant_reach_windguru)
+            "${string(UiR.string.cant_reach_forecast_service)}. ${string(UiR.string.check_connection_try_again)}"
+        is java.io.IOException -> string(UiR.string.cant_reach_forecast_service)
         else -> string(R.string.forecast_load_failed)
     }
 
@@ -241,13 +242,12 @@ class DashboardViewModel(
                     recentForecasts.clear()
                     withContext(Dispatchers.IO) { recentForecastStore.clear() }
                 }
-                val lastCoordinate = preferenceStore.getString(KEY_LAST_COORDINATE).first()
-                    ?.let { runCatching { com.google.gson.Gson().fromJson(it, SelectedCoordinate::class.java) }.getOrNull() }
+                val lastCoordinate = ForecastSelection.lastCoordinate(preferenceStore)
                 val lastSpotId = preferenceStore.getString("last_spot_id").first()
                 val requested = requestedSpotId.takeUnless { isAccountChange }
                 requestedSpotId = null
                 initialSelectionDone = true
-                if (requested == null && lastCoordinate != null && user != null) {
+                if (requested == null && lastCoordinate != null) {
                     loadForecastForCoordinate(lastCoordinate.latitude, lastCoordinate.longitude, lastCoordinate.name, forceRefresh = isAccountChange)
                 } else {
                     loadForecast(requested ?: lastSpotId ?: "64141", forceRefresh = isAccountChange)
@@ -260,6 +260,14 @@ class DashboardViewModel(
     private var initialSelectionDone = false
 
     fun openSpot(spotId: String) {
+        if (spotId.isBlank() || spotId == "0") {
+            if (!initialSelectionDone) return
+            viewModelScope.launch {
+                val coordinate = ForecastSelection.lastCoordinate(preferenceStore)
+                if (coordinate != null) loadForecastForCoordinate(coordinate.latitude, coordinate.longitude, coordinate.name)
+            }
+            return
+        }
         if (initialSelectionDone) loadForecast(spotId) else requestedSpotId = spotId
     }
 
@@ -287,11 +295,18 @@ class DashboardViewModel(
                 return@launch
             }
             try {
-                val username = accountManager.getUsername()
-                val password = accountManager.getPassword()()
-                
-                val loaded = repository.getForecastAllModels(spotId, username, password)
-                val forecast = loaded.withMix()
+                val location = ForecastSelection.spot(preferenceStore, spotId)
+                if (location == null) {
+                    _error.value = string(R.string.location_saved_with_old_source)
+                    return@launch
+                }
+                val forecast = repository.forecast(
+                    latitude = location.latitude,
+                    longitude = location.longitude,
+                    name = location.name,
+                    country = location.country,
+                    spotId = spotId
+                ).withMix()
                 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
@@ -323,13 +338,8 @@ class DashboardViewModel(
             _error.value = null
             _selectedHour.value = null
             try {
-                val username = accountManager.getUsername()
-                val password = accountManager.getPassword()()
-                if (username.isNullOrEmpty() || password == null) {
-                    _error.value = string(R.string.current_location_pro_only)
-                    return@launch
-                }
                 preferenceStore.saveString(KEY_LAST_COORDINATE, com.google.gson.Gson().toJson(selection))
+                runCatching { org.forescoop.ventus.ui.widget.ForecastWidgetUpdater.refresh(getApplication()) }
                 val recentKey = RecentForecastCache.coordinateKey(latitude, longitude)
                 if (!forceRefresh) {
                     recentForecasts.fresh(recentKey)?.let { entry ->
@@ -338,12 +348,7 @@ class DashboardViewModel(
                     }
                     if (showStoredForecast(recentKey)) return@launch
                 }
-                val forecast = repository.getWForecastLatLon(
-                    latitude = latitude,
-                    longitude = longitude,
-                    username = username,
-                    password = password
-                ).named(name).withMix()
+                val forecast = repository.forecast(latitude = latitude, longitude = longitude, name = name).named(name).withMix()
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
                 rememberForecast(recentKey, forecast)
@@ -380,15 +385,6 @@ class DashboardViewModel(
                     return@launch
                 }
 
-                val username = accountManager.getUsername()
-                val password = accountManager.getPassword()()
-
-                if (username.isNullOrEmpty() || password == null) {
-                    _error.value = string(R.string.current_location_pro_only)
-                    _loading.value = false
-                    return@launch
-                }
-
                 val recentKey = RecentForecastCache.coordinateKey(location.latitude, location.longitude)
                 if (!forceRefresh) {
                     recentForecasts.fresh(recentKey)?.let { entry ->
@@ -401,12 +397,7 @@ class DashboardViewModel(
                     }
                 }
 
-                val forecast = repository.getWForecastLatLon(
-                    latitude = location.latitude,
-                    longitude = location.longitude,
-                    username = username,
-                    password = password
-                ).withMix()
+                val forecast = repository.forecast(latitude = location.latitude, longitude = location.longitude).withMix()
 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
@@ -475,9 +466,11 @@ class DashboardViewModel(
         _loading.value = false
     }
 
+    private fun isFavoritable(spotId: String): Boolean = spotId.isNotBlank() && spotId != "0"
+
     fun toggleFavorite() {
         val currentForecast = _spotForecast.value ?: return
-        val spotId = currentForecast.idSpot ?: return
+        val spotId = currentForecast.idSpot?.takeIf(::isFavoritable) ?: return
         viewModelScope.launch {
             val willBeFavorite = !favorites.value.contains(spotId)
             if (willBeFavorite) {
@@ -584,4 +577,16 @@ class DashboardViewModel(
 
 data class SelectedCoordinate(val latitude: Double, val longitude: Double, val name: String?)
 
-private const val KEY_LAST_COORDINATE = "last_coordinate"
+private const val KEY_LAST_COORDINATE = ForecastSelection.KEY_LAST_COORDINATE
+
+internal object OpenMeteoModels {
+    private val defaults = OpenMeteoModel.defaultModels.toSet()
+
+    fun selection(raw: String?): Set<String> =
+        raw.orEmpty().split(",").filter { OpenMeteoModel.model(it.trim()) != null }.map { it.trim() }.toSet().ifEmpty { defaults }
+
+    fun stored(ids: Set<String>): String {
+        val known = ids.filter { OpenMeteoModel.model(it) != null }.toSet()
+        return if (known.isEmpty() || known == defaults) "" else known.sorted().joinToString(",")
+    }
+}

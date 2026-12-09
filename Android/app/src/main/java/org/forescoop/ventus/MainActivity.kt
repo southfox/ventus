@@ -39,7 +39,6 @@ import org.forescoop.ventus.ui.search.SpotSearchScreen
 import org.forescoop.ventus.ui.forecast.ForecastGraphScreen
 import org.forescoop.ventus.ui.login.LoginScreen
 import org.forescoop.ventus.ui.profile.ProfileScreen
-import org.forescoop.ventus.domain.repository.WindguruRepository
 import androidx.appcompat.app.AppCompatActivity
 import org.forescoop.ventus.ui.common.LambdaViewModelFactory
 import org.forescoop.ventus.ui.search.PickerResult
@@ -136,7 +135,7 @@ class MainActivity : AppCompatActivity() {
                         DashboardViewModel(
                             app, 
                             analytics, 
-                            WindguruRepository(app.windguruService),
+                            app.openMeteoRepository,
                             locationTracker
                         ) 
                     }

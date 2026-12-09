@@ -109,7 +109,6 @@ import kotlinx.coroutines.launch
 import org.forescoop.ventus.R
 import org.forescoop.ventus.VentusApplication
 import org.forescoop.ventus.data.model.SpotForecast
-import org.forescoop.ventus.domain.repository.WindguruRepository
 import org.forescoop.ventus.ui.common.ContextMenuAction
 import org.forescoop.ventus.ui.common.ContextMenuArea
 import org.forescoop.ventus.ui.common.LambdaViewModelFactory
@@ -123,7 +122,7 @@ private fun rememberSpotSearchViewModel(): SpotSearchViewModel {
         SpotSearchViewModel(
             application,
             application.analytics,
-            WindguruRepository(application.windguruService),
+            application.openMeteoRepository,
             application.accountManager
         )
     })
@@ -320,7 +319,7 @@ private fun LazyListScope.browseContent(
 ) {
     when (state.filter) {
         LocationFilter.DISCOVER -> {
-            item { QuickActions(state.isPro, onCurrentLocation) }
+            item { QuickActions(onCurrentLocation) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -336,7 +335,7 @@ private fun LazyListScope.browseContent(
             }
         }
         LocationFilter.ALL -> {
-            item { QuickActions(state.isPro, onCurrentLocation) }
+            item { QuickActions(onCurrentLocation) }
             savedContent(state, actions, viewModel, onManage, onRename)
         }
         LocationFilter.FAVORITES, LocationFilter.MAP_SPOTS -> savedContent(state, actions, viewModel, onManage, onRename)
@@ -400,31 +399,9 @@ private fun LazyListScope.searchResults(state: SpotSearchState, actions: RowActi
         state.favorites.filter { LocationPickerRules.matches(it, query) }.map { PendingLocation.Favorite(it) }
     } else emptyList()
     val local: List<PendingLocation> = saved + favorites
-    val remoteSpots = if (includesRemote) state.discoveredSpots.map { PendingLocation.Result(it) } else emptyList()
     val places = if (includesRemote) state.discoveredPlaces else emptyList()
-    val loadsSpots = includesRemote && state.searchingSpots
     val loadsPlaces = includesRemote && state.searchingPlaces
-    val numeric = includesRemote && LocationPickerRules.isNumeric(query)
 
-    if (numeric) {
-        item { PickerSectionHeader(stringResource(R.string.picker_spot_id), Icons.Outlined.Tag, null) }
-        item {
-            Surface(
-                onClick = viewModel::openSpotId,
-                enabled = !state.loading,
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.04f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 52.dp).padding(horizontal = 14.dp)) {
-                    Icon(Icons.Outlined.Tag, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Spacer(Modifier.width(10.dp))
-                    Text(stringResource(R.string.picker_open_spot, query), color = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
-    }
     if (local.isNotEmpty()) {
         val title = when (state.filter) {
             LocationFilter.FAVORITES -> R.string.picker_favorites
@@ -434,45 +411,33 @@ private fun LazyListScope.searchResults(state: SpotSearchState, actions: RowActi
         item { PickerSectionHeader(stringResource(title), Icons.Outlined.BookmarkBorder, local.size) }
         item { GroupedRows(local, actions) }
     }
-    if (loadsSpots || remoteSpots.isNotEmpty()) {
-        item { PickerSectionHeader(stringResource(R.string.picker_windguru_spots), Icons.Outlined.Public, remoteSpots.size, loadsSpots) }
-        if (remoteSpots.isNotEmpty()) item { GroupedRows(remoteSpots, actions) }
-    }
     if (loadsPlaces || places.isNotEmpty()) {
         item { PickerSectionHeader(stringResource(R.string.picker_geographic_places), Icons.Outlined.PinDrop, places.size, loadsPlaces) }
         if (places.isNotEmpty()) item { GroupedRows(places, actions) }
     }
-    if (local.isEmpty() && remoteSpots.isEmpty() && places.isEmpty() && !loadsSpots && !loadsPlaces && !state.loading && !numeric) {
+    if (local.isEmpty() && places.isEmpty() && !loadsPlaces && !state.loading) {
         item { NoMatches() }
     }
 }
 
 @Composable
-private fun QuickActions(isPro: Boolean, onCurrentLocation: () -> Unit) {
-    if (isPro) {
-        Surface(
-            onClick = onCurrentLocation,
-            shape = RoundedCornerShape(14.dp),
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-            contentColor = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(14.dp)) {
-                Icon(Icons.Outlined.MyLocation, contentDescription = null)
-                Text(stringResource(R.string.picker_current_location), style = MaterialTheme.typography.titleMedium, maxLines = 1)
-                Text(
-                    stringResource(R.string.picker_use_gps),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+private fun QuickActions(onCurrentLocation: () -> Unit) {
+    Surface(
+        onClick = onCurrentLocation,
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+        contentColor = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(14.dp)) {
+            Icon(Icons.Outlined.MyLocation, contentDescription = null)
+            Text(stringResource(R.string.picker_current_location), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+            Text(
+                stringResource(R.string.picker_use_gps),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
-    } else {
-        Text(
-            stringResource(R.string.picker_free_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
     }
 }
 
