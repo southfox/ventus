@@ -151,7 +151,7 @@ The former standalone migration log is maintained here.
 - Forecast models are tied to the active spot or coordinate rather than global settings. 
 - The forecast grid supports frozen row and hour labels, per-metric source comparison, and model selection in the grid. Dashboard comparison uses the same per-metric expansion behavior for the selected hour.
 - visionOS uses a native `App`/`WindowGroup` lifecycle, and the watchOS app uses its own local saved locations because its container is separate from the iPhone app.
-- Release 1.1 moved from Windguru to Open-Meteo. The last Windguru-based version is kept in the `windguru-final` tag and the `archive/windguru` branch.
+- Release 1.1 moved from Windguru to Open-Meteo. The last Windguru-based version is kept in the `windguru-final` tag.
 
 ## License
 
