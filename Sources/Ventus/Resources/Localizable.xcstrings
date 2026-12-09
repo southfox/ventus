@@ -1988,64 +1988,6 @@
         }
       }
     },
-    "Also on Android" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auch für Android"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "También en Android"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aussi sur Android"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Também no Android"
-          }
-        }
-      }
-    },
-    "Also on Android phones, tablets and Wear OS watches." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auch für Android-Smartphones, -Tablets und Wear OS-Uhren."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "También en teléfonos y tabletas Android y relojes Wear OS."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aussi sur les téléphones et tablettes Android et les montres Wear OS."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Também em celulares e tablets Android e relógios Wear OS."
-          }
-        }
-      }
-    },
     "Also save to Favorites" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2157,35 +2099,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quantidades, dados ausentes e concordância dos modelos."
-          }
-        }
-      }
-    },
-    "Android phones and tablets" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Android-Smartphones und -Tablets"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teléfonos y tabletas Android"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Téléphones et tablettes Android"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Celulares e tablets Android"
           }
         }
       }
@@ -3727,62 +3640,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cores e unidades"
-          }
-        }
-      }
-    },
-    "Coming soon to Android" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bald auch für Android"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próximamente en Android"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bientôt sur Android"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Em breve no Android"
-          }
-        }
-      }
-    },
-    "Coming soon to Android phones, tablets and Wear OS watches." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bald auch für Android-Smartphones, -Tablets und Wear OS-Uhren."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próximamente en teléfonos y tabletas Android y relojes Wear OS."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bientôt sur les téléphones et tablettes Android et les montres Wear OS."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Em breve em celulares e tablets Android e relógios Wear OS."
           }
         }
       }
@@ -7054,35 +6911,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lugares geográficos"
-          }
-        }
-      }
-    },
-    "Get it on Google Play" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetzt bei Google Play"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disponible en Google Play"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disponible sur Google Play"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disponível no Google Play"
           }
         }
       }
@@ -17764,35 +17592,6 @@
         }
       }
     },
-    "Ventus is also available for Android phones and tablets, and for Wear OS watches, with the same forecast views." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus gibt es auch für Android-Smartphones und -Tablets sowie für Wear OS-Uhren, mit denselben Vorhersageansichten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus también está disponible para teléfonos y tabletas Android y para relojes Wear OS, con las mismas vistas de pronóstico."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus est aussi disponible sur les téléphones et tablettes Android, et sur les montres Wear OS, avec les mêmes vues de prévision."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Ventus também está disponível para celulares e tablets Android e para relógios Wear OS, com as mesmas visualizações de previsão."
-          }
-        }
-      }
-    },
     "Ventus is an independently developed application and is not affiliated with or endorsed by Open-Meteo or its forecast model providers." : {
       "localizations" : {
         "de" : {
@@ -17817,34 +17616,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Ventus é um aplicativo desenvolvido de forma independente e não é afiliado nem endossado pelo Open-Meteo ou por seus fornecedores de modelos de previsão."
-          }
-        }
-      }
-    },
-    "Ventus is coming soon to Android phones and tablets, and to Wear OS watches, with the same forecast views." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus kommt bald auch auf Android-Smartphones und -Tablets sowie auf Wear OS-Uhren, mit denselben Vorhersageansichten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus llegará pronto a teléfonos y tabletas Android y a relojes Wear OS, con las mismas vistas de pronóstico."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ventus arrive bientôt sur les téléphones et tablettes Android et sur les montres Wear OS, avec les mêmes vues de prévisions."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Ventus chegará em breve a celulares e tablets Android e a relógios Wear OS, com as mesmas visualizações de previsão."
           }
         }
       }
@@ -18617,35 +18388,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lua gibosa crescente"
-          }
-        }
-      }
-    },
-    "Wear OS" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wear OS"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wear OS"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wear OS"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wear OS"
           }
         }
       }
