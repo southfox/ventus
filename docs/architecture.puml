@@ -24,10 +24,10 @@ package "Apple platform applications" #F5F8FB {
 package "Swift packages" #E9F4EC {
   package "Ventus" #F8FCF8 {
     package "Views" #F8FCF8 {
-      [Dashboard and workspace\nForecastDashboardView\naccount and location menus] as dashboard
+      [Dashboard and workspace\nForecastDashboardView\nlocation menu] as dashboard
       [Forecast views\noverview, details, hour selector,\nmodel comparison and intelligence] as forecastViews
       [Forecast grid\nWindguruForecastGridView\nfrozen header and model selector] as grid
-      [Location and account\nspot picker, map, saved locations,\nlogin, profile and favorites] as locationAccountViews
+      [Locations\nLocationPicker, map, place search\nand saved locations] as locationAccountViews
       [Settings, About and Help\nVentusTheme and units] as settingsViews
       [Weather backgrounds\nNative material, SpriteKit, Metal, Lottie] as weatherViews
       [Platform adaptations\nTV card, Vision views, Watch dashboard] as platformViews
@@ -36,15 +36,14 @@ package "Swift packages" #E9F4EC {
     package "View models" #F1F8EE {
       [ForecastDashboardViewModel] as dashboardVM
       [ForecastModelPickerViewModel] as modelPickerVM
-      [WindguruSpotPickerViewModel] as spotPickerVM
-      [WindguruFavoritesViewModel] as favoritesVM
     }
 
     package "Domain and services" #F1F8EE {
-      [Forecast domain\nSpotForecast, Forecast,\nmodels, units and user] as domain
-      interface "ForecastWindguruProtocol" as forecastProtocol
-      [ForecastWindguruService\nURLSession REST client] as service
-      [ForecastWindguruMockup\nfixture-backed previews and tests] as mock
+      [Forecast domain\nSpotForecast, Forecast,\nmodels and units] as domain
+      interface "ForecastProviding" as forecastProtocol
+      [OpenMeteoForecastService\nURLSession client and translator] as service
+      [OpenMeteoSpotLoader\ncoordinates and model blend for\nwidgets, watch, App Clip, alerts, Siri] as loader
+      [Stub providers\npreviews and tests] as mock
       [VentusSpotlightIndexer\ncurrent forecast and locations] as spotlight
       [Forecast intelligence\nFoundation Models with\ndeterministic fallback] as intelligence
     }
@@ -62,15 +61,13 @@ package "Swift packages" #E9F4EC {
 }
 
 package "Local data, assets and shared state" #FFF9E8 {
-  database "SwiftData and local preferences\nlocations, selected spot,\nview mode and units" as localStore
+  database "SwiftData and local preferences\nsaved locations, selected place,\nmodels per place, view mode and units" as localStore
   database "App Group UserDefaults\ngroup.org.forescoop.shared\nshared theme and widget state" as appGroup
-  database "Keychain\nWindguru credentials and PRO password" as keychain
-  database "Package resources\nforecast fixtures, Lottie, Metal,\nweather particles and service plist" as resources
+  database "Package resources\nLottie, Metal, weather particles\nand translations" as resources
   [Platform asset catalogs\napp icons for iOS/iPadOS, macOS,\ntvOS, visionOS and watchOS] as icons
 }
 
-cloud "Windguru public API" as windguru
-cloud "Windguru PRO API\nspot and coordinate forecasts" as pro
+cloud "Open-Meteo\nforecast, marine and geocoding APIs\n(CC BY 4.0, no key)" as openmeteo
 cloud "System search\nSpotlight" as systemSearch
 cloud "On-device Apple Intelligence" as appleIntelligence
 
@@ -89,27 +86,23 @@ settingsViews --> appGroup : theme
 widgetProvider --> widgetView
 widgetView --> appGroup : shared theme
 
-dashboardVM --> forecastProtocol : forecasts, spots\nand model requests
+dashboardVM --> forecastProtocol : forecasts and\nplace search
 modelPickerVM --> forecastProtocol
-spotPickerVM --> forecastProtocol
-favoritesVM --> forecastProtocol
+locationAccountViews --> forecastProtocol : place search
 dashboardVM --> domain
 modelPickerVM --> domain
-spotPickerVM --> domain
-favoritesVM --> domain
 forecastViews --> intelligence
 graphAdapter --> graph
 graphAdapter --> domain
 
 dashboardVM --> localStore
 locationAccountViews --> localStore
-locationAccountViews --> keychain
-service --> windguru : public forecasts, spots,\nfavorites and model metadata
-service --> pro : authenticated forecasts
+service --> openmeteo : coordinates, models\nand variables
+widgetProvider --> loader
+loader --> forecastProtocol
 forecastProtocol <|.. service
 forecastProtocol <|.. mock
 service --> domain : maps API responses
-mock --> resources : loads fixture data
 weatherViews --> resources : animations and particles
 apps --> icons
 
@@ -119,7 +112,7 @@ intelligence --> appleIntelligence : supported devices only
 
 note right of forecastProtocol
 Protocol injection keeps views and view models testable.
-Previews use the fixture-backed mock service.
+Tests use stub providers; no network requests.
 end note
 
 note bottom of appGroup
