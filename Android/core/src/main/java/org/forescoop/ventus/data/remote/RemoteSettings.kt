@@ -32,8 +32,8 @@ data class RemoteBanner(
 data class RemoteSettings(
     val minimumVersion: String? = null,
     val banner: RemoteBanner? = null,
-    val skippedModelIds: Set<String> = setOf("100"),
-    val defaultModelId: String = "3",
+    val skippedModelIds: Set<String> = emptySet(),
+    val defaultModelId: String = "9001",
     val hiddenModelIds: Set<String> = emptySet(),
     val ventusMixEnabled: Boolean = true,
     val forecastFreshnessMinutes: Int = 30,

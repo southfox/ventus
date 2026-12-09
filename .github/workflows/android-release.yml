@@ -57,6 +57,14 @@ jobs:
         with:
           build-root-directory: Android
 
+      - name: Restrict production uploads to master
+        if: ${{ inputs.track == 'production' }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/master" ]]; then
+            echo "::error title=Android release::Production uploads must run from master."
+            exit 1
+          fi
+
       - name: Check secrets
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

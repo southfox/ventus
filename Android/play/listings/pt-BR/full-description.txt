@@ -1,17 +1,18 @@
-O Ventus transforma as previsões detalhadas do Windguru em um retrato claro das condições que vêm por aí, seja para pedalar, velejar ou passar um dia na montanha.
+O Ventus reúne previsões de vento e tempo de lugares do mundo todo em uma visualização clara para ajudar você a planejar um passeio de bicicleta, velejar ou passar o dia na montanha. As previsões e a busca por lugares usam o Open-Meteo.
 
-• Painel: condições atuais e a previsão de qualquer hora num relance
+• Painel: a previsão para agora e para qualquer hora num relance
 • Grade: vento, rajadas, direção, temperatura, nuvens, chuva e pressão hora a hora
-• Gráfico: vento, temperatura e precipitação dos próximos dias
+• Gráfico: vento, rajadas, temperatura, chuva, nuvens e ondas ao longo da previsão
 • Resumo: os próximos dias resumidos
-• Ventus Mix: vários modelos de previsão combinados com os pesos padrão do Windguru, ou compare os modelos lado a lado
-• Favoritos com nomes e ordem próprios, buscas recentes e sua localização atual
+• Ventus Mix: média igual dos modelos selecionados ou comparação lado a lado
+• Busque lugares, salve favoritos no dispositivo, consulte buscas recentes e use sua localização atual
 • Nascer e pôr do sol e fases da lua
 • Widgets de tela inicial em quatro tamanhos
+• Wear OS: app de previsão independente, bloco e complicações para o relógio
 • Unidades de vento, temperatura, chuva, pressão, nível de congelamento e ondas
 • Temas claro e escuro, texto grande e suporte ao TalkBack
 • Atalhos de teclado, menus de clique direito e layouts para dobráveis em tablets e Chromebooks
 
-Entrar na conta é opcional. Com uma conta Windguru você traz seus favoritos do Windguru para o Ventus; uma conta Windguru PRO adiciona previsões para sua localização exata e modelos adicionais quando o Windguru os oferece.
+Não é preciso criar uma conta. As coordenadas do lugar escolhido (ou da sua localização atual, se você optar por usá-la) e o texto das buscas são enviados ao Open-Meteo. Lugares salvos, preferências e previsões recentes ficam no dispositivo.
 
-Dados de previsão do Windguru. O Ventus não é afiliado ao Windguru.
+Dados meteorológicos do Open-Meteo.com; os provedores dos modelos são identificados no app. Os dados são oferecidos sob a licença CC BY 4.0. As previsões são estimativas de modelos, não observações. O Ventus é independente e não é endossado pelo Open-Meteo nem por seus provedores.

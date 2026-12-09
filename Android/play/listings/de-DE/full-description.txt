@@ -1,17 +1,18 @@
-Ventus macht aus detaillierten Windguru-Vorhersagen ein klares Bild der kommenden Bedingungen – ob du eine Ausfahrt, einen Segeltörn oder einen Tag in den Bergen planst.
+Ventus zeigt Wind- und Wettervorhersagen für Orte auf der ganzen Welt übersichtlich an – damit du eine Radtour, einen Segeltörn oder einen Tag in den Bergen planen kannst. Vorhersagen und Ortssuche nutzen Open-Meteo.
 
-• Dashboard: aktuelle Bedingungen und die Vorhersage für jede Stunde auf einen Blick
+• Dashboard: die Vorhersage für jetzt und jede Stunde auf einen Blick
 • Raster: Wind, Böen, Richtung, Temperatur, Wolken, Regen und Luftdruck Stunde für Stunde
-• Grafik: Wind, Temperatur und Niederschlag der nächsten Tage
+• Grafik: Wind, Böen, Temperatur, Regen, Wolken und Wellen im Vorhersagezeitraum
 • Übersicht: die kommenden Tage zusammengefasst
-• Ventus Mix: mehrere Vorhersagemodelle mit den Standardgewichten von Windguru kombiniert, oder die Modelle nebeneinander vergleichen
-• Favoriten mit eigenen Namen und Reihenfolge, letzte Suchen und dein aktueller Standort
+• Ventus Mix: ein gleich gewichteter Mittelwert der gewählten Vorhersagemodelle oder ein Vergleich nebeneinander
+• Orte suchen, Favoriten auf dem Gerät speichern, letzte Suchen erneut aufrufen und den aktuellen Standort verwenden
 • Sonnenauf- und -untergang sowie Mondphasen
 • Startbildschirm-Widgets in vier Größen
+• Wear OS: eigenständige Vorhersage-App, Kachel und Zifferblatt-Komplikationen
 • Einheiten für Wind, Temperatur, Regen, Luftdruck, Nullgradgrenze und Wellen
 • Helles und dunkles Design, große Schrift und TalkBack-Unterstützung
 • Tastenkürzel, Rechtsklick-Menüs und Layouts für Foldables auf Tablets und Chromebooks
 
-Die Anmeldung ist optional. Mit einem Windguru-Konto übernimmst du deine Windguru-Favoriten in Ventus; ein Windguru-PRO-Konto ergänzt Vorhersagen für deinen genauen Standort und weitere Modelle, sofern Windguru sie anbietet.
+Du brauchst kein Konto. Die Koordinaten des gewählten Orts (oder deines aktuellen Standorts, wenn du ihn verwendest) und Suchtexte werden an Open-Meteo gesendet. Gespeicherte Orte, Einstellungen und zuletzt angezeigte Vorhersagen bleiben auf deinem Gerät.
 
-Vorhersagedaten von Windguru. Ventus steht in keiner Verbindung zu Windguru.
+Wetterdaten von Open-Meteo.com; die Modellanbieter sind in der App angegeben. Die Daten stehen unter CC BY 4.0. Vorhersagen sind Modellberechnungen, keine Messwerte. Ventus ist unabhängig und wird weder von Open-Meteo noch von den Anbietern unterstützt.
