@@ -38,7 +38,7 @@ final class PreferredForecastTests: XCTestCase {
         ]
         if realTemperature { model["TMPE"] = values }
         return try XCTUnwrap(SpotForecast(map: [
-            "id_spot": "64141",
+            "id_spot": "bariloche",
             "spotname": "Bariloche",
             "country": "Argentina",
             "models": ["117"],

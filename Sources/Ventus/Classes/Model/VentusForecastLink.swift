@@ -2,8 +2,7 @@ import Foundation
 
 public struct VentusForecastLink: Equatable, Sendable {
     public static let hosts: Set<String> = ["ventus.ar", "www.ventus.ar", "ventus-52c5b.web.app", "ventus-52c5b.firebaseapp.com"]
-    public static let defaultSpotId = "64141"
-    static let legacySlugs = ["bariloche-dina-huapi": "64141"]
+    public static let defaultSpotId = SavedMapLocationStore.primarySpotID
 
     public let spotId: String
 
@@ -18,19 +17,20 @@ public struct VentusForecastLink: Equatable, Sendable {
               Self.hosts.contains(host) else { return nil }
         let parts = url.pathComponents.filter { $0 != "/" }
         guard parts.first == "forecast" else { return nil }
-        guard parts.count >= 2 else {
-            self.spotId = Self.defaultSpotId
+        let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let value = { (name: String) in query.first { $0.name == name }?.value }
+        if parts.count == 1, let latitude = value("lat").flatMap(Double.init), let longitude = value("lon").flatMap(Double.init) {
+            guard (-90...90).contains(latitude), (-180...180).contains(longitude) else { return nil }
+            self.spotId = Self.coordinateID(latitude: latitude, longitude: longitude)
             return
         }
-        let segment = parts[1].lowercased()
-        if let legacy = Self.legacySlugs[segment] {
-            self.spotId = legacy
-            return
-        }
-        let digits = segment.prefix { $0.isNumber }
-        guard !digits.isEmpty, digits.count <= 9,
-              digits.count == segment.count || segment.dropFirst(digits.count).first == "-" else { return nil }
-        self.spotId = String(digits)
+        let city = parts.count >= 2 ? parts[1].lowercased() : (value("city")?.lowercased() ?? Self.defaultSpotId)
+        guard VentusCities.city(spotID: city) != nil else { return nil }
+        self.spotId = city
+    }
+
+    static func coordinateID(latitude: Double, longitude: Double) -> String {
+        String(format: "%.4f, %.4f", locale: Locale(identifier: "en_US_POSIX"), latitude, longitude)
     }
 
     public static var handoffStore: UserDefaults { UserDefaults(suiteName: "group.org.forescoop.shared") ?? .standard }
@@ -47,6 +47,18 @@ public struct VentusForecastLink: Equatable, Sendable {
     }
 
     public func url(host: String = "ventus.ar") -> URL {
-        URL(string: "https://\(host)/forecast/\(spotId)")!
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = host
+        if let location = OpenMeteoSpotLoader.coordinateLocation(from: spotId) {
+            components.path = "/forecast/"
+            components.queryItems = [
+                URLQueryItem(name: "lat", value: String(format: "%.4f", locale: Locale(identifier: "en_US_POSIX"), location.latitude)),
+                URLQueryItem(name: "lon", value: String(format: "%.4f", locale: Locale(identifier: "en_US_POSIX"), location.longitude)),
+            ]
+        } else {
+            components.path = "/forecast/\(spotId)/"
+        }
+        return components.url!
     }
 }

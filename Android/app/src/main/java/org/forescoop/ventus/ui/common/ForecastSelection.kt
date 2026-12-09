@@ -22,7 +22,7 @@ data class SelectedPlace(
 object ForecastSelection {
     const val KEY_LAST_SPOT = "last_spot_id"
     const val KEY_LAST_COORDINATE = "last_coordinate"
-    const val DEFAULT_SPOT = "64141"
+    const val DEFAULT_SPOT = "bariloche"
     private val gson = Gson()
 
     suspend fun spot(store: PreferenceStore, spotId: String): SelectedPlace? {

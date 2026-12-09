@@ -29,9 +29,9 @@ final class StoredRecentForecastTests: XCTestCase {
     func testSaveAndLoadByKey() throws {
         let store = try makeStore()
         let recent = try makeRecent(fetchedAt: fetchedAt)
-        store.saveRecent(recent, for: "spot:64141")
+        store.saveRecent(recent, for: "spot:bariloche")
 
-        let loaded = try XCTUnwrap(store.loadRecent(for: "spot:64141"))
+        let loaded = try XCTUnwrap(store.loadRecent(for: "spot:bariloche"))
         XCTAssertEqual(loaded.fetchedAt, fetchedAt)
         XCTAssertEqual(loaded.coordinateLocationName, "Bariloche")
         XCTAssertEqual(loaded.availableModelIDs, ["3", "5", "15"])
@@ -43,10 +43,10 @@ final class StoredRecentForecastTests: XCTestCase {
 
     func testSavingAgainReplacesTheEntry() throws {
         let store = try makeStore()
-        store.saveRecent(try makeRecent(fetchedAt: fetchedAt, name: "old"), for: "spot:64141")
-        store.saveRecent(try makeRecent(fetchedAt: fetchedAt.addingTimeInterval(600), name: "new"), for: "spot:64141")
+        store.saveRecent(try makeRecent(fetchedAt: fetchedAt, name: "old"), for: "spot:bariloche")
+        store.saveRecent(try makeRecent(fetchedAt: fetchedAt.addingTimeInterval(600), name: "new"), for: "spot:bariloche")
 
-        let loaded = try XCTUnwrap(store.loadRecent(for: "spot:64141"))
+        let loaded = try XCTUnwrap(store.loadRecent(for: "spot:bariloche"))
         XCTAssertEqual(loaded.coordinateLocationName, "new")
         XCTAssertEqual(loaded.fetchedAt, fetchedAt.addingTimeInterval(600))
     }
@@ -72,11 +72,11 @@ final class StoredRecentForecastTests: XCTestCase {
         let store = try makeStore()
         let recent = try makeRecent(fetchedAt: fetchedAt)
         store.save(recent.forecast, coordinateLocationName: "Bariloche")
-        store.saveRecent(recent, for: "spot:64141")
+        store.saveRecent(recent, for: "spot:bariloche")
 
         store.clearRecent()
 
-        XCTAssertNil(store.loadRecent(for: "spot:64141"))
+        XCTAssertNil(store.loadRecent(for: "spot:bariloche"))
         XCTAssertNotNil(store.load())
     }
 }

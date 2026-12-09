@@ -70,31 +70,6 @@ class PreferenceStore(private val context: Context) {
         }
     }
 
-    fun getFavorites(): Flow<Set<String>> {
-        val prefKey = androidx.datastore.preferences.core.stringSetPreferencesKey(KEY_FAVORITES)
-        return context.dataStore.data.map { preferences ->
-            preferences[prefKey] ?: emptySet()
-        }
-    }
-
-    suspend fun clearFavorites() {
-        val prefKey = androidx.datastore.preferences.core.stringSetPreferencesKey(KEY_FAVORITES)
-        context.dataStore.edit { it.remove(prefKey) }
-        remove(KEY_FAVORITES_ORDER)
-        remove(KEY_FAVORITE_NAMES)
-    }
-
-    fun getFavoriteOrder(): Flow<List<String>> = getString(KEY_FAVORITES_ORDER).map { value ->
-        value?.split(",")?.filter { it.isNotBlank() } ?: emptyList()
-    }
-
-    fun getFavoriteNames(): Flow<Map<String, String>> = getString(KEY_FAVORITE_NAMES).map { value ->
-        if (value.isNullOrBlank()) emptyMap() else runCatching {
-            val type = object : com.google.gson.reflect.TypeToken<Map<String, String>>() {}.type
-            com.google.gson.Gson().fromJson<Map<String, String>>(value, type)
-        }.getOrDefault(emptyMap())
-    }
-
     companion object {
         const val KEY_WIND_UNIT = "wind_unit"
         const val KEY_TEMP_UNIT = "temp_unit"
@@ -102,9 +77,6 @@ class PreferenceStore(private val context: Context) {
         const val KEY_PRESSURE_UNIT = "pressure_unit"
         const val KEY_FREEZING_LEVEL_UNIT = "freezing_level_unit"
         const val KEY_WAVE_HEIGHT_UNIT = "wave_unit"
-        const val KEY_FAVORITES = "favorites"
-        const val KEY_FAVORITES_ORDER = "favorites_order"
-        const val KEY_FAVORITE_NAMES = "favorite_names"
         
         const val KEY_GRID_HOUR_STEP = "grid_hour_step"
         const val KEY_WEATHER_BACKGROUND_TYPE = "weather_background_type"

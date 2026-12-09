@@ -10,7 +10,7 @@ import java.util.TimeZone
 
 class ForecastMoonCalendarTest {
     private val bariloche = SpotForecast(
-        idSpot = "64141", spotName = "Bariloche", latitude = -41.13, longitude = -71.35,
+        idSpot = "bariloche", spotName = "Bariloche", latitude = -41.13, longitude = -71.35,
         tz = "America/Argentina/Buenos_Aires"
     )
 

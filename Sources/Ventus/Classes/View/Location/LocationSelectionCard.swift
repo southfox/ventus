@@ -87,7 +87,7 @@ struct LocationSelectionCard: View {
 
 extension SavedMapLocation {
     var selectionSubtitle: String {
-        let parts = [placeDescription, spotID.flatMap { $0 == "0" ? nil : "#\($0)" }]
+        let parts = [placeDescription]
             .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
         return parts.isEmpty ? coordinateText : parts.joined(separator: " · ")

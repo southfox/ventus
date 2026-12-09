@@ -114,8 +114,7 @@ extension SpotForecast {
         let coordinateText = coordinate.map {
             "\($0.latitude.formatted(.number.precision(.fractionLength(4)))), \($0.longitude.formatted(.number.precision(.fractionLength(4))))"
         }
-        let spotID = identifier.flatMap { $0.isEmpty || $0 == "0" ? nil : "#\($0)" }
-        let parts = isCoordinateForecast ? [coordinateText] : [countryName, spotID]
+        let parts = isCoordinateForecast ? [coordinateText] : [countryName]
         return parts.compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }

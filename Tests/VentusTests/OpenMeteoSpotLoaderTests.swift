@@ -19,11 +19,11 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
         XCTAssertEqual(coordinate.id, "-38.0055,-57.5426")
         XCTAssertEqual(coordinate.spotID, "-38.0055, -57.5426")
 
-        let tokyo = try XCTUnwrap(OpenMeteoSpotLoader.location(forSpotID: "298527"))
+        let tokyo = try XCTUnwrap(OpenMeteoSpotLoader.location(forSpotID: "tokyo"))
         XCTAssertEqual(tokyo.name, "Tokyo")
-        XCTAssertEqual(tokyo.spotID, "298527")
+        XCTAssertEqual(tokyo.spotID, "tokyo")
         XCTAssertEqual(tokyo.latitude, 35.6895)
-        XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "12345"))
+        XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "298527"))
         XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "0"))
         XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "95,10"))
         XCTAssertNil(OpenMeteoSpotLoader.location(forSpotID: "a,b"))
@@ -60,10 +60,10 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
 
     func testCityTableMatchesTheWebsite() throws {
         let script = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Website/public/cities.js"), encoding: .utf8)
-        let websiteIDs = script.matches(of: /id: (\d+)/).map { String($0.1) }
+        let websiteIDs = script.matches(of: /id: "([a-z-]+)"/).map { String($0.1) }
         XCTAssertEqual(websiteIDs, VentusCities.all.map(\.spotID))
         for city in VentusCities.all {
-            XCTAssertTrue(script.contains("id: \(city.spotID), name: \"\(city.name)\""), city.name)
+            XCTAssertTrue(script.contains("id: \"\(city.spotID)\", name: \"\(city.name)\", latitude: \(city.latitude), longitude: \(city.longitude)"), city.name)
             XCTAssertTrue((-90...90).contains(city.latitude) && (-180...180).contains(city.longitude), city.name)
         }
     }
@@ -89,10 +89,10 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
     }
 
     func testAlertsAreCheckedAgainstTheirOwnModels() async throws {
-        let place = ForecastLocation(latitude: -41.13, longitude: -71.3, name: "Bariloche", spotID: "64141")
-        let gfs = ForecastAlert(spotID: "64141", spotDisplayName: "Bariloche", modelIDs: ["9001"])
-        let icon = ForecastAlert(spotID: "64141", spotDisplayName: "Bariloche", modelIDs: ["9004"])
-        let legacy = ForecastAlert(spotID: "64141", spotDisplayName: "Bariloche", modelIDs: ["3"])
+        let place = ForecastLocation(latitude: -41.13, longitude: -71.3, name: "Bariloche", spotID: "bariloche")
+        let gfs = ForecastAlert(spotID: "bariloche", spotDisplayName: "Bariloche", modelIDs: ["9001"])
+        let icon = ForecastAlert(spotID: "bariloche", spotDisplayName: "Bariloche", modelIDs: ["9004"])
+        let legacy = ForecastAlert(spotID: "bariloche", spotDisplayName: "Bariloche", modelIDs: ["3"])
         let provider = PerModelProvider(wind: ["9001": 30, "9002": 20, "9004": 10, "9005": 4])
 
         let groups = await OpenMeteoSpotLoader.alertForecasts(for: [gfs, icon, legacy], at: place, provider: provider)
@@ -106,7 +106,7 @@ final class OpenMeteoSpotLoaderTests: XCTestCase {
         XCTAssertEqual(wind(for: gfs), 30)
         XCTAssertEqual(wind(for: icon), 10)
         XCTAssertEqual(try XCTUnwrap(wind(for: legacy)), 16, accuracy: 0.01)
-        XCTAssertEqual(groups.first { $0.alertIDs.contains(gfs.id) }?.forecast.identifier, "64141")
+        XCTAssertEqual(groups.first { $0.alertIDs.contains(gfs.id) }?.forecast.identifier, "bariloche")
     }
 }
 

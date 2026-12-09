@@ -7,26 +7,26 @@ final class VentusForecastLinkTests: XCTestCase {
         VentusForecastLink(url: URL(string: string))?.spotId
     }
 
-    func testSpotIdAndSlug() {
-        XCTAssertEqual(spot("https://ventus.ar/forecast/208"), "208")
-        XCTAssertEqual(spot("https://www.ventus.ar/forecast/208-tarifa"), "208")
-        XCTAssertEqual(spot("https://ventus-52c5b.web.app/forecast/64141/"), "64141")
-        XCTAssertEqual(spot("https://VENTUS.AR/forecast/208?ref=share"), "208")
+    func testCityLinks() {
+        XCTAssertEqual(spot("https://ventus.ar/forecast/tarifa"), "tarifa")
+        XCTAssertEqual(spot("https://www.ventus.ar/forecast/Tarifa/"), "tarifa")
+        XCTAssertEqual(spot("https://ventus-52c5b.web.app/forecast/sao-paulo/?ref=share"), "sao-paulo")
+        XCTAssertEqual(spot("https://ventus.ar/forecast/?city=paris"), "paris")
     }
 
-    func testLegacyAndDefault() {
-        XCTAssertEqual(spot("https://ventus-52c5b.web.app/forecast/bariloche-dina-huapi"), "64141")
-        XCTAssertEqual(spot("https://ventus.ar/forecast"), "64141")
-        XCTAssertEqual(spot("https://ventus.ar/forecast/"), "64141")
+    func testCoordinateLinksAndDefault() {
+        XCTAssertEqual(spot("https://ventus.ar/forecast/?lat=-38.00551&lon=-57.54259"), "-38.0055, -57.5426")
+        XCTAssertEqual(spot("https://ventus.ar/forecast"), "bariloche")
+        XCTAssertEqual(spot("https://ventus.ar/forecast/"), "bariloche")
     }
 
     func testRejectsOtherLinks() {
-        XCTAssertNil(spot("https://example.com/forecast/208"))
-        XCTAssertNil(spot("http://ventus.ar/forecast/208"))
+        XCTAssertNil(spot("https://example.com/forecast/tarifa"))
+        XCTAssertNil(spot("http://ventus.ar/forecast/tarifa"))
         XCTAssertNil(spot("https://ventus.ar/account/login/"))
-        XCTAssertNil(spot("https://ventus.ar/forecast/tarifa"))
-        XCTAssertNil(spot("https://ventus.ar/forecast/208tarifa"))
-        XCTAssertNil(spot("https://ventus.ar/forecast/12345678901"))
+        XCTAssertNil(spot("https://ventus.ar/forecast/64141"))
+        XCTAssertNil(spot("https://ventus.ar/forecast/bariloche-dina-huapi"))
+        XCTAssertNil(spot("https://ventus.ar/forecast/?lat=95&lon=10"))
         XCTAssertNil(VentusForecastLink(url: nil))
     }
 
@@ -34,12 +34,13 @@ final class VentusForecastLinkTests: XCTestCase {
         let defaults = UserDefaults(suiteName: "VentusForecastLinkTests")!
         defaults.removePersistentDomain(forName: "VentusForecastLinkTests")
         XCTAssertNil(VentusForecastLink.takeFromAppClip(in: defaults))
-        VentusForecastLink(spotId: "208").saveForFullApp(in: defaults)
-        XCTAssertEqual(VentusForecastLink.takeFromAppClip(in: defaults)?.spotId, "208")
+        VentusForecastLink(spotId: "tarifa").saveForFullApp(in: defaults)
+        XCTAssertEqual(VentusForecastLink.takeFromAppClip(in: defaults)?.spotId, "tarifa")
         XCTAssertNil(VentusForecastLink.takeFromAppClip(in: defaults))
     }
 
     func testBuildsShareLink() {
-        XCTAssertEqual(VentusForecastLink(spotId: "208").url().absoluteString, "https://ventus.ar/forecast/208")
+        XCTAssertEqual(VentusForecastLink(spotId: "tarifa").url().absoluteString, "https://ventus.ar/forecast/tarifa/")
+        XCTAssertEqual(VentusForecastLink(spotId: "-38.0055, -57.5426").url().absoluteString, "https://ventus.ar/forecast/?lat=-38.0055&lon=-57.5426")
     }
 }

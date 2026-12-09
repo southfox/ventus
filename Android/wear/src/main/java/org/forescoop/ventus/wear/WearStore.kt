@@ -39,6 +39,6 @@ class WearStore(context: Context) {
         private const val KEY_SELECTED = "selected_spot"
         private const val KEY_WIND = "wind_unit"
         private const val KEY_TEMPERATURE = "temperature_unit"
-        val DEFAULT_SPOT = WearSpot("64141", "")
+        val DEFAULT_SPOT = WearSpot("bariloche", "Bariloche")
     }
 }

@@ -11,8 +11,8 @@ class RecentForecastCacheTest {
     @Test
     fun freshWithinThirtyMinutes() {
         val cache = RecentForecastCache<String>()
-        cache.store("spot:64141", "Bariloche", fetchedAt)
-        val entry = cache.fresh("spot:64141", fetchedAt + 29 * minute)
+        cache.store("spot:bariloche", "Bariloche", fetchedAt)
+        val entry = cache.fresh("spot:bariloche", fetchedAt + 29 * minute)
         assertEquals("Bariloche", entry?.value)
         assertEquals(fetchedAt, entry?.fetchedAtMillis)
     }
@@ -20,27 +20,27 @@ class RecentForecastCacheTest {
     @Test
     fun staleAfterThirtyMinutes() {
         val cache = RecentForecastCache<String>()
-        cache.store("spot:64141", "Bariloche", fetchedAt)
-        assertNull(cache.fresh("spot:64141", fetchedAt + 30 * minute))
-        assertNull(cache.fresh("spot:64141", fetchedAt + 120 * minute))
+        cache.store("spot:bariloche", "Bariloche", fetchedAt)
+        assertNull(cache.fresh("spot:bariloche", fetchedAt + 30 * minute))
+        assertNull(cache.fresh("spot:bariloche", fetchedAt + 120 * minute))
     }
 
     @Test
     fun futureFetchTimeIsNotFresh() {
         val cache = RecentForecastCache<String>()
-        cache.store("spot:64141", "Bariloche", fetchedAt)
-        assertNull(cache.fresh("spot:64141", fetchedAt - minute))
+        cache.store("spot:bariloche", "Bariloche", fetchedAt)
+        assertNull(cache.fresh("spot:bariloche", fetchedAt - minute))
     }
 
     @Test
     fun keysAreSeparateAndClearRemovesEverything() {
         val cache = RecentForecastCache<String>()
-        cache.store(RecentForecastCache.spotKey("64141"), "Bariloche", fetchedAt)
+        cache.store(RecentForecastCache.spotKey("bariloche"), "Bariloche", fetchedAt)
         cache.store(RecentForecastCache.coordinateKey(-41.13191, -71.37728), "Point", fetchedAt)
         val now = fetchedAt + minute
         assertNull(cache.fresh(RecentForecastCache.spotKey("117363"), now))
         assertEquals("Point", cache.fresh(RecentForecastCache.coordinateKey(-41.131912, -71.377284), now)?.value)
         cache.clear()
-        assertNull(cache.fresh(RecentForecastCache.spotKey("64141"), now))
+        assertNull(cache.fresh(RecentForecastCache.spotKey("bariloche"), now))
     }
 }

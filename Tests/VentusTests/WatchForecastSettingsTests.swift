@@ -19,10 +19,10 @@ final class WatchForecastSettingsTests: XCTestCase {
     }
 
     func testRemembersTheLatestSelectionPerSpot() {
-        XCTAssertTrue(WatchForecastSettings.remember(["3", "45"], forSpot: "64141"))
-        XCTAssertFalse(WatchForecastSettings.remember(["3", "45"], forSpot: "64141"))
-        XCTAssertTrue(WatchForecastSettings.remember(["3"], forSpot: "64141"))
-        XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "64141"), ["3"])
+        XCTAssertTrue(WatchForecastSettings.remember(["3", "45"], forSpot: "bariloche"))
+        XCTAssertFalse(WatchForecastSettings.remember(["3", "45"], forSpot: "bariloche"))
+        XCTAssertTrue(WatchForecastSettings.remember(["3"], forSpot: "bariloche"))
+        XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "bariloche"), ["3"])
         XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "43"), [])
     }
 
@@ -36,12 +36,12 @@ final class WatchForecastSettingsTests: XCTestCase {
     }
 
     func testAppliesTheContextSentByThePhone() {
-        WatchForecastSettings.remember(["3", "45"], forSpot: "64141")
+        WatchForecastSettings.remember(["3", "45"], forSpot: "bariloche")
         let context = WatchForecastSettings.contextValue()
         defaults.removePersistentDomain(forName: suiteName)
         WatchForecastSettings.apply(contextValue: context)
-        XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "64141"), ["3", "45"])
+        XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "bariloche"), ["3", "45"])
         WatchForecastSettings.apply(contextValue: "invalid")
-        XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "64141"), ["3", "45"])
+        XCTAssertEqual(WatchForecastSettings.selectedModelIDs(forSpot: "bariloche"), ["3", "45"])
     }
 }

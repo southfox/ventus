@@ -26,7 +26,7 @@ open class Spot(
             if (ForecastLocations.isMapPoint(identifier)) {
                 return if (!spot.isNullOrEmpty()) spot!! else "Unknown location"
             }
-            return "Spot #$identifier"
+            return ForecastLocations.city(identifier!!)?.name ?: identifier!!
         }
 
     val isCoordinateLocation: Boolean get() = ForecastLocations.isMapPoint(identifier)
