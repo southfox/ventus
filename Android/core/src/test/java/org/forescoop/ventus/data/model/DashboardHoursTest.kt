@@ -54,6 +54,12 @@ class DashboardHoursTest {
         assertEquals(true, coordSpot.isCoordinateLocation)
         assertEquals("Unknown location", coordSpot.locationDisplayName())
         assertEquals("Point X", coordSpot.locationDisplayName("Point X"))
+
+        val mapPoint = SpotForecast(
+            idSpot = "-38.0055, -57.5426", spotName = null, latitude = -38.0055, longitude = -57.5426, altitude = 0
+        )
+        assertEquals(true, mapPoint.isCoordinateLocation)
+        assertEquals("Unknown location", mapPoint.locationDisplayName())
     }
 
     @Test
