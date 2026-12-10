@@ -1,6 +1,7 @@
 package org.forescoop.ventus.ui.common
 
 import android.provider.Settings
+import android.media.AudioManager
 import android.widget.VideoView
 import androidx.core.net.toUri
 import androidx.compose.animation.AnimatedVisibility
@@ -112,6 +113,7 @@ private fun LaunchIntro(onFinish: () -> Unit) {
         AndroidView(
             factory = { ctx ->
                 VideoView(ctx).apply {
+                    setAudioFocusRequest(AudioManager.AUDIOFOCUS_NONE)
                     setVideoURI("android.resource://${context.packageName}/${R.raw.launch_intro}".toUri())
                     setOnPreparedListener { player ->
                         player.setVolume(0f, 0f)

@@ -198,9 +198,11 @@ private final class LaunchIntroPlayback {
     @ObservationIgnored private var endObserver: NSObjectProtocol?
 
     init(url: URL) {
+        Self.mixWithOtherAudio()
         let item = AVPlayerItem(url: url)
         let player = AVPlayer(playerItem: item)
         player.isMuted = true
+        player.allowsExternalPlayback = false
         player.automaticallyWaitsToMinimizeStalling = false
         player.actionAtItemEnd = .pause
 #if os(iOS) || os(tvOS)
@@ -229,6 +231,12 @@ private final class LaunchIntroPlayback {
         ) { [weak self] _ in
             Task { @MainActor in self?.hasEnded = true }
         }
+    }
+
+    static func mixWithOtherAudio() {
+#if os(iOS) || os(tvOS) || os(visionOS)
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+#endif
     }
 
     func stop() {
