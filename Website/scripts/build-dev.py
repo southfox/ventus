@@ -29,4 +29,7 @@ def build(source=PUBLIC, output=OUTPUT):
 
 
 if __name__ == "__main__":
-    print(f"Built {build().relative_to(ROOT)}")
+    if len(sys.argv) == 3:
+        print(f"Built {build(Path(sys.argv[1]), Path(sys.argv[2]))}")
+    else:
+        print(f"Built {build().relative_to(ROOT)}")

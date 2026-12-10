@@ -24,20 +24,27 @@ jobs:
           - name: ventus.ar
             ref: master
             hosts: ventus.ar www.ventus.ar
-            public: Website/public
+            public: site/Website/public
           - name: dev.ventus.ar
             ref: dev
             hosts: dev.ventus.ar
-            public: Website/dev-public
+            public: site/Website/dev-public
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          sparse-checkout: Website/scripts
+          path: tools
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
           ref: ${{ matrix.ref }}
-          sparse-checkout: Website
+          sparse-checkout: Website/public
+          path: site
+          persist-credentials: false
 
       - name: Build the dev site
         if: matrix.ref == 'dev'
-        run: python3 Website/scripts/build-dev.py
+        run: python3 tools/Website/scripts/build-dev.py site/Website/public site/Website/dev-public
 
       - name: Certificates, headers and content
         env:
