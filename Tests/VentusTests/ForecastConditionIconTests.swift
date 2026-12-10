@@ -42,6 +42,24 @@ final class ForecastConditionIconTests: XCTestCase {
         XCTAssertEqual(symbol(hours), "cloud.rain.fill")
     }
 
+    func testSteadyDrizzleBelowTheWetHourThresholdIsRain() {
+        let drizzle = day { $0 < 15 ? ForecastHourCondition(precipitation: 0.1 + Double($0 % 2) * 0.05, oktas: 7) : ForecastHourCondition(oktas: 7) }
+        XCTAssertEqual(symbol(drizzle), "cloud.drizzle.fill")
+        let longer = day { $0 < 20 ? ForecastHourCondition(precipitation: 0.15, oktas: 7) : ForecastHourCondition(oktas: 7) }
+        XCTAssertEqual(symbol(longer), "cloud.rain.fill")
+    }
+
+    func testTraceAmountsStayDry() {
+        XCTAssertEqual(symbol(day { $0 < 4 ? ForecastHourCondition(precipitation: 0.1, oktas: 7) : ForecastHourCondition(oktas: 7) }), "cloud")
+        XCTAssertEqual(symbol(day { _ in ForecastHourCondition(precipitation: 0.04, oktas: 7) }), "cloud")
+        XCTAssertEqual(symbol(day { $0 < 4 ? ForecastHourCondition(precipitation: 0.3, oktas: 7) : ForecastHourCondition(oktas: 7) }), "cloud")
+    }
+
+    func testFrozenTracesDoNotCountAsDrizzle() {
+        let hours = day { $0 < 15 ? ForecastHourCondition(precipitation: 0.1, phase: .snow, oktas: 7) : ForecastHourCondition(oktas: 7) }
+        XCTAssertEqual(symbol(hours), "cloud")
+    }
+
     func testHeavyRainAndShowers() {
         XCTAssertEqual(symbol(day { $0 < 4 ? ForecastHourCondition(precipitation: 6, oktas: 8) : ForecastHourCondition(oktas: 8) }), "cloud.heavyrain.fill")
         XCTAssertEqual(symbol(day { $0 < 6 ? ForecastHourCondition(precipitation: 0.3, oktas: 2) : ForecastHourCondition(oktas: 2) }), "cloud.sun.rain.fill")

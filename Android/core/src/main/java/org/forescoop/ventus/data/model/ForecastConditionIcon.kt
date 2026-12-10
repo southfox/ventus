@@ -34,6 +34,7 @@ object ForecastConditionIconResolver {
     const val HEAVY_RAIN_TOTAL = 20.0
     const val HEAVY_RAIN_HOUR = 8.0
     const val DRIZZLE_TOTAL = 2.0
+    const val DRIZZLE_DAY_TOTAL = 1.0
     const val SNOW_SHARE = 0.2
     const val SNOW_TOTAL = 2.0
     const val GALE_BEAUFORT = 8
@@ -81,8 +82,10 @@ object ForecastConditionIconResolver {
             return ForecastConditionIcon(if (isSleet) "cloud.sleet.fill" else "cloud.snow.fill", showsBadge)
         }
 
-        val rainTotal = wetHours.sumOf { it.precipitation }
-        if (wetHours.size / count >= RAIN_SHARE || rainTotal >= RAIN_TOTAL) {
+        val liquidHours = hours.filter { it.precipitation > 0 && it.phase == PrecipitationPhase.RAIN }
+        val rainTotal = liquidHours.sumOf { it.precipitation }
+        val isSteadyDrizzle = rainTotal >= DRIZZLE_DAY_TOTAL && liquidHours.size / count >= RAIN_SHARE
+        if (wetHours.size / count >= RAIN_SHARE || rainTotal >= RAIN_TOTAL || isSteadyDrizzle) {
             val heaviestHour = wetHours.maxOfOrNull { it.precipitation } ?: 0.0
             val symbol = when {
                 rainTotal >= HEAVY_RAIN_TOTAL || heaviestHour >= HEAVY_RAIN_HOUR -> "cloud.heavyrain.fill"

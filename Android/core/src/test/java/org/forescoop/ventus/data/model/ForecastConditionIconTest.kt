@@ -38,6 +38,20 @@ class ForecastConditionIconTest {
     }
 
     @Test
+    fun steadyDrizzleBelowTheWetHourThresholdIsRain() {
+        assertEquals("cloud.drizzle.fill", symbol(day { if (it < 15) ForecastHourCondition(precipitation = 0.1 + (it % 2) * 0.05, oktas = 7) else ForecastHourCondition(oktas = 7) }))
+        assertEquals("cloud.rain.fill", symbol(day { if (it < 20) ForecastHourCondition(precipitation = 0.15, oktas = 7) else ForecastHourCondition(oktas = 7) }))
+    }
+
+    @Test
+    fun traceAmountsStayDry() {
+        assertEquals("cloud", symbol(day { if (it < 4) ForecastHourCondition(precipitation = 0.1, oktas = 7) else ForecastHourCondition(oktas = 7) }))
+        assertEquals("cloud", symbol(day { ForecastHourCondition(precipitation = 0.04, oktas = 7) }))
+        assertEquals("cloud", symbol(day { if (it < 4) ForecastHourCondition(precipitation = 0.3, oktas = 7) else ForecastHourCondition(oktas = 7) }))
+        assertEquals("cloud", symbol(day { if (it < 15) ForecastHourCondition(precipitation = 0.1, phase = PrecipitationPhase.SNOW, oktas = 7) else ForecastHourCondition(oktas = 7) }))
+    }
+
+    @Test
     fun snowSleetAndBlizzard() {
         assertEquals("cloud.snow.fill", symbol(day { ForecastHourCondition(precipitation = if (it < 6) 0.5 else 0.0, phase = PrecipitationPhase.SNOW, oktas = 8) }))
         assertEquals("cloud.sleet.fill", symbol(day { ForecastHourCondition(precipitation = if (it < 6) 0.5 else 0.0, phase = PrecipitationPhase.SLEET, oktas = 8) }))
