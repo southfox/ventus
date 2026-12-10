@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "ventus-52c5b"
+  },
+  "targets": {
+    "ventus-52c5b": {
+      "hosting": {
+        "live": [
+          "ventus-52c5b"
+        ],
+        "dev": [
+          "ventus-dev"
+        ]
+      }
+    }
   }
 }
