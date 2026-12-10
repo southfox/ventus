@@ -151,6 +151,7 @@ struct LaunchIntroModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .disabled(isVisible)
             .overlay {
                 if isVisible, !reduceMotion, let url = LaunchIntroView.videoURL {
                     LaunchIntroView(url: url, onFinish: finish)
