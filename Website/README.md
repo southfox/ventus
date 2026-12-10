@@ -37,10 +37,12 @@ It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B` (a Fireba
    firebase target:apply hosting dev ventus-weather-dev --project ventus-weather
    ```
 
-4. Deploy the site:
+4. Stamp the commit you deploy on the About pages, deploy, then restore the placeholders:
 
    ```sh
+   python3 scripts/stamp-build.py "$(git rev-parse HEAD)" "$(git log -1 --format=%cs)"
    firebase deploy --only hosting:live --project ventus-weather
+   git checkout -- public
    ```
 
 The website is at `https://ventus.ar` (and `https://www.ventus.ar`). Firebase also keeps serving it at `https://ventus-52c5b.web.app`.
