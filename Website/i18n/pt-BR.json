@@ -62,15 +62,14 @@
     "Go to the Ventus home page": "Ir para o início do Ventus",
     "or": "ou",
     "get support": "pedir ajuda",
-    "Ventus is being updated with a new forecast source, so it isn’t available on the App Store right now. It will be back soon.": "O Ventus está sendo atualizado com uma nova fonte de previsões, por isso não está disponível na App Store no momento. Ele voltará em breve.",
-    "Back soon on the App Store": "De volta em breve na App Store",
     ". Please include your device model, its iOS, iPadOS, macOS or watchOS version, and a screenshot when possible.": ". Informe o modelo do seu dispositivo, a versão do iOS, iPadOS, macOS ou watchOS e, se possível, envie uma captura de tela.",
     "Check the forecast on your iPhone, plan on an iPad or Mac, and glance at the wind on your Apple Watch. Widgets keep the next hours on your Home Screen and desktop.": "Confira a previsão no seu iPhone, planeje em um iPad ou Mac e veja o vento rapidamente no seu Apple Watch. Os widgets mostram as próximas horas na Tela de Início e na mesa.",
     "Last updated: December 10, 2026": "Última atualização: 10 de dezembro de 2026",
     "One forecast, on your iPhone, iPad, Mac and Apple Watch.": "A mesma previsão no seu iPhone, iPad, Mac e Apple Watch.",
     "Ventus runs on iPhone, iPad, Mac and Apple Watch. See": "O Ventus funciona no iPhone, iPad, Mac e Apple Watch. Veja",
     "You can manage location access in your device settings (iOS or macOS) and remove the app to delete its locally stored data. Contact us for privacy questions.": "Você pode gerenciar o acesso à localização nos ajustes do seu dispositivo (iOS ou macOS) e remover o app para apagar os dados armazenados localmente. Fale conosco se tiver dúvidas sobre privacidade.",
-    "Ventus for iPhone, iPad, Mac and Apple Watch uses Firebase Analytics and Crashlytics to understand app usage and diagnose reliability issues. These services may process a device-generated identifier, diagnostic data, and app interaction data; they never receive the coordinates of your locations. Ventus does not sell personal information.": "O Ventus para iPhone, iPad, Mac e Apple Watch usa o Firebase Analytics e o Crashlytics para entender o uso do app e diagnosticar problemas de confiabilidade. Esses serviços podem processar um identificador gerado pelo dispositivo, dados de diagnóstico e dados de interação com o app; eles nunca recebem as coordenadas dos seus locais. O Ventus não vende informações pessoais."
+    "Ventus for iPhone, iPad, Mac and Apple Watch uses Firebase Analytics and Crashlytics to understand app usage and diagnose reliability issues. These services may process a device-generated identifier, diagnostic data, and app interaction data; they never receive the coordinates of your locations. Ventus does not sell personal information.": "O Ventus para iPhone, iPad, Mac e Apple Watch usa o Firebase Analytics e o Crashlytics para entender o uso do app e diagnosticar problemas de confiabilidade. Esses serviços podem processar um identificador gerado pelo dispositivo, dados de diagnóstico e dados de interação com o app; eles nunca recebem as coordenadas dos seus locais. O Ventus não vende informações pessoais.",
+    "Coming soon to the Mac App Store": "Em breve na Mac App Store"
   },
   "regions": {
     "Africa": "África",

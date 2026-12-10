@@ -2,9 +2,9 @@ const VENTUS_I18N = {
   "de": {
     "strings": {
       "Another city": "Andere Stadt",
-      "Back soon on the App Store": "Bald wieder im App Store",
       "City": "Stadt",
       "Download": "Download",
+      "Get Ventus on the App Store": "Ventus im App Store laden",
       "Go to the Ventus home page": "Zur Ventus-Startseite",
       "Language": "Sprache",
       "On an iPhone or iPad, open this page in Safari to see the forecast in the Ventus App Clip, without installing the app. With Ventus installed, the link opens the spot in the app.": "Öffne diese Seite auf dem iPhone oder iPad in Safari, um die Vorhersage im Ventus App Clip zu sehen, ohne die App zu installieren. Ist Ventus installiert, öffnet der Link den Spot in der App.",
@@ -41,9 +41,9 @@ const VENTUS_I18N = {
   "es": {
     "strings": {
       "Another city": "Otra ciudad",
-      "Back soon on the App Store": "Pronto de vuelta en el App Store",
       "City": "Ciudad",
       "Download": "Descargar",
+      "Get Ventus on the App Store": "Descarga Ventus en el App Store",
       "Go to the Ventus home page": "Ir al inicio de Ventus",
       "Language": "Idioma",
       "On an iPhone or iPad, open this page in Safari to see the forecast in the Ventus App Clip, without installing the app. With Ventus installed, the link opens the spot in the app.": "En un iPhone o iPad, abre esta página en Safari para ver el pronóstico en el App Clip de Ventus, sin instalar la app. Si Ventus está instalada, el enlace abre el lugar en la app.",
@@ -80,9 +80,9 @@ const VENTUS_I18N = {
   "fr": {
     "strings": {
       "Another city": "Une autre ville",
-      "Back soon on the App Store": "Bientôt de retour sur l’App Store",
       "City": "Ville",
       "Download": "Télécharger",
+      "Get Ventus on the App Store": "Télécharger Ventus sur l’App Store",
       "Go to the Ventus home page": "Aller à l’accueil de Ventus",
       "Language": "Langue",
       "On an iPhone or iPad, open this page in Safari to see the forecast in the Ventus App Clip, without installing the app. With Ventus installed, the link opens the spot in the app.": "Sur iPhone ou iPad, ouvrez cette page dans Safari pour voir la prévision dans l’App Clip Ventus, sans installer l’app. Si Ventus est installée, le lien ouvre le spot dans l’app.",
@@ -119,9 +119,9 @@ const VENTUS_I18N = {
   "pt-BR": {
     "strings": {
       "Another city": "Outra cidade",
-      "Back soon on the App Store": "De volta em breve na App Store",
       "City": "Cidade",
       "Download": "Baixar",
+      "Get Ventus on the App Store": "Baixe o Ventus na App Store",
       "Go to the Ventus home page": "Ir para o início do Ventus",
       "Language": "Idioma",
       "On an iPhone or iPad, open this page in Safari to see the forecast in the Ventus App Clip, without installing the app. With Ventus installed, the link opens the spot in the app.": "No iPhone ou iPad, abra esta página no Safari para ver a previsão no App Clip do Ventus, sem instalar o app. Com o Ventus instalado, o link abre o local no app.",
