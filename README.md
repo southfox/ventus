@@ -54,6 +54,10 @@ Ventus is a single universal purchase (`org.forescoop.iOSnowatch`): buying it on
 
 Pushing a feature branch opens a pull request to `dev` automatically, with the template filled from the issue in the branch name (`190-…`), the commits and the changed files; later pushes refresh only the generated parts, and the Testing section is filled when the checks finish. Add `[no-pr]` to the commit message to skip it. Each push to a branch with an open pull request also comments `@codex review` on it, posted with `AUTO_PR_TOKEN` so Codex accepts the request; add `[no-review]` to the commit message to skip that. A pull request where Codex has left a comment or review is never merged automatically; merge it by hand once the feedback is handled. The TestFlight notes of each build use only the pull request's Summary and Release notes. When GitHub has no macOS runner available, the failed jobs are retried automatically up to 3 times (after 5, 10 and 15 minutes); real build or test failures are never retried.
 
+### Approving with a comment
+
+GitHub doesn't let the repository owner approve their own pull requests. Instead, the owner comments exactly `/approve` (or 👍) on the pull request: the **Approve by comment** workflow approves it as `github-actions[bot]`, reacts 👍 to the comment, and merges it once every check passes. Comments from anyone else are ignored. Pull requests into `master` are merged automatically only after this approval, with every check green, no changes requested and no conflicts; Codex isn't required there, since each change already passed it on its way into `dev`.
+
 ## Codex pull request reviews
 
 Codex can review changes across this entire repository: Apple apps and packages,

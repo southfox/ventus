@@ -1,0 +1,52 @@
+name: Approve by comment
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: approve-comment-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    name: Approve on the owner's /approve
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == github.repository_owner &&
+      github.event.comment.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      checks: read
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/scripts
+
+      - name: Approve the pull request
+        id: approve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: >-
+          python3 .github/scripts/approve-comment.py
+          --repo "${{ github.repository }}"
+          --pr "${{ github.event.issue.number }}"
+          --comment-id "${{ github.event.comment.id }}"
+          --login "${{ github.event.comment.user.login }}"
+          --association "${{ github.event.comment.author_association }}"
+          --owner "${{ github.repository_owner }}"
+
+      - name: Merge when every check passed
+        if: steps.approve.outputs.approved == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_PR_TOKEN || github.token }}
+        run: python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "${{ github.event.issue.number }}" --own-result success --base dev --base master

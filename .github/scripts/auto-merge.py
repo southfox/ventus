@@ -10,6 +10,7 @@ MERGER_JOBS = {"Auto-merge", "Update the Codex review status", "Merge when green
 IGNORED_CHECKS = re.compile(r"^(CodeQL|Analyze \(.*\)|github-advanced-security|Code scanning.*)$")
 PASSING = {"success", "skipped", "neutral"}
 OPT_OUT_LABEL = "no-automerge"
+APPROVAL_BASES = {"master"}
 WORKFLOW_PATH = ".github/workflows/"
 
 
@@ -74,16 +75,24 @@ def codex_review(api, repo, pull):
     return status.decide(pull["head"]["sha"], status.codex_items(api, repo, pull["number"]))
 
 
-def changes_requested(reviews):
+def latest_reviews(reviews):
     latest = {}
     for review in reviews:
         login = (review.get("user") or {}).get("login")
         if login and review.get("state") in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
             latest[login] = review["state"]
-    return sorted(login for login, state in latest.items() if state == "CHANGES_REQUESTED")
+    return latest
 
 
-def decide(pull, check_runs, own_ok, bases, codex=("success", ""), blockers=()):
+def changes_requested(reviews):
+    return sorted(login for login, state in latest_reviews(reviews).items() if state == "CHANGES_REQUESTED")
+
+
+def approved(reviews):
+    return any(state == "APPROVED" for state in latest_reviews(reviews).values())
+
+
+def decide(pull, check_runs, own_ok, bases, codex=("success", ""), blockers=(), has_approval=False):
     if not own_ok:
         return "skip", "this workflow did not pass"
     if pull.get("merged"):
@@ -98,6 +107,9 @@ def decide(pull, check_runs, own_ok, bases, codex=("success", ""), blockers=()):
         return "skip", "pull request comes from a fork"
     if any(label.get("name") == OPT_OUT_LABEL for label in pull.get("labels", [])):
         return "skip", f"labelled {OPT_OUT_LABEL}"
+    needs_approval = pull["base"]["ref"] in APPROVAL_BASES
+    if needs_approval:
+        codex = ("success", "")
     pending, failed = blocking_checks(check_runs)
     if failed:
         return "blocked", "checks did not pass: " + ", ".join(failed)
@@ -108,12 +120,16 @@ def decide(pull, check_runs, own_ok, bases, codex=("success", ""), blockers=()):
         return "blocked", "changes requested by " + ", ".join(blockers)
     if pending:
         return "wait", "waiting for: " + ", ".join(pending)
+    if needs_approval and not has_approval:
+        return "wait", "waiting for the owner's /approve"
     if codex_state != "success":
         return "wait", codex_reason
     if pull.get("mergeable") is False or pull.get("mergeable_state") == "dirty":
         return "blocked", "merge conflicts with " + pull["base"]["ref"]
     if pull.get("mergeable") is None:
         return "wait", "GitHub has not computed mergeability yet"
+    if needs_approval:
+        return "merge", "all checks passed, the owner approved it and there are no conflicts"
     return "merge", "all checks passed, Codex found no major issues and there are no conflicts"
 
 
@@ -181,7 +197,7 @@ def main():
     pull = load_pull(api, args.repo, args.pr)
     runs = check_runs_for(api, args.repo, pull["head"]["sha"])
     reviews = paged(api, f"/repos/{args.repo}/pulls/{args.pr}/reviews")
-    action, reason = decide(pull, runs, args.own_result == "success", bases, codex_review(api, args.repo, pull), changes_requested(reviews))
+    action, reason = decide(pull, runs, args.own_result == "success", bases, codex_review(api, args.repo, pull), changes_requested(reviews), approved(reviews))
     print(f"#{args.pr}: {action} ({reason})")
 
     if action == "blocked":

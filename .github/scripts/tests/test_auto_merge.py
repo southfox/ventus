@@ -133,8 +133,36 @@ class DecideTests(unittest.TestCase):
         for case in cases:
             self.assertEqual(self.decide(case)[0], "skip", case)
 
-    def test_master_can_be_enabled(self):
-        self.assertEqual(self.decide(pull(base={"ref": "master", "repo": REPO}), bases=("dev", "master"))[0], "merge")
+    def test_master_waits_for_an_approval(self):
+        action, reason = self.decide(pull(base={"ref": "master", "repo": REPO}), bases=("dev", "master"))
+        self.assertEqual(action, "wait")
+        self.assertIn("/approve", reason)
+
+    def test_master_merges_once_approved(self):
+        pr = pull(base={"ref": "master", "repo": REPO})
+        self.assertEqual(auto_merge.decide(pr, GREEN, True, {"dev", "master"}, ("success", "ok"), (), True)[0], "merge")
+
+    def test_master_does_not_wait_for_codex(self):
+        pr = pull(base={"ref": "master", "repo": REPO})
+        self.assertEqual(auto_merge.decide(pr, GREEN, True, {"dev", "master"}, ("pending", "waiting for Codex"), (), True)[0], "merge")
+
+    def test_master_still_needs_green_checks_after_approval(self):
+        pr = pull(base={"ref": "master", "repo": REPO})
+        runs = GREEN + [run("Build tvOS", conclusion="failure")]
+        self.assertEqual(auto_merge.decide(pr, runs, True, {"dev", "master"}, ("success", "ok"), (), True)[0], "blocked")
+        self.assertEqual(auto_merge.decide(pr, GREEN + [run("Build tvOS", status="in_progress")], True, {"dev", "master"}, ("success", "ok"), (), True)[0], "wait")
+
+    def test_dev_does_not_need_an_approval(self):
+        self.assertEqual(self.decide(bases=("dev", "master"))[0], "merge")
+
+    def test_latest_approval_counts(self):
+        reviews = [
+            {"user": {"login": "github-actions[bot]"}, "state": "APPROVED"},
+            {"user": {"login": "github-actions[bot]"}, "state": "DISMISSED"},
+        ]
+        self.assertFalse(auto_merge.approved(reviews))
+        self.assertTrue(auto_merge.approved(reviews + [{"user": {"login": "github-actions[bot]"}, "state": "APPROVED"}]))
+        self.assertFalse(auto_merge.approved([{"user": {"login": "someone"}, "state": "COMMENTED"}]))
 
 
 class FakeAPI:
