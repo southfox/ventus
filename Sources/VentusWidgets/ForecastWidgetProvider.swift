@@ -8,13 +8,16 @@
 
 #if canImport(WidgetKit) && !os(tvOS)
 import Ventus
+import VentusProviders
 import SwiftUI
 import WidgetKit
 
 public struct ForecastWidgetProvider: TimelineProvider, Sendable {
     private let environment = AppEnvironment()
 
-    public init() {}
+    public init() {
+        VentusProviders.register()
+    }
 
     public func placeholder(in context: Context) -> ForecastWidgetEntry { .placeholder }
 
@@ -58,7 +61,7 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
     }
 
     private func fetchLiveEntry() async -> ForecastWidgetEntry? {
-        let spotID = OpenMeteoSpotLoader.knownSpotID(
+        let spotID = ForecastPlaceLoader.knownSpotID(
             environment.selectedSpotStore.load(),
             savedLocations: environment.savedMapLocationStore.load()
         )
@@ -66,11 +69,11 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
 
         let selectedCoordinate = environment.selectedSpotStore.selectedCoordinate
         let modelIDs = environment.selectedModelIDs(forSpot: spotID, coordinate: selectedCoordinate)
-        if let location = selectedCoordinate.map(OpenMeteoSpotLoader.location(for:))
-            ?? OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: environment.savedMapLocationStore.load()) {
+        if let location = selectedCoordinate.map(ForecastPlaceLoader.location(for:))
+            ?? ForecastPlaceLoader.location(forSpotID: spotID, savedLocations: environment.savedMapLocationStore.load()) {
             let name = selectedCoordinate?.locationName ?? savedLocationName
             return await withTimeout(seconds: 12) {
-                guard let forecast = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: modelIDs) else { return nil }
+                guard let forecast = await ForecastPlaceLoader.forecast(at: location, modelIDs: modelIDs) else { return nil }
                 return self.entry(from: forecast, coordinateLocationName: name)
             }
         }
@@ -91,11 +94,20 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
     }
 
     private func entry(from forecast: SpotForecast, coordinateLocationName: String?) -> ForecastWidgetEntry {
-        ForecastWidgetEntryBuilder.entry(from: forecast, coordinateLocationName: coordinateLocationName, environment: environment)
+        ForecastWidgetEntryBuilder.entry(from: forecast, coordinateLocationName: coordinateLocationName, sources: sources, environment: environment)
     }
 
     private func entry(from snapshot: SharedForecastSnapshot) -> ForecastWidgetEntry {
-        ForecastWidgetEntryBuilder.entry(from: snapshot)
+        ForecastWidgetEntryBuilder.entry(from: snapshot, sources: sources)
+    }
+
+    private var sources: [String] {
+        let spotID = ForecastPlaceLoader.knownSpotID(
+            environment.selectedSpotStore.load(),
+            savedLocations: environment.savedMapLocationStore.load()
+        )
+        let modelIDs = environment.selectedModelIDs(forSpot: spotID, coordinate: environment.selectedSpotStore.selectedCoordinate)
+        return ForecastProviderRegistry.current.sourceShortNames(for: modelIDs)
     }
 }
 

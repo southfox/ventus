@@ -1,10 +1,15 @@
 import StoreKit
 import SwiftUI
 import Ventus
+import VentusProviders
 
 @main
 struct VentusClipApp: App {
     @State private var invocationURL: URL?
+
+    init() {
+        VentusProviders.register()
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -210,8 +215,8 @@ private final class VentusClipForecastViewModel: ObservableObject {
         let request = generation
         state = .loading
         let forecast: SpotForecast?
-        if let location = OpenMeteoSpotLoader.location(forSpotID: spotId) {
-            forecast = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: [])
+        if let location = ForecastPlaceLoader.location(forSpotID: spotId) {
+            forecast = await ForecastPlaceLoader.forecast(at: location, modelIDs: [])
         } else {
             forecast = nil
         }

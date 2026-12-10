@@ -22,8 +22,8 @@ let package = Package(
         .watchOS(.v26)
     ], products: [
         .library(
-            name: "Ventus",
-            targets: ["Ventus"]),
+            name: "VentusProviders",
+            targets: ["VentusProviders"]),
         .library(
             name: "VentusWidgets",
             targets: ["VentusWidgets"]),
@@ -35,35 +35,26 @@ let package = Package(
             targets: ["VentusFirebase"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.6.1"),
+        .package(url: "https://github.com/southfox/ventus-core.git", from: "0.1.0"),
+        .package(url: "https://github.com/southfox/ventus-openmeteo.git", from: "0.1.0"),
         .package(url: "https://github.com/firebase/firebase-ios-sdk.git", from: "12.0.0"),
-        .package(url: "https://github.com/heirloomlogic/AstronomyKit.git", from: "1.0.0"),
     ],
     targets: [
         .target(
-            name: "VentusGraph",
-            path: "Sources/VentusGraph"),
-        .target(
-            name: "Ventus",
+            name: "VentusProviders",
             dependencies: [
-                "VentusGraph",
-                .product(
-                    name: "Lottie",
-                    package: "lottie-spm",
-                    condition: .when(platforms: [.iOS, .tvOS, .visionOS])
-                ),
-                .product(name: "AstronomyKit", package: "AstronomyKit"),
+                .product(name: "Ventus", package: "ventus-core"),
+                .product(name: "VentusOpenMeteo", package: "ventus-openmeteo"),
             ],
-            path: "Sources/Ventus",
-            resources: [.process("Resources")]),
+            path: "Sources/VentusProviders"),
         .target(
             name: "VentusWidgets",
-            dependencies: ["Ventus"],
+            dependencies: [.product(name: "Ventus", package: "ventus-core"), "VentusProviders"],
             path: "Sources/VentusWidgets"),
         .target(
             name: "VentusFirebase",
             dependencies: [
-                "Ventus",
+                .product(name: "Ventus", package: "ventus-core"),
                 .product(
                     name: "FirebaseAnalytics",
                     package: "firebase-ios-sdk",
@@ -82,8 +73,8 @@ let package = Package(
             ],
             path: "Sources/VentusFirebase"),
         .testTarget(
-            name: "VentusTests",
-            dependencies: ["Ventus"],
-            path: "Tests/VentusTests"),
+            name: "VentusAppTests",
+            dependencies: ["VentusProviders", .product(name: "Ventus", package: "ventus-core")],
+            path: "Tests/VentusAppTests"),
     ]
 )
