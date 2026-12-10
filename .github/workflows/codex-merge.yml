@@ -38,6 +38,7 @@ jobs:
       - name: Set the status
         env:
           GH_TOKEN: ${{ github.token }}
+          CODEX_REVIEW: ${{ vars.CODEX_REVIEW }}
           PR: ${{ github.event.pull_request.number || github.event.issue.number }}
         run: python3 .github/scripts/codex-status.py --repo "${{ github.repository }}" --pr "$PR"
 
@@ -65,5 +66,6 @@ jobs:
       - name: Merge when every check passed and Codex found no major issues
         env:
           GH_TOKEN: ${{ secrets.AUTO_PR_TOKEN || github.token }}
+          CODEX_REVIEW: ${{ vars.CODEX_REVIEW }}
           PR: ${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number }}
         run: python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "$PR" --own-result success --base dev

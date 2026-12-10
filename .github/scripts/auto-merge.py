@@ -71,6 +71,8 @@ def paged(api, path):
 
 def codex_review(api, repo, pull):
     status = codex_status()
+    if not status.enabled():
+        return "success", status.OFF
     return status.decide(pull["head"]["sha"], status.codex_items(api, repo, pull["number"]))
 
 

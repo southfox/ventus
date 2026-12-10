@@ -68,6 +68,11 @@ repository and turn on **Automatic review** under **Review code**. Under
 **Review trigger** for your pull requests. These account settings are configured
 outside the repository; adding `AGENTS.md` does not enable reviews by itself.
 
+To turn Codex reviews off, set the repository variable `CODEX_REVIEW` to `off`
+(Settings → Secrets and variables → Actions → Variables). Pushes then post no
+`@codex review` request, the **Codex review** status reports success, and
+auto-merge no longer waits for Codex. Delete the variable to turn reviews back on.
+
 To request a review manually, comment `@codex review` on a pull request. The
 built-in integration uses your ChatGPT plan and does not require an
 `OPENAI_API_KEY` GitHub secret. Reviews complement the existing platform checks;

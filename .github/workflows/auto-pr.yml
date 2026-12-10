@@ -47,7 +47,7 @@ jobs:
           python3 .github/scripts/auto-pr.py open --repo "${{ github.repository }}" --branch "${{ github.ref_name }}" --base dev "${flags[@]}"
 
       - name: Request Codex review
-        if: ${{ !contains(github.event.head_commit.message, '[no-review]') }}
+        if: ${{ vars.CODEX_REVIEW != 'off' && !contains(github.event.head_commit.message, '[no-review]') }}
         env:
           GH_TOKEN: ${{ secrets.AUTO_PR_TOKEN || github.token }}
           REPO: ${{ github.repository }}
