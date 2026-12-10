@@ -37,7 +37,7 @@ jobs:
         run: |
           node --test Website/scripts/tests/forecast.test.cjs
           python3 Website/scripts/localize.py --check
-          python3 -m unittest Website/scripts/tests/test_build_dev.py
+          python3 -m unittest Website/scripts/tests/test_build_dev.py Website/scripts/tests/test_stamp_build.py
 
       - name: Check the Firebase credentials
         id: credentials
@@ -54,6 +54,12 @@ jobs:
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Stamp the deployed commit on About
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 Website/scripts/stamp-build.py "$SHA" "$(git log -1 --format=%cs)"
 
       - name: Preview for this pull request
         if: steps.credentials.outputs.ready == 'true' && github.event_name == 'pull_request'
