@@ -12,9 +12,16 @@ private enum LaunchIntroSession {
     static var hasPlayed = false
 }
 
+enum LaunchIntroPolicy {
+    static func shouldPlay(playedInProcess: Bool, playedInScene: Bool, reduceMotion: Bool, hasVideo: Bool) -> Bool {
+        !playedInProcess && !playedInScene && !reduceMotion && hasVideo
+    }
+}
+
 #if canImport(UIKit)
 struct LaunchIntroModifier: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @SceneStorage("launchIntroPlayed") private var playedInScene = false
     @State private var presenter = LaunchIntroWindowPresenter()
     @State private var hasNotifiedFinish = false
     let onFinish: () -> Void
@@ -23,21 +30,19 @@ struct LaunchIntroModifier: ViewModifier {
         content
             .background(LaunchIntroSceneReader { presenter.scene = $0 })
             .onAppear {
-                let shouldPlay = !LaunchIntroSession.hasPlayed && !reduceMotion && LaunchIntroView.videoURL != nil
+                let shouldPlay = LaunchIntroPolicy.shouldPlay(
+                    playedInProcess: LaunchIntroSession.hasPlayed,
+                    playedInScene: playedInScene,
+                    reduceMotion: reduceMotion,
+                    hasVideo: LaunchIntroView.videoURL != nil
+                )
                 LaunchIntroSession.hasPlayed = true
+                playedInScene = true
                 if shouldPlay {
                     presenter.present(onFinish: notifyFinish)
                 } else {
                     notifyFinish()
                 }
-            }
-            .onReceive(NotificationCenter.default.publisher(for: UIScene.didEnterBackgroundNotification)) { _ in
-                guard !reduceMotion else { return }
-                presenter.cover()
-            }
-            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
-                guard !reduceMotion else { return }
-                presenter.present(onFinish: {})
             }
     }
 
@@ -76,11 +81,6 @@ private final class LaunchIntroWindowPresenter {
             }
         }
         activeFinish = onFinish
-    }
-
-    func cover() {
-        guard let scene else { return }
-        show(in: scene) { _ in LaunchIntroView(url: nil, onFinish: {}) }
     }
 
     private func show(in scene: UIWindowScene, content: (UIWindow) -> LaunchIntroView) {

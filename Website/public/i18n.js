@@ -51,7 +51,7 @@
     return;
   }
   document.documentElement.lang = language;
-  const localLinks = { "/": "", "/support/": "support/", "/privacy/": "privacy/", "/#download": "#download" };
+  const localLinks = { "/": "", "/about/": "about/", "/support/": "support/", "/privacy/": "privacy/", "/#download": "#download" };
   for (const anchor of document.querySelectorAll("a[href]:not([hreflang])")) {
     const target = localLinks[anchor.getAttribute("href")];
     if (target !== undefined) anchor.setAttribute("href", "/" + DIRECTORIES[language] + target);
