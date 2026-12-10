@@ -14,18 +14,36 @@ concurrency:
 
 jobs:
   check:
-    name: Check ventus.ar
+    name: Check ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ventus.ar
+            ref: master
+            hosts: ventus.ar www.ventus.ar
+            public: Website/public
+          - name: dev.ventus.ar
+            ref: dev
+            hosts: dev.ventus.ar
+            public: Website/dev-public
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: dev
+          ref: ${{ matrix.ref }}
           sparse-checkout: Website
+
+      - name: Build the dev site
+        if: matrix.ref == 'dev'
+        run: python3 Website/scripts/build-dev.py
 
       - name: Certificates, headers and content
         env:
-          HOSTS: ventus.ar www.ventus.ar
+          HOSTS: ${{ matrix.hosts }}
+          PUBLIC: ${{ matrix.public }}
+          REF: ${{ matrix.ref }}
           PAGES: / /support/ /privacy/ /styles.css /forecast/forecast.js
           HEADERS: content-security-policy x-frame-options x-content-type-options referrer-policy permissions-policy strict-transport-security
           MIN_DAYS: "14"
@@ -47,11 +65,11 @@ jobs:
               grep -q "^$header:" <<<"$headers" || fail "$host is missing $header"
             done
             for page in $PAGES; do
-              file="Website/public${page%/}"
-              [[ "$page" == */ ]] && file="Website/public${page}index.html"
+              file="$PUBLIC${page%/}"
+              [[ "$page" == */ ]] && file="$PUBLIC${page}index.html"
               live=$(curl -sSL --max-time 20 "https://$host$page" | sha256sum | cut -d' ' -f1)
               repo=$(sha256sum "$file" | cut -d' ' -f1)
-              [[ "$live" == "$repo" ]] || fail "https://$host$page doesn't match $file on dev"
+              [[ "$live" == "$repo" ]] || fail "https://$host$page doesn't match $file on $REF"
             done
           done
           exit "$failed"

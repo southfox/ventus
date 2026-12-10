@@ -9,6 +9,7 @@ GitHub Actions (`.github/workflows/website.yml`) deploys this site:
 - **dev.ventus.ar** (Firebase site `ventus-dev`) when changes under `Website/` are merged into `dev`. `scripts/build-dev.py` builds it from `public/` into `dev-public/` with a "Development site" banner, a `robots.txt` that blocks search engines and no `.well-known` files, so links to it never open the apps; Firebase also sends `X-Robots-Tag: noindex` there.
 - **ventus.ar** (Firebase site `ventus-52c5b`) only when `Website/` changes reach `master`, for example by approving a `dev` → `master` pull request with `/approve`.
 - Running the workflow by hand deploys the site for the branch it runs on: `dev` → dev.ventus.ar, `master` → ventus.ar.
+- The **Website monitor** workflow (every 6 hours) checks certificates, security headers and page contents of both sites: ventus.ar and www.ventus.ar against `master`, dev.ventus.ar against the dev build of `dev`.
 - **Preview** for each pull request that changes `Website/`: a temporary URL (7 days) is posted on the pull request.
 
 It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B` (a Firebase Hosting service-account key). The easiest way to create it is `firebase init hosting:github` from this folder, which creates the service account and stores the secret in GitHub. Without the secret the workflow skips the deploy with a warning.
