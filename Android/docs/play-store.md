@@ -18,7 +18,7 @@ commercial plans provide a commercial-use licence and a customer endpoint. Revie
 the current [terms](https://open-meteo.com/en/terms) and [pricing](https://open-meteo.com/en/pricing),
 and confirm that Ventus's distribution and request volume are authorized before
 public release. Record the provider decision and Android-specific sign-off in
-[#336](https://github.com/southfox/ventus/issues/336) and [#365](https://github.com/southfox/ventus/issues/365).
+[#336](https://github.com/forescoop/ventus/issues/336) and [#365](https://github.com/forescoop/ventus/issues/365).
 Do not ship a reusable provider key in the Android app.
 
 The [Ventus privacy policy](https://ventus.ar/privacy/) describes the Android
@@ -53,8 +53,8 @@ release-preparation PR into `dev`. Then tag the approved RC snapshot on `dev` as
 `v1.0.0-rc.N` and dispatch the production submission from that tag. After Google
 approves the release, merge that same snapshot to `master` and tag it `v1.0.0`.
 These Android tags do not change Apple's release tags. See
-[#260](https://github.com/southfox/ventus/issues/260) and
-[#365](https://github.com/southfox/ventus/issues/365).
+[#260](https://github.com/forescoop/ventus/issues/260) and
+[#365](https://github.com/forescoop/ventus/issues/365).
 
 ## Play Console setup and checks
 
@@ -90,4 +90,4 @@ and Wear OS screenshots in Play Console.
 Before production, record the candidate SHA, CI/security results, signed AAB
 version codes, upload-certificate checks, and phone/tablet/watch install and
 upgrade results. Follow the Open-Meteo, migration, link, accessibility, offline
-and regression checklist in [#365](https://github.com/southfox/ventus/issues/365).
+and regression checklist in [#365](https://github.com/forescoop/ventus/issues/365).

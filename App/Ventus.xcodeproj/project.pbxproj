@@ -1745,7 +1745,7 @@
 /* Begin XCRemoteSwiftPackageReference section */
 		F69FD442F51A6903463E1DB6 /* XCRemoteSwiftPackageReference "ventus-core" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/southfox/ventus-core.git";
+			repositoryURL = "https://github.com/forescoop/ventus-core.git";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 0.1.0;

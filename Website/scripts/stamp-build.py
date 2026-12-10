@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
-REPOSITORY = "https://github.com/southfox/ventus"
+REPOSITORY = "https://github.com/forescoop/ventus"
 MONTHS = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],

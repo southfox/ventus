@@ -1,7 +1,7 @@
 # Ventus for Android
 
 Android port of the Ventus/Forescoop weather app. It lives in the `Android/`
-folder of the [ventus](https://github.com/southfox/ventus) repository, next to the
+folder of the [ventus](https://github.com/forescoop/ventus) repository, next to the
 Swift/SwiftUI apps, as its own Gradle project. It was imported from the former
 `forescoop-android` repository with its full git history.
 
@@ -9,8 +9,8 @@ Swift/SwiftUI apps, as its own Gradle project. It was imported from the former
 
 The phone, tablet and standalone Wear OS apps ship as version 1.0.0, independently
 of Apple's 1.1.0 release. Android TV is out of scope. The Android 1.0 release
-candidate and readiness checklist are tracked in [#260](https://github.com/southfox/ventus/issues/260)
-and [#365](https://github.com/southfox/ventus/issues/365).
+candidate and readiness checklist are tracked in [#260](https://github.com/forescoop/ventus/issues/260)
+and [#365](https://github.com/forescoop/ventus/issues/365).
 
 The app includes dashboard, grid, graph and overview forecasts; saved locations,
 search, widgets and Wear OS tiles and complications. Forecasts and place search
@@ -61,5 +61,5 @@ Android follows `dev` for development. First merge the reviewed release-preparat
 PR into `dev`; then tag the release candidate there as `v1.0.0-rc.N` and submit
 that snapshot to Google Play. After Google approves it, merge the same approved
 snapshot to `master` and tag it `v1.0.0`. Keep this release independent of Apple's
-1.1.0 tags. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/southfox/ventus/issues/332),
-[#364](https://github.com/southfox/ventus/issues/364) and [#365](https://github.com/southfox/ventus/issues/365).
+1.1.0 tags. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/forescoop/ventus/issues/332),
+[#364](https://github.com/forescoop/ventus/issues/364) and [#365](https://github.com/forescoop/ventus/issues/365).
