@@ -322,7 +322,7 @@
     <string name="help_wind_icon_detail">O ícone mostra a condição do céu — sol, nuvem ou lua — enquanto o vento permanecer calmo a moderado. Quando o maior valor entre o vento sustentado e as rajadas atinge força de brisa forte (Beaufort 6) ou mais, um ícone de vento dedicado assume o lugar: vento para brisas fortes, um tornado para temporais, uma tempestade para força de tempestade, e um furacão no topo da escala.</string>
     <string name="settings_rain">Chuva</string>
     <string name="settings_rain_agreement">Mostrar concordância dos modelos sobre chuva</string>
-    <string name="settings_rain_mix">Chuva na combinação</string>
+    <string name="settings_rain_mix">Chuva no Ventus Mix</string>
     <string name="settings_rain_mix_median">Mediana dos modelos</string>
     <string name="settings_rain_mix_average">Média dos modelos</string>
     <string name="settings_rain_footer">A concordância dos modelos sobre chuva é a parcela dos modelos selecionados que preveem pelo menos 0,1 mm naquela hora. Não é uma probabilidade oficial de chuva. A mediana ignora a chuva prevista por apenas um ou dois modelos; a média conta todos os modelos igualmente. ≤ indica chuva prevista por apenas alguns modelos.</string>
@@ -399,7 +399,7 @@
     <string name="guide_grid_3_title">Cores e unidades</string>
     <string name="guide_grid_3_detail">Cores mais fortes indicam mais vento, mais chuva ou temperaturas mais altas. Toque no rótulo de uma linha para mudar sua unidade.</string>
     <string name="guide_grid_4_title">Comparar modelos</string>
-    <string name="guide_grid_4_detail">Use Comparar modelos para mostrar os valores de cada modelo abaixo da combinação, linha por linha.</string>
+    <string name="guide_grid_4_detail">Use Comparar modelos para mostrar os valores de cada modelo abaixo do Ventus Mix, linha por linha.</string>
     <string name="guide_graph_1_title">Uma linha do tempo</string>
     <string name="guide_graph_1_detail">Vento e rajadas, nuvens, temperatura, chuva e ondas em uma linha do tempo, colorida pela força do vento.</string>
     <string name="guide_graph_2_title">A legenda</string>
@@ -422,12 +422,12 @@
     <string name="guide_overview_3_detail">O resumo é montado com regras fixas a partir da mesma previsão. Não é escrito por um meteorologista e não sabe mais do que a previsão.</string>
     <string name="guide_rain_1_title">Quantidades por hora</string>
     <string name="guide_rain_1_detail">A chuva é mostrada por hora, em milímetros ou polegadas. Modelos que informam totais de três ou seis horas são divididos igualmente entre essas horas.</string>
-    <string name="guide_rain_2_title">Ausente não é zero</string>
-    <string name="guide_rain_2_detail">O Ventus nunca preenche dados de chuva ausentes com 0: um horário sem dados simplesmente não tem valor. Chuva abaixo de 0,1 mm aparece como &lt;0.1.</string>
+    <string name="guide_rain_2_title">Sem dados não significa zero</string>
+    <string name="guide_rain_2_detail">O Ventus nunca substitui por 0 os dados de chuva ausentes: um horário sem dados não mostra nenhum valor. Quantidades abaixo de 0,1 mm aparecem como &lt;0.1.</string>
     <string name="guide_rain_3_title">Chuva de alguns modelos</string>
-    <string name="guide_rain_3_detail">Quando a combinação está seca, mas alguns modelos preveem pelo menos 0,1 mm, a grade mostra ≤ e a maior dessas quantidades em cinza.</string>
+    <string name="guide_rain_3_detail">Quando a previsão combinada não prevê chuva, mas alguns modelos preveem pelo menos 0,1 mm, a grade mostra em cinza a maior dessas quantidades, precedida pelo símbolo ≤.</string>
     <string name="guide_rain_4_title">Ajustes de chuva</string>
-    <string name="guide_rain_4_detail">Nos Ajustes, Mostrar concordância dos modelos sobre chuva adiciona a parcela de modelos que preveem pelo menos 0,1 mm. Não é uma probabilidade de chuva. Chuva na combinação escolhe entre Mediana dos modelos e Média dos modelos.</string>
+    <string name="guide_rain_4_detail">Nos Ajustes, Mostrar concordância dos modelos sobre chuva adiciona a parcela de modelos que preveem pelo menos 0,1 mm. Não é uma probabilidade de chuva. Chuva no Ventus Mix escolhe entre Mediana dos modelos e Média dos modelos.</string>
     <string name="guide_settings_1_title">Unidades</string>
     <string name="guide_settings_1_detail">Mude as unidades de temperatura, vento, pressão, precipitação, ondas e isoterma zero pelos rótulos no Painel e na Grade.</string>
     <string name="guide_settings_2_title">Aparência</string>

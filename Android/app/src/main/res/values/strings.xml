@@ -318,7 +318,7 @@
     <string name="help_wind_icon_detail">The icon shows the sky condition — sun, cloud, or moon — as long as wind stays calm to moderate. Once the stronger of sustained wind or gusts reaches strong-breeze force (Beaufort 6) or higher, a dedicated wind icon takes over instead: wind for strong breezes, a tornado for gales, a storm for storm force, and a hurricane at the top of the scale.</string>
     <string name="settings_rain">Rain</string>
     <string name="settings_rain_agreement">Show rain model agreement</string>
-    <string name="settings_rain_mix">Rain in the mix</string>
+    <string name="settings_rain_mix">Rain in Ventus Mix</string>
     <string name="settings_rain_mix_median">Median of models</string>
     <string name="settings_rain_mix_average">Average of models</string>
     <string name="settings_rain_footer">Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn\'t an official chance of rain. The median ignores rain that only one or two models forecast; the average counts every model the same. ≤ marks rain that only some models forecast.</string>
@@ -395,7 +395,7 @@
     <string name="guide_grid_3_title">Colors and units</string>
     <string name="guide_grid_3_detail">Stronger colors mean stronger wind, more rain or warmer temperatures. Tap a row label to change its unit.</string>
     <string name="guide_grid_4_title">Compare models</string>
-    <string name="guide_grid_4_detail">Use Compare models to show each model\'s values under the mix, row by row.</string>
+    <string name="guide_grid_4_detail">Use Compare models to show each model\'s values under Ventus Mix, row by row.</string>
     <string name="guide_graph_1_title">One timeline</string>
     <string name="guide_graph_1_detail">Wind and gusts, clouds, temperature, rain and waves on one timeline, colored by wind strength.</string>
     <string name="guide_graph_2_title">The legend</string>
@@ -418,12 +418,12 @@
     <string name="guide_overview_3_detail">The summary is built from the same forecast by fixed rules. It isn\'t written by a forecaster and doesn\'t know more than the forecast.</string>
     <string name="guide_rain_1_title">Amounts per hour</string>
     <string name="guide_rain_1_detail">Rain is shown per hour, in millimeters or inches. Models that report three- or six-hour totals are spread evenly over those hours.</string>
-    <string name="guide_rain_2_title">Missing isn\'t zero</string>
-    <string name="guide_rain_2_detail">Ventus never fills missing rain data with 0: an hour without data simply has no value. Rain below 0.1 mm shows as &lt;0.1.</string>
+    <string name="guide_rain_2_title">No data isn\'t zero</string>
+    <string name="guide_rain_2_detail">Ventus never replaces missing rain data with 0: an hour without data shows no value. Amounts below 0.1 mm show as &lt;0.1.</string>
     <string name="guide_rain_3_title">Rain from some models</string>
-    <string name="guide_rain_3_detail">When the mix is dry but some models forecast at least 0.1 mm, the grid shows ≤ and the largest of those amounts in grey.</string>
+    <string name="guide_rain_3_detail">When the combined forecast has no rain but some models forecast at least 0.1 mm, the grid shows the largest of those amounts in grey, preceded by ≤.</string>
     <string name="guide_rain_4_title">Rain settings</string>
-    <string name="guide_rain_4_detail">In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn\'t a chance of rain. Rain in the mix chooses Median of models or Average of models.</string>
+    <string name="guide_rain_4_detail">In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn\'t a chance of rain. Rain in Ventus Mix chooses between Median of models and Average of models.</string>
     <string name="guide_settings_1_title">Units</string>
     <string name="guide_settings_1_detail">Change units for temperature, wind, pressure, precipitation, waves and freezing level from their labels in Dashboard and Grid.</string>
     <string name="guide_settings_2_title">Look and feel</string>

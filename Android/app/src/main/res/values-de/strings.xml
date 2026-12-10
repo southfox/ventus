@@ -317,7 +317,7 @@
     <string name="help_wind_icon_detail">Das Symbol zeigt die Himmelsbedingung – Sonne, Wolke oder Mond –, solange der Wind ruhig bis mäßig bleibt. Sobald der stärkere Wert aus anhaltendem Wind oder Böen die Stärke einer starken Brise (Beaufort 6) oder mehr erreicht, übernimmt stattdessen ein eigenes Windsymbol: Wind für starke Brisen, ein Tornado für Sturm, ein Unwetter für Orkanstärke und ein Hurrikan am oberen Ende der Skala.</string>
     <string name="settings_rain">Regen</string>
     <string name="settings_rain_agreement">Modellübereinstimmung für Regen anzeigen</string>
-    <string name="settings_rain_mix">Regen in der Mischung</string>
+    <string name="settings_rain_mix">Regen in Ventus Mix</string>
     <string name="settings_rain_mix_median">Median der Modelle</string>
     <string name="settings_rain_mix_average">Durchschnitt der Modelle</string>
     <string name="settings_rain_footer">Die Modellübereinstimmung für Regen ist der Anteil der ausgewählten Modelle, die in dieser Stunde mindestens 0,1 mm vorhersagen. Sie ist keine offizielle Regenwahrscheinlichkeit. Der Median ignoriert Regen, den nur ein oder zwei Modelle vorhersagen; der Durchschnitt zählt jedes Modell gleich. ≤ kennzeichnet Regen, den nur einige Modelle vorhersagen.</string>
@@ -394,7 +394,7 @@
     <string name="guide_grid_3_title">Farben und Einheiten</string>
     <string name="guide_grid_3_detail">Kräftigere Farben bedeuten stärkeren Wind, mehr Regen oder höhere Temperaturen. Tippe auf eine Zeilenbeschriftung, um ihre Einheit zu ändern.</string>
     <string name="guide_grid_4_title">Modelle vergleichen</string>
-    <string name="guide_grid_4_detail">Mit Modelle vergleichen zeigst du die Werte jedes Modells unter der Mischung, Zeile für Zeile.</string>
+    <string name="guide_grid_4_detail">Mit Modelle vergleichen zeigst du die Werte jedes Modells unter Ventus Mix, Zeile für Zeile.</string>
     <string name="guide_graph_1_title">Eine Zeitachse</string>
     <string name="guide_graph_1_detail">Wind und Böen, Wolken, Temperatur, Regen und Wellen auf einer Zeitachse, eingefärbt nach Windstärke.</string>
     <string name="guide_graph_2_title">Die Legende</string>
@@ -402,7 +402,7 @@
     <string name="guide_graph_3_title">Eine Stunde untersuchen</string>
     <string name="guide_graph_3_detail">Tippe in das Diagramm, um die Werte dieser Stunde zu sehen.</string>
     <string name="guide_models_1_title">Modelle hängen vom Ort ab</string>
-    <string name="guide_models_1_detail">Atmosphärenmodelle sagen Wind und Wetter vorher, Meeresmodelle die Wellen. Welche Modelle es gibt, hängt vom Ort ab.</string>
+    <string name="guide_models_1_detail">Atmosphärenmodelle sagen Wind und Wetter vorher, Meeresmodelle die Wellen. Welche Modelle angeboten werden, hängt vom Ort ab.</string>
     <string name="guide_models_2_title">Modelle wählen</string>
     <string name="guide_models_2_detail">Tippe auf Vorhersagemodelle, hake Modelle an oder nutze Alle auswählen bzw. Auf Standard zurücksetzen und tippe dann auf Fertig. Abbrechen verwirft die Änderung.</string>
     <string name="guide_models_3_title">Ventus Mix</string>
@@ -417,12 +417,12 @@
     <string name="guide_overview_3_detail">Die Zusammenfassung entsteht nach festen Regeln aus derselben Vorhersage. Sie stammt nicht von einem Meteorologen und weiß nicht mehr als die Vorhersage.</string>
     <string name="guide_rain_1_title">Mengen pro Stunde</string>
     <string name="guide_rain_1_detail">Regen wird pro Stunde in Millimetern oder Zoll angezeigt. Modelle mit Summen über drei oder sechs Stunden werden gleichmäßig auf diese Stunden verteilt.</string>
-    <string name="guide_rain_2_title">Fehlend ist nicht null</string>
-    <string name="guide_rain_2_detail">Ventus ersetzt fehlende Regendaten nie durch 0: Eine Stunde ohne Daten hat einfach keinen Wert. Regen unter 0,1 mm erscheint als &lt;0.1.</string>
+    <string name="guide_rain_2_title">Keine Daten heißt nicht null</string>
+    <string name="guide_rain_2_detail">Ventus ersetzt fehlende Regendaten nie durch 0: Eine Stunde ohne Daten zeigt keinen Wert. Mengen unter 0,1 mm erscheinen als &lt;0.1.</string>
     <string name="guide_rain_3_title">Regen nur bei einigen Modellen</string>
-    <string name="guide_rain_3_detail">Wenn die Mischung trocken ist, aber einige Modelle mindestens 0,1 mm vorhersagen, zeigt die Tabelle ≤ und die größte dieser Mengen in Grau.</string>
+    <string name="guide_rain_3_detail">Wenn die kombinierte Vorhersage keinen Regen erwartet, einige Modelle aber mindestens 0,1 mm vorhersagen, zeigt die Tabelle die größte dieser Mengen in Grau, mit vorangestelltem ≤.</string>
     <string name="guide_rain_4_title">Regeneinstellungen</string>
-    <string name="guide_rain_4_detail">In den Einstellungen ergänzt Modellübereinstimmung für Regen anzeigen den Anteil der Modelle, die mindestens 0,1 mm vorhersagen. Das ist keine Regenwahrscheinlichkeit. Regen in der Mischung wählt zwischen Median der Modelle und Durchschnitt der Modelle.</string>
+    <string name="guide_rain_4_detail">In den Einstellungen ergänzt Modellübereinstimmung für Regen anzeigen den Anteil der Modelle, die mindestens 0,1 mm vorhersagen. Das ist keine Regenwahrscheinlichkeit. Regen in Ventus Mix wählt zwischen Median der Modelle und Durchschnitt der Modelle.</string>
     <string name="guide_settings_1_title">Einheiten</string>
     <string name="guide_settings_1_detail">Ändere die Einheiten für Temperatur, Wind, Luftdruck, Niederschlag, Wellen und Nullgradgrenze über ihre Beschriftungen im Dashboard und in der Tabelle.</string>
     <string name="guide_settings_2_title">Erscheinungsbild</string>

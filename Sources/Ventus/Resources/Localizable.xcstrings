@@ -2086,7 +2086,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cantidades, datos faltantes y coincidencia de modelos."
+            "value" : "Cantidades, datos faltantes y acuerdo de modelos."
           }
         },
         "fr" : {
@@ -2501,31 +2501,31 @@
         }
       }
     },
-    "Atmospheric models forecast wind and weather; marine models forecast waves. The models offered depend on the location and your account." : {
+    "Atmospheric models forecast wind and weather; marine models forecast waves. The models offered depend on the location." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atmosphärenmodelle sagen Wind und Wetter vorher, Meeresmodelle die Wellen. Welche Modelle angeboten werden, hängt vom Ort und deinem Konto ab."
+            "value" : "Atmosphärenmodelle sagen Wind und Wetter vorher, Meeresmodelle die Wellen. Welche Modelle angeboten werden, hängt vom Ort ab."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los modelos atmosféricos pronostican viento y tiempo; los marinos, las olas. Los modelos disponibles dependen de la ubicación y de tu cuenta."
+            "value" : "Los modelos atmosféricos pronostican viento y tiempo; los marinos, las olas. Los modelos disponibles dependen de la ubicación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les modèles atmosphériques prévoient le vent et la météo ; les modèles marins, les vagues. Les modèles proposés dépendent du lieu et de votre compte."
+            "value" : "Les modèles atmosphériques prévoient le vent et la météo ; les modèles marins, les vagues. Les modèles proposés dépendent du lieu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os modelos atmosféricos preveem vento e tempo; os marinhos, as ondas. Os modelos oferecidos dependem do local e da sua conta."
+            "value" : "Os modelos atmosféricos preveem vento e tempo; os marinhos, as ondas. Os modelos oferecidos dependem do local."
           }
         }
       }
@@ -7743,31 +7743,31 @@
         }
       }
     },
-    "In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn't a chance of rain. Rain in the mix chooses Median of models or Average of models." : {
+    "In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn't a chance of rain. Rain in Ventus Mix chooses between Median of models and Average of models." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In den Einstellungen ergänzt Modellübereinstimmung für Regen anzeigen den Anteil der Modelle, die mindestens 0,1 mm vorhersagen. Das ist keine Regenwahrscheinlichkeit. Regen in der Mischung wählt zwischen Median der Modelle und Durchschnitt der Modelle."
+            "value" : "In den Einstellungen ergänzt Modellübereinstimmung für Regen anzeigen den Anteil der Modelle, die mindestens 0,1 mm vorhersagen. Das ist keine Regenwahrscheinlichkeit. Regen in Ventus Mix wählt zwischen Median der Modelle und Durchschnitt der Modelle."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Ajustes, Mostrar acuerdo de modelos sobre lluvia agrega la proporción de modelos que pronostican al menos 0,1 mm. No es una probabilidad de lluvia. Lluvia en la mezcla elige entre Mediana de los modelos y Promedio de los modelos."
+            "value" : "En Ajustes, Mostrar acuerdo de modelos sobre lluvia agrega la proporción de modelos que pronostican al menos 0,1 mm. No es una probabilidad de lluvia. Lluvia en Ventus Mix elige entre Mediana de los modelos y Promedio de los modelos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dans les réglages, Afficher l’accord des modèles sur la pluie ajoute la part des modèles qui prévoient au moins 0,1 mm. Ce n’est pas une probabilité de pluie. Pluie dans le mélange choisit entre Médiane des modèles et Moyenne des modèles."
+            "value" : "Dans les réglages, Afficher l’accord des modèles sur la pluie ajoute la part des modèles qui prévoient au moins 0,1 mm. Ce n’est pas une probabilité de pluie. Pluie dans Ventus Mix choisit entre Médiane des modèles et Moyenne des modèles."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nos Ajustes, Mostrar concordância dos modelos sobre chuva adiciona a parcela de modelos que preveem pelo menos 0,1 mm. Não é uma probabilidade de chuva. Chuva na combinação escolhe entre Mediana dos modelos e Média dos modelos."
+            "value" : "Nos Ajustes, Mostrar concordância dos modelos sobre chuva adiciona a parcela de modelos que preveem pelo menos 0,1 mm. Não é uma probabilidade de chuva. Chuva no Ventus Mix escolhe entre Mediana dos modelos e Média dos modelos."
           }
         }
       }
@@ -9229,31 +9229,31 @@
         }
       }
     },
-    "Missing isn't zero" : {
+    "No data isn't zero" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fehlend ist nicht null"
+            "value" : "Keine Daten heißt nicht null"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faltante no es cero"
+            "value" : "Sin datos no significa cero"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manquant ne veut pas dire zéro"
+            "value" : "Aucune donnée ne veut pas dire zéro"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ausente não é zero"
+            "value" : "Sem dados não significa zero"
           }
         }
       }
@@ -11952,31 +11952,31 @@
         }
       }
     },
-    "Rain in the mix" : {
+    "Rain in Ventus Mix" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regen in der Mischung"
+            "value" : "Regen in Ventus Mix"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lluvia en la mezcla"
+            "value" : "Lluvia en Ventus Mix"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pluie dans le mélange"
+            "value" : "Pluie dans Ventus Mix"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chuva na combinação"
+            "value" : "Chuva no Ventus Mix"
           }
         }
       }
@@ -14352,7 +14352,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt oder verbirgt die Zeile mit der gemischten Vorhersage"
+            "value" : "Zeigt oder verbirgt die Zeile mit der kombinierten Vorhersage"
           }
         },
         "es" : {
@@ -17112,31 +17112,31 @@
         }
       }
     },
-    "Use Compare models to show each model's values under the mix, row by row, or Compare all to expand every field at once." : {
+    "Use Compare models to show each model's values under Ventus Mix, row by row, or Compare all to expand every field at once." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit Modelle vergleichen zeigst du die Werte jedes Modells unter der Mischung, Zeile für Zeile, oder mit Alle vergleichen klappst du alle Felder auf einmal auf."
+            "value" : "Mit Modelle vergleichen zeigst du die Werte jedes Modells unter Ventus Mix, Zeile für Zeile, oder mit Alle vergleichen klappst du alle Felder auf einmal auf."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usá Comparar modelos para ver los valores de cada modelo debajo de la mezcla, fila por fila, o Comparar todo para desplegar todos los datos a la vez."
+            "value" : "Usá Comparar modelos para ver los valores de cada modelo debajo de Ventus Mix, fila por fila, o Comparar todo para desplegar todos los datos a la vez."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisez Comparer les modèles pour afficher les valeurs de chaque modèle sous le mélange, ligne par ligne, ou Tout comparer pour déplier tous les champs à la fois."
+            "value" : "Utilisez Comparer les modèles pour afficher les valeurs de chaque modèle sous Ventus Mix, ligne par ligne, ou Tout comparer pour déplier tous les champs à la fois."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Comparar modelos para mostrar os valores de cada modelo abaixo da combinação, linha por linha, ou Comparar tudo para expandir todos os campos de uma vez."
+            "value" : "Use Comparar modelos para mostrar os valores de cada modelo abaixo do Ventus Mix, linha por linha, ou Comparar tudo para expandir todos os campos de uma vez."
           }
         }
       }
@@ -17649,31 +17649,31 @@
         }
       }
     },
-    "Ventus never fills missing rain data with 0: an hour without data simply has no value. Rain below 0.1 mm shows as <0.1." : {
+    "Ventus never replaces missing rain data with 0: an hour without data shows no value. Amounts below 0.1 mm show as <0.1." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus ersetzt fehlende Regendaten nie durch 0: Eine Stunde ohne Daten hat einfach keinen Wert. Regen unter 0,1 mm erscheint als <0.1."
+            "value" : "Ventus ersetzt fehlende Regendaten nie durch 0: Eine Stunde ohne Daten zeigt keinen Wert. Mengen unter 0,1 mm erscheinen als <0.1."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus nunca completa con 0 los datos de lluvia que faltan: una hora sin datos simplemente no tiene valor. La lluvia por debajo de 0,1 mm se muestra como <0.1."
+            "value" : "Ventus nunca reemplaza con 0 los datos de lluvia que faltan: una hora sin datos no muestra ningún valor. Las cantidades menores a 0,1 mm se muestran como <0.1."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventus ne remplace jamais les données de pluie manquantes par 0 : une heure sans données n’a simplement pas de valeur. La pluie inférieure à 0,1 mm s’affiche <0.1."
+            "value" : "Ventus ne remplace jamais par 0 les données de pluie manquantes : une heure sans données n’affiche aucune valeur. Les quantités inférieures à 0,1 mm s’affichent <0.1."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Ventus nunca preenche dados de chuva ausentes com 0: um horário sem dados simplesmente não tem valor. Chuva abaixo de 0,1 mm aparece como <0.1."
+            "value" : "O Ventus nunca substitui por 0 os dados de chuva ausentes: um horário sem dados não mostra nenhum valor. Quantidades abaixo de 0,1 mm aparecem como <0.1."
           }
         }
       }
@@ -18790,31 +18790,31 @@
         }
       }
     },
-    "When the mix is dry but some models forecast at least 0.1 mm, the grid shows ≤ and the largest of those amounts in grey." : {
+    "When the combined forecast has no rain but some models forecast at least 0.1 mm, the grid shows the largest of those amounts in grey, preceded by ≤." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn die Mischung trocken ist, aber einige Modelle mindestens 0,1 mm vorhersagen, zeigt die Tabelle ≤ und die größte dieser Mengen in Grau."
+            "value" : "Wenn die kombinierte Vorhersage keinen Regen erwartet, einige Modelle aber mindestens 0,1 mm vorhersagen, zeigt die Tabelle die größte dieser Mengen in Grau, mit vorangestelltem ≤."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuando la mezcla está seca pero algunos modelos pronostican al menos 0,1 mm, la grilla muestra ≤ y la mayor de esas cantidades en gris."
+            "value" : "Cuando el pronóstico combinado no prevé lluvia, pero algunos modelos pronostican al menos 0,1 mm, la grilla muestra en gris la mayor cantidad prevista, precedida por el símbolo ≤."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quand le mélange est sec mais que certains modèles prévoient au moins 0,1 mm, la grille affiche ≤ et la plus grande de ces quantités en gris."
+            "value" : "Quand la prévision combinée ne prévoit pas de pluie mais que certains modèles annoncent au moins 0,1 mm, la grille affiche en gris la plus grande de ces quantités, précédée du symbole ≤."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando a combinação está seca, mas alguns modelos preveem pelo menos 0,1 mm, a grade mostra ≤ e a maior dessas quantidades em cinza."
+            "value" : "Quando a previsão combinada não prevê chuva, mas alguns modelos preveem pelo menos 0,1 mm, a grade mostra em cinza a maior dessas quantidades, precedida pelo símbolo ≤."
           }
         }
       }
