@@ -7,13 +7,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 LANGUAGES = {"de": "de", "es": "es", "fr": "fr", "pt-BR": "pt-br"}
-STATIC_PAGES = ["index.html", "support/index.html", "privacy/index.html"]
+STATIC_PAGES = ["index.html", "about/index.html", "support/index.html", "privacy/index.html"]
 CLIENT_PAGES = ["forecast/index.html", "404.html"]
 CLIENT_KEYS = ["Language", "{city} forecast — Ventus"]
-LOCAL_LINKS = {"/": "", "/support/": "support/", "/privacy/": "privacy/", "/#download": "#download"}
+LOCAL_LINKS = {"/": "", "/about/": "about/", "/support/": "support/", "/privacy/": "privacy/", "/#download": "#download"}
 ATTRIBUTES = ("alt", "title", "aria-label", "content", "placeholder")
 UNTRANSLATED = {
-    "Ventus", "Windguru", "Bariloche", "App Store", "Mac App Store", "Mac", "Apple Watch", "Wear OS",
+    "Ventus", "Windguru", "Open-Meteo.com", "GitHub", "Bariloche", "App Store", "Mac App Store", "Mac", "Apple Watch", "Wear OS",
     "iPhone · iPad · Mac · Apple Watch", "ventus.ar/forecast/bariloche", "admin@ventus.ar", "#07131e", "noindex",
     "↗ 18 km/h", "32 km/h", "English", "Deutsch", "Español", "Français", "Português (Brasil)",
 }

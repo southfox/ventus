@@ -106,9 +106,10 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(auto_pr.title_for(None, None, ["Tidy up\n\nmore"]), "Tidy up")
 
     def test_refresh_keeps_my_edits_outside_the_markers(self):
-        edited = self.body.replace("| Before | After |", "| Before | After (mine) |")
+        edited = self.body.replace("- [ ] Tested on device / simulator:", "- [x] Tested on device / simulator: iPhone (mine)")
+        self.assertNotEqual(edited, self.body)
         refreshed = auto_pr.refresh(edited, 190, ISSUE, MESSAGES + ["Also fix the Dock click"], FILES)
-        self.assertIn("After (mine)", refreshed)
+        self.assertIn("Tested on device / simulator: iPhone (mine)", refreshed)
         self.assertIn("- Also fix the Dock click", refreshed)
         self.assertEqual(refreshed.count("<!-- ventus:auto-pr:summary -->"), 1)
 

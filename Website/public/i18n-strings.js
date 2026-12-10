@@ -1,6 +1,8 @@
 const VENTUS_I18N = {
   "de": {
     "strings": {
+      "About": "Über Ventus",
+      "About Ventus": "Über Ventus",
       "Another city": "Andere Stadt",
       "City": "Stadt",
       "Download": "Download",
@@ -40,6 +42,8 @@ const VENTUS_I18N = {
   },
   "es": {
     "strings": {
+      "About": "Acerca de",
+      "About Ventus": "Acerca de Ventus",
       "Another city": "Otra ciudad",
       "City": "Ciudad",
       "Download": "Descargar",
@@ -79,6 +83,8 @@ const VENTUS_I18N = {
   },
   "fr": {
     "strings": {
+      "About": "À propos",
+      "About Ventus": "À propos de Ventus",
       "Another city": "Une autre ville",
       "City": "Ville",
       "Download": "Télécharger",
@@ -118,6 +124,8 @@ const VENTUS_I18N = {
   },
   "pt-BR": {
     "strings": {
+      "About": "Sobre",
+      "About Ventus": "Sobre o Ventus",
       "Another city": "Outra cidade",
       "City": "Cidade",
       "Download": "Baixar",
