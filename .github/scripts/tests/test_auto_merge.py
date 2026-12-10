@@ -155,14 +155,18 @@ class DecideTests(unittest.TestCase):
     def test_dev_does_not_need_an_approval(self):
         self.assertEqual(self.decide(bases=("dev", "master"))[0], "merge")
 
-    def test_latest_approval_counts(self):
-        reviews = [
-            {"user": {"login": "github-actions[bot]"}, "state": "APPROVED"},
-            {"user": {"login": "github-actions[bot]"}, "state": "DISMISSED"},
-        ]
-        self.assertFalse(auto_merge.approved(reviews))
-        self.assertTrue(auto_merge.approved(reviews + [{"user": {"login": "github-actions[bot]"}, "state": "APPROVED"}]))
-        self.assertFalse(auto_merge.approved([{"user": {"login": "someone"}, "state": "COMMENTED"}]))
+    def test_only_the_owner_command_approval_on_the_current_head_counts(self):
+        bot = {"login": "github-actions[bot]"}
+        body = "Approved by the repository owner's comment (southfox)."
+        good = {"user": bot, "state": "APPROVED", "commit_id": "abc", "body": body}
+        self.assertTrue(auto_merge.approved([good], "abc"))
+        self.assertFalse(auto_merge.approved([good], "def"))
+        self.assertFalse(auto_merge.approved([{"user": {"login": "collaborator"}, "state": "APPROVED", "commit_id": "abc", "body": body}], "abc"))
+        self.assertFalse(auto_merge.approved([dict(good, body="LGTM")], "abc"))
+        self.assertFalse(auto_merge.approved([good, dict(good, state="DISMISSED")], "abc"))
+        self.assertTrue(auto_merge.approved([dict(good, state="DISMISSED"), good], "abc"))
+        self.assertTrue(auto_merge.approved([good, {"user": bot, "state": "COMMENTED", "commit_id": "abc"}], "abc"))
+        self.assertFalse(auto_merge.approved([], "abc"))
 
 
 class FakeAPI:

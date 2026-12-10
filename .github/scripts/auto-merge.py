@@ -11,6 +11,8 @@ IGNORED_CHECKS = re.compile(r"^(CodeQL|Analyze \(.*\)|github-advanced-security|C
 PASSING = {"success", "skipped", "neutral"}
 OPT_OUT_LABEL = "no-automerge"
 APPROVAL_BASES = {"master"}
+APPROVER = "github-actions[bot]"
+APPROVAL_BODY = "Approved by the repository owner's comment"
 WORKFLOW_PATH = ".github/workflows/"
 
 
@@ -88,8 +90,17 @@ def changes_requested(reviews):
     return sorted(login for login, state in latest_reviews(reviews).items() if state == "CHANGES_REQUESTED")
 
 
-def approved(reviews):
-    return any(state == "APPROVED" for state in latest_reviews(reviews).values())
+def approved(reviews, head_sha):
+    latest = None
+    for review in reviews:
+        if (review.get("user") or {}).get("login") == APPROVER and review.get("state") in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+            latest = review
+    return (
+        latest is not None
+        and latest.get("state") == "APPROVED"
+        and latest.get("commit_id") == head_sha
+        and (latest.get("body") or "").startswith(APPROVAL_BODY)
+    )
 
 
 def decide(pull, check_runs, own_ok, bases, codex=("success", ""), blockers=(), has_approval=False):
@@ -197,7 +208,7 @@ def main():
     pull = load_pull(api, args.repo, args.pr)
     runs = check_runs_for(api, args.repo, pull["head"]["sha"])
     reviews = paged(api, f"/repos/{args.repo}/pulls/{args.pr}/reviews")
-    action, reason = decide(pull, runs, args.own_result == "success", bases, codex_review(api, args.repo, pull), changes_requested(reviews), approved(reviews))
+    action, reason = decide(pull, runs, args.own_result == "success", bases, codex_review(api, args.repo, pull), changes_requested(reviews), approved(reviews, pull["head"]["sha"]))
     print(f"#{args.pr}: {action} ({reason})")
 
     if action == "blocked":

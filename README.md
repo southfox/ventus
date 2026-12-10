@@ -56,7 +56,7 @@ Pushing a feature branch opens a pull request to `dev` automatically, with the t
 
 ### Approving with a comment
 
-GitHub doesn't let the repository owner approve their own pull requests. Instead, the owner comments exactly `/approve` (or 👍) on the pull request: the **Approve by comment** workflow approves it as `github-actions[bot]`, reacts 👍 to the comment, and merges it once every check passes. Comments from anyone else are ignored. It needs **Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"** turned on (it is for this repository); without it the workflow fails with a message saying so. Pull requests into `master` are merged automatically only after this approval, with every check green, no changes requested and no conflicts; Codex isn't required there, since each change already passed it on its way into `dev`.
+GitHub doesn't let the repository owner approve their own pull requests. Instead, the owner comments exactly `/approve` (or 👍) on the pull request: the **Approve by comment** workflow approves it as `github-actions[bot]`, reacts 👍 to the comment, and merges it once every check passes. Comments from anyone else are ignored. It needs **Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"** turned on (it is for this repository); without it the workflow fails with a message saying so. Pull requests into `master` are merged automatically only after this approval of their latest commit (a new push needs a new `/approve`; approvals from anyone else don't count), with every check green, no changes requested and no conflicts; Codex isn't required there, since each change already passed it on its way into `dev`.
 
 ## Codex pull request reviews
 
