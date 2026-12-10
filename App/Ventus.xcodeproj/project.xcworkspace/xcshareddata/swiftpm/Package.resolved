@@ -141,8 +141,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/southfox/ventus-core.git",
       "state" : {
-        "revision" : "2e0064ca18b6a017ea36021479245a3f6bd0c52e",
-        "version" : "0.1.0"
+        "revision" : "a50d24d08ecc9cf0e49214c73c7bcd700f927311",
+        "version" : "0.1.1"
       }
     },
     {
