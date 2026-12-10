@@ -6,7 +6,9 @@ Static Firebase Hosting site for the public Ventus landing page and App Clip dom
 
 GitHub Actions (`.github/workflows/website.yml`) deploys this site:
 
-- **Live** when changes under `Website/` are merged into `dev` (or when the workflow is run by hand).
+- **dev.ventus.ar** (Firebase site `ventus-dev`) when changes under `Website/` are merged into `dev`. `scripts/build-dev.py` builds it from `public/` into `dev-public/` with a "Development site" banner, a `robots.txt` that blocks search engines and no `.well-known` files, so links to it never open the apps; Firebase also sends `X-Robots-Tag: noindex` there.
+- **ventus.ar** (Firebase site `ventus-52c5b`) only when `Website/` changes reach `master`, for example by approving a `dev` → `master` pull request with `/approve`.
+- Running the workflow by hand deploys the site for the branch it runs on: `dev` → dev.ventus.ar, `master` → ventus.ar.
 - **Preview** for each pull request that changes `Website/`: a temporary URL (7 days) is posted on the pull request.
 
 It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B` (a Firebase Hosting service-account key). The easiest way to create it is `firebase init hosting:github` from this folder, which creates the service account and stores the secret in GitHub. Without the secret the workflow skips the deploy with a warning.
@@ -25,10 +27,18 @@ It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B` (a Fireba
    firebase projects:create ventus-weather --display-name Ventus
    ```
 
-3. Deploy the site:
+3. Point the deploy targets at that project's Hosting sites. `.firebaserc` sets them only for `ventus-52c5b`; for another project, create a second site for the dev copy and map both:
 
    ```sh
-   firebase deploy --only hosting --project ventus-weather
+   firebase hosting:sites:create ventus-weather-dev --project ventus-weather
+   firebase target:apply hosting live ventus-weather --project ventus-weather
+   firebase target:apply hosting dev ventus-weather-dev --project ventus-weather
+   ```
+
+4. Deploy the site:
+
+   ```sh
+   firebase deploy --only hosting:live --project ventus-weather
    ```
 
 The website is at `https://ventus.ar` (and `https://www.ventus.ar`). Firebase also keeps serving it at `https://ventus-52c5b.web.app`.
