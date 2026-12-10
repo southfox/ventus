@@ -141,8 +141,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/forescoop/ventus-openmeteo.git",
       "state" : {
-        "revision" : "cf5f050228e20b4815aeb7e33048a4bc91eb505b",
-        "version" : "0.1.0"
+        "revision" : "c681f1b05e6272e5044e8e93acdecbf1d46af623",
+        "version" : "0.1.1"
       }
     }
   ],
