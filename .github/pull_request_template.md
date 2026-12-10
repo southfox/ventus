@@ -19,12 +19,6 @@ Fixes #
 - [ ] Android
 - [ ] Website
 
-## Screenshots
-
-| Before | After |
-| --- | --- |
-|  |  |
-
 ## Testing
 - [ ] `swift test` passes
 - [ ] Tested on device / simulator:
