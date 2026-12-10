@@ -11,7 +11,7 @@
 //    ./upload-testflight.swift
 //    ./upload-testflight.swift --ios-only
 //    ./upload-testflight.swift --macos-only
-//    ./upload-testflight.swift --version 1.1.0
+//    ./upload-testflight.swift --version 1.2.0
 //    ./upload-testflight.swift --ipa build/export/VentusIOS.ipa       # upload an existing iOS IPA only
 //    ./upload-testflight.swift --tv-ipa build/export/VentusTVOS.ipa   # upload an existing tvOS IPA only
 //    ./upload-testflight.swift --mac-pkg build/export/Ventus.pkg      # upload an existing macOS package only
