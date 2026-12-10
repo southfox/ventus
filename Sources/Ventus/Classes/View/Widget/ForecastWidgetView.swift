@@ -69,45 +69,15 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
     @ViewBuilder private var normalContent: some View {
 #if os(watchOS)
         switch displayedFamily {
-        case .accessoryCircular:
-            Image(systemName: entry.symbolName)
-                .font(.title2)
-                .widgetAccentable()
-        case .accessoryInline:
-            Text("\(entry.temperature) · \(entry.wind)")
-                .lineLimit(0)
-        case .accessoryRectangular:
-            HStack {
-                Image(systemName: entry.symbolName).widgetAccentable()
-                VStack(alignment: .leading) {
-                    Text(entry.locationName)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                    Text("\(entry.temperature) · \(entry.wind)").font(.caption)
-                }
-            }
+        case .accessoryCircular, .accessoryInline, .accessoryRectangular, .accessoryCorner:
+            ForecastAccessoryWidgetView(entry: entry, family: displayedFamily)
         default:
             mediumWidgetContent
         }
 #elseif os(iOS)
         switch displayedFamily {
-        case .accessoryCircular:
-            Image(systemName: entry.symbolName)
-                .font(.title2)
-                .widgetAccentable()
-        case .accessoryInline:
-            Text("\(entry.temperature) · \(entry.wind)")
-                .lineLimit(0)
-        case .accessoryRectangular:
-            HStack {
-                Image(systemName: entry.symbolName).widgetAccentable()
-                VStack(alignment: .leading) {
-                    Text(entry.locationName)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                    Text("\(entry.temperature) · \(entry.wind)").font(.caption)
-                }
-            }
+        case .accessoryCircular, .accessoryInline, .accessoryRectangular:
+            ForecastAccessoryWidgetView(entry: entry, family: displayedFamily)
         case .systemSmall:
             smallWidgetContent
         case .systemMedium:
@@ -208,6 +178,16 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
         }
     }
 
+    private var attribution: some View {
+        Text(verbatim: "Open-Meteo.com")
+            .font(.system(size: 9, weight: .medium))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .accessibilityHidden(true)
+    }
+
     private var largeWidgetContent: some View {
         VStack(alignment: .leading, spacing: 8) {
             weatherHeader
@@ -224,6 +204,8 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
                 windMetricSpacing: 2,
                 windValueColumnWidth: 14
             )
+            Spacer(minLength: 0)
+            attribution
         }
     }
 
@@ -268,8 +250,8 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Divider()
-            insightCard
+            Spacer(minLength: 0)
+            attribution
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
@@ -294,24 +276,10 @@ public struct ForecastWidgetView: View, ForecastConditionsCard {
 
                 expandedConditions(compact: true, rowSpacing: 4, valueSpacing: 4)
             }
-
-            Divider()
-            insightCard
+            attribution
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var insightCard: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Label("Forecast insight".localized, systemImage: "sparkles")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(theme.accentColor(for: colorScheme))
-            Text(entry.insight)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(3)
-        }
     }
 
     private var weatherHeader: some View {

@@ -11,10 +11,7 @@
 import SwiftUI
 
 struct ForecastAlertFormView: View {
-    let forecastService: ForecastWindguruProtocol
-    let account: WindguruAccount
     let existingAlert: ForecastAlert?
-    private let spotInfoLoader: @MainActor (String) async throws -> SpotInfo?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.appEnvironment) private var environment
@@ -26,12 +23,9 @@ struct ForecastAlertFormView: View {
         ("Mo", 2), ("Tu", 3), ("We", 4), ("Th", 5), ("Fr", 6), ("Sa", 7), ("Su", 1)
     ]
 
-    init(forecastService: ForecastWindguruProtocol, account: WindguruAccount, alert: ForecastAlert?) {
-        self.forecastService = forecastService
-        self.account = account
+    init(alert: ForecastAlert?) {
         existingAlert = alert
         _draft = State(initialValue: alert ?? ForecastAlert(spotID: "", spotDisplayName: ""))
-        spotInfoLoader = { try await forecastService.spotInfo(bySpotId: $0) }
     }
 
     var body: some View {
@@ -155,23 +149,15 @@ struct ForecastAlertFormView: View {
                 }
             }
             .sheet(isPresented: $isPresentingSpotPicker) {
-                WindguruSpotPicker(
-                    forecastService: forecastService,
-                    account: account,
+                LocationPicker(
                     environment: environment,
-                    onSpotSelected: { spot in
-                        selectSpot(id: spot.identifier, name: spot.displayName)
-                        isPresentingSpotPicker = false
-                    },
                     onSpotIDSelected: { spotID in
-                        Task { await resolveAndSelectSpot(spotID: spotID) }
+                        resolveAndSelectSpot(spotID: spotID)
                         isPresentingSpotPicker = false
                     },
-                    onFavoriteSelected: { spot in
-                        selectSpot(id: spot.identifier, name: spot.displayName)
-                        isPresentingSpotPicker = false
-                    },
-                    onCoordinateSelected: { _, _ in
+                    onCoordinateSelected: { coordinate, name in
+                        let id = String(format: "%.4f, %.4f", coordinate.latitude, coordinate.longitude)
+                        selectSpot(id: id, name: name ?? id)
                         isPresentingSpotPicker = false
                     }
                 )
@@ -181,10 +167,8 @@ struct ForecastAlertFormView: View {
             }
             .sheet(isPresented: $isPresentingModelPicker) {
                 ForecastModelPicker(
-                    forecastService: forecastService,
                     spotID: draft.spotID,
-                    selectedModelIDs: Set(draft.modelIDs),
-                    isProUser: account.isProUser
+                    selectedModelIDs: Set(draft.modelIDs)
                 ) { modelIDs in
                     draft.modelIDs = modelIDs
                     isPresentingModelPicker = false
@@ -243,15 +227,15 @@ struct ForecastAlertFormView: View {
         draft.modelIDs = []
     }
 
-    private func resolveAndSelectSpot(spotID: String) async {
-        let name = (try? await spotInfoLoader(spotID))?.displayName ?? spotID
-        selectSpot(id: spotID, name: name)
+    private func resolveAndSelectSpot(spotID: String) {
+        let name = OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: environment.savedMapLocationStore.load())?.name
+        selectSpot(id: spotID, name: name?.isEmpty == false ? name! : spotID)
     }
 }
 
 #if DEBUG
 #Preview("Add alert") {
-    ForecastAlertFormView(forecastService: ForecastWindguruMockup(), account: WindguruAccount(credentialStore: AppEnvironment.preview.windguruCredentialStore), alert: nil)
+    ForecastAlertFormView(alert: nil)
 }
 #endif
 #endif

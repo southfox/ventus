@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_rain_label">pluie %1$.1f millimètres</string>
+    <string name="accessibility_temp_label">température %1$d degrés Celsius</string>
+    <string name="accessibility_wind_label">vent %1$d nœuds</string>
+    <string name="cant_reach_forecast_service">Impossible de joindre le service de prévisions</string>
+    <string name="check_connection_try_again">Vérifiez votre Wi-Fi ou vos données mobiles, puis réessayez.</string>
+    <string name="forecast_date_hour">Date et heure de prévision</string>
+    <string name="forecast_date_hour_hint">Utilisez précédent et suivant, ou ouvrez la liste pour choisir une heure de prévision.</string>
+    <string name="forecast_unavailable">Prévision indisponible</string>
+    <string name="graph_close_values">Fermer</string>
+    <string name="graph_layer_clouds">Nuages</string>
+    <string name="graph_layer_gusts">Rafales</string>
+    <string name="graph_layer_hidden">Masqué</string>
+    <string name="graph_layer_rain">Pluie</string>
+    <string name="graph_layer_show_only">Afficher seulement cette couche</string>
+    <string name="graph_layer_shown">Affiché</string>
+    <string name="graph_layer_toggle">Affiche ou masque cette couche</string>
+    <string name="graph_layer_wave">Vague</string>
+    <string name="graph_layer_wind">Vent</string>
+    <string name="graph_series_summary">%1$s de %2$s à %3$s</string>
+    <string name="grid_column_a11y">%1$s : vent %2$s, rafales %3$s, température %4$s</string>
+    <string name="grid_open_in_dashboard">Ouvrir dans le tableau de bord</string>
+    <string name="grid_select_hour">Sélectionner l’heure</string>
+    <string name="hours_suffix">" h"</string>
+    <string name="humidity">Humidité</string>
+    <string name="next_hour">Heure suivante</string>
+    <string name="pressure">Pression</string>
+    <string name="previous_hour">Heure précédente</string>
+    <string name="retry">Réessayer</string>
+    <string name="search_placeholder">Rechercher des lieux…</string>
+    <string name="temperature">Température</string>
+    <string name="today">aujourd\'hui</string>
+    <string name="toggle_labels">Afficher ou masquer les libellés</string>
+</resources>

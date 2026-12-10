@@ -49,6 +49,7 @@ enum TypeOfWeather: String {
     case FLHGT //  Freezing Level height in meters (0 degree isoterm)
     case APCP //  Precip. (mm/3h)
     case APCP1 // Precip. (mm/1h)
+    case APCP6
     case WINDSPD //  Wind speed (knots)
     case WINDDIR //  Wind direction
     case WINDIRNAME //  wind direction (name)
@@ -118,9 +119,9 @@ public extension Forecast {
     }
 
     var cadenceDescription: String {
-        guard availableHours.count > 1 else { return "One forecast time" }
+        guard availableHours.count > 1 else { return "One forecast time".localized }
         let interval = stepIntervalHours
-        return interval == 1 ? "Hourly" : "Every \(interval) hours"
+        return interval == 1 ? "Hourly".localized : "Every %lld hours".localized(formatArguments: [interval])
     }
 
     private func greatestCommonDivisor(_ lhs: Int, _ rhs: Int) -> Int {
@@ -221,6 +222,23 @@ public extension Forecast {
         weathers?[TypeOfWeather.APCP1.rawValue]?.value(hh: hh)
     }
 
+    func precipitation6(hh: String?) -> Double? {
+        weathers?[TypeOfWeather.APCP6.rawValue]?.value(hh: hh)
+    }
+
+    func precipitationPerHour(hh: String?) -> Double? {
+        if let hourly = precipitation1(hh: hh) { return hourly }
+        if let threeHours = precipitation(hh: hh) { return threeHours / 3 }
+        if let sixHours = precipitation6(hh: hh) { return sixHours / 6 }
+        return nil
+    }
+
+    func precipitationCeilingPerHour(hh: String?) -> Double? {
+        if let hourly: Double = weathers?[TypeOfWeather.APCP1_MAX.rawValue]?.value(hh: hh) { return hourly }
+        if let threeHours: Double = weathers?[TypeOfWeather.APCP_MAX.rawValue]?.value(hh: hh) { return threeHours / 3 }
+        return nil
+    }
+
     func precipitationCeiling(hh: String?) -> Double? {
         weathers?[TypeOfWeather.APCP1_MAX.rawValue]?.value(hh: hh)
             ?? weathers?[TypeOfWeather.APCP_MAX.rawValue]?.value(hh: hh)
@@ -249,7 +267,10 @@ public extension Forecast {
         DateTime(initdate, gmtHourOffset: gmtHourOffset)?.asDate
     }
     var modelName: String? {
-        model_name
+        guard let name = model_name,
+              let match = name.firstMatch(of: /^(?:Ventus Mix|Consensus|Forecast models) \((\d+)[^)]*\)$/),
+              let count = Int(match.1) else { return model_name }
+        return "Forecast models (%lld)".localized(formatArguments: [count])
     }
     var numberOfWeathers: Int {
         weathers?.count ?? 0

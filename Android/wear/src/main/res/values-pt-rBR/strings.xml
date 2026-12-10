@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_hours">Horas</string>
+    <string name="wear_spots">Spots</string>
+    <string name="wear_refresh">Atualizar previsão</string>
+    <string name="wear_settings">Ajustes</string>
+    <string name="wear_unavailable">Previsão indisponível. Verifique a conexão e atualize.</string>
+    <string name="wear_gust_direction">Rajadas %1$s · %2$s</string>
+    <string name="wear_wind_description">Vento %1$s %2$s, rajadas %3$s, de %4$s</string>
+    <string name="wear_search">Buscar spots</string>
+    <string name="wear_no_results">Nenhum spot encontrado</string>
+    <string name="wear_clear_search">Voltar aos spots salvos</string>
+    <string name="wear_remove">Remover spot</string>
+    <string name="wear_long_press_remove">Toque longo para remover</string>
+    <string name="wear_wind_unit">Unidade de vento</string>
+    <string name="wear_temperature_unit">Unidade de temperatura</string>
+    <string name="wear_attribution">Dados meteorológicos do Open-Meteo.com</string>
+    <string name="wear_tile_label">Ventus vento</string>
+    <string name="wear_tile_empty">Abra o Ventus para carregar a previsão</string>
+    <string name="wear_tile_gust_temperature">Rajadas %1$s · %2$s</string>
+    <string name="wear_complication_wind">Vento</string>
+    <string name="wear_complication_temperature">Temperatura</string>
+    <string name="wear_complication_wind_long">%1$s %2$s %3$s, rajadas %4$s</string>
+    <string name="wear_also_apple">Também no iPhone, iPad, Mac e Apple Watch.</string>
+    <string name="wear_independent">O Ventus é um aplicativo desenvolvido de forma independente e não é afiliado nem endossado pelo Open-Meteo ou por seus fornecedores de modelos de previsão.</string>
+    <string name="wear_tips">Como usar o Ventus</string>
+    <string name="wear_tip_spots">Toque no alfinete para pesquisar spots ou escolher um salvo.</string>
+    <string name="wear_tip_hours">Toque no relógio para ver as próximas 24 horas.</string>
+    <string name="wear_tip_tile">Adicione o bloco do Ventus aos seus blocos e complicações de vento ou temperatura ao editar um mostrador.</string>
+</resources>

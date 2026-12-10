@@ -32,15 +32,6 @@ private struct ForecastGraphCanvasPreview: View {
     var body: some View {
         ForecastGraphCanvas(
             points: points,
-            comparisonSeries: [
-                ForecastGraphSeries(id: "icon", name: "ICON", points: points.map { point in
-                    ForecastGraphPoint(
-                        id: point.id, date: point.date, wind: point.wind + 2, gust: point.gust + 2,
-                        direction: point.direction, cloudCover: point.cloudCover, humidity: point.humidity,
-                        pressure: point.pressure, temperature: point.temperature + 1, precipitation: point.precipitation
-                    )
-                })
-            ],
             selectedID: $selectedID,
             windUnitLabel: "kt"
         )
@@ -51,11 +42,11 @@ private struct ForecastGraphLegendPreview: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ForecastGraphLegendItem(label: Text("Wind"), color: .primary, style: .line)
-            ForecastGraphLegendItem(label: Text("Gusts · low → strong"), style: .gustGradient)
+            ForecastGraphLegendItem(label: Text("Gusts · low → strong"), style: .gradient(ForecastGraphScale.gradientStops(for: ForecastGraphScale.windKnots, from: 0, to: 35)))
             ForecastGraphLegendItem(label: Text("Cloud cover"), color: .gray.opacity(0.55), style: .area)
             ForecastGraphLegendItem(label: Text("Humidity"), color: .green, style: .line)
             ForecastGraphLegendItem(label: Text("Pressure"), color: .blue, style: .line)
-            ForecastGraphLegendItem(label: Text("Temperature"), color: .yellow, style: .dot)
+            ForecastGraphLegendItem(label: Text("Temperature"), style: .gradientDot(ForecastGraphScale.gradientStops(for: ForecastGraphScale.temperatureCelsius, from: 5, to: 30)))
             ForecastGraphLegendItem(label: Text("Rain"), color: .cyan, style: .bar)
             ForecastGraphLegendItem(label: Text("Wind direction"), color: .primary, style: .arrow)
         }

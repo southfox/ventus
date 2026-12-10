@@ -1,11 +1,3 @@
-//
-//  AboutView.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 07/31/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 import Foundation
 import SwiftUI
 
@@ -35,26 +27,27 @@ public struct AboutView: View {
 
                 LabeledContent("Created by", value: "Javier Fuchs")
                 LabeledContent("Version", value: versionDescription)
-                Link(destination: URL(string: "mailto:javier.fuchs@gmail.com")!) {
-                    Label("javier.fuchs@gmail.com", systemImage: "envelope")
+                CreditLink(destination: URL(string: "mailto:admin@ventus.ar")!) {
+                    Label("admin@ventus.ar", systemImage: "envelope")
                 }
-                Link(destination: URL(string: "https://github.com/southfox/ventus")!) {
+                CreditLink(destination: VentusStoreLinks.website) {
+                    Label("Ventus website", systemImage: "globe")
+                }
+                CreditLink(destination: URL(string: "https://github.com/southfox/ventus")!) {
                     Label("Ventus on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
             }
 
             Section("Supported devices") {
                 LabeledContent("Minimum Apple OS", value: "Version 26 or later")
-//                supportedDevice("macOS", symbol: "laptopcomputer")
+                supportedDevice("macOS", symbol: "laptopcomputer")
                 supportedDevice("iOS", symbol: "iphone")
                 supportedDevice("iPadOS", symbol: "ipad")
-//                supportedDevice("watchOS", symbol: "applewatch")
-//                supportedDevice("visionOS", symbol: "visionpro")
-//                supportedDevice("tvOS", symbol: "appletv")
+                supportedDevice("watchOS", symbol: "applewatch")
             }
 
             Section("External libraries") {
-                Link(destination: URL(string: "https://github.com/airbnb/lottie-spm")!) {
+                CreditLink(destination: URL(string: "https://github.com/airbnb/lottie-spm")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Lottie")
@@ -68,12 +61,12 @@ public struct AboutView: View {
                 }
             }
 
-            Section("Forecast data") {
-                Link(destination: URL(string: "https://www.windguru.cz")!) {
+            Section("Data sources") {
+                CreditLink(destination: URL(string: "https://open-meteo.com")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Windguru API")
-                            Text("Forecast and location data")
+                            Text("Weather data by Open-Meteo.com")
+                            Text("Forecasts, waves and place search")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -81,13 +74,22 @@ public struct AboutView: View {
                         Image(systemName: "wind")
                     }
                 }
-                Text("Thank you to Windguru for making its forecast API available to anyone.")
+                CreditLink(destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!) {
+                    Label("Data license: CC BY 4.0", systemImage: "doc.text")
+                }
+                Text("Forecasts come from numerical weather models run by national weather services and other providers, such as NOAA, ECMWF, DWD, Environment and Climate Change Canada, Météo-France, the UK Met Office and JMA, served by Open-Meteo.com. Waves come from Open-Meteo's marine models. Grid and Compare models name the model behind each forecast. Ventus Mix is calculated by Ventus as an equal average of those models.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text("Ventus is an independently developed application and is not affiliated with or endorsed by Open-Meteo or its forecast model providers.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text("The MIT License covers the Ventus software only, not third-party weather data or trademarks.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
 
             Section("Animation artwork") {
-                Link(destination: URL(string: "https://lottiefiles.com/d264bhmrid6j0w1s")!) {
+                CreditLink(destination: URL(string: "https://lottiefiles.com/d264bhmrid6j0w1s")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Lottie – Adriana")
@@ -103,7 +105,7 @@ public struct AboutView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 
-                Link(destination: URL(string: "https://lottiefiles.com/asadawan")!) {
+                CreditLink(destination: URL(string: "https://lottiefiles.com/asadawan")!) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Lottie – Asad")
@@ -115,7 +117,28 @@ public struct AboutView: View {
                         Image(systemName: "heart")
                     }
                 }
-                Text("Thank you to Asad Awan for sharing these free Lottie weather animations.")
+                Text("Thank you to Asad Awan for sharing these free lottie weather animations.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Launch video") {
+                CreditLink(destination: URL(string: "https://www.pexels.com/video/dramatic-storm-clouds-over-torres-del-paine-37271731/")!) {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Storm clouds over Torres del Paine")
+                            Text("Video by Marek Piwnicki on Pexels")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "film")
+                    }
+                }
+                CreditLink(destination: URL(string: "https://www.pexels.com/@marek-piwnicki-3907296/")!) {
+                    Label("Marek Piwnicki on Pexels", systemImage: "person.crop.circle")
+                }
+                Text("Thank you to Marek Piwnicki for sharing this free video of Patagonia.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -152,7 +175,7 @@ public struct AboutView: View {
     }
 
     @ViewBuilder
-    private func supportedDevice(_ name: String, symbol: String) -> some View {
+    private func supportedDevice(_ name: LocalizedStringKey, symbol: String) -> some View {
         Label(name, systemImage: symbol)
     }
 }

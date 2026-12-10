@@ -1,11 +1,3 @@
-//
-//  SavedMapLocationAnnotation.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/01/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if !os(watchOS) && !os(tvOS)
 import SwiftUI
 
@@ -15,10 +7,15 @@ struct SavedMapLocationAnnotation: View {
     let forecast: SpotForecast?
     let hour: String?
     var isFavorite = false
+    var temperatureUnit: TemperatureUnit = .celsius
+    var isHighlighted = false
+    var showsLabel = true
+    var isLoading = false
+    @State private var isHovering = false
 
-    private var weatherSymbols: [String] {
-        guard let forecast else { return [] }
-        return forecast.weatherSymbolNames(hour: hour ?? forecast.currentForecastHour)
+    private var weatherSymbol: String? {
+        guard let forecast else { return nil }
+        return forecast.weatherSymbolNames(hour: hour ?? forecast.currentForecastHour).first
     }
 
     private var temperature: Double? {
@@ -28,37 +25,69 @@ struct SavedMapLocationAnnotation: View {
             ?? forecast.forecast?.temperature(hh: selectedHour)
     }
 
+    private var temperatureText: String? {
+        temperature.map { "\(temperatureUnit.value(fromCelsius: $0).forecastFormatted(precision: 0))°" }
+    }
+
+    private var isExpanded: Bool { isHighlighted || isHovering }
+
     var body: some View {
         VStack(spacing: 3) {
+            if showsLabel || isExpanded || isLoading {
+                label
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 5)
+                    .background(.regularMaterial, in: .rect(cornerRadius: 8))
+            }
+
+            Image(systemName: isFavorite ? "star.circle.fill" : "mappin.circle.fill")
+                .font(isHighlighted ? .title2 : .title3)
+                .foregroundStyle(isFavorite ? .yellow : .red)
+        }
+        .fixedSize()
+        .onHover { isHovering = $0 }
+        .help(location.displayName)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel([location.displayName, temperatureText].compactMap { $0 }.joined(separator: ", "))
+    }
+
+    @ViewBuilder private var label: some View {
+        if isExpanded {
             VStack(spacing: 2) {
                 Text(location.displayName)
                     .lineLimit(1)
                     .font(.caption.weight(.semibold))
-
-                if !weatherSymbols.isEmpty || temperature != nil {
-                    HStack(spacing: 3) {
-                        ForEach(weatherSymbols, id: \.self) { symbol in
-                            Image(systemName: symbol)
-                        }
-                        if let temperature {
-                            Text("\(temperature.forecastFormatted(precision: 0))°C")
-                                .monospacedDigit()
-                        }
-                    }
+                conditions
                     .font(.caption2)
                     .foregroundStyle(.secondary)
+            }
+        } else {
+            HStack(spacing: 4) {
+                Text(location.mapLabel)
+                    .lineLimit(1)
+                    .font(.caption2.weight(.semibold))
+                conditions
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    @ViewBuilder private var conditions: some View {
+        if isLoading {
+            ProgressView()
+                .controlSize(.mini)
+        } else if weatherSymbol != nil || temperatureText != nil {
+            HStack(spacing: 3) {
+                if let weatherSymbol {
+                    Image(systemName: weatherSymbol)
+                }
+                if let temperatureText {
+                    Text(temperatureText)
+                        .monospacedDigit()
                 }
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 5)
-            .background(.regularMaterial, in: .rect(cornerRadius: 8))
-
-            Image(systemName: isFavorite ? "star.circle.fill" : "mappin.circle.fill")
-                .font(.title3)
-                .foregroundStyle(isFavorite ? .yellow : .red)
         }
-        .fixedSize()
-        .accessibilityElement(children: .combine)
     }
 }
 #endif

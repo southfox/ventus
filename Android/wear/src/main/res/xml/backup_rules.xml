@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="secure_credentials.xml" />
+    <exclude domain="sharedpref" path="secure_prefs_fallback.xml" />
+    <exclude domain="sharedpref" path="wear_account.xml" />
+</full-backup-content>

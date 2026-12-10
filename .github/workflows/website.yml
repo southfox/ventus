@@ -1,0 +1,75 @@
+name: Website
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "Website/**"
+      - ".github/workflows/website.yml"
+  pull_request:
+    branches: [dev, master]
+    paths:
+      - "Website/**"
+  workflow_dispatch:
+
+concurrency:
+  group: website-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy website
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      checks: write
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: Website
+
+      - name: Check forecast links and translations
+        run: |
+          node --test Website/scripts/tests/forecast.test.cjs
+          python3 Website/scripts/localize.py --check
+
+      - name: Check the Firebase credentials
+        id: credentials
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B }}
+          FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          if [[ "$FORK" == "true" ]]; then
+            echo "::notice title=Website::Pull requests from forks get no preview."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [[ -z "$SERVICE_ACCOUNT" ]]; then
+            echo "::warning title=Website::FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B is not set, so the website was not deployed."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preview for this pull request
+        if: steps.credentials.outputs.ready == 'true' && github.event_name == 'pull_request'
+        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B }}
+          projectId: ventus-52c5b
+          entryPoint: Website
+          expires: 7d
+
+      - name: Deploy live
+        if: steps.credentials.outputs.ready == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B }}
+          projectId: ventus-52c5b
+          entryPoint: Website
+          channelId: live

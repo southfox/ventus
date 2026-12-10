@@ -25,10 +25,12 @@ public struct SettingsView: View {
     @State private var navigationPath = NavigationPath()
     @State private var notificationsEnabled: Bool
     @State private var moonPhasesEnabled: Bool
+    @AppStorage(ForecastPrecipitationPreferences.agreementKey, store: ForecastPrecipitationPreferences.store)
+    private var showsRainAgreement = false
+    @AppStorage(ForecastPrecipitationPreferences.mixModeKey, store: ForecastPrecipitationPreferences.store)
+    private var precipitationMixMode: PrecipitationMixMode = .median
 #if !os(watchOS)
     @Binding private var gridHourStep: Int
-    private let forecastService: ForecastWindguruProtocol
-    private let account: WindguruAccount
 #endif
 
 #if !os(watchOS)
@@ -40,8 +42,6 @@ public struct SettingsView: View {
         appAppearanceMode: Binding<AppAppearanceMode>,
         preferredReadingSize: Binding<PreferredReadingSize>,
         gridHourStep: Binding<Int>,
-        forecastService: ForecastWindguruProtocol,
-        account: WindguruAccount,
         environment: AppEnvironment
     ) {
         _weatherBackgroundStyle = weatherBackgroundStyle
@@ -51,8 +51,6 @@ public struct SettingsView: View {
         _appAppearanceMode = appAppearanceMode
         _preferredReadingSize = preferredReadingSize
         _gridHourStep = gridHourStep
-        self.forecastService = forecastService
-        self.account = account
         _notificationsEnabled = State(initialValue: environment.forecastSevereWeatherNotificationsStore.load())
         _moonPhasesEnabled = State(initialValue: ForecastMoonPreference.isEnabled)
     }
@@ -94,9 +92,12 @@ public struct SettingsView: View {
                     systemSection
                     displaySection
                     astronomySection
+                    rainSection
                     appearanceSection
                     languageSection
-                    notificationsSection
+                    if FeatureFlags.severeWeatherAlerts {
+                        notificationsSection
+                    }
                 }
 #endif
             }
@@ -149,6 +150,12 @@ public struct SettingsView: View {
         .onChange(of: moonPhasesEnabled) { _, isEnabled in
             ForecastMoonPreference.save(isEnabled)
         }
+        .onChange(of: precipitationMixMode) { _, _ in
+            NotificationCenter.default.post(name: ForecastPrecipitationPreferences.didChange, object: nil)
+#if os(iOS) && canImport(WatchConnectivity)
+            WatchAccountSync.shared.sendSettings()
+#endif
+        }
 #if !os(watchOS)
         .onChange(of: gridHourStep) { _, step in
             environment.gridHourStepStore.save(step)
@@ -192,14 +199,19 @@ public struct SettingsView: View {
                     macGroup(header: "Astronomy".localized, footer: "Show moon phases, illumination, moonrise, and moonset across forecasts.".localized) {
                         moonPhasesToggle
                     }
+                    macGroup(header: "Rain".localized, footer: rainFooter) {
+                        rainControls
+                    }
                     macGroup(header: "Appearance".localized, footer: "Themes change colors and font design without changing text sizes. System Default follows the current device appearance.".localized) {
                         themePicker
                     }
                     macGroup(header: "Language".localized, footer: "System follows the device's language. Choosing a language overrides it for Ventus only.".localized) {
                         languagePicker
                     }
-                    macGroup(header: "Notifications".localized, footer: "Get notified about heavy snow, extreme cold, or extreme heat forecast near your selected location, or set up your own push alerts for specific spots, models, and conditions.".localized) {
-                        notificationsControls
+                    if FeatureFlags.severeWeatherAlerts {
+                        macGroup(header: "Notifications".localized, footer: "Get notified about heavy snow, extreme cold, or extreme heat forecast near your selected location, or set up your own push alerts for specific spots, models, and conditions.".localized) {
+                            notificationsControls
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -313,17 +325,19 @@ public struct SettingsView: View {
                     }
                 }
 
-                tvSettingsSection("Notifications".localized) {
-                    Button {
-                        notificationsEnabled.toggle()
-                    } label: {
-                        tvSettingsRow(
-                            title: "Severe weather alerts".localized,
-                            value: notificationsEnabled ? "On".localized : "Off".localized,
-                            symbol: notificationsEnabled ? "bell.badge.fill" : "bell.slash"
-                        )
+                if FeatureFlags.severeWeatherAlerts {
+                    tvSettingsSection("Notifications".localized) {
+                        Button {
+                            notificationsEnabled.toggle()
+                        } label: {
+                            tvSettingsRow(
+                                title: "Severe weather alerts".localized,
+                                value: notificationsEnabled ? "On".localized : "Off".localized,
+                                symbol: notificationsEnabled ? "bell.badge.fill" : "bell.slash"
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
             .padding(.horizontal, 104)
@@ -530,18 +544,18 @@ public struct SettingsView: View {
     private var systemSection: some View {
         Section {
             useDeviceTextSizeToggle
-#if !os(tvOS)
+#if !os(tvOS) && !os(watchOS)
                 .listRowSeparator(.visible)
 #endif
             if !usesDeviceTextSize {
                 Text("Preferred reading size".localized)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-#if !os(tvOS)
+#if !os(tvOS) && !os(watchOS)
                     .listRowSeparator(.hidden)
 #endif
                 readingSizeButtons
-#if !os(tvOS)
+#if !os(tvOS) && !os(watchOS)
                     .listRowSeparator(.hidden)
 #endif
                 readingSizeExample
@@ -671,6 +685,33 @@ public struct SettingsView: View {
         Toggle("Moon phases".localized, isOn: $moonPhasesEnabled)
     }
 
+    private var rainFooter: String {
+        "Rain model agreement is the share of the selected models that forecast at least 0.1 mm in that hour. It isn't an official chance of rain. The median ignores rain that only one or two models forecast; the average counts every model the same. ≤ marks rain that only some models forecast.".localized
+    }
+
+    @ViewBuilder
+    private var rainControls: some View {
+        Toggle("Show rain model agreement".localized, isOn: $showsRainAgreement)
+        Picker("Rain in the mix".localized, selection: $precipitationMixMode) {
+            ForEach(PrecipitationMixMode.allCases) { mode in
+                Text(mode.title.localized).tag(mode)
+            }
+        }
+    }
+
+    private var rainSection: some View {
+        Section {
+            rainControls
+#if !os(tvOS)
+            VentusGuideButton(.rain, title: "How Ventus shows rain".localized)
+#endif
+        } header: {
+            Text("Rain".localized)
+        } footer: {
+            Text(rainFooter)
+        }
+    }
+
     private var astronomySection: some View {
         Section {
             moonPhasesToggle
@@ -724,10 +765,12 @@ public struct SettingsView: View {
     private var notificationsControls: some View {
         Toggle("Severe weather alerts".localized, isOn: $notificationsEnabled)
 #if !os(watchOS)
-        NavigationLink {
-            ForecastAlertsListView(forecastService: forecastService, account: account, environment: environment)
-        } label: {
-            Label("Forecast Alerts".localized, systemImage: "bell.badge")
+        if FeatureFlags.forecastAlerts {
+            NavigationLink {
+                ForecastAlertsListView(environment: environment)
+            } label: {
+                Label("Forecast Alerts".localized, systemImage: "bell.badge")
+            }
         }
 #endif
     }
@@ -765,8 +808,6 @@ public struct SettingsView: View {
         appAppearanceMode: .constant(.system),
         preferredReadingSize: .constant(.standard),
         gridHourStep: .constant(1),
-        forecastService: ForecastWindguruMockup(),
-        account: WindguruAccount(credentialStore: AppEnvironment.preview.windguruCredentialStore),
         environment: .preview
     )
 }

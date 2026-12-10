@@ -58,26 +58,23 @@ public struct ForecastWidgetProvider: TimelineProvider, Sendable {
     }
 
     private func fetchLiveEntry() async -> ForecastWidgetEntry? {
-        let spotID = environment.selectedSpotStore.load()
-        let username = environment.windguruCredentialStore.activeUsername()
-        let isProUser = environment.windguruCredentialStore.activeProUser()
-        let password = username.flatMap(environment.windguruCredentialStore.password(for:))
+        let spotID = OpenMeteoSpotLoader.knownSpotID(
+            environment.selectedSpotStore.load(),
+            savedLocations: environment.savedMapLocationStore.load()
+        )
         let savedLocationName = environment.savedMapLocationStore.load().first(where: { $0.spotID == spotID })?.name
 
-        return await withTimeout(seconds: 12) {
-            let service = ForecastWindguruService()
-            do {
-                guard let forecast = try await service.bestForecast(
-                    bySpotId: spotID,
-                    model: nil,
-                    username: isProUser ? username : nil,
-                    password: isProUser ? password : nil
-                ), !forecast.availableForecastHours.isEmpty else { return nil }
-                return self.entry(from: forecast, coordinateLocationName: savedLocationName)
-            } catch {
-                return nil
+        let selectedCoordinate = environment.selectedSpotStore.selectedCoordinate
+        let modelIDs = environment.selectedModelIDs(forSpot: spotID, coordinate: selectedCoordinate)
+        if let location = selectedCoordinate.map(OpenMeteoSpotLoader.location(for:))
+            ?? OpenMeteoSpotLoader.location(forSpotID: spotID, savedLocations: environment.savedMapLocationStore.load()) {
+            let name = selectedCoordinate?.locationName ?? savedLocationName
+            return await withTimeout(seconds: 12) {
+                guard let forecast = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: modelIDs) else { return nil }
+                return self.entry(from: forecast, coordinateLocationName: name)
             }
         }
+        return nil
     }
 
     private func withTimeout<T: Sendable>(seconds: TimeInterval, operation: @escaping @Sendable () async -> T?) async -> T? {

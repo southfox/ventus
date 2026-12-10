@@ -1,0 +1,18 @@
+Ventus reúne pronósticos de viento y tiempo de lugares de todo el mundo en una vista clara para ayudarte a planear una salida en bici, a navegar o un día en la montaña. Los pronósticos y la búsqueda de lugares usan Open-Meteo.
+
+• Panel: el pronóstico para ahora y cualquier hora de un vistazo
+• Cuadrícula: viento, ráfagas, dirección, temperatura, nubes, lluvia y presión hora a hora
+• Gráfico: viento, ráfagas, temperatura, lluvia, nubes y olas durante el pronóstico
+• Resumen: los próximos días resumidos
+• Ventus Mix: un promedio simple de los modelos seleccionados o compáralos lado a lado
+• Busca lugares, guarda favoritos en el dispositivo, vuelve a búsquedas recientes y usa tu ubicación actual
+• Salida y puesta del sol y fases lunares
+• Widgets de pantalla de inicio en cuatro tamaños
+• Wear OS: app de pronóstico independiente, mosaico y complicaciones para el reloj
+• Unidades de viento, temperatura, lluvia, presión, nivel de congelación y olas
+• Temas claro y oscuro, texto grande y compatibilidad con TalkBack
+• Atajos de teclado, menús con clic derecho y diseños para plegables en tablets y Chromebooks
+
+No necesitas una cuenta. Se envían a Open-Meteo las coordenadas del lugar que eliges (o de tu ubicación actual si decides usarla) y el texto de tus búsquedas. Los lugares guardados, los ajustes y los pronósticos recientes se conservan en el dispositivo.
+
+Datos meteorológicos de Open-Meteo.com; la app identifica a los proveedores de los modelos. Los datos se ofrecen bajo CC BY 4.0. Los pronósticos son estimaciones de modelos, no observaciones. Ventus es independiente y Open-Meteo ni sus proveedores lo respaldan.

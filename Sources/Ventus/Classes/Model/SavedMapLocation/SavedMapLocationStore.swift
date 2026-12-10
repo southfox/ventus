@@ -20,15 +20,15 @@ public protocol SavedMapLocationStoring: Sendable {
 }
 
 public final class SavedMapLocationStore: SavedMapLocationStoring {
-    public static let primarySpotID = "64141"
-    private static let primaryLocation = SavedMapLocation(
-        id: UUID(uuidString: "64141000-0000-4000-8000-000000000000")!,
+    public static let primarySpotID = "bariloche"
+    static let primaryLocation = SavedMapLocation(
+        id: UUID(uuidString: "00000000-0000-4000-8000-000000000001")!,
         name: "Bariloche",
         coordinate: CLLocationCoordinate2D(latitude: -41.1281, longitude: -71.3480),
         spotID: primarySpotID,
         placeDescription: "Argentina"
     )
-    public static let primaryLocationDisplayName = "\(primaryLocation.name) #\(primarySpotID)"
+    public static let primaryLocationDisplayName = primaryLocation.name
 
     private let container: ModelContainer
     private let selectedSpotStore: SelectedWindguruSpotStoring

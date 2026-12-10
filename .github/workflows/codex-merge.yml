@@ -1,0 +1,69 @@
+name: Codex review and auto-merge
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  issue_comment:
+    types: [created, edited]
+  workflow_run:
+    workflows: ["PR", "Website"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codex-merge-${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  status:
+    name: Update the Codex review status
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request && contains(github.event.comment.user.login, 'codex'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/scripts
+
+      - name: Set the status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+        run: python3 .github/scripts/codex-status.py --repo "${{ github.repository }}" --pr "$PR"
+
+  merge:
+    name: Merge when green
+    needs: status
+    if: >-
+      !cancelled() && (
+        (github.event_name == 'issue_comment' && needs.status.result == 'success') ||
+        (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].number)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      checks: read
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/scripts
+
+      - name: Merge when every check passed and Codex found no major issues
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_PR_TOKEN || github.token }}
+          PR: ${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number }}
+        run: python3 .github/scripts/auto-merge.py --repo "${{ github.repository }}" --pr "$PR" --own-result success --base dev

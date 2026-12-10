@@ -1,11 +1,3 @@
-//
-//  MetalWeatherBackground.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 07/30/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 import SwiftUI
 
 #if canImport(MetalKit) && !os(watchOS)
@@ -131,11 +123,7 @@ private final class MetalWeatherRenderer: NSObject, MTKViewDelegate {
         descriptor.vertexFunction = vertex
         descriptor.fragmentFunction = fragment
         descriptor.colorAttachments[0].pixelFormat = .bgra8Unorm
-        #if os(macOS)
         descriptor.rasterSampleCount = 4
-        #else
-        descriptor.sampleCount = 4
-        #endif
         descriptor.colorAttachments[0].isBlendingEnabled = true
         descriptor.colorAttachments[0].sourceRGBBlendFactor = .sourceAlpha
         descriptor.colorAttachments[0].destinationRGBBlendFactor = .oneMinusSourceAlpha

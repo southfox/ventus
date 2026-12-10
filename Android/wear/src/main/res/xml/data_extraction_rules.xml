@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="secure_credentials.xml" />
+        <exclude domain="sharedpref" path="secure_prefs_fallback.xml" />
+        <exclude domain="sharedpref" path="wear_account.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="secure_credentials.xml" />
+        <exclude domain="sharedpref" path="secure_prefs_fallback.xml" />
+        <exclude domain="sharedpref" path="wear_account.xml" />
+    </device-transfer>
+</data-extraction-rules>

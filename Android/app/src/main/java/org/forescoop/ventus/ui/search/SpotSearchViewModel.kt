@@ -1,0 +1,239 @@
+//
+//  SpotSearchViewModel.kt
+//  Ventus
+//
+//  Created by Javier Fuchs on 2026-08-20.
+//  Copyright © 2026 Mobile Patagonia. All rights reserved.
+//
+
+package org.forescoop.ventus.ui.search
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import org.forescoop.ventus.analytics.AnalyticsEvent
+import org.forescoop.ventus.analytics.AnalyticsLogging
+import org.forescoop.ventus.analytics.log
+import org.forescoop.ventus.data.local.PreferenceStore
+import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
+
+data class SpotSearchState(
+    val query: String = "",
+    val filter: LocationFilter = LocationFilter.ALL,
+    val placeResults: List<PendingLocation.Place> = emptyList(),
+    val placesQuery: String = "",
+    val searchingPlaces: Boolean = false,
+    val loading: Boolean = false,
+    val savedLocations: List<SavedLocation> = emptyList(),
+    val pending: PendingLocation? = null,
+    val current: PendingLocation? = null,
+    val saveNew: Boolean = false,
+    val error: String? = null
+) {
+    val trimmedQuery: String get() = query.trim()
+    val isSearching: Boolean get() = trimmedQuery.isNotEmpty()
+    val visibleSaved: List<SavedLocation> get() = savedLocations
+    val savedKeys: Set<String> get() = visibleSaved.map { it.key }.toSet()
+    val shownInBar: PendingLocation? get() = pending ?: current
+    val selectedKey: String? get() = (pending ?: current)?.key
+
+    fun status(location: PendingLocation): SavedStatus = LocationPickerRules.status(location, savedKeys)
+
+    val discoveredPlaces: List<PendingLocation.Place>
+        get() = if (placesQuery == trimmedQuery) placeResults else emptyList()
+
+    val canSaveNew: Boolean
+        get() {
+            val location = pending ?: return false
+            if (status(location) != SavedStatus.NEW) return false
+            return location is PendingLocation.Place
+        }
+}
+
+class SpotSearchViewModel(
+    application: Application,
+    private val analytics: AnalyticsLogging,
+    private val repository: OpenMeteoRepository
+) : AndroidViewModel(application) {
+
+    private val preferenceStore = PreferenceStore(application)
+    private val gson = Gson()
+    private val _state = MutableStateFlow(SpotSearchState())
+    val state: StateFlow<SpotSearchState> = _state.asStateFlow()
+    private var searchJob: Job? = null
+    private val spotNames = mutableMapOf<String, SearchSpot>()
+    private val coordinates = mutableMapOf<String, Pair<Double, Double>>()
+
+    init {
+        viewModelScope.launch {
+            _state.update { it.copy(savedLocations = loadSavedLocations()) }
+        }
+    }
+
+    fun setCurrent(spotId: String?, latitude: Double?, longitude: Double?, name: String?, country: String? = null) {
+        val location = when {
+            spotId != null && !ForecastLocations.isMapPoint(spotId) -> {
+                val saved = _state.value.savedLocations.firstOrNull { it.spotId == spotId }
+                saved?.let { PendingLocation.Saved(it) }
+                    ?: PendingLocation.Saved(SavedLocation(name = name ?: "#$spotId", spotId = spotId, placeDescription = country))
+            }
+            latitude != null && longitude != null -> {
+                val key = LocationKeys.coordinate(latitude, longitude)
+                _state.value.savedLocations.firstOrNull { it.key == key }?.let { PendingLocation.Saved(it) }
+                    ?: PendingLocation.Place(latitude, longitude, name ?: "", "")
+            }
+            else -> null
+        }
+        _state.update { it.copy(current = location) }
+    }
+
+    fun setFilter(filter: LocationFilter) {
+        _state.update { it.copy(filter = filter) }
+    }
+
+    fun onQueryChange(query: String) {
+        _state.update { it.copy(query = query, error = null) }
+        searchJob?.cancel()
+        val term = query.trim()
+        if (!LocationPickerRules.runsRemoteSearch(term)) {
+            _state.update { it.copy(searchingPlaces = false) }
+            return
+        }
+        searchJob = viewModelScope.launch {
+            delay(350)
+            runSearch(term)
+        }
+    }
+
+    fun submit() {
+        val term = _state.value.trimmedQuery
+        if (!LocationPickerRules.runsRemoteSearch(term)) return
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch { runSearch(term) }
+    }
+
+    private suspend fun runSearch(term: String) {
+        _state.update { it.copy(searchingPlaces = true) }
+        searchPlaces(term)
+    }
+
+    private suspend fun searchPlaces(term: String) {
+        try {
+            val places = repository.searchPlaces(term, java.util.Locale.getDefault().language).map { place ->
+                val subtitle = listOfNotNull(place.region, place.country).filter { it != place.name }.distinct().joinToString(", ")
+                PendingLocation.Place(place.latitude, place.longitude, place.name, subtitle)
+            }
+            analytics.log(AnalyticsEvent.SpotSearchPerformed(term, places.size))
+            _state.update { if (it.trimmedQuery == term) it.copy(placeResults = places, placesQuery = term, searchingPlaces = false) else it }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            analytics.recordException(e)
+            _state.update {
+                if (it.trimmedQuery == term) it.copy(placeResults = emptyList(), placesQuery = term, searchingPlaces = false, error = errorText(e)) else it
+            }
+        }
+    }
+
+    fun choose(location: PendingLocation) {
+        _state.update { it.copy(error = null).choosing(location) }
+    }
+
+    private fun SpotSearchState.choosing(location: PendingLocation): SpotSearchState =
+        copy(pending = location, saveNew = if (location.key != pending?.key) false else saveNew)
+
+    fun setSaveNew(value: Boolean) {
+        _state.update { it.copy(saveNew = value) }
+    }
+
+    fun confirm(): PickerResult? {
+        val current = _state.value
+        val location = current.pending ?: return null
+        val saves = current.saveNew && current.canSaveNew
+        return when (location) {
+            is PendingLocation.Saved -> location.location.spotId?.let { PickerResult.Spot(it) }
+                ?: PickerResult.Coordinate(location.location.latitude ?: 0.0, location.location.longitude ?: 0.0, location.location.name)
+            is PendingLocation.Place -> {
+                if (saves) {
+                    val saved = SavedLocation(location.name, location.latitude, location.longitude, placeDescription = location.detail.ifBlank { null })
+                    updateSaved(LocationPickerRules.adding(current.savedLocations, saved))
+                }
+                PickerResult.Coordinate(location.latitude, location.longitude, location.name)
+            }
+            PendingLocation.CurrentLocation -> PickerResult.CurrentLocation
+        }
+    }
+
+    fun rename(location: SavedLocation, name: String) {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return
+        updateSaved(_state.value.savedLocations.map { if (it.key == location.key) it.copy(name = trimmed) else it })
+    }
+
+    fun delete(location: SavedLocation) {
+        updateSaved(_state.value.savedLocations.filterNot { it.key == location.key })
+        _state.update { if (it.pending?.key == location.key) it.copy(pending = null) else it }
+    }
+
+    fun move(location: SavedLocation, offset: Int) {
+        val list = _state.value.savedLocations
+        val from = list.indexOfFirst { it.key == location.key }
+        updateSaved(LocationPickerRules.moving(list, from, from + offset))
+    }
+
+    suspend fun coordinate(location: PendingLocation): Pair<Double, Double>? = when (location) {
+        is PendingLocation.Place -> location.latitude to location.longitude
+        is PendingLocation.Saved -> location.location.latitude?.let { lat -> location.location.longitude?.let { lat to it } }
+            ?: location.location.spotId?.let { spotCoordinate(it) }
+        else -> location.spotId?.let { spotCoordinate(it) }
+    }
+
+    private suspend fun spotCoordinate(id: String): Pair<Double, Double>? {
+        coordinates[id]?.let { return it }
+        spotInfo(id)
+        return coordinates[id]
+    }
+
+    private suspend fun spotInfo(id: String): SearchSpot? {
+        spotNames[id]?.let { return it }
+        val city = ForecastLocations.city(id) ?: return null
+        coordinates[id] = city.latitude to city.longitude
+        return SearchSpot(id, city.name, city.region).also { spotNames[id] = it }
+    }
+
+    private fun updateSaved(locations: List<SavedLocation>) {
+        _state.update { it.copy(savedLocations = locations) }
+        persist { preferenceStore.saveString(KEY_SAVED_LOCATIONS, gson.toJson(locations)) }
+    }
+
+    private fun persist(block: suspend () -> Unit) {
+        viewModelScope.launch(NonCancellable) { block() }
+    }
+
+    private suspend fun loadSavedLocations(): List<SavedLocation> {
+        val saved = preferenceStore.getString(KEY_SAVED_LOCATIONS).first()?.let { raw ->
+            runCatching { gson.fromJson<List<SavedLocation>>(raw, object : TypeToken<List<SavedLocation>>() {}.type) }.getOrNull()
+        }.orEmpty().filter { LocationPickerRules.canLocate(it) }
+        return saved
+    }
+
+    private fun errorText(e: Exception): String =
+        getApplication<Application>().getString(org.forescoop.ventus.R.string.search_failed)
+
+    companion object {
+        const val KEY_SAVED_LOCATIONS = "saved_map_locations"
+    }
+}

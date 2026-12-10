@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07131e">
+    <meta name="description" content="O Ventus traz a previsão do tempo e do vento para a sua próxima sessão.">
+    <title>Ventus — Previsões que acompanham você</title>
+    <meta name="apple-itunes-app" content="app-id=6799129931">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" hreflang="en" href="https://ventus.ar/">
+    <link rel="alternate" hreflang="de" href="https://ventus.ar/de/">
+    <link rel="alternate" hreflang="es" href="https://ventus.ar/es/">
+    <link rel="alternate" hreflang="fr" href="https://ventus.ar/fr/">
+    <link rel="alternate" hreflang="pt-BR" href="https://ventus.ar/pt-br/">
+    <link rel="alternate" hreflang="x-default" href="https://ventus.ar/">
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Navegação principal">
+        <a class="brand" href="/pt-br/" aria-label="Início do Ventus">
+          <img class="brand-mark" src="/icon-192.png" alt="" aria-hidden="true">
+          <span>Ventus</span>
+        </a>
+        <a class="quiet-link" href="#download">Baixar</a>
+      </nav>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Vento · tempo · sua próxima sessão</p>
+        <h1 id="hero-title">Saiba o que o vento está fazendo.</h1>
+        <p class="lede">O Ventus transforma previsões detalhadas em uma visão clara das condições que vêm por aí, seja para planejar um passeio, uma velejada ou um dia nas montanhas.</p>
+        <div class="actions">
+          <a class="button primary" href="https://apps.apple.com/app/id6799129931">Baixe o Ventus na App Store <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#download">Todos os downloads</a>
+        </div>
+      </section>
+
+      <section class="forecast-card" id="forecast" aria-label="Exemplo de previsão do tempo">
+        <div class="spot-heading">
+          <div>
+            <p class="eyebrow">Previsão de exemplo</p>
+            <h2>Bariloche</h2>
+          </div>
+          <span class="condition" aria-label="Parcialmente nublado">⛅</span>
+        </div>
+        <div class="now">
+          <strong>12°</strong>
+          <span>Parcialmente nublado<br><b>Sensação de 9°</b></span>
+        </div>
+        <dl class="metrics">
+          <div><dt>Vento</dt><dd>↗ 18 km/h</dd></div>
+          <div><dt>Rajadas</dt><dd>32 km/h</dd></div>
+          <div><dt>Chuva</dt><dd>0,2 mm</dd></div>
+        </dl>
+      </section>
+
+      <section class="cities" id="cities" aria-labelledby="cities-title">
+        <p class="eyebrow">Previsão ao vivo · App Clip</p>
+        <h2 id="cities-title">Veja a previsão de uma cidade.</h2>
+        <p>Escolha uma cidade e abra a previsão. No iPhone, o Safari oferece o App Clip do Ventus, que mostra a previsão mais recente desse local sem instalar o app.</p>
+        <form class="city-picker" id="city-form" action="/forecast/" method="get">
+          <label for="city">Cidade</label>
+          <div class="city-row">
+            <select id="city" name="city"></select>
+            <a class="button primary" href="/forecast/bariloche/">Abrir previsão <span aria-hidden="true">→</span></a>
+          </div>
+        </form>
+      </section>
+
+      <section class="clip" id="devices" aria-labelledby="devices-title">
+        <img class="clip-icon" src="/icon-192.png" alt="" aria-hidden="true">
+        <div>
+          <p class="eyebrow">iPhone · iPad · Mac · Apple Watch</p>
+          <h2 id="devices-title">A mesma previsão no seu iPhone, iPad, Mac e Apple Watch.</h2>
+          <p>Confira a previsão no seu iPhone, planeje em um iPad ou Mac e veja o vento rapidamente no seu Apple Watch. Os widgets mostram as próximas horas na Tela de Início e na mesa.</p>
+          <p>No iPhone, um link de local como <a href="/forecast/bariloche/">ventus.ar/forecast/bariloche</a> abre a previsão no App Clip do Ventus, sem instalar o app.</p>
+        </div>
+      </section>
+
+      <section class="downloads" id="download" aria-labelledby="download-title">
+        <p class="eyebrow">Baixar</p>
+        <h2 id="download-title">Baixe o Ventus.</h2>
+        <ul class="download-list">
+          <li>
+            <h3>iPhone e iPad</h3>
+            <p>iOS e iPadOS 26 ou posterior.</p>
+            <a class="button primary" href="https://apps.apple.com/app/id6799129931">App Store</a>
+          </li>
+          <li>
+            <h3>Mac</h3>
+            <p>macOS 26 ou posterior.</p>
+            <span class="button disabled" aria-disabled="true">Em breve na Mac App Store</span>
+          </li>
+          <li>
+            <h3>Apple Watch</h3>
+            <p>watchOS 26 ou posterior. Instale pelo app Watch no seu iPhone ou pela App Store no relógio.</p>
+            <a class="button primary" href="https://apps.apple.com/app/id6799129931">App Store</a>
+          </li>
+          <li>
+            <h3>Celulares e tablets Android</h3>
+            <p>Android 8.0 ou posterior.</p>
+            <span class="button disabled" aria-disabled="true">Em breve no Google Play</span>
+          </li>
+          <li>
+            <h3>Wear OS</h3>
+            <p>Wear OS 3 ou posterior. Instale pelo Google Play no relógio ou pela página do app no celular.</p>
+            <span class="button disabled" aria-disabled="true">Em breve no Google Play</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      Ventus · <a href="/pt-br/support/">Suporte</a> · <a href="/pt-br/privacy/">Privacidade</a>
+      <p class="languages" aria-label="Idioma"><a href="/" hreflang="en" lang="en" data-lang="en">English</a> · <a href="/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR" aria-current="true">Português (Brasil)</a></p>
+    </footer>
+    <script src="/i18n-strings.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/cities.js" defer></script>
+    <script src="/home.js" defer></script>
+  </body>
+</html>

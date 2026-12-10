@@ -1,0 +1,18 @@
+Ventus rassemble clairement les prévisions de vent et de météo de lieux du monde entier pour vous aider à préparer une sortie à vélo, une navigation ou une journée en montagne. Les prévisions et la recherche de lieux utilisent Open-Meteo.
+
+• Tableau de bord : prévisions pour maintenant et pour chaque heure en un coup d’œil
+• Grille : vent, rafales, direction, température, nuages, pluie et pression heure par heure
+• Graphique : vent, rafales, température, pluie, nuages et vagues sur la période prévue
+• Aperçu : les jours à venir résumés
+• Ventus Mix : moyenne égale des modèles sélectionnés ou comparaison côte à côte
+• Recherchez des lieux, enregistrez vos favoris sur l’appareil, retrouvez vos recherches récentes et utilisez votre position actuelle
+• Lever et coucher du soleil, phases de la lune
+• Widgets d’écran d’accueil en quatre tailles
+• Wear OS : application météo autonome, tuile et complications de montre
+• Unités pour le vent, la température, la pluie, la pression, l’isotherme zéro et les vagues
+• Thèmes clair et sombre, grand texte et prise en charge de TalkBack
+• Raccourcis clavier, menus du clic droit et dispositions pour pliables sur tablettes et Chromebooks
+
+Vous n’avez pas besoin de compte. Les coordonnées du lieu choisi (ou de votre position actuelle si vous choisissez de l’utiliser) et le texte des recherches sont envoyés à Open-Meteo. Les lieux enregistrés, les réglages et les prévisions récentes restent sur votre appareil.
+
+Données météo fournies par Open-Meteo.com ; les fournisseurs des modèles sont indiqués dans l’app. Les données sont proposées sous licence CC BY 4.0. Les prévisions sont des estimations de modèles, pas des observations. Ventus est indépendant et n’est approuvé ni par Open-Meteo ni par ses fournisseurs.

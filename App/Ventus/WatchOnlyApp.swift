@@ -28,6 +28,8 @@ class WatchExtensionDelegate: NSObject, WKApplicationDelegate {
 
     func applicationDidFinishLaunching() {
         environment.analytics.configure()
+        environment.syncRemoteConfig()
+        WatchAccountSync.shared.activate()
         ForecastAlertWatchBackgroundRefresh.schedule()
     }
 
@@ -40,7 +42,7 @@ class WatchExtensionDelegate: NSObject, WKApplicationDelegate {
 
 #if DEBUG
 #Preview {
-    WatchForecastView(forecastService: ForecastWindguruMockup(), environment: .preview)
+    WatchForecastView(environment: .preview)
 }
 #endif
 

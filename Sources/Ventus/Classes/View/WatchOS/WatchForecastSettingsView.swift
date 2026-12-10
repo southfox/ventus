@@ -1,17 +1,8 @@
-//
-//  WatchForecastSettingsView.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/02/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if os(watchOS)
 import SwiftUI
 
 /// Watch-sized settings for the units visible in its dashboard and grid.
 struct WatchForecastSettingsView: View {
-    nonisolated(unsafe) let forecastService: ForecastWindguruProtocol
     @Binding var temperatureUnitRaw: String
     @Binding var windSpeedUnitRaw: String
     @Binding var waveHeightUnitRaw: String
@@ -63,10 +54,12 @@ struct WatchForecastSettingsView: View {
             }
 
             Section {
-                NavigationLink {
-                    WatchForecastAlertsListView(forecastService: forecastService, environment: environment)
-                } label: {
-                    Label("Forecast Alerts", systemImage: "bell.badge")
+                if FeatureFlags.forecastAlerts {
+                    NavigationLink {
+                        WatchForecastAlertsListView(environment: environment)
+                    } label: {
+                        Label("Forecast Alerts", systemImage: "bell.badge")
+                    }
                 }
                 NavigationLink {
                     WatchAboutView()

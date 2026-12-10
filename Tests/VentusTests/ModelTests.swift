@@ -1,11 +1,3 @@
-//
-//  ModelTests.swift
-//  VentusTests
-//
-//  Created by Javier Fuchs on 07/26/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 import XCTest
 import Ventus
 import CoreLocation
@@ -330,9 +322,9 @@ class ModelTests: XCTestCase {
         } catch {
             return XCTFail("Expected an equal-weight model blend")
         }
-        XCTAssertEqual(blendedForecast?.forecast?.modelName, "Ventus Mix (2 models)")
+        XCTAssertEqual(blendedForecast?.forecast?.modelName, "Forecast models (2)")
         let blendHour = forecast?.availableHours.first
-        XCTAssertEqual(blendedForecast?.forecast?.windSpeed(hh: blendHour), forecast?.windSpeed(hh: blendHour))
+        XCTAssertEqual(blendedForecast?.forecast?.windSpeed(hh: blendHour) ?? 0, forecast?.windSpeed(hh: blendHour) ?? -1, accuracy: 0.000001)
         XCTAssertEqual(blendedForecast?.forecast?.cloudCoverTotal(hh: blendHour), forecast?.cloudCoverTotal(hh: blendHour))
         XCTAssertEqual(blendedForecast?.forecast?.relativeHumidity(hh: blendHour), forecast?.relativeHumidity(hh: blendHour))
 
@@ -344,7 +336,7 @@ class ModelTests: XCTestCase {
         nonOverlappingResponse?["forecast"] = nonOverlappingModels
         let nonOverlappingForecast = try? SpotForecast(map: nonOverlappingResponse)
         let expandedBlend = try? SpotForecast.blended([spotForecast!, nonOverlappingForecast!])
-        XCTAssertEqual(expandedBlend?.forecast?.modelName, "Ventus Mix (2 models)")
+        XCTAssertEqual(expandedBlend?.forecast?.modelName, "Forecast models (2)")
         XCTAssertEqual(expandedBlend?.forecast?.windSpeed(hh: "999"), 4.0)
 
         var firstHourlyBlock = spotForecastDict
@@ -371,6 +363,24 @@ class ModelTests: XCTestCase {
         XCTAssertEqual(forecast?.freezingLevelHeightInMeters(hh: "10"), 2590.0)
         XCTAssertEqual(forecast?.precipitation(hh: "165"), 0)
         XCTAssertEqual(forecast?.precipitation1(hh: "10"), 0.8)
+    }
+
+    func testMixNameIsTranslatedWhenShownNotWhenStored() throws {
+        func forecast(named name: String) throws -> Forecast? {
+            try SpotForecast(map: [
+                "id_spot": "1",
+                "spotname": "Test Spot",
+                "country": "Testland",
+                "models": [3],
+                "forecast": ["ventus-mix": ["initstamp": 1_700_000_000, "initdate": "2023-11-14 00:00:00", "model_name": name, "WINDSPD": ["0": 10.0]]]
+            ])?.forecast
+        }
+        let english = "Forecast models (%lld)".localized(formatArguments: [6])
+        XCTAssertEqual(try forecast(named: "Forecast models (6)")?.modelName, english)
+        XCTAssertEqual(try forecast(named: "Consensus (6 models)")?.modelName, english)
+        XCTAssertEqual(try forecast(named: "Ventus Mix (6 models)")?.modelName, english)
+        XCTAssertEqual(try forecast(named: "Ventus Mix (6 Modelle)")?.modelName, english)
+        XCTAssertEqual(try forecast(named: "GFS 13 km")?.modelName, "GFS 13 km")
     }
 
     func testBlendedPrecipitationUsesMedianNotWeightedMean() throws {
@@ -436,12 +446,12 @@ class ModelTests: XCTestCase {
         let futureHour = String(currentHour + 2)
         let units = ForecastUnitPreferences(temperatureUnit: .celsius, windSpeedUnit: .knots, waveHeightUnit: .meters, pressureUnit: .hectopascals, precipitationUnit: .millimeters, freezingLevelUnit: .meters)
 
-        let rainedEarlier = try todayForecast(precipitationByHour: [pastHour: 2.0])
+        let rainedEarlier = try todayForecast(precipitationByHour: [pastHour: 6.0])
         let pastRainSnapshot = SharedForecastSnapshot.make(from: rainedEarlier!, units: units, gridHourStepStore: AppEnvironment.preview.gridHourStepStore)
         let todaySymbol = try XCTUnwrap(pastRainSnapshot.daily.first?.symbolName)
         XCTAssertFalse(todaySymbol.contains("rain") || todaySymbol.contains("drizzle"), "Rain that already happened shouldn't make \"today\" show a rain icon while the remaining hours are dry: got \(todaySymbol)")
 
-        let rainStillAhead = try todayForecast(precipitationByHour: [futureHour: 2.0])
+        let rainStillAhead = try todayForecast(precipitationByHour: [futureHour: 6.0])
         let futureRainSnapshot = SharedForecastSnapshot.make(from: rainStillAhead!, units: units, gridHourStepStore: AppEnvironment.preview.gridHourStepStore)
         let aheadSymbol = try XCTUnwrap(futureRainSnapshot.daily.first?.symbolName)
         XCTAssertTrue(aheadSymbol.contains("rain") || aheadSymbol.contains("drizzle"), "Rain still ahead today should be reflected in \"today\"'s icon: got \(aheadSymbol)")
@@ -532,7 +542,9 @@ class ModelTests: XCTestCase {
         XCTAssertNotNil(forecast)
         XCTAssertEqual(forecast?.numberOfHours, 127)
         XCTAssertEqual(forecast?.day(hour: 10), "09")
-        XCTAssertEqual(forecast?.weekday(hour: 10), "Friday")
+        XCTAssertEqual(forecast?.shortWeekday(hour: 10, locale: Locale(identifier: "en_US")), "fri")
+        XCTAssertEqual(forecast?.shortWeekday(hour: 10, locale: Locale(identifier: "es_AR")), "vie")
+        XCTAssertEqual(forecast?.weekday(hour: 10), forecast?.shortWeekday(hour: 10))
         XCTAssertEqual(forecast?.temperature(hour: 21), -2.9)
         XCTAssertEqual(forecast?.temperatureReal(hour: 21), -0.5)
         XCTAssertEqual(forecast?.relativeHumidity(hour: 10), 89)

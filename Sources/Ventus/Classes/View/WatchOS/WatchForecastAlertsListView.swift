@@ -1,7 +1,4 @@
 //
-//  WatchForecastAlertsListView.swift
-//  Ventus package
-//
 //  A compact, watch-native list of the user's ForecastAlert definitions.
 //  Alerts created here are evaluated both in-app and by
 //  ForecastAlertWatchBackgroundRefresh, exactly like alerts created on the
@@ -13,15 +10,13 @@
 import SwiftUI
 
 struct WatchForecastAlertsListView: View {
-    nonisolated(unsafe) let forecastService: ForecastWindguruProtocol
     private let environment: AppEnvironment
 
     @State private var alerts: [ForecastAlert]
     @State private var editingAlert: ForecastAlert?
     @State private var isPresentingNewAlert = false
 
-    init(forecastService: ForecastWindguruProtocol, environment: AppEnvironment) {
-        self.forecastService = forecastService
+    init(environment: AppEnvironment) {
         self.environment = environment
         _alerts = State(initialValue: environment.forecastAlertStore.load())
     }
@@ -40,10 +35,10 @@ struct WatchForecastAlertsListView: View {
         }
         .navigationTitle("Alerts")
         .sheet(isPresented: $isPresentingNewAlert, onDismiss: reload) {
-            WatchForecastAlertFormView(forecastService: forecastService, alert: nil)
+            WatchForecastAlertFormView(alert: nil)
         }
         .sheet(item: $editingAlert, onDismiss: reload) { alert in
-            WatchForecastAlertFormView(forecastService: forecastService, alert: alert)
+            WatchForecastAlertFormView(alert: alert)
         }
         .forecastAccessibilityContainer(
             "Watch forecast alerts",
@@ -95,7 +90,7 @@ struct WatchForecastAlertsListView: View {
 #if DEBUG
 #Preview("Watch forecast alerts") {
     NavigationStack {
-        WatchForecastAlertsListView(forecastService: ForecastWindguruMockup(), environment: .preview)
+        WatchForecastAlertsListView(environment: .preview)
     }
 }
 #endif

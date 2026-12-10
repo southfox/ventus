@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07131e">
+    <meta name="description" content="Open this spot's wind and weather forecast in Ventus.">
+    <title>Spot forecast — Ventus</title>
+    <meta name="apple-itunes-app" content="app-id=6799129931, app-clip-bundle-id=org.forescoop.iOSnowatch.Clip, app-clip-display=card">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="Ventus home">
+          <img class="brand-mark" src="/icon-192.png" alt="" aria-hidden="true">
+          <span>Ventus</span>
+        </a>
+        <a class="quiet-link" href="/#download">Download</a>
+      </nav>
+
+      <section class="hero" aria-labelledby="spot-title">
+        <p class="eyebrow" id="spot-region">Spot forecast</p>
+        <h1 id="spot-title">Bariloche</h1>
+        <p class="lede">On an iPhone or iPad, open this page in Safari to see the forecast in the Ventus App Clip, without installing the app. With Ventus installed, the link opens the spot in the app.</p>
+        <div class="actions">
+          <a class="button primary" href="https://apps.apple.com/app/id6799129931">Get Ventus on the App Store</a>
+          <a class="button secondary" id="windguru-link" href="https://www.windguru.cz/64141">See the spot on Windguru</a>
+        </div>
+        <div class="cities">
+          <h2>Another city</h2>
+          <form class="city-picker" id="city-form" action="/forecast/" method="get">
+            <label for="city">City</label>
+            <div class="city-row">
+              <select id="city" name="city"></select>
+              <a class="button primary" href="/forecast/bariloche/">Open forecast <span aria-hidden="true">→</span></a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Ventus · <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a>
+      <p class="languages" aria-label="Language"><a href="#" hreflang="en" lang="en" data-lang="en">English</a> · <a href="#" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="#" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="#" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="#" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></p>
+    </footer>
+    <script src="/i18n-strings.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/cities.js" defer></script>
+    <script src="/forecast/forecast.js" defer></script>
+  </body>
+</html>

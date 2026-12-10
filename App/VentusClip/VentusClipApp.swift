@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import Ventus
 
@@ -7,7 +8,7 @@ struct VentusClipApp: App {
 
     var body: some Scene {
         WindowGroup {
-            VentusClipView(invocationURL: invocationURL)
+            VentusClipView(link: VentusForecastLink(url: invocationURL) ?? VentusForecastLink(spotId: VentusForecastLink.defaultSpotId))
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     invocationURL = activity.webpageURL
                 }
@@ -16,56 +17,69 @@ struct VentusClipApp: App {
 }
 
 private struct VentusClipView: View {
-    let invocationURL: URL?
+    let link: VentusForecastLink
     @StateObject private var viewModel = VentusClipForecastViewModel()
-
-    private var spot: VentusClipSpot {
-        VentusClipSpot(invocationURL: invocationURL) ?? .bariloche
-    }
+    @State private var showsAppStore = false
 
     var body: some View {
         NavigationStack {
             Group {
                 switch viewModel.state {
                 case .loading:
-                    ProgressView("Loading forecast…")
+                    ProgressView("Loading forecast…".localized)
                 case let .loaded(forecast):
-                    ForecastSummaryView(forecast: forecast, spot: spot)
-                case let .failed(message):
-                    ContentUnavailableView(
-                        "Forecast unavailable",
-                        systemImage: "icloud.slash",
-                        description: Text(message)
-                    )
+                    VentusClipForecastView(forecast: forecast, units: DeviceForecastPreferenceProvider().forecastUnitPreferences) {
+                        showsAppStore = true
+                    }
+                case .failed:
+                    ContentUnavailableView {
+                        Label("Forecast unavailable".localized, systemImage: "icloud.slash")
+                    } description: {
+                        Text("Check your connection and try again.".localized)
+                    } actions: {
+                        Button("Try again".localized) {
+                            Task { await viewModel.load(spotId: link.spotId) }
+                        }
+                    }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color(uiColor: .systemBackground))
-            .navigationTitle(spot.displayName)
+            .navigationTitle(viewModel.title ?? "Ventus")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        Task { await viewModel.load(spot: spot) }
+                        Task { await viewModel.load(spotId: link.spotId) }
                     } label: {
                         Image(systemName: "arrow.clockwise")
                     }
-                    .accessibilityLabel("Refresh forecast")
+                    .accessibilityLabel("Refresh forecast".localized)
                 }
             }
         }
-        .task(id: spot.id) {
-            await viewModel.load(spot: spot)
+        .appStoreOverlay(isPresented: $showsAppStore) {
+            SKOverlay.AppClipConfiguration(position: .bottom)
+        }
+        .task(id: link.spotId) {
+            link.saveForFullApp()
+            await viewModel.load(spotId: link.spotId)
         }
     }
 }
 
-private struct ForecastSummaryView: View {
+private struct VentusClipForecastView: View {
     let forecast: SpotForecast
-    let spot: VentusClipSpot
+    let units: ForecastUnitPreferences
+    let onGetApp: () -> Void
 
     private var hour: String? { forecast.currentForecastHour }
     private var data: Forecast? { forecast.forecast }
+
+    private var nextHours: [String] {
+        let hours = forecast.availableForecastHours
+        guard let hour, let index = hours.firstIndex(of: hour) else { return Array(hours.prefix(6)) }
+        return Array(hours.dropFirst(index + 1).prefix(6))
+    }
 
     var body: some View {
         ScrollView {
@@ -75,28 +89,66 @@ private struct ForecastSummaryView: View {
                         .symbolRenderingMode(.multicolor)
                         .font(.system(size: 56))
                         .frame(width: 72)
-
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(temperature)
+                        Text(temperature(hour))
                             .font(.system(size: 54, weight: .bold, design: .rounded))
-                        Text("Now in \(spot.displayName)")
+                        Text(forecast.locationDisplayName())
                             .foregroundStyle(.secondary)
                     }
                 }
 
                 VStack(spacing: 0) {
-                    metricRow(title: "Wind", value: windSpeed, icon: "wind")
+                    metricRow(title: "Wind".localized, value: wind(data?.windSpeed(hh: hour)), icon: "wind")
                     Divider()
-                    metricRow(title: "Gusts", value: windGusts, icon: "wind")
+                    metricRow(title: "Gusts".localized, value: wind(data?.windGustsKnots(hh: hour)), icon: "wind")
                     Divider()
-                    metricRow(title: "Rain", value: precipitation, icon: "cloud.rain")
+                    metricRow(title: "Rain".localized, value: rain(hour), icon: "cloud.rain")
                 }
                 .padding(.horizontal)
                 .background(.quaternary, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
 
-                Text("Forecast powered by Windguru. Open Ventus for the complete hourly and marine forecast.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                if !nextHours.isEmpty {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Next hours".localized)
+                            .font(.headline)
+                        HStack(spacing: 0) {
+                            ForEach(nextHours, id: \.self) { item in
+                                VStack(spacing: 6) {
+                                    Text(hourLabel(item))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                    Image(systemName: forecast.weatherSymbolName(hour: item))
+                                        .symbolRenderingMode(.multicolor)
+                                        .accessibilityHidden(true)
+                                    Text(wind(data?.windSpeed(hh: item), withUnit: false))
+                                        .font(.subheadline.weight(.semibold))
+                                }
+                                .frame(maxWidth: .infinity)
+                                .accessibilityElement(children: .combine)
+                            }
+                        }
+                        Text(units.windSpeedUnit.label)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                }
+
+                Button(action: onGetApp) {
+                    Label("Get Ventus for the full forecast".localized, systemImage: "arrow.down.app")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Weather data by Open-Meteo.com".localized)
+                        .font(.footnote.weight(.semibold))
+                    Text("Ventus is an independently developed application and is not affiliated with or endorsed by Open-Meteo or its forecast model providers.".localized)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             }
             .padding(24)
         }
@@ -107,32 +159,37 @@ private struct ForecastSummaryView: View {
             Image(systemName: icon)
                 .frame(width: 24)
                 .foregroundStyle(.tint)
+                .accessibilityHidden(true)
             Text(title)
             Spacer()
             Text(value)
                 .fontWeight(.semibold)
         }
         .padding(.vertical, 16)
+        .accessibilityElement(children: .combine)
     }
 
-    private var temperature: String {
-        let value = data?.temperatureReal(hh: hour) ?? data?.temperature(hh: hour)
-        return value.map { "\($0.formatted(.number.precision(.fractionLength(0))))°" } ?? "—"
+    private func temperature(_ hour: String?) -> String {
+        guard let celsius = data?.temperatureReal(hh: hour) ?? data?.temperature(hh: hour) else { return "—" }
+        let value = units.temperatureUnit.value(fromCelsius: celsius)
+        return "\(value.formatted(.number.precision(.fractionLength(0))))\(units.temperatureUnit.label)"
     }
 
-    private var windSpeed: String {
-        guard let knots = data?.windSpeed(hh: hour) else { return "—" }
-        return "\((knots * 1.852).formatted(.number.precision(.fractionLength(0)))) km/h"
+    private func wind(_ knots: Double?, withUnit: Bool = true) -> String {
+        guard let knots, let value = Knots(knots).value(in: units.windSpeedUnit) else { return "—" }
+        let text = value.formatted(.number.precision(.fractionLength(0)))
+        return withUnit ? "\(text) \(units.windSpeedUnit.label)" : text
     }
 
-    private var windGusts: String {
-        guard let value = data?.windGusts(hh: hour) else { return "—" }
-        return "\(value.formatted(.number.precision(.fractionLength(0)))) km/h"
+    private func rain(_ hour: String?) -> String {
+        guard let millimeters = data?.precipitation1(hh: hour) ?? data?.precipitation(hh: hour) else { return "—" }
+        let value = Precipitation(millimeters: millimeters).value(in: units.precipitationUnit)
+        let digits = units.precipitationUnit == .millimeters ? 1 : 2
+        return "\(value.formatted(.number.precision(.fractionLength(digits)))) \(units.precipitationUnit.label)"
     }
 
-    private var precipitation: String {
-        guard let value = data?.precipitation(hh: hour) else { return "—" }
-        return "\(value.formatted(.number.precision(.fractionLength(1)))) mm"
+    private func hourLabel(_ hour: String) -> String {
+        forecast.forecastDate(hour: hour)?.formatted(.dateTime.hour()) ?? hour
     }
 }
 
@@ -141,49 +198,29 @@ private final class VentusClipForecastViewModel: ObservableObject {
     enum State {
         case loading
         case loaded(SpotForecast)
-        case failed(String)
+        case failed
     }
 
     @Published private(set) var state: State = .loading
-    private let forecastService = ForecastWindguruService()
+    @Published private(set) var title: String?
+    private var generation = 0
 
-    func load(spot: VentusClipSpot) async {
+    func load(spotId: String) async {
+        generation += 1
+        let request = generation
         state = .loading
-
-        do {
-            guard let forecast = try await forecastService.bestForecast(bySpotId: spot.id),
-                  !forecast.availableForecastHours.isEmpty else {
-                state = .failed("No forecast data is available for \(spot.displayName) right now.")
-                return
-            }
-            state = .loaded(forecast)
-        } catch {
-            state = .failed("Check your connection and try again.")
+        let forecast: SpotForecast?
+        if let location = OpenMeteoSpotLoader.location(forSpotID: spotId) {
+            forecast = await OpenMeteoSpotLoader.forecast(at: location, modelIDs: [])
+        } else {
+            forecast = nil
         }
-    }
-}
-
-private struct VentusClipSpot: Hashable {
-    let id: String
-    let slug: String
-    let displayName: String
-
-    private init(id: String, slug: String, displayName: String) {
-        self.id = id
-        self.slug = slug
-        self.displayName = displayName
-    }
-
-    static let bariloche = Self(
-        id: "64141",
-        slug: "bariloche-dina-huapi",
-        displayName: "Bariloche (Dina Huapi)"
-    )
-
-    init?(invocationURL: URL?) {
-        guard let invocationURL else { return nil }
-        let path = invocationURL.pathComponents.filter { $0 != "/" }
-        guard path.dropFirst().last == Self.bariloche.slug else { return nil }
-        self = .bariloche
+        guard request == generation else { return }
+        guard let forecast, !forecast.availableForecastHours.isEmpty else {
+            state = .failed
+            return
+        }
+        title = forecast.locationDisplayName()
+        state = .loaded(forecast)
     }
 }

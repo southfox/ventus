@@ -39,8 +39,6 @@ struct ForecastCachedSnapshotView: View {
             switch viewMode {
             case .grid:
                 cachedGrid
-            case .workspace:
-                cachedWorkspace
             case .graph:
                 cachedGraph
             case .dashboard, .overview:
@@ -111,23 +109,6 @@ struct ForecastCachedSnapshotView: View {
                     .foregroundStyle(.secondary)
             }
             .padding()
-        }
-    }
-
-    private var cachedWorkspace: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                header
-                hourlyForecast
-                Text("Forecast grid")
-                    .font(.headline)
-                cachedGridRows
-                Text("Detailed grid data is updating in the background.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .padding()
-            .frame(maxWidth: 1_100, alignment: .leading)
         }
     }
 
@@ -247,7 +228,7 @@ struct ForecastCachedSnapshotView: View {
                 HStack(spacing: 12) {
                     Text(day.label)
                         .frame(width: 46, alignment: .leading)
-                    Image(systemName: day.symbolName)
+                    ConditionSymbolView(symbolName: day.symbolName, showsWindBadge: day.showsWindBadge ?? false)
                         .foregroundStyle(theme.accentColor(for: colorScheme))
                         .frame(width: 20)
                     Spacer()

@@ -33,7 +33,6 @@ final class VentusTests: XCTestCase {
             freezingLevelUnit: .feet
         )
         let viewModel = ForecastDashboardViewModel(
-            forecastService: ForecastWindguruMockup(),
             preferencesProvider: TestPreferencesProvider(forecastUnitPreferences: expected),
             environment: .preview
         )
@@ -57,7 +56,7 @@ final class VentusTests: XCTestCase {
         environment.savedMapLocationStore.save(environment.savedMapLocationStore.load() + [sessionLocation])
         environment.selectedSpotStore.save(sessionLocation.spotID!)
 
-        let viewModel = ForecastDashboardViewModel(forecastService: ForecastWindguruMockup(), environment: environment)
+        let viewModel = ForecastDashboardViewModel(environment: environment)
         viewModel.clearPersistedSessionData()
 
         XCTAssertEqual(viewModel.savedMapLocations.map(\.spotID), [SavedMapLocationStore.primarySpotID])

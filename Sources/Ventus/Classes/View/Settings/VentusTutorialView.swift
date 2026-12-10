@@ -12,16 +12,17 @@ import SwiftUI
 /// remains available separately in Help.
 public struct VentusTutorialView: View {
     @Environment(\.dismiss) private var dismiss
+#if os(tvOS)
+    @Namespace private var tutorialFocus
+#endif
 
     @Binding private var automaticallyShowsTutorial: Bool
-    private let onLogin: () -> Void
+    @State private var showsGuide = false
 
     public init(
-        automaticallyShowsTutorial: Binding<Bool>,
-        onLogin: @escaping () -> Void = {}
+        automaticallyShowsTutorial: Binding<Bool>
     ) {
         _automaticallyShowsTutorial = automaticallyShowsTutorial
-        self.onLogin = onLogin
     }
 
     public var body: some View {
@@ -34,15 +35,20 @@ public struct VentusTutorialView: View {
                             .foregroundStyle(.tint)
                         Text("Welcome to Ventus".localized)
                             .font(.largeTitle.bold())
-                        Text("Windguru-powered forecasts, organized for a quick decision before you head out.".localized)
+                        Text("Forecasts from leading weather models, organized for a quick decision before you head out.".localized)
                             .foregroundStyle(.secondary)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .tutorialFocusable()
+#if os(tvOS)
+                    .prefersDefaultFocus(true, in: tutorialFocus)
+#endif
 
                     TutorialSection(title: "Start here".localized, symbol: "1.circle.fill") {
                         TutorialRow(
                             symbol: "mappin.and.ellipse",
                             title: "Choose a location".localized,
-                            detail: "Use the location control to search Windguru spots, open the map, or select a saved place.".localized
+                            detail: "Tap the location name at the top of the screen to search places or pick a saved location, then tap Done. Viewing a new place doesn’t save it.".localized
                         )
                         TutorialRow(
                             symbol: "rectangle.3.group",
@@ -52,38 +58,18 @@ public struct VentusTutorialView: View {
                         TutorialRow(
                             symbol: "line.3.horizontal",
                             title: "Explore forecast views".localized,
-                            detail: "The menu opens the Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync.".localized
+                            detail: "The menu opens Dashboard, Grid, Graph, Overview, and Settings. Your location, selected hour, and units stay in sync.".localized
                         )
                     }
 
-                    TutorialSection(title: "Windguru account".localized, symbol: "person.crop.circle") {
-                        Text("Signing in is optional. Use your existing Windguru username and password to access account-based features, including your Windguru favorites.".localized)
-                            .foregroundStyle(.secondary)
-
-                        Button("Sign in to Windguru".localized, systemImage: "person.crop.circle") {
-                            dismiss()
-                            onLogin()
-                        }
-                        .buttonStyle(.bordered)
+                    Button {
+                        showsGuide = true
+                    } label: {
+                        Label("Open the Ventus Guide".localized, systemImage: "book")
+                            .frame(maxWidth: .infinity)
                     }
-
-                    TutorialSection(title: "Free and PRO".localized, symbol: "sparkles") {
-                        TutorialRow(
-                            symbol: "checkmark.circle.fill",
-                            title: "Without an account".localized,
-                            detail: "Browse locations and use Ventus’s Dashboard, Grid, Graph, Overview, weather details, units, and saved on-device locations.".localized
-                        )
-                        TutorialRow(
-                            symbol: "person.badge.key.fill",
-                            title: "Windguru regular account".localized,
-                            detail: "Sign in to bring your Windguru account and favorites into Ventus.".localized
-                        )
-                        TutorialRow(
-                            symbol: "star.circle.fill",
-                            title: "Windguru PRO account".localized,
-                            detail: "Adds forecasts for an exact map coordinate or your current location, plus additional forecast model sources where Windguru makes them available.".localized
-                        )
-                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityHint("Illustrated chapters for every screen".localized)
 
                     Toggle("Don’t show this tutorial automatically again".localized, isOn: Binding(
                         get: { !automaticallyShowsTutorial },
@@ -101,7 +87,14 @@ public struct VentusTutorialView: View {
                 .frame(maxWidth: 720, alignment: .leading)
                 .padding()
             }
+#if os(tvOS)
+            .focusScope(tutorialFocus)
+            .onExitCommand { dismiss() }
+#endif
             .navigationTitle("Tutorial".localized)
+            .sheet(isPresented: $showsGuide) {
+                VentusGuideView()
+            }
 #if os(macOS)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -117,6 +110,7 @@ public struct VentusTutorialView: View {
 private struct TutorialSection<Content: View>: View {
     let title: String
     let symbol: String
+    var isFocusable = true
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -128,8 +122,39 @@ private struct TutorialSection<Content: View>: View {
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .tutorialFocusable(isFocusable)
     }
 }
+
+private extension View {
+    @ViewBuilder
+    func tutorialFocusable(_ isEnabled: Bool = true) -> some View {
+#if os(tvOS)
+        if isEnabled {
+            modifier(TutorialFocusableCard())
+        } else {
+            self
+        }
+#else
+        self
+#endif
+    }
+}
+
+#if os(tvOS)
+private struct TutorialFocusableCard: ViewModifier {
+    @FocusState private var isFocused: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .focusable()
+            .focused($isFocused)
+            .scaleEffect(isFocused ? 1.03 : 1)
+            .shadow(color: .black.opacity(isFocused ? 0.35 : 0), radius: isFocused ? 20 : 0, y: isFocused ? 12 : 0)
+            .animation(.easeOut(duration: 0.15), value: isFocused)
+    }
+}
+#endif
 
 private struct TutorialRow: View {
     let symbol: String

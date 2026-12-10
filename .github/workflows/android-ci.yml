@@ -1,0 +1,113 @@
+name: Android CI
+
+on:
+  workflow_call:
+    outputs:
+      passed:
+        value: ${{ jobs.checks.outputs.passed }}
+  push:
+    branches: [dev, master]
+    paths:
+      - "Android/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: Android
+
+jobs:
+  checks:
+    name: Unit tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      passed: ${{ steps.tests.outputs.exit_code == '0' && steps.lint.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: Android
+
+      - name: Run unit tests
+        id: tests
+        run: |
+          set +e
+          ./gradlew testDebugUnitTest --no-daemon
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Build test report
+        if: always()
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p build/all-test-results
+          cp */build/test-results/testDebugUnitTest/*.xml build/all-test-results/ 2>/dev/null || true
+          python3 ../.github/scripts/test-report.py build/all-test-results "${{ steps.tests.outputs.exit_code }}" "Android unit tests" > test-report.md
+          cat test-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment test report on PR
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: android-tests
+          path: Android/test-report.md
+
+      - name: Run lint
+        id: lint
+        if: always()
+        run: ./gradlew lintDebug --no-daemon
+
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports
+          path: |
+            Android/*/build/reports/tests/
+            Android/*/build/test-results/
+            Android/*/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Fail if tests failed
+        if: steps.tests.outputs.exit_code != '0'
+        run: exit 1
+
+  build:
+    name: Build debug APK
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: Android
+      - run: ./gradlew :app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ventus-android-debug-apk
+          path: Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

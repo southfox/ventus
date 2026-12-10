@@ -23,6 +23,9 @@ struct ForecastGridHourHeader: View {
     let daylightOverlay: (String) -> Color
     let selectedHour: String?
     let onSelectHour: (String) -> Void
+    var isCompact = false
+    var showsSymbols = true
+    var firstHoursOfDay: Set<String> = []
 #if os(tvOS)
     @FocusState private var focusedHour: String?
 #endif
@@ -44,7 +47,8 @@ struct ForecastGridHourHeader: View {
                     daylightOverlay: daylightOverlay,
                     isSelected: selectedHour == hour,
                     onSelect: onSelectHour,
-                    focusedHour: $focusedHour
+                    focusedHour: $focusedHour,
+                    isFirstHourOfDay: firstHoursOfDay.contains(hour)
                 )
 #else
                 ForecastGridHourCell(
@@ -59,7 +63,10 @@ struct ForecastGridHourHeader: View {
                     precipitationSymbol: precipitationSymbol,
                     daylightOverlay: daylightOverlay,
                     isSelected: selectedHour == hour,
-                    onSelect: onSelectHour
+                    onSelect: onSelectHour,
+                    isCompact: isCompact,
+                    showsSymbols: showsSymbols,
+                    isFirstHourOfDay: firstHoursOfDay.contains(hour)
                 )
 #endif
             }
@@ -91,54 +98,71 @@ struct ForecastGridHourCell: View {
 #if os(tvOS)
     let focusedHour: FocusState<String?>.Binding
 #endif
+    var isCompact = false
+    var showsSymbols = true
+    var isFirstHourOfDay = false
+
+    private var timeRowHeight: CGFloat {
+#if os(tvOS)
+        34
+#else
+        isCompact ? 16 : 22
+#endif
+    }
 
     var body: some View {
         Button {
             onSelect(hour)
         } label: {
-            VStack(spacing: 2) {
+            VStack(spacing: isCompact ? 1 : 2) {
                 let agreement = precipitationAgreement(hour)
                 let isMoonPhase = daylightSymbol(hour)?.hasPrefix("moonphase.") == true
-                let showsPrecipitationInWeatherRow = !isMoonPhase && weatherSymbols(hour).isEmpty && (agreement?.percentage ?? 0) > 0
-                let spreadsWeatherSymbols = !isMoonPhase &&
+                let showsPrecipitationInWeatherRow = showsSymbols && !isMoonPhase && weatherSymbols(hour).isEmpty && (agreement?.percentage ?? 0) > 0
+                let spreadsWeatherSymbols = showsSymbols && !isMoonPhase &&
                     (agreement?.percentage ?? 0) == 0 &&
                     weatherSymbols(hour).count > 1
-                Text(day(hour))
-                    .font(dayFont)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-                    .frame(height: 13)
                 Text(time(hour))
                     .font(timeFont)
+                    .foregroundStyle(isSelected ? Color.white : eventTint)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-                    .frame(height: 15)
-                HStack(spacing: 2) {
-                    if let daylightSymbol = daylightSymbol(hour) {
-                        Image(systemName: daylightSymbol)
-                            .font(.title3)
-                            .foregroundStyle(daylightSymbol.hasPrefix("moon") ? .indigo : .orange)
-                    }
-                    if !isMoonPhase {
-                        let displayedWeatherSymbols = spreadsWeatherSymbols
-                            ? weatherSymbols(hour).prefix(1)
-                            : weatherSymbols(hour).prefix(3)
-                        let n = displayedWeatherSymbols.count + (showsPrecipitationInWeatherRow ? 1 : 0)
-                        ForEach(displayedWeatherSymbols, id: \.self) { symbol in
-                            Image(systemName: symbol)
-                                .font(n == 1 ? .title3 : .caption)
-                        }
-                        if showsPrecipitationInWeatherRow {
-                            Image(systemName: precipitationSymbol(hour))
-                                .font(n == 1 ? .title3 : .caption)
+                    .minimumScaleFactor(0.5)
+                    .allowsTightening(true)
+                    .padding(.horizontal, timeHorizontalPadding)
+                    .padding(.vertical, isCompact ? 1 : 2)
+                    .background {
+                        if isSelected {
+                            Capsule().fill(accentColor)
                         }
                     }
+                    .frame(width: max(0, columnWidth - 2), height: timeRowHeight)
+                if showsSymbols {
+                    HStack(spacing: 2) {
+                        if let daylightSymbol = daylightSymbol(hour) {
+                            Image(systemName: daylightSymbol)
+                                .font(isCompact ? .footnote : .title3)
+                                .foregroundStyle(daylightSymbol.hasPrefix("moon") ? .indigo : .orange)
+                        }
+                        if !isMoonPhase {
+                            let displayedWeatherSymbols = spreadsWeatherSymbols
+                                ? weatherSymbols(hour).prefix(1)
+                                : weatherSymbols(hour).prefix(3)
+                            let n = displayedWeatherSymbols.count + (showsPrecipitationInWeatherRow ? 1 : 0)
+                            ForEach(displayedWeatherSymbols, id: \.self) { symbol in
+                                Image(systemName: symbol)
+                                    .font(weatherSymbolFont(count: n))
+                            }
+                            if showsPrecipitationInWeatherRow {
+                                Image(systemName: precipitationSymbol(hour))
+                                    .font(weatherSymbolFont(count: n))
+                            }
+                        }
+                    }
+                    .font(.caption2)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(.secondary)
+                    .frame(height: isCompact ? 16 : 22)
                 }
-                .font(.caption2)
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.secondary)
-                .frame(height: 22)
-                if isMoonPhase, agreement?.percentage == 0 {
+                if showsSymbols, isMoonPhase, agreement?.percentage == 0 {
                     HStack(spacing: 2) {
                         ForEach(weatherSymbols(hour).prefix(1), id: \.self) { symbol in
                             Image(systemName: symbol)
@@ -146,7 +170,7 @@ struct ForecastGridHourCell: View {
                     }
                     .font(.caption2)
                     .foregroundStyle(.secondary)
-                    .frame(height: 11)
+                    .frame(height: isCompact ? 10 : 11)
                 } else if spreadsWeatherSymbols {
                     HStack(spacing: 2) {
                         ForEach(weatherSymbols(hour).dropFirst().prefix(2), id: \.self) { symbol in
@@ -155,42 +179,53 @@ struct ForecastGridHourCell: View {
                     }
                     .font(.caption2)
                     .foregroundStyle(.secondary)
-                    .frame(height: 11)
+                    .frame(height: isCompact ? 10 : 11)
                 } else if let agreement, agreement.percentage > 0 {
                     HStack(spacing: 0) {
                         Text("\(agreement.percentage)%")
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                         if !showsPrecipitationInWeatherRow {
                             Image(systemName: precipitationSymbol(hour))
+                                .imageScale(.small)
                         }
                     }
+                        .frame(maxWidth: max(0, columnWidth - 4))
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.cyan.opacity(agreement.isLow ? 0.7 : 1))
                         .accessibilityLabel(agreement.accessibilityLabel)
-                        .frame(height: 11)
+                        .frame(height: isCompact ? 10 : 11)
+                } else if isSelected {
+                    Circle()
+                        .fill(accentColor)
+                        .frame(width: 5, height: 5)
+                        .frame(height: isCompact ? 10 : 11)
                 } else {
-                    Color.clear.frame(height: 11)
+                    Color.clear.frame(height: isCompact ? 10 : 11)
                 }
             }
             .frame(width: columnWidth, height: height)
             .background {
-                if theme.usesMaterial && !isSelected {
+                if theme.usesMaterial {
                     Rectangle().fill(.thinMaterial)
                 } else {
-                    isSelected ? accentColor.opacity(0.22) : Color.secondary.opacity(colorScheme == .dark ? 0.20 : 0.12)
+                    Color.secondary.opacity(colorScheme == .dark ? 0.20 : 0.12)
                 }
             }
-            .ventusGlassEffect(theme: theme, in: RoundedRectangle(cornerRadius: 3))
+            .ventusGlassEffect(theme: theme, in: Rectangle())
             .overlay {
                 if daylightSymbol(hour) == nil {
                     Rectangle().fill(daylightOverlay(hour))
                 }
             }
-            .overlay {
-                if isSelected {
-                    ForecastGridHeaderSelectionBorder(cornerRadius: 3)
-                        .stroke(accentColor, lineWidth: 2)
+            .overlay(alignment: .leading) {
+                if isFirstHourOfDay {
+                    Rectangle()
+                        .fill(accentColor.opacity(0.45))
+                        .frame(width: 1)
                 }
             }
+            .animation(.snappy(duration: 0.2), value: isSelected)
         }
         .buttonStyle(.plain)
         .contentShape(Rectangle())
@@ -205,19 +240,30 @@ struct ForecastGridHourCell: View {
 
     private var accentColor: Color { theme.accentColor(for: colorScheme) }
 
-    private var dayFont: Font {
-#if os(tvOS)
-        .caption2
-#else
-        .caption2
-#endif
+    private var timeHorizontalPadding: CGFloat {
+        guard isSelected else { return 1 }
+        let isEvent = time(hour).contains(":")
+        if isCompact { return isEvent ? 3 : 5 }
+        return isEvent ? 4 : 8
+    }
+
+    private var eventTint: Color {
+        guard !showsSymbols, let symbol = daylightSymbol(hour) else { return accentColor }
+        return symbol.hasPrefix("moon") ? .indigo : .orange
+    }
+
+    private func weatherSymbolFont(count: Int) -> Font {
+        if isCompact { return count == 1 ? .footnote : .caption2 }
+        return count == 1 ? .title3 : .caption
     }
 
     private var timeFont: Font {
 #if os(tvOS)
-        .caption.bold()
+        .headline
 #else
-        .caption.bold()
+        isSelected
+            ? (isCompact ? .caption.bold() : .subheadline.bold())
+            : (isCompact ? .caption.weight(.semibold) : .subheadline.weight(.semibold))
 #endif
     }
 
@@ -233,50 +279,6 @@ struct ForecastGridHourCell: View {
         case "moonset.fill": "moonset"
         default: symbolName.hasPrefix("moonphase.") ? "moon phase" : symbolName
         }
-    }
-}
-
-struct ForecastGridHeaderSelectionBorder: Shape {
-    let cornerRadius: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        let radius = min(cornerRadius, min(rect.width, rect.height) / 2)
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + radius))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.minX + radius, y: rect.minY),
-            control: CGPoint(x: rect.minX, y: rect.minY)
-        )
-        path.addLine(to: CGPoint(x: rect.maxX - radius, y: rect.minY))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.maxX, y: rect.minY + radius),
-            control: CGPoint(x: rect.maxX, y: rect.minY)
-        )
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        return path
-    }
-}
-
-struct ForecastGridDataSelectionBorder: Shape {
-    let cornerRadius: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        let radius = min(cornerRadius, min(rect.width, rect.height) / 2)
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY - radius))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.minX + radius, y: rect.maxY),
-            control: CGPoint(x: rect.minX, y: rect.maxY)
-        )
-        path.addLine(to: CGPoint(x: rect.maxX - radius, y: rect.maxY))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.maxX, y: rect.maxY - radius),
-            control: CGPoint(x: rect.maxX, y: rect.maxY)
-        )
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        return path
     }
 }
 

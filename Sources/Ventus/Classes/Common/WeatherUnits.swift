@@ -1,11 +1,3 @@
-//
-//  WeatherUnits.swift
-//  Ventus
-//
-//  Created by Javier Fuchs on 07/22/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 import Foundation
 #if canImport(WidgetKit)
 import WidgetKit
@@ -72,6 +64,13 @@ public enum TemperatureUnit: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .celsius: "°C"
         case .fahrenheit: "°F"
+        }
+    }
+
+    public func value(fromCelsius celsius: Double) -> Double {
+        switch self {
+        case .celsius: celsius
+        case .fahrenheit: celsius * 9 / 5 + 32
         }
     }
 }

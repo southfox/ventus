@@ -34,8 +34,10 @@ public struct SharedForecastSnapshot: Codable, Sendable {
         public let wind: String?
         public let gust: String?
         public let windDirectionDegrees: Double?
+        public let showsWindBadge: Bool?
 
-        public init(label: String, symbolName: String, low: String, high: String, lowValue: Double, highValue: Double, wind: String? = nil, gust: String? = nil, windDirectionDegrees: Double? = nil) {
+        public init(label: String, symbolName: String, low: String, high: String, lowValue: Double, highValue: Double, wind: String? = nil, gust: String? = nil, windDirectionDegrees: Double? = nil, showsWindBadge: Bool? = nil) {
+            self.showsWindBadge = showsWindBadge
             self.label = label
             self.symbolName = symbolName
             self.low = low
@@ -251,16 +253,18 @@ public extension SharedForecastSnapshot {
             let label = calendar.isDateInToday(date)
                 ? "\("today".localized) \(calendar.component(.day, from: date))"
                 : date.forecastShortWeekdayAndDay()
+            let icon = forecast.widgetConditionIcon(hours: hours)
             return Day(
                 label: label,
-                symbolName: forecast.widgetWeatherSymbolName(hours: hours),
+                symbolName: icon.symbolName,
                 low: temperatureText(low, unit: temperatureUnit, converted: true),
                 high: temperatureText(high, unit: temperatureUnit, converted: true),
                 lowValue: low,
                 highValue: high,
                 wind: windText(forecast.forecast?.windSpeed(hh: representativeHour) ?? 0, unit: windSpeedUnit),
                 gust: windText(forecast.forecast?.windGustsKnots(hh: representativeHour) ?? 0, unit: windSpeedUnit),
-                windDirectionDegrees: forecast.forecast?.windDirection(hh: representativeHour)
+                windDirectionDegrees: forecast.forecast?.windDirection(hh: representativeHour),
+                showsWindBadge: icon.showsWindBadge
             )
         }
     }
@@ -278,14 +282,14 @@ public extension SharedForecastSnapshot {
 
     private static func conditionText(for forecast: SpotForecast, hour: String?) -> String {
         let symbols = forecast.weatherSymbolNames(hour: hour)
-        if symbols.contains(where: { $0.contains("snow") }) { return "Snow" }
-        if symbols.contains(where: { $0.contains("rain") || $0.contains("drizzle") }) { return "Rain" }
-        if symbols.contains(where: { $0.contains("fog") }) { return "Foggy" }
-        if symbols.contains("cloud.fill") { return "Overcast" }
-        if symbols.contains(where: { $0.hasPrefix("cloud.sun") || $0.hasPrefix("cloud.moon") }) { return "Partly Cloudy" }
-        if symbols.contains("cloud") { return "Cloudy" }
-        if symbols.contains(where: { $0.hasPrefix("wind") || $0.hasPrefix("tornado") || $0.hasPrefix("tropicalstorm") || $0.hasPrefix("hurricane") }) { return "Windy" }
-        return "Clear"
+        if symbols.contains(where: { $0.contains("snow") }) { return "Snow".localized }
+        if symbols.contains(where: { $0.contains("rain") || $0.contains("drizzle") }) { return "Rain".localized }
+        if symbols.contains(where: { $0.contains("fog") }) { return "Foggy".localized }
+        if symbols.contains("cloud.fill") { return "Overcast".localized }
+        if symbols.contains(where: { $0.hasPrefix("cloud.sun") || $0.hasPrefix("cloud.moon") }) { return "Partly cloudy".localized }
+        if symbols.contains("cloud") { return "Cloudy".localized }
+        if symbols.contains(where: { $0.hasPrefix("wind") || $0.hasPrefix("tornado") || $0.hasPrefix("tropicalstorm") || $0.hasPrefix("hurricane") }) { return "Windy".localized }
+        return "Clear".localized
     }
 
     private static func temperatureText(_ celsius: Double, unit: TemperatureUnit, converted: Bool = false) -> String {
@@ -317,6 +321,7 @@ public extension SharedForecastSnapshot {
 public protocol SharedForecastSnapshotStoring: Sendable {
     func save(_ snapshot: SharedForecastSnapshot)
     func load() -> SharedForecastSnapshot?
+    func clear()
 }
 
 public final class SharedForecastSnapshotStore: SharedForecastSnapshotStoring {
@@ -341,5 +346,13 @@ public final class SharedForecastSnapshotStore: SharedForecastSnapshotStoring {
     public func load() -> SharedForecastSnapshot? {
         guard let fileURL, let data = try? Data(contentsOf: fileURL) else { return nil }
         return try? JSONDecoder().decode(SharedForecastSnapshot.self, from: data)
+    }
+
+    public func clear() {
+        guard let fileURL else { return }
+        try? FileManager.default.removeItem(at: fileURL)
+#if canImport(WidgetKit)
+        WidgetCenter.shared.reloadAllTimelines()
+#endif
     }
 }

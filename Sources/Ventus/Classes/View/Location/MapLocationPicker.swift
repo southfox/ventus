@@ -69,9 +69,13 @@ public struct MapLocationPicker: View {
         self.selectedForecastHour = selectedForecastHour
         self.onSelection = onSelection
         _selectedCoordinate = State(initialValue: initialCoordinate)
-        if let initialCoordinate {
+        let startCoordinate = initialCoordinate
+            ?? forecast?.location?.coordinate
+            ?? self.savedLocations.first?.coordinate
+            ?? self.favoriteLocations.first?.coordinate
+        if let startCoordinate {
             _position = State(initialValue: .region(MKCoordinateRegion(
-                center: initialCoordinate,
+                center: startCoordinate,
                 latitudinalMeters: 3000,
                 longitudinalMeters: 3000
             )))

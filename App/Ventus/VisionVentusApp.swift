@@ -18,6 +18,7 @@ struct VisionVentusApp: App {
 
     init() {
         environment.analytics.configure()
+        environment.syncRemoteConfig()
     }
 
     var body: some Scene {

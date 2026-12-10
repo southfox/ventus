@@ -6,17 +6,26 @@
     <meta name="theme-color" content="#07131e">
     <meta name="description" content="Ventus brings the weather and wind forecast for your next session.">
     <title>Ventus — Forecasts that move with you</title>
-    <meta name="apple-itunes-app" content="app-id=6799129931, app-argument=https://ventus-52c5b.web.app/forecast/bariloche-dina-huapi, app-clip-bundle-id=org.forescoop.iOSnowatch.Clip, app-clip-display=card">
+    <meta name="apple-itunes-app" content="app-id=6799129931">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="alternate" hreflang="en" href="https://ventus.ar/">
+    <link rel="alternate" hreflang="de" href="https://ventus.ar/de/">
+    <link rel="alternate" hreflang="es" href="https://ventus.ar/es/">
+    <link rel="alternate" hreflang="fr" href="https://ventus.ar/fr/">
+    <link rel="alternate" hreflang="pt-BR" href="https://ventus.ar/pt-br/">
+    <link rel="alternate" hreflang="x-default" href="https://ventus.ar/">
   </head>
   <body>
     <main>
       <nav aria-label="Primary navigation">
         <a class="brand" href="/" aria-label="Ventus home">
-          <span class="brand-mark" aria-hidden="true">≋</span>
+          <img class="brand-mark" src="/icon-192.png" alt="" aria-hidden="true">
           <span>Ventus</span>
         </a>
-        <a class="quiet-link" href="https://ventus-52c5b.firebaseapp.com/forecast/bariloche-dina-huapi">Open in Ventus</a>
+        <a class="quiet-link" href="#download">Download</a>
       </nav>
 
       <section class="hero" aria-labelledby="hero-title">
@@ -24,8 +33,8 @@
         <h1 id="hero-title">Know what the wind is doing.</h1>
         <p class="lede">Ventus turns detailed forecasts into a clear picture of the conditions ahead — whether you’re planning a ride, a sail, or a day in the mountains.</p>
         <div class="actions">
-          <a class="button primary" href="https://ventus-52c5b.firebaseapp.com/forecast/bariloche-dina-huapi">Open in Ventus <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#forecast">See the forecast</a>
+          <a class="button primary" href="https://apps.apple.com/app/id6799129931">Get Ventus on the App Store <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#download">All downloads</a>
         </div>
       </section>
 
@@ -48,18 +57,68 @@
         </dl>
       </section>
 
-      <section class="clip" id="app-clip" aria-labelledby="clip-title">
-        <div class="clip-icon" aria-hidden="true">≋</div>
+      <section class="cities" id="cities" aria-labelledby="cities-title">
+        <p class="eyebrow">Live forecast · App Clip</p>
+        <h2 id="cities-title">See the forecast for a city.</h2>
+        <p>Pick a city and open its forecast. On an iPhone, Safari offers the Ventus App Clip, which shows the latest forecast for that spot without installing the app.</p>
+        <form class="city-picker" id="city-form" action="/forecast/" method="get">
+          <label for="city">City</label>
+          <div class="city-row">
+            <select id="city" name="city"></select>
+            <a class="button primary" href="/forecast/bariloche/">Open forecast <span aria-hidden="true">→</span></a>
+          </div>
+        </form>
+      </section>
+
+      <section class="clip" id="devices" aria-labelledby="devices-title">
+        <img class="clip-icon" src="/icon-192.png" alt="" aria-hidden="true">
         <div>
-          <p class="eyebrow">Ventus App Clip</p>
-          <h2 id="clip-title">A forecast, without the download.</h2>
-          <p>Open a specific spot from Safari or a shared link, see its forecast immediately, then install the full app when you’re ready.</p>
+          <p class="eyebrow">iPhone · iPad · Mac · Apple Watch</p>
+          <h2 id="devices-title">One forecast, on your iPhone, iPad, Mac and Apple Watch.</h2>
+          <p>Check the forecast on your iPhone, plan on an iPad or Mac, and glance at the wind on your Apple Watch. Widgets keep the next hours on your Home Screen and desktop.</p>
+          <p>On an iPhone, a spot link such as <a href="/forecast/bariloche/">ventus.ar/forecast/bariloche</a> opens the forecast in the Ventus App Clip, without installing the app.</p>
         </div>
+      </section>
+
+      <section class="downloads" id="download" aria-labelledby="download-title">
+        <p class="eyebrow">Download</p>
+        <h2 id="download-title">Get Ventus.</h2>
+        <ul class="download-list">
+          <li>
+            <h3>iPhone and iPad</h3>
+            <p>iOS and iPadOS 26 or later.</p>
+            <a class="button primary" href="https://apps.apple.com/app/id6799129931">App Store</a>
+          </li>
+          <li>
+            <h3>Mac</h3>
+            <p>macOS 26 or later.</p>
+            <span class="button disabled" aria-disabled="true">Coming soon to the Mac App Store</span>
+          </li>
+          <li>
+            <h3>Apple Watch</h3>
+            <p>watchOS 26 or later. Install it from the Watch app on your iPhone, or from the App Store on the watch.</p>
+            <a class="button primary" href="https://apps.apple.com/app/id6799129931">App Store</a>
+          </li>
+          <li>
+            <h3>Android phones and tablets</h3>
+            <p>Android 8.0 or later.</p>
+            <span class="button disabled" aria-disabled="true">Coming soon to Google Play</span>
+          </li>
+          <li>
+            <h3>Wear OS</h3>
+            <p>Wear OS 3 or later. Install it from Google Play on the watch, or from the phone listing.</p>
+            <span class="button disabled" aria-disabled="true">Coming soon to Google Play</span>
+          </li>
+        </ul>
       </section>
     </main>
     <footer>
-      Ventus · Weather forecasts powered by Windguru ·
-      <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a>
+      Ventus · <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a>
+      <p class="languages" aria-label="Language"><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a> · <a href="/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></p>
     </footer>
+    <script src="/i18n-strings.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/cities.js" defer></script>
+    <script src="/home.js" defer></script>
   </body>
 </html>

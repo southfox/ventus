@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_rain_label">chuva %1$.1f milímetros</string>
+    <string name="accessibility_temp_label">temperatura %1$d graus Celsius</string>
+    <string name="accessibility_wind_label">vento %1$d nós</string>
+    <string name="cant_reach_forecast_service">Não foi possível conectar ao serviço de previsão</string>
+    <string name="check_connection_try_again">Verifique seu Wi-Fi ou dados móveis e tente novamente.</string>
+    <string name="forecast_date_hour">Data e hora da previsão</string>
+    <string name="forecast_date_hour_hint">Use anterior e próximo, ou abra a lista para escolher um horário da previsão.</string>
+    <string name="forecast_unavailable">Previsão indisponível</string>
+    <string name="graph_close_values">Fechar</string>
+    <string name="graph_layer_clouds">Nuvens</string>
+    <string name="graph_layer_gusts">Rajadas</string>
+    <string name="graph_layer_hidden">Oculto</string>
+    <string name="graph_layer_rain">Chuva</string>
+    <string name="graph_layer_show_only">Mostrar só esta camada</string>
+    <string name="graph_layer_shown">Visível</string>
+    <string name="graph_layer_toggle">Mostra ou oculta esta camada</string>
+    <string name="graph_layer_wave">Onda</string>
+    <string name="graph_layer_wind">Vento</string>
+    <string name="graph_series_summary">%1$s de %2$s a %3$s</string>
+    <string name="grid_column_a11y">%1$s: vento %2$s, rajadas %3$s, temperatura %4$s</string>
+    <string name="grid_open_in_dashboard">Abrir no Painel</string>
+    <string name="grid_select_hour">Selecionar hora</string>
+    <string name="hours_suffix">" h"</string>
+    <string name="humidity">Umidade</string>
+    <string name="next_hour">Próxima hora</string>
+    <string name="pressure">Pressão</string>
+    <string name="previous_hour">Hora anterior</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="search_placeholder">Pesquisar locais…</string>
+    <string name="temperature">Temperatura</string>
+    <string name="today">hoje</string>
+    <string name="toggle_labels">Mostrar ou ocultar rótulos</string>
+</resources>

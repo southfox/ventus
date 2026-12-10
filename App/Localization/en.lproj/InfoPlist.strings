@@ -1,0 +1,3 @@
+"NSLocationWhenInUseUsageDescription" = "Ventus uses your location to load the forecast for where you are.";
+"NSLocationAlwaysUsageDescription" = "Ventus uses your location to load the forecast for where you are.";
+"NSLocationUsageDescription" = "Ventus uses your location to load the forecast for where you are.";

@@ -140,12 +140,14 @@ public struct ForecastHourSelector: View {
             return String(format: "%02d:00", (Int(hour) ?? 0) % 24)
         }
 
-        let calendar = Calendar.current
+        var calendar = Calendar.current
+        calendar.timeZone = forecast.timezone ?? .current
         let day = calendar.isDateInToday(date)
             ? "today".localized(locale: locale)
-            : date.forecastShortWeekdayAndDay(locale: locale)
+            : date.forecastShortWeekdayAndDay(locale: locale, timeZone: calendar.timeZone)
         let formatter = DateFormatter()
         formatter.locale = .autoupdatingCurrent
+        formatter.timeZone = calendar.timeZone
         formatter.setLocalizedDateFormatFromTemplate("j")
         let suffix = formatter.dateFormat.contains("a") ? "" : " hs"
         return "\(day), \(formatter.string(from: date))\(suffix)"
@@ -162,7 +164,7 @@ private struct ForecastHourSelectorPreview: View {
     @State private var selectedHour: String?
 
     @ViewBuilder var body: some View {
-        if let forecast = ForecastWindguruMockup().dashboardPreviewForecast {
+        if let forecast = ForecastPreviewData.forecast {
             ForecastHourSelector(forecast: forecast, selectedHour: $selectedHour)
         } else {
             ContentUnavailableView("Preview forecast unavailable", systemImage: "exclamationmark.triangle")

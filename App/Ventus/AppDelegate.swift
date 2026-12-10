@@ -20,21 +20,53 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         environment.analytics.configure()
+        environment.syncRemoteConfig()
         let window = NSWindow(contentViewController: NSHostingController(rootView: ForecastDashboardView(environment: environment)))
         window.title = "Ventus"
         window.setContentSize(NSSize(width: 1_180, height: 820))
         window.minSize = NSSize(width: 900, height: 650)
+        window.isReleasedWhenClosed = false
         window.center()
         window.makeKeyAndOrderFront(nil)
         self.window = window
         addWidgetMenu()
+        connectAppMenus()
         ForecastAlertMacBackgroundRefresh.start()
     }
 
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag {
+            showMainWindow()
+        }
+        return true
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        showMainWindow()
+    }
+
+    func application(
+        _ application: NSApplication,
+        continue userActivity: NSUserActivity,
+        restorationHandler: @escaping ([any NSUserActivityRestoring]) -> Void
+    ) -> Bool {
+        showMainWindow()
+        return true
+    }
+
+    private func showMainWindow() {
+        guard let window else { return }
+        if window.isMiniaturized {
+            window.deminiaturize(nil)
+        }
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate()
+    }
+
     private func addWidgetMenu() {
-        let widgetsMenu = NSMenu(title: "Widgets")
+        let widgetsMenu = NSMenu(title: "Widgets".localized)
         let addWidgetItem = NSMenuItem(
-            title: "Add Ventus Widget…",
+            title: "Add Ventus Widget…".localized,
             action: #selector(addVentusWidget(_:)),
             keyEquivalent: ""
         )
@@ -42,9 +74,38 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         addWidgetItem.setAccessibilityIdentifier("widgets.addForecastWidget")
         widgetsMenu.addItem(addWidgetItem)
 
-        let widgetsMenuItem = NSMenuItem(title: "Widgets", action: nil, keyEquivalent: "")
+        let widgetsMenuItem = NSMenuItem(title: "Widgets".localized, action: nil, keyEquivalent: "")
         widgetsMenuItem.submenu = widgetsMenu
         NSApp.mainMenu?.addItem(widgetsMenuItem)
+    }
+
+    private func connectAppMenus() {
+        let items = NSApp.mainMenu?.items.compactMap(\.submenu).flatMap(\.items) ?? []
+        for item in items {
+            switch item.action {
+            case #selector(NSApplication.showHelp(_:)):
+                item.target = self
+                item.action = #selector(showVentusHelp(_:))
+            case #selector(NSApplication.orderFrontStandardAboutPanel(_:)):
+                item.target = self
+                item.action = #selector(showVentusAbout(_:))
+            default:
+                break
+            }
+        }
+    }
+
+    @objc private func showVentusHelp(_ sender: Any?) {
+        present(.ventusShowHelp)
+    }
+
+    @objc private func showVentusAbout(_ sender: Any?) {
+        present(.ventusShowAbout)
+    }
+
+    private func present(_ notification: Notification.Name) {
+        showMainWindow()
+        NotificationCenter.default.post(name: notification, object: nil)
     }
 
     @objc private func addVentusWidget(_ sender: Any?) {
@@ -58,9 +119,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         guard !didOpenGallery else { return }
 
         let alert = NSAlert()
-        alert.messageText = "Add Ventus Widget"
-        alert.informativeText = "Open Notification Center, click Edit Widgets, then search for “Ventus”. Choose a size and add it to Notification Center or the desktop."
-        alert.addButton(withTitle: "Done")
+        alert.messageText = "Add Ventus Widget".localized
+        alert.informativeText = "Right-click an empty area of the desktop and choose Edit Widgets, or click the date and time in the menu bar and choose Edit Widgets at the bottom. Search for “Ventus”, choose a size and drag it to the desktop or Notification Center.".localized
+        alert.addButton(withTitle: "Done".localized)
 
         if let window {
             alert.beginSheetModal(for: window)
@@ -84,6 +145,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         environment.analytics.configure()
+        environment.syncRemoteConfig()
+#if os(iOS)
+        WatchAccountSync.shared.activate()
+#endif
         ForecastAlertBackgroundRefresh.register()
         ForecastAlertBackgroundRefresh.schedule()
         return true
@@ -138,6 +203,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let environment = (UIApplication.shared.delegate as? AppDelegate)?.environment ?? AppEnvironment()
+        if let handoff = VentusForecastLink.takeFromAppClip() {
+            environment.selectedSpotStore.save(handoff.spotId)
+        }
         openForecast(
             from: connectionOptions.userActivities.first(where: { $0.activityType == NSUserActivityTypeBrowsingWeb })?.webpageURL,
             in: environment
@@ -159,10 +227,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func openForecast(from url: URL?, in environment: AppEnvironment) {
         guard let url,
-              ["ventus-52c5b.web.app", "ventus-52c5b.firebaseapp.com"].contains(url.host),
-              url.path == "/forecast/bariloche-dina-huapi" else { return }
+              let host = url.host?.lowercased(),
+              VentusForecastLink.hosts.contains(host) else { return }
 
-        environment.selectedSpotStore.save("64141")
+        guard let link = VentusForecastLink(url: url) else { return }
+
+        environment.selectedSpotStore.save(link.spotId)
     }
 }
 

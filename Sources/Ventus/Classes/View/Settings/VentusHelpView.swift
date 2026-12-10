@@ -10,8 +10,8 @@ import SwiftUI
 
 public struct VentusHelpView: View {
     @Environment(\.dismiss) private var dismiss
-    private let windguruHelpURL = URL(string: "https://www.windguru.cz/help.php?sec=intro")!
-    private let windguruModelsURL = URL(string: "https://www.windguru.cz/help.php?sec=models")!
+    @State private var showsGuide = false
+    private let modelsGuideURL = URL(string: "https://open-meteo.com/en/docs")!
 
     public init() {}
 
@@ -25,8 +25,15 @@ public struct VentusHelpView: View {
                     Label("Welcome to Ventus".localized, systemImage: "wind")
                         .font(.title.bold())
                         .foregroundStyle(.tint)
-                    Text("A practical guide to Windguru-powered forecasts across your Apple devices.".localized)
+                    Text("A practical guide to Ventus forecasts across your Apple devices.".localized)
                         .foregroundStyle(.secondary)
+                    Button {
+                        showsGuide = true
+                    } label: {
+                        Label("Open the Ventus Guide".localized, systemImage: "book")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .padding(.top, 4)
                 }
 
                 HelpSection {
@@ -34,17 +41,17 @@ public struct VentusHelpView: View {
                         HelpStep(
                             number: 1,
                             title: "Choose a location".localized,
-                            detail: "Use the location button to search Windguru spots, choose a saved place, select the map, or use your current location.".localized
+                            detail: "Tap the location name at the top of Dashboard, Grid or Graph to search places, pick a saved location, or use your current location. Tap Done to apply it, or Cancel to keep the current one.".localized
                         )
                         HelpStep(
                             number: 2,
                             title: "Pick the forecast view".localized,
-                            detail: "Switch between Forecast Dashboard, Forecast Grid, Grid and Dashboard, or Overview from the menu or Settings.".localized
+                            detail: "Switch between Dashboard, Grid, Graph, or Overview from the menu or Settings.".localized
                         )
                         HelpStep(
                             number: 3,
                             title: "Read and compare".localized,
-                            detail: "Tap a grid hour to inspect it in the dashboard. Select units from their blue-tinted labels, then compare selected forecast models when available.".localized
+                            detail: "Tap a grid hour to inspect it in the dashboard. Select units from their blue-tinted labels, and compare forecast models in the grid when available.".localized
                         )
                     }
                     .padding(.vertical, 4)
@@ -56,7 +63,7 @@ public struct VentusHelpView: View {
                     Label("Ventus across Apple devices".localized, systemImage: "apple.logo")
                         .font(.headline)
 
-                    Text("These interface previews show how the same forecast workflow adapts to each Ventus app (for the moment only iPhone and iPad).".localized)
+                    Text("These interface previews show how the same forecast workflow adapts to iPhone, iPad, Mac and Apple Watch.".localized)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
 
@@ -64,10 +71,8 @@ public struct VentusHelpView: View {
                         HStack(alignment: .top, spacing: 14) {
                             HelpPlatformPreview(name: "iPhone".localized, systemImage: "iphone", layout: .phone)
                             HelpPlatformPreview(name: "iPad".localized, systemImage: "ipad", layout: .split)
-//                            HelpPlatformPreview(name: "Mac".localized, systemImage: "laptopcomputer", layout: .split)
-//                            HelpPlatformPreview(name: "Vision".localized, systemImage: "visionpro", layout: .spatial)
-//                            HelpPlatformPreview(name: "Watch".localized, systemImage: "applewatch", layout: .watch)
-//                            HelpPlatformPreview(name: "Apple TV".localized, systemImage: "appletv", layout: .television)
+                            HelpPlatformPreview(name: "Mac".localized, systemImage: "laptopcomputer", layout: .split)
+                            HelpPlatformPreview(name: "Watch".localized, systemImage: "applewatch", layout: .watch)
                         }
                         .padding(.vertical, 2)
                     }
@@ -77,9 +82,9 @@ public struct VentusHelpView: View {
                 HelpSection {
                     VStack(alignment: .leading, spacing: 12) {
                         HelpFeature(symbol: "cpu", title: "Models depend on the location".localized, detail: "Each spot exposes the forecast models that cover it. The available selection can change when you choose another location or sign in to a different account tier.".localized)
-                        HelpFeature(symbol: "circle.hexagongrid", title: "Ventus Mix", detail: "When multiple sources are selected, Ventus presents a Ventus Mix: one continuous forecast assembled from the selected model data available for each hour.".localized)
-                        HelpFeature(symbol: "arrow.left.and.right", title: "Compare before relying on a forecast".localized, detail: "In Forecast Grid, use Compare models to reveal source values row by row, or Compare all to expand every forecast field at once.".localized)
-                        HelpFeature(symbol: "checklist", title: "Choose the sources".localized, detail: "Tap the Ventus Mix model summary below the grid to expand the checkbox list. Keep at least one model selected, then use the mix and comparison tools to judge agreement.".localized)
+                        HelpFeature(symbol: "circle.hexagongrid", title: "Forecast models", detail: "When multiple sources are selected, Ventus presents one continuous forecast assembled from the selected model data available for each hour.".localized)
+                        HelpFeature(symbol: "square.stack.3d.up", title: "Compare before relying on a forecast".localized, detail: "In Grid, use Compare models to reveal source values row by row, or Compare all to expand every forecast field at once.".localized)
+                        HelpFeature(symbol: "checklist", title: "Choose the sources".localized, detail: "Tap Forecast models to choose the sources: select tiles, use Select all or Reset to defaults, then tap Done. In the grid, the model list below the hours lets you toggle or reset models and compare them.".localized)
                     }
                     .padding(.vertical, 4)
                 } label: {
@@ -88,11 +93,11 @@ public struct VentusHelpView: View {
 
                 HelpSection {
                     VStack(alignment: .leading, spacing: 12) {
-                        HelpFeature(symbol: "tablecells", title: "Forecast Grid".localized, detail: "Scroll through hours, tap a column to select it, and use the comparison control to inspect individual or all model sources.".localized)
-                        HelpFeature(symbol: "rectangle.split.2x1", title: "Grid and Dashboard".localized, detail: "Drag the separator to choose your preferred balance. The selected hour, units, location, and models stay synchronized.".localized)
+                        HelpFeature(symbol: "tablecells", title: "Grid".localized, detail: "Scroll through hours, tap a column to select it, and use the comparison control to inspect individual or all model sources.".localized)
+                        HelpFeature(symbol: "chart.xyaxis.line", title: "Graph".localized, detail: "Follow wind, gusts, clouds, temperature, rain and waves over time. Tap a legend item to hide or show it, long press it to show only that layer, and tap the chart to see the values for that hour.".localized)
                         HelpFeature(symbol: "square.grid.2x2", title: "Overview".localized, detail: "Shows the same large layout as the Home Screen widget, with a written analysis of current conditions and the days ahead — flagging strong wind and chill, refreeze or ice risk, extended rain or snow, temperature extremes, and swell when relevant.".localized)
-                        HelpFeature(symbol: "cpu", title: "Forecast models".localized, detail: "Ventus combines selected models into a Ventus Mix. Expand the model summary in the grid to change the selected sources.".localized)
-                        HelpFeature(symbol: "map", title: "Maps and saved locations".localized, detail: "View forecast locations on the map, keep places locally, and use Windguru favorites when signed in.".localized)
+                        HelpFeature(symbol: "cpu", title: "Forecast models".localized, detail: "Ventus combines the selected models into one forecast. Tap Forecast models to change the selected sources.".localized)
+                        HelpFeature(symbol: "map", title: "Maps and saved locations".localized, detail: "Search places, or use Discover to find new forecasts. Viewing a location doesn’t save it: turn on Also save to Map locations to keep it. Use Manage to rename, reorder or delete. A checkmark marks the selected location.".localized)
                         HelpFeature(symbol: "circle.righthalf.filled", title: "Appearance and theme".localized, detail: "Choose System, Light, or Dark in Settings, plus a color theme that changes the palette and font design independently of light or dark mode.".localized)
                     }
                     .padding(.vertical, 4)
@@ -111,12 +116,25 @@ public struct VentusHelpView: View {
                     Label("Reading the icons".localized, systemImage: "eye")
                 }
 
-                VStack(alignment: .leading, spacing: 10) {
-                    Link(destination: windguruHelpURL) {
-                        Label("Open Windguru introductory help".localized, systemImage: "safari")
+                ForEach([VentusGuideChapter.rain, .widgets, .mac].filter { VentusGuideChapter.available.contains($0) }) { chapter in
+                    HelpSection {
+                        VStack(alignment: .leading, spacing: 12) {
+                            ForEach(chapter.pages) { page in
+                                HelpFeature(symbol: page.symbol, title: page.title.localized, detail: page.detail.localized)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    } label: {
+                        Label(chapter.title.localized, systemImage: chapter.symbol)
                     }
-                    Link(destination: windguruModelsURL) {
-                        Label("Open Windguru forecast model help".localized, systemImage: "safari")
+                }
+
+                VStack(alignment: .leading, spacing: 10) {
+                    CreditLink(destination: VentusStoreLinks.website) {
+                        Label("Open the Ventus website".localized, systemImage: "globe")
+                    }
+                    CreditLink(destination: modelsGuideURL) {
+                        Label("Open the forecast model guide on open-meteo.com".localized, systemImage: "safari")
                     }
                 }
                 .font(.footnote)
@@ -125,6 +143,9 @@ public struct VentusHelpView: View {
             .padding()
         }
         .navigationTitle("Help".localized)
+        .sheet(isPresented: $showsGuide) {
+            VentusGuideView()
+        }
 #if os(macOS)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -146,7 +167,7 @@ public struct VentusHelpView: View {
                         Label("Welcome to Ventus".localized, systemImage: "wind")
                             .font(.largeTitle.bold())
                             .foregroundStyle(.tint)
-                        Text("A practical guide to Windguru-powered forecasts across your Apple devices.".localized)
+                        Text("A practical guide to Ventus forecasts across your Apple devices.".localized)
                             .font(.title3)
                             .foregroundStyle(.secondary)
                     }
@@ -163,25 +184,29 @@ public struct VentusHelpView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 24), GridItem(.flexible(), spacing: 24)], spacing: 24) {
                     tvHelpCard("Quick guide", detail: "Choose a location, select a forecast view, and inspect each hour.", symbol: "list.number") {
                         tvHelpPage("Quick guide", items: [
-                            ("Choose a location", "Use the location button to search Windguru spots, choose a saved place, or use your current location.", "mappin.and.ellipse"),
-                            ("Pick the forecast view", "Switch between Dashboard, Forecast Grid, Graph, and Overview from the menu or Settings.", "rectangle.3.group"),
-                            ("Read and compare", "Select a grid hour for the dashboard, adjust units from row labels, and compare forecast models.", "arrow.left.and.right")
+                            ("Choose a location", "Select the location name to search places or pick a saved location, then choose Done. Viewing a new place doesn’t save it.", "mappin.and.ellipse"),
+                            ("Pick the forecast view", "Switch between Dashboard, Grid, Graph, and Overview from the menu or Settings.", "rectangle.3.group"),
+                            ("Read and compare", "Select a grid hour for the dashboard, adjust units from row labels, and compare forecast models.", "square.stack.3d.up")
                         ])
                     }
-                    tvHelpCard("Forecast essentials", detail: "Learn the grid, dashboard, overview, models, and saved locations.", symbol: "book") {
+                    tvHelpCard("Forecast essentials", detail: "Learn the dashboard, grid, graph, overview, models, and saved locations.", symbol: "book") {
                         tvHelpPage("Forecast essentials", items: [
-                            ("Forecast Grid", "Browse the forecast by hour. Header controls select hours and row labels change available units.", "tablecells"),
+                            ("Grid", "Browse the forecast by hour. Header controls select hours and row labels change available units.", "tablecells"),
+                            ("Graph", "Follow wind, temperature, rain and more over time. Select a legend item to show or hide it, and select the chart to see the values for that hour.", "chart.xyaxis.line"),
                             ("Overview", "Review current conditions and the days ahead in the largest forecast presentation.", "square.grid.2x2"),
-                            ("Forecast models", "Ventus Mix combines selected model sources. Compare them when conditions matter.", "cpu"),
-                            ("Maps and locations", "Keep locations locally and access Windguru favorites when signed in.", "map")
+                            ("Forecast models", "Ventus combines the selected model sources into one forecast. Compare them when conditions matter.", "cpu"),
+                            ("Maps and locations", "Search, filter with All, Map locations or Discover, and turn on Also save to keep a location.", "map")
                         ])
                     }
-                    tvHelpCard("Understanding models", detail: "See how Ventus Mix and source comparison work for a location.", symbol: "cpu") {
+                    tvHelpCard("Understanding models", detail: "See how forecast models and source comparison work for a location.", symbol: "cpu") {
                         tvHelpPage("Understanding models", items: [
                             ("Models depend on the location", "Each spot exposes only the forecast models that cover it.", "cpu"),
-                            ("Ventus Mix", "Ventus builds one continuous forecast from the selected sources available at each hour.", "circle.hexagongrid"),
-                            ("Compare before relying", "Use Compare models in the grid to reveal source values row by row.", "arrow.left.and.right")
+                            ("Forecast models", "Ventus builds one continuous forecast from the selected sources available at each hour.", "circle.hexagongrid"),
+                            ("Compare before relying", "Use Compare models in the grid to reveal source values row by row.", "square.stack.3d.up")
                         ])
+                    }
+                    tvHelpCard("Rain", detail: "Amounts, missing data and model agreement.", symbol: "cloud.rain") {
+                        tvHelpPage("Rain", items: VentusGuideChapter.rain.pages.map { ($0.title.localized, $0.detail.localized, $0.symbol) })
                     }
                     tvHelpCard("Reading the icons", detail: "Understand real temperature, weather conditions, and wind symbols.", symbol: "eye") {
                         tvHelpPage("Reading the icons", items: [
@@ -358,8 +383,8 @@ private struct HelpPlatformPreview: View {
             VStack(spacing: 7) {
                 previewTitle
                 HStack(spacing: 5) {
-                    miniGrid
                     miniDashboard
+                    miniDetails
                 }
             }
         case .spatial:
@@ -398,12 +423,30 @@ private struct HelpPlatformPreview: View {
     }
 
     private var previewTitle: some View {
-        HStack {
-            Image(systemName: "wind")
-            Text("Ventus").font(.caption.bold())
+        HStack(spacing: 3) {
+            Image(systemName: "mappin.circle")
+            Text(verbatim: "Bariloche").font(.caption.bold())
+            Image(systemName: "chevron.down").font(.system(size: 7, weight: .bold))
             Spacer()
         }
         .foregroundStyle(.tint)
+        .padding(.horizontal, 5)
+        .padding(.vertical, 3)
+        .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 5))
+    }
+
+    private var miniDetails: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(0..<4, id: \.self) { row in
+                HStack(spacing: 4) {
+                    Circle().fill(theme.accentColor.opacity(0.5)).frame(width: 5, height: 5)
+                    Capsule().fill(Color.secondary.opacity(0.2)).frame(width: 26, height: 4)
+                    Spacer(minLength: 2)
+                    Capsule().fill(theme.accentColor.opacity(0.35)).frame(width: row.isMultiple(of: 2) ? 12 : 9, height: 4)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var miniGrid: some View {

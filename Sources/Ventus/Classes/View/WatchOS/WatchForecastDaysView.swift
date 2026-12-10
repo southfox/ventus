@@ -1,11 +1,3 @@
-//
-//  WatchForecastDaysView.swift
-//  Ventus
-//
-//  Created by Javier Fuchs on 8/23/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if os(watchOS)
 import SwiftUI
 
@@ -27,7 +19,7 @@ struct WatchForecastDaysView: View {
                             Text(day.label)
                                 .font(.caption.weight(.medium))
                                 .frame(width: 42, alignment: .leading)
-                            Image(systemName: day.symbolName)
+                            ConditionSymbolView(symbolName: day.symbolName, showsWindBadge: day.showsWindBadge)
                                 .frame(width: 18)
                             Spacer(minLength: 0)
                             Text(temperature(day.low))
@@ -70,11 +62,13 @@ struct WatchForecastDaysView: View {
                 let hour = representativeHour(in: hours)
                 let label = calendar.isDateInToday(date)
                     ? "\("today".localized) \(calendar.component(.day, from: date))"
-                    : date.forecastShortWeekdayAndDay()
+                    : date.forecastShortWeekdayAndDay(timeZone: calendar.timeZone)
+                let icon = forecast.widgetConditionIcon(hours: hours)
                 return WatchForecastDay(
                     label: label,
                     hour: hour,
-                    symbolName: forecast.weatherSymbolName(hour: hour),
+                    symbolName: icon.symbolName,
+                    showsWindBadge: icon.showsWindBadge,
                     condition: conditionText(for: forecast, hour: hour),
                     low: low,
                     high: high
@@ -95,12 +89,12 @@ struct WatchForecastDaysView: View {
 
     private func conditionText(for forecast: SpotForecast, hour: String) -> String {
         let symbols = forecast.weatherSymbolNames(hour: hour)
-        if symbols.contains(where: { $0.contains("snow") }) { return "Snow" }
-        if symbols.contains(where: { $0.contains("rain") || $0.contains("drizzle") }) { return "Rain" }
-        if symbols.contains("cloud.fill") { return "Overcast" }
-        if symbols.contains(where: { $0.hasPrefix("cloud.sun") || $0.hasPrefix("cloud.moon") }) { return "Partly cloudy" }
-        if symbols.contains("cloud") { return "Cloudy" }
-        return "Clear"
+        if symbols.contains(where: { $0.contains("snow") }) { return "Snow".localized }
+        if symbols.contains(where: { $0.contains("rain") || $0.contains("drizzle") }) { return "Rain".localized }
+        if symbols.contains("cloud.fill") { return "Overcast".localized }
+        if symbols.contains(where: { $0.hasPrefix("cloud.sun") || $0.hasPrefix("cloud.moon") }) { return "Partly cloudy".localized }
+        if symbols.contains("cloud") { return "Cloudy".localized }
+        return "Clear".localized
     }
 
     private func temperature(_ value: Double) -> String {
@@ -112,6 +106,7 @@ private struct WatchForecastDay: Identifiable {
     let label: String
     let hour: String
     let symbolName: String
+    let showsWindBadge: Bool
     let condition: String
     let low: Double
     let high: Double
@@ -123,7 +118,7 @@ private struct WatchForecastDay: Identifiable {
 #Preview("Watch 10-day forecast") {
     NavigationStack {
         WatchForecastDaysView(
-            forecast: ForecastWindguruMockup().dashboardPreviewForecast,
+            forecast: ForecastPreviewData.forecast,
             temperatureUnit: .celsius,
             selectHour: { _ in }
         )

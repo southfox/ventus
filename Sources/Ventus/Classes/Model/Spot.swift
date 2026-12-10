@@ -96,9 +96,9 @@ public extension Spot {
     }
 
     var displayName: String {
-        let title = name?.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let identifier, !identifier.isEmpty, identifier != "0" else { return title?.isEmpty == false ? title! : "Unknown location" }
-        return "\(title?.isEmpty == false ? title! : "Windguru spot") #\(identifier)"
+        if let title = name?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty { return title }
+        if let identifier, let city = VentusCities.city(spotID: identifier) { return city.name }
+        return "Unknown location"
     }
 
     var isCoordinateLocation: Bool { identifier == "0" }

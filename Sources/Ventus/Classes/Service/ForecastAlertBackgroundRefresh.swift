@@ -22,6 +22,10 @@ public enum ForecastAlertBackgroundRefresh {
     }
 
     public static func schedule() {
+        guard FeatureFlags.forecastAlerts else {
+            BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskIdentifier)
+            return
+        }
         let request = BGAppRefreshTaskRequest(identifier: taskIdentifier)
         request.earliestBeginDate = Date(timeIntervalSinceNow: refreshInterval)
         try? BGTaskScheduler.shared.submit(request)

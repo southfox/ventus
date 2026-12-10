@@ -1,16 +1,7 @@
-//
-//  WatchForecastView.swift
-//  Ventus package
-//
-//  Created by Javier Fuchs on 08/02/26.
-//  Copyright © 2026 Mobile Patagonia. All rights reserved.
-//
-
 #if os(watchOS)
 import SwiftUI
 
 public struct WatchForecastView: View {
-    nonisolated(unsafe) private let forecastService: ForecastWindguruProtocol
     private let environment: AppEnvironment
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("watchSelectedWindguruSpotID") private var selectedSpotID = SavedMapLocationStore.primarySpotID
@@ -22,6 +13,7 @@ public struct WatchForecastView: View {
     @AppStorage("watchFreezingLevelUnit") private var freezingLevelUnitRaw = DeviceForecastPreferences.freezingLevelUnit.rawValue
     @State private var locations: [WatchLocation]
     @State private var forecast: SpotForecast?
+    @State private var recentForecasts = RecentForecastCache<SpotForecast>()
     @State private var errorMessage: String?
     @State private var selectedHour: String?
     @State private var selectedModelID: String?
@@ -31,9 +23,9 @@ public struct WatchForecastView: View {
     @State private var appLanguage: AppLanguage
     @State private var preferredReadingSize: PreferredReadingSize
 
-    public init(forecastService: ForecastWindguruProtocol = ForecastWindguruService(), environment: AppEnvironment) {
-        self.forecastService = forecastService
+    public init(environment: AppEnvironment) {
         self.environment = environment
+        SpotCoordinateMigration.resetLegacyCaches(cache: environment.forecastCacheStore, snapshots: environment.sharedForecastSnapshotStore)
         _locations = State(initialValue: environment.watchLocationStore.load())
         _theme = State(initialValue: environment.ventusThemeStore.load())
         _appLanguage = State(initialValue: environment.appLanguageStore.load())
@@ -57,7 +49,6 @@ public struct WatchForecastView: View {
                     WatchLocationPicker(
                         locations: locations,
                         selectedSpotID: selectedSpotID,
-                        forecastService: forecastService,
                         select: select,
                         add: add
                     )
@@ -71,7 +62,7 @@ public struct WatchForecastView: View {
                         navigationPath = NavigationPath()
                     }
                 case .settings:
-                    WatchForecastSettingsView(forecastService: forecastService, temperatureUnitRaw: $temperatureUnitRaw, windSpeedUnitRaw: $windSpeedUnitRaw, waveHeightUnitRaw: $waveHeightUnitRaw, pressureUnitRaw: $pressureUnitRaw, precipitationUnitRaw: $precipitationUnitRaw, freezingLevelUnitRaw: $freezingLevelUnitRaw, appLanguage: $appLanguage, preferredReadingSize: $preferredReadingSize)
+                    WatchForecastSettingsView(temperatureUnitRaw: $temperatureUnitRaw, windSpeedUnitRaw: $windSpeedUnitRaw, waveHeightUnitRaw: $waveHeightUnitRaw, pressureUnitRaw: $pressureUnitRaw, precipitationUnitRaw: $precipitationUnitRaw, freezingLevelUnitRaw: $freezingLevelUnitRaw, appLanguage: $appLanguage, preferredReadingSize: $preferredReadingSize)
                 case .models:
                     if let forecast {
                         WatchForecastModelPicker(forecast: forecast, selectedModelID: selectedModelID, select: selectModel)
@@ -79,11 +70,16 @@ public struct WatchForecastView: View {
                 }
             }
         }
+        .environment(\.appEnvironment, environment)
         .modifier(VentusThemeModifier(theme: theme))
         .preferredReadingSize(preferredReadingSize)
         .appLanguage(appLanguage)
         .task { await loadForecast() }
         .onChange(of: selectedSpotID) { _, _ in Task { await loadForecast() } }
+        .onChange(of: widgetUnits) { _, _ in updateWidget() }
+        .onReceive(NotificationCenter.default.publisher(for: WatchAccountSync.didChangeNotification)) { _ in
+            Task { await loadForecast(forceRefresh: true) }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 theme = environment.ventusThemeStore.load()
@@ -113,13 +109,13 @@ public struct WatchForecastView: View {
                 HStack(spacing: 8) {
                 NavigationLink(value: WatchDestination.locations) { Image(systemName: "mappin.circle.fill") }.accessibilityLabel("Choose location")
                 NavigationLink(value: WatchDestination.settings) { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
-                Button { Task { await loadForecast() } } label: { Image(systemName: "arrow.clockwise") }
+                Button { Task { await loadForecast(forceRefresh: true) } } label: { Image(systemName: "arrow.clockwise") }
                     .accessibilityLabel("Refresh forecast")
                     .handGestureShortcut(.primaryAction)
                 }
                 .font(.caption)
 
-                Text(forecast.asCurrentLocation ?? selectedLocation?.name ?? "Forecast")
+                Text(forecast.asCurrentLocation.flatMap { $0.isEmpty ? nil : $0 } ?? selectedLocation?.name ?? "Forecast")
                     .font(.headline)
                     .lineLimit(1)
 
@@ -228,19 +224,90 @@ public struct WatchForecastView: View {
         )
     }
 
-    @MainActor private func loadForecast() async {
+    @MainActor private func loadForecast(forceRefresh: Bool = false) async {
+        let key = RecentForecastCache<SpotForecast>.spotKey(selectedSpotID)
+        if !forceRefresh, let entry = recentForecasts.fresh(for: key) {
+            show(entry.value)
+            return
+        }
+        if !forceRefresh, let stored = environment.forecastCacheStore.loadRecent(for: key) {
+            let age = Date.now.timeIntervalSince(stored.fetchedAt)
+            if age >= 0, age < ForecastFreshness.storedMaxAge {
+                show(stored.forecast)
+                if age < ForecastFreshness.maxAge {
+                    recentForecasts.store(stored.forecast, for: key, fetchedAt: stored.fetchedAt)
+                    return
+                }
+            }
+        }
         do {
             errorMessage = nil
-            forecast = try await forecastService.bestForecast(bySpotId: selectedSpotID, model: nil)
+            let spotID = selectedSpotID
+            let modelIDs = WatchForecastSettings.selectedModelIDs(forSpot: spotID)
+            guard let location = OpenMeteoSpotLoader.location(forSpotID: spotID, name: selectedLocation?.name) else {
+                guard spotID != SavedMapLocationStore.primarySpotID else { throw ForecastLocationError.needsReAdding }
+                selectedSpotID = SavedMapLocationStore.primarySpotID
+                return
+            }
+            let loaded = await OpenMeteoSpotLoader.forecastWithModels(at: location, modelIDs: modelIDs)
+            if loaded == nil { throw CustomError.notMappeable }
+            forecast = loaded
             selectedHour = forecast?.currentForecastHour
             selectedModelID = forecast?.model
             if let forecast {
+                updateWidget()
+                recentForecasts.store(forecast, for: key)
+                environment.forecastCacheStore.saveRecent(StoredRecentForecast(
+                    forecast: forecast,
+                    modelForecasts: [forecast],
+                    availableModelIDs: forecast.forecasts.compactMap(\.model),
+                    selectedModelIDs: modelIDs.isEmpty ? (forecast.model.map { [$0] } ?? []) : modelIDs,
+                    coordinateLocationName: nil,
+                    fetchedAt: .now
+                ), for: key)
+                environment.forecastCacheStore.pruneRecent(
+                    keeping: ForecastFreshness.watchStoredLimit,
+                    maxAge: ForecastFreshness.storedMaxAge,
+                    now: .now
+                )
                 _ = environment.severeWeatherNotifier.evaluate(forecast)
                 environment.severeWeatherNotifier.evaluateCustomAlerts(forecast)
             }
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    private func show(_ cached: SpotForecast) {
+        errorMessage = nil
+        forecast = cached
+        selectedHour = cached.currentForecastHour
+        selectedModelID = cached.model
+        updateWidget()
+    }
+
+    private var widgetUnits: ForecastUnitPreferences {
+        ForecastUnitPreferences(
+            temperatureUnit: temperatureUnit,
+            windSpeedUnit: windSpeedUnit,
+            waveHeightUnit: waveHeightUnit,
+            pressureUnit: pressureUnit,
+            precipitationUnit: precipitationUnit,
+            freezingLevelUnit: freezingLevelUnit
+        )
+    }
+
+    private func updateWidget() {
+        if environment.selectedSpotStore.load() != selectedSpotID {
+            environment.selectedSpotStore.save(selectedSpotID)
+        }
+        environment.ventusForecastUnitStore.save(widgetUnits)
+        guard let forecast, forecast.id_spot == selectedSpotID else { return }
+        environment.sharedForecastSnapshotStore.save(.make(
+            from: forecast,
+            units: widgetUnits,
+            gridHourStepStore: environment.gridHourStepStore
+        ))
     }
 
     private var selectedLocation: WatchLocation? { locations.first { $0.spotID == selectedSpotID } }
@@ -308,19 +375,19 @@ public struct WatchForecastView: View {
 
     private func hourTitle(_ forecast: SpotForecast, hour: String?) -> String {
         guard let hour, let date = forecast.forecastDate(hour: hour) else { return "Select hour" }
-        return WatchForecastFormatting.hour(date)
+        return WatchForecastFormatting.hour(date, timeZone: forecast.timezone ?? .current)
     }
 
     private func conditionText(for forecast: SpotForecast, hour: String?) -> String {
         let symbols = forecast.weatherSymbolNames(hour: hour)
-        if symbols.contains(where: { $0.contains("snow") }) { return "Snow" }
-        if symbols.contains(where: { $0.contains("rain") || $0.contains("drizzle") }) { return "Rain" }
-        if symbols.contains(where: { $0.contains("fog") }) { return "Foggy" }
-        if symbols.contains("cloud.fill") { return "Overcast" }
-        if symbols.contains(where: { $0.hasPrefix("cloud.sun") || $0.hasPrefix("cloud.moon") }) { return "Partly cloudy" }
-        if symbols.contains("cloud") { return "Cloudy" }
-        if symbols.contains(where: { $0.hasPrefix("wind") || $0.hasPrefix("tornado") }) { return "Windy" }
-        return "Clear"
+        if symbols.contains(where: { $0.contains("snow") }) { return "Snow".localized }
+        if symbols.contains(where: { $0.contains("rain") || $0.contains("drizzle") }) { return "Rain".localized }
+        if symbols.contains(where: { $0.contains("fog") }) { return "Foggy".localized }
+        if symbols.contains("cloud.fill") { return "Overcast".localized }
+        if symbols.contains(where: { $0.hasPrefix("cloud.sun") || $0.hasPrefix("cloud.moon") }) { return "Partly cloudy".localized }
+        if symbols.contains("cloud") { return "Cloudy".localized }
+        if symbols.contains(where: { $0.hasPrefix("wind") || $0.hasPrefix("tornado") }) { return "Windy".localized }
+        return "Clear".localized
     }
 
     private func dailyTemperatureLabels(_ dayRange: (low: Double, high: Double)) -> some View {
@@ -388,15 +455,16 @@ enum WatchDestination: Hashable { case locations, hours, days, settings, models 
 
 enum WatchForecastFormatting {
     /// Uses the system's 12/24-hour preference while keeping the watch label concise.
-    static func hour(_ date: Date) -> String {
+    static func hour(_ date: Date, timeZone: TimeZone = .current) -> String {
         let formatter = DateFormatter()
         formatter.locale = .autoupdatingCurrent
+        formatter.timeZone = timeZone
         let hourTemplate = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .autoupdatingCurrent) ?? "H"
         formatter.dateFormat = hourTemplate.contains("H") || hourTemplate.contains("k") ? "HH'h'" : "h a"
         let hour = formatter.string(from: date)
             .replacingOccurrences(of: " AM", with: "am")
             .replacingOccurrences(of: " PM", with: "pm")
-        return "\(date.forecastShortWeekday()), \(hour)"
+        return "\(date.forecastShortWeekday(timeZone: timeZone)), \(hour)"
     }
 
     static func temperature(_ value: Double?, unit: TemperatureUnit) -> String {
@@ -420,7 +488,7 @@ enum WatchForecastFormatting {
 
 #if DEBUG
 #Preview("Watch forecast dashboard") {
-    WatchForecastView(forecastService: ForecastWindguruMockup(), environment: .preview)
+    WatchForecastView(environment: .preview)
 }
 #endif
 
