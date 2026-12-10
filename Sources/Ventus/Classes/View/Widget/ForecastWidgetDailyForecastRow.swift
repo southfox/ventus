@@ -55,15 +55,16 @@ struct ForecastWidgetDailyForecastRow: View {
     }
 
     var body: some View {
-        let labelWidth = dayLabelWidth ?? (compact ? 26 : 32)
-        let iconGroupWidth = dayIconGroupWidth ?? (compact ? 48 : 56)
+        let labelWidth = dayLabelWidth ?? Self.defaultLabelWidth(compact: compact, showsDayNumber: showsDayNumber)
+        let iconGroupWidth = dayIconGroupWidth ?? labelWidth + (compact ? 22 : 24)
         HStack(spacing: compact ? 2 : 5) {
             HStack(spacing: compact ? 2 : 3) {
                 Text(dailyLabel)
                     .font(dailyFont(compact ? .caption2 : .caption, baseSize: compact ? 10 : 12, weight: .medium))
                     .frame(width: labelWidth, alignment: .leading)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .allowsTightening(true)
+                    .minimumScaleFactor(0.6)
                 ConditionSymbolView(symbolName: day.symbolName, showsWindBadge: day.showsWindBadge)
                     .font(dailyFont(compact ? .caption : .body, baseSize: compact ? 12 : 17))
                     .widgetAccentable()
@@ -93,6 +94,15 @@ struct ForecastWidgetDailyForecastRow: View {
                 .offset(x: windOffset)
         }
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    static func defaultLabelWidth(compact: Bool, showsDayNumber: Bool) -> CGFloat {
+        switch (compact, showsDayNumber) {
+        case (true, true): 38
+        case (false, true): 46
+        case (true, false): 26
+        case (false, false): 32
+        }
     }
 
     private var dailyLabel: String {
