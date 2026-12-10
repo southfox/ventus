@@ -28,16 +28,24 @@ jobs:
           - name: dev.ventus.ar
             ref: dev
             hosts: dev.ventus.ar
-            public: tools/Website/dev-public
+            public: dev-public
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: Website
+          sparse-checkout: Website/scripts
           path: tools
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: matrix.ref == 'dev'
+        with:
+          ref: dev
+          sparse-checkout: Website/public
+          path: site
+          persist-credentials: false
 
       - name: Build the dev site
         if: matrix.ref == 'dev'
-        run: python3 tools/Website/scripts/build-dev.py tools/Website/public tools/Website/dev-public
+        run: python3 tools/Website/scripts/build-dev.py site/Website/public dev-public
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: matrix.ref == 'master'
