@@ -2,7 +2,7 @@ name: Website
 
 on:
   push:
-    branches: [dev]
+    branches: [dev, master]
     paths:
       - "Website/**"
       - ".github/workflows/website.yml"
@@ -37,6 +37,7 @@ jobs:
         run: |
           node --test Website/scripts/tests/forecast.test.cjs
           python3 Website/scripts/localize.py --check
+          python3 -m unittest Website/scripts/tests/test_build_dev.py
 
       - name: Check the Firebase credentials
         id: credentials
@@ -62,9 +63,14 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B }}
           projectId: ventus-52c5b
           entryPoint: Website
+          target: live
           expires: 7d
 
-      - name: Deploy live
+      - name: Build the dev site
+        if: steps.credentials.outputs.ready == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+        run: python3 Website/scripts/build-dev.py
+
+      - name: Deploy dev.ventus.ar
         if: steps.credentials.outputs.ready == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
         uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
         with:
@@ -72,4 +78,16 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B }}
           projectId: ventus-52c5b
           entryPoint: Website
+          target: dev
+          channelId: live
+
+      - name: Deploy ventus.ar
+        if: steps.credentials.outputs.ready == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B }}
+          projectId: ventus-52c5b
+          entryPoint: Website
+          target: live
           channelId: live

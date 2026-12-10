@@ -47,6 +47,7 @@ The editable source for this diagram is [docs/architecture.puml](docs/architectu
 | --- | --- |
 | App Store (iPhone, iPad, Mac and Apple Watch) | [Ventus Forecast](https://apps.apple.com/app/id6799129931) |
 | Website | [ventus.ar](https://ventus.ar) |
+| Development website | [dev.ventus.ar](https://dev.ventus.ar), updated from `dev` |
 | Support | [ventus.ar/support](https://ventus.ar/support/) |
 | Privacy policy | [ventus.ar/privacy](https://ventus.ar/privacy/) |
 
