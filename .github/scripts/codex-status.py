@@ -1,6 +1,7 @@
 import argparse
 import importlib.util
 import json
+import os
 import re
 from pathlib import Path
 
@@ -9,6 +10,7 @@ STATE = re.compile(r"codex-review-state:v1 (\{.*?\})\s*(?:-->|$)", re.MULTILINE)
 RECEIPT = "codex-review-receipt:v1"
 RECEIPT_COMMIT = re.compile(r"Reviewed commit:\**\s*`([0-9a-f]{7,40})`")
 CLEAN = "Didn't find any major issues"
+OFF = "Codex review is turned off"
 
 
 def helpers():
@@ -72,6 +74,10 @@ def latest_receipt(head_sha, comments):
     return latest
 
 
+def enabled():
+    return os.environ.get("CODEX_REVIEW", "").strip().lower() != "off"
+
+
 def decide(head_sha, comments):
     short = head_sha[:7]
     receipt = latest_receipt(head_sha, comments)
@@ -99,7 +105,10 @@ def main():
         print(f"#{args.pr}: not open")
         return
     head = pull["head"]["sha"]
-    state, description = decide(head, codex_items(api, args.repo, args.pr))
+    if enabled():
+        state, description = decide(head, codex_items(api, args.repo, args.pr))
+    else:
+        state, description = "success", OFF
     api.request("POST", f"/repos/{args.repo}/statuses/{head}", {
         "state": state,
         "context": CONTEXT,

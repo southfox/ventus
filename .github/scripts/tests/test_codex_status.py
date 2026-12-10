@@ -24,6 +24,29 @@ def receipt(sha, clean=True, at="2026-12-06T18:00:00Z"):
     return {"user": BOT, "created_at": at, "updated_at": at, "body": f"<!-- codex-review-receipt:v1 -->\nCodex Review: {verdict}\n\n**Reviewed commit:** `{sha[:10]}`"}
 
 
+class SwitchTests(unittest.TestCase):
+    def test_enabled_unless_turned_off(self):
+        from unittest import mock
+        for value, expected in (("", True), ("on", True), ("off", False), (" OFF ", False)):
+            with mock.patch.dict("os.environ", {"CODEX_REVIEW": value}):
+                self.assertEqual(codex_status.enabled(), expected, value)
+
+    def test_unset_means_enabled(self):
+        from unittest import mock
+        with mock.patch.dict("os.environ", {}, clear=True):
+            self.assertTrue(codex_status.enabled())
+
+
+class AutoMergeSwitchTests(unittest.TestCase):
+    def test_turned_off_counts_as_reviewed(self):
+        from unittest import mock
+        spec = importlib.util.spec_from_file_location("auto_merge", SCRIPTS / "auto-merge.py")
+        auto_merge = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(auto_merge)
+        with mock.patch.dict("os.environ", {"CODEX_REVIEW": "off"}):
+            self.assertEqual(auto_merge.codex_review(None, "o/r", {"head": {"sha": HEAD}, "number": 1}), ("success", codex_status.OFF))
+
+
 class DecideTests(unittest.TestCase):
     def test_green_when_head_has_no_findings(self):
         self.assertEqual(codex_status.decide(HEAD, [state(HEAD, False)])[0], "success")
