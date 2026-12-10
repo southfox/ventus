@@ -27,7 +27,15 @@ It needs the repository secret `FIREBASE_SERVICE_ACCOUNT_VENTUS_52C5B` (a Fireba
    firebase projects:create ventus-weather --display-name Ventus
    ```
 
-3. Deploy the site:
+3. Point the deploy targets at that project's Hosting sites. `.firebaserc` sets them only for `ventus-52c5b`; for another project, create a second site for the dev copy and map both:
+
+   ```sh
+   firebase hosting:sites:create ventus-weather-dev --project ventus-weather
+   firebase target:apply hosting live ventus-weather --project ventus-weather
+   firebase target:apply hosting dev ventus-weather-dev --project ventus-weather
+   ```
+
+4. Deploy the site:
 
    ```sh
    firebase deploy --only hosting:live --project ventus-weather
