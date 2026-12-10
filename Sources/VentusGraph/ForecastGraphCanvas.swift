@@ -19,6 +19,10 @@ public struct ForecastGraphCanvas: View {
     public let temperatureToCelsius: @Sendable (Double) -> Double
     public let waveUnitLabel: String
     public let timeZone: TimeZone
+    private let samples: [ForecastGraphPoint]
+    private let events: [ForecastGraphPoint]
+    private let startDate: Date
+    private let endDate: Date
 
     @Environment(\.colorScheme) private var colorScheme
 #if os(iOS) || os(visionOS)
@@ -28,6 +32,7 @@ public struct ForecastGraphCanvas: View {
     @State private var didScrollToSelection = false
     @State private var showsInspector = false
     @State private var scrollOffset: CGFloat = 0
+    @State private var scrollTracker = ForecastGraphScrollTracker()
     @State private var viewportWidth: CGFloat = 0
     @AppStorage("graph.hiddenLayers") private var hiddenLayersRaw = ""
 
@@ -44,6 +49,11 @@ public struct ForecastGraphCanvas: View {
         timeZone: TimeZone = .autoupdatingCurrent
     ) {
         self.points = points
+        let samples = points.filter { !$0.isAstronomyEvent }
+        self.samples = samples
+        self.events = points.filter(\.isAstronomyEvent)
+        self.startDate = samples.first?.date ?? .now
+        self.endDate = samples.last?.date ?? .now
         _selectedID = selectedID
         self.windUnitLabel = windUnitLabel
         self.windToKnots = windToKnots
@@ -77,10 +87,6 @@ public struct ForecastGraphCanvas: View {
     static let hourWidth: CGFloat = 16
     static let horizontalInset: CGFloat = 14
 
-    private var samples: [ForecastGraphPoint] { points.filter { !$0.isAstronomyEvent } }
-    private var events: [ForecastGraphPoint] { points.filter(\.isAstronomyEvent) }
-    private var startDate: Date { samples.first?.date ?? .now }
-    private var endDate: Date { samples.last?.date ?? .now }
     private var hourSpan: Double { max(endDate.timeIntervalSince(startDate) / 3_600, 1) }
     private var width: CGFloat { Self.horizontalInset * 2 + CGFloat(hourSpan) * Self.hourWidth }
     private var hasWaveData: Bool {
@@ -123,7 +129,8 @@ public struct ForecastGraphCanvas: View {
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.contentOffset.x
             } action: { _, offset in
-                scrollOffset = offset
+                scrollTracker.offset = offset
+                if showsInspector { scrollOffset = offset }
             }
         }
         .onChange(of: selectedID) { _, _ in
@@ -244,6 +251,7 @@ public struct ForecastGraphCanvas: View {
             return
         }
         selectSample(at: locationX)
+        scrollOffset = scrollTracker.offset
         withAnimation(.snappy(duration: 0.25)) { showsInspector = true }
     }
 
@@ -690,4 +698,8 @@ public struct ForecastGraphCanvas: View {
         let parts = id.split(separator: ":", omittingEmptySubsequences: false).map(String.init)
         return parts.count >= 3 ? parts[1] : nil
     }
+}
+
+final class ForecastGraphScrollTracker {
+    var offset: CGFloat = 0
 }
