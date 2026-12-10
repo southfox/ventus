@@ -23,6 +23,7 @@ enum ForecastConditionIconResolver {
     static let heavyRainTotal = 20.0
     static let heavyRainHour = 8.0
     static let drizzleTotal = 2.0
+    static let drizzleDayTotal = 1.0
     static let snowShareThreshold = 0.2
     static let snowTotalThreshold = 2.0
     static let galeBeaufort = 8
@@ -65,8 +66,10 @@ enum ForecastConditionIconResolver {
             return ForecastConditionIcon(symbolName: isSleet ? "cloud.sleet.fill" : "cloud.snow.fill", showsWindBadge: showsBadge)
         }
 
-        let rainTotal = wetHours.map(\.precipitation).reduce(0, +)
-        if Double(wetHours.count) / count >= rainShareThreshold || rainTotal >= rainTotalThreshold {
+        let liquidHours = hours.filter { $0.precipitation > 0 && !frozen($0) }
+        let rainTotal = liquidHours.map(\.precipitation).reduce(0, +)
+        let isSteadyDrizzle = rainTotal >= drizzleDayTotal && Double(liquidHours.count) / count >= rainShareThreshold
+        if Double(wetHours.count) / count >= rainShareThreshold || rainTotal >= rainTotalThreshold || isSteadyDrizzle {
             let heaviestHour = wetHours.map(\.precipitation).max() ?? 0
             let symbol: String
             if rainTotal >= heavyRainTotal || heaviestHour >= heavyRainHour {

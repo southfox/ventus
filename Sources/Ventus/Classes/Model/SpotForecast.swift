@@ -230,26 +230,26 @@ public extension SpotForecast {
         let symbols = weatherSymbolNames(hour: hour)
 
         if let snowSymbol = symbols.first(where: { $0.contains("snow") || $0.contains("sleet") }) {
-            return Self.widgetDisplaySymbol(snowSymbol)
+            return snowSymbol
         }
         if let rainSymbol = symbols.first(where: {
             $0.contains("rain") || $0.contains("drizzle") || $0.contains("heavyrain")
         }) {
-            return Self.widgetDisplaySymbol(rainSymbol)
+            return rainSymbol
         }
 
         if widgetWindBeaufort(hour: hour) >= SpotForecast.widgetWindOverrideBeaufortThreshold,
            let windSymbol = symbols.first(where: Self.isWindSymbol) {
-            return Self.widgetDisplaySymbol(windSymbol)
+            return windSymbol
         }
 
         // `weatherSymbolNames` intentionally puts strong wind first for views
         // that can present several symbols. A widget has one slot, so choose
         // the sky condition before a merely strong wind symbol.
         if let skySymbol = symbols.first(where: { !Self.isWindSymbol($0) }) {
-            return Self.widgetDisplaySymbol(skySymbol)
+            return skySymbol
         }
-        return Self.widgetDisplaySymbol(symbols.first ?? "sun.max.fill")
+        return symbols.first ?? "sun.max.fill"
     }
 
     /// Choose one icon for a daily widget row from every forecast hour in the
