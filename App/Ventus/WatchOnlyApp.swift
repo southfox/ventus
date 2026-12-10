@@ -10,6 +10,7 @@
 import SwiftUI
 import WatchKit
 import Ventus
+import VentusProviders
 import VentusFirebase
 
 @main
@@ -25,6 +26,11 @@ struct VentusWatchOnlyApp: App {
 
 class WatchExtensionDelegate: NSObject, WKApplicationDelegate {
     let environment = AppEnvironment(analytics: VentusFirebase())
+
+    override init() {
+        VentusProviders.register()
+        super.init()
+    }
 
     func applicationDidFinishLaunching() {
         environment.analytics.configure()

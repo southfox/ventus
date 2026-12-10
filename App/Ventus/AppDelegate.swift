@@ -8,6 +8,7 @@
 
 import Ventus
 import VentusFirebase
+import VentusProviders
 
 #if os(macOS)
 import Cocoa
@@ -16,6 +17,11 @@ import SwiftUI
 @NSApplicationMain
 class AppDelegate: NSObject, NSApplicationDelegate {
     private let environment = AppEnvironment(analytics: VentusFirebase())
+
+    override init() {
+        VentusProviders.register()
+        super.init()
+    }
     private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
@@ -139,6 +145,11 @@ import SwiftUI
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
     let environment = AppEnvironment(analytics: VentusFirebase())
+
+    override init() {
+        VentusProviders.register()
+        super.init()
+    }
 
     func application(
         _ application: UIApplication,

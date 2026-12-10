@@ -145,10 +145,10 @@ jobs:
           languages: swift
           build-mode: manual
 
-      - name: Build the Ventus package
+      - name: Build the app package
         run: |
           set -o pipefail
-          swift build --target Ventus
+          swift build --target VentusProviders
           swift build --target VentusWidgets
 
       - uses: github/codeql-action/analyze@v3

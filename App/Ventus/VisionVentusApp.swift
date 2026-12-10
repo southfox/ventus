@@ -9,6 +9,7 @@
 #if os(visionOS)
 import SwiftUI
 import Ventus
+import VentusProviders
 import VentusFirebase
 
 @main
@@ -17,6 +18,7 @@ struct VisionVentusApp: App {
     private let environment = AppEnvironment(analytics: VentusFirebase())
 
     init() {
+        VentusProviders.register()
         environment.analytics.configure()
         environment.syncRemoteConfig()
     }
