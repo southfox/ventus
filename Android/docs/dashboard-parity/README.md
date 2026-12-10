@@ -2,7 +2,7 @@
 
 The [Android phone capture](android-phone.png) shows the dashboard with a live
 forecast on the Android 35 emulator. Compare its structure with the iOS
-[dashboard reference](https://github.com/southfox/ventus/blob/main/AppStoreAssets/Screenshots/ventus-home-iphone-17-pro-max.png).
+[dashboard reference](https://github.com/forescoop/ventus/blob/main/AppStoreAssets/Screenshots/ventus-home-iphone-17-pro-max.png).
 The screenshots use different locations, times, forecast data and themes, so
 weather values and background colors should not be compared directly.
 

@@ -5,7 +5,7 @@ set -eu
 [ "${CI_XCODEBUILD_EXIT_CODE:-1}" = "0" ] || exit 0
 
 cd "$CI_PRIMARY_REPOSITORY_PATH"
-REPOSITORY="${GITHUB_REPOSITORY:-southfox/ventus}"
+REPOSITORY="${GITHUB_REPOSITORY:-forescoop/ventus}"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' App/Ventus_App-Info.plist)"
 case "${CI_PRODUCT_PLATFORM:-}" in
     iOS) PLATFORM="iOS (with watchOS, App Clip and widgets)" ;;

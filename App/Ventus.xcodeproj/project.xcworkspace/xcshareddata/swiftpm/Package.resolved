@@ -130,7 +130,7 @@
     {
       "identity" : "ventus-core",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/southfox/ventus-core.git",
+      "location" : "https://github.com/forescoop/ventus-core.git",
       "state" : {
         "revision" : "21af511c39ad25a1b3cb0b1b4014ac0eb28ba422",
         "version" : "0.2.0"
@@ -139,7 +139,7 @@
     {
       "identity" : "ventus-openmeteo",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/southfox/ventus-openmeteo.git",
+      "location" : "https://github.com/forescoop/ventus-openmeteo.git",
       "state" : {
         "revision" : "cf5f050228e20b4815aeb7e33048a4bc91eb505b",
         "version" : "0.1.0"

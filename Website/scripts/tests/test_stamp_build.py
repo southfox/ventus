@@ -31,7 +31,7 @@ class StampBuildTests(unittest.TestCase):
             self.assertEqual(len(pages), 5)
             for page in pages:
                 text = page.read_text()
-                self.assertIn(f'href="https://github.com/southfox/ventus/commit/{SHA}">84f0f1a</a>', text)
+                self.assertIn(f'href="https://github.com/forescoop/ventus/commit/{SHA}">84f0f1a</a>', text)
                 self.assertIn('datetime="2026-12-10"', text)
                 self.assertNotIn("—</time>", text)
             self.assertIn(">10 de diciembre de 2026</time>", (public / "es/about/index.html").read_text())
