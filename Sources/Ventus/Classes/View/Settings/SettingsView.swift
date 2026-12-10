@@ -692,7 +692,7 @@ public struct SettingsView: View {
     @ViewBuilder
     private var rainControls: some View {
         Toggle("Show rain model agreement".localized, isOn: $showsRainAgreement)
-        Picker("Rain in the mix".localized, selection: $precipitationMixMode) {
+        Picker("Rain in Ventus Mix".localized, selection: $precipitationMixMode) {
             ForEach(PrecipitationMixMode.allCases) { mode in
                 Text(mode.title.localized).tag(mode)
             }

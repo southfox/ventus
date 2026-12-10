@@ -159,7 +159,7 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
                 .init(symbol: "tablecells", title: "Read the grid", detail: "Hours run across and forecast fields down. The labels stay in place while you scroll through the hours."),
                 .init(symbol: "hand.tap", title: "Select an hour", detail: "Tap a column to select that hour. It is highlighted and shown in Dashboard and Graph."),
                 .init(symbol: "paintpalette", title: "Colors and units", detail: "Stronger colors mean stronger wind, more rain or warmer temperatures. Tap a row label to change its unit."),
-                .init(symbol: "square.stack.3d.up", title: "Compare models", detail: "Use Compare models to show each model's values under the mix, row by row, or Compare all to expand every field at once."),
+                .init(symbol: "square.stack.3d.up", title: "Compare models", detail: "Use Compare models to show each model's values under Ventus Mix, row by row, or Compare all to expand every field at once."),
             ]
         case .graph:
             [
@@ -169,7 +169,7 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
             ]
         case .models:
             [
-                .init(symbol: "cpu", title: "Atmospheric and marine", detail: "Atmospheric models forecast wind and weather; marine models forecast waves. The models offered depend on the location and your account."),
+                .init(symbol: "cpu", title: "Atmospheric and marine", detail: "Atmospheric models forecast wind and weather; marine models forecast waves. The models offered depend on the location."),
                 .init(symbol: "checklist", title: "Choose models", detail: "Tap Forecast models, select tiles, or use Select all or Reset to defaults, then tap Done. Cancel discards the change. The grid's model list has the same reset."),
                 .init(symbol: "circle.hexagongrid", title: "Ventus Mix", detail: "With several models selected, Ventus combines them into one forecast. Each hour is the average of the models with data for that hour, and every model counts the same."),
                 .init(symbol: "exclamationmark.triangle", title: "Agreement isn't certainty", detail: "Models that agree can still be wrong, and a model that disagrees can be right. Compare the models when conditions matter."),
@@ -183,9 +183,9 @@ public enum VentusGuideChapter: String, CaseIterable, Identifiable, Hashable, Se
         case .rain:
             [
                 .init(symbol: "drop", title: "Amounts per hour", detail: "Rain is shown per hour, in millimeters or inches. Models that report three- or six-hour totals are spread evenly over those hours."),
-                .init(symbol: "minus", title: "Missing isn't zero", detail: "Ventus never fills missing rain data with 0: an hour without data simply has no value. Rain below 0.1 mm shows as <0.1."),
-                .init(symbol: "lessthanorequalto", title: "Rain from some models", detail: "When the mix is dry but some models forecast at least 0.1 mm, the grid shows ≤ and the largest of those amounts in grey."),
-                .init(symbol: "slider.horizontal.3", title: "Rain settings", detail: "In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn't a chance of rain. Rain in the mix chooses Median of models or Average of models."),
+                .init(symbol: "minus", title: "No data isn't zero", detail: "Ventus never replaces missing rain data with 0: an hour without data shows no value. Amounts below 0.1 mm show as <0.1."),
+                .init(symbol: "lessthanorequalto", title: "Rain from some models", detail: "When the combined forecast has no rain but some models forecast at least 0.1 mm, the grid shows the largest of those amounts in grey, preceded by ≤."),
+                .init(symbol: "slider.horizontal.3", title: "Rain settings", detail: "In Settings, Show rain model agreement adds the share of models forecasting at least 0.1 mm. It isn't a chance of rain. Rain in Ventus Mix chooses between Median of models and Average of models."),
             ]
         case .settings:
             [

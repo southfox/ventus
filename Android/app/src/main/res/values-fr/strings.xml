@@ -322,7 +322,7 @@
     <string name="help_wind_icon_detail">L\'icône affiche l\'état du ciel (soleil, nuage ou lune) tant que le vent reste calme à modéré. Dès que la valeur la plus élevée entre le vent soutenu et les rafales atteint la force d\'une brise forte (Beaufort 6) ou plus, une icône de vent dédiée prend le relais : du vent pour les brises fortes, une tornade pour les coups de vent, une tempête pour la force de tempête, et un ouragan en haut de l\'échelle.</string>
     <string name="settings_rain">Pluie</string>
     <string name="settings_rain_agreement">Afficher l’accord des modèles sur la pluie</string>
-    <string name="settings_rain_mix">Pluie dans le mélange</string>
+    <string name="settings_rain_mix">Pluie dans Ventus Mix</string>
     <string name="settings_rain_mix_median">Médiane des modèles</string>
     <string name="settings_rain_mix_average">Moyenne des modèles</string>
     <string name="settings_rain_footer">L’accord des modèles sur la pluie est la part des modèles sélectionnés qui prévoient au moins 0,1 mm pendant cette heure. Ce n’est pas une probabilité officielle de pluie. La médiane ignore la pluie prévue par un ou deux modèles seulement ; la moyenne compte chaque modèle autant. ≤ signale une pluie prévue par certains modèles seulement.</string>
@@ -399,7 +399,7 @@
     <string name="guide_grid_3_title">Couleurs et unités</string>
     <string name="guide_grid_3_detail">Des couleurs plus intenses indiquent plus de vent, plus de pluie ou des températures plus élevées. Touchez le libellé d’une ligne pour changer son unité.</string>
     <string name="guide_grid_4_title">Comparer les modèles</string>
-    <string name="guide_grid_4_detail">Utilisez Comparer les modèles pour afficher les valeurs de chaque modèle sous le mélange, ligne par ligne.</string>
+    <string name="guide_grid_4_detail">Utilisez Comparer les modèles pour afficher les valeurs de chaque modèle sous Ventus Mix, ligne par ligne.</string>
     <string name="guide_graph_1_title">Une seule chronologie</string>
     <string name="guide_graph_1_detail">Vent et rafales, nuages, température, pluie et vagues sur une seule chronologie, colorée selon la force du vent.</string>
     <string name="guide_graph_2_title">La légende</string>
@@ -422,12 +422,12 @@
     <string name="guide_overview_3_detail">Le résumé est construit à partir de la même prévision selon des règles fixes. Il n’est pas rédigé par un prévisionniste et n’en sait pas plus que la prévision.</string>
     <string name="guide_rain_1_title">Quantités par heure</string>
     <string name="guide_rain_1_detail">La pluie est affichée par heure, en millimètres ou en pouces. Les modèles qui donnent des cumuls sur trois ou six heures sont répartis également sur ces heures.</string>
-    <string name="guide_rain_2_title">Manquant ne veut pas dire zéro</string>
-    <string name="guide_rain_2_detail">Ventus ne remplace jamais les données de pluie manquantes par 0 : une heure sans données n’a simplement pas de valeur. La pluie inférieure à 0,1 mm s’affiche &lt;0.1.</string>
+    <string name="guide_rain_2_title">Aucune donnée ne veut pas dire zéro</string>
+    <string name="guide_rain_2_detail">Ventus ne remplace jamais par 0 les données de pluie manquantes : une heure sans données n’affiche aucune valeur. Les quantités inférieures à 0,1 mm s’affichent &lt;0.1.</string>
     <string name="guide_rain_3_title">Pluie selon certains modèles</string>
-    <string name="guide_rain_3_detail">Quand le mélange est sec mais que certains modèles prévoient au moins 0,1 mm, la grille affiche ≤ et la plus grande de ces quantités en gris.</string>
+    <string name="guide_rain_3_detail">Quand la prévision combinée ne prévoit pas de pluie mais que certains modèles annoncent au moins 0,1 mm, la grille affiche en gris la plus grande de ces quantités, précédée du symbole ≤.</string>
     <string name="guide_rain_4_title">Réglages de la pluie</string>
-    <string name="guide_rain_4_detail">Dans les réglages, Afficher l’accord des modèles sur la pluie ajoute la part des modèles qui prévoient au moins 0,1 mm. Ce n’est pas une probabilité de pluie. Pluie dans le mélange choisit entre Médiane des modèles et Moyenne des modèles.</string>
+    <string name="guide_rain_4_detail">Dans les réglages, Afficher l’accord des modèles sur la pluie ajoute la part des modèles qui prévoient au moins 0,1 mm. Ce n’est pas une probabilité de pluie. Pluie dans Ventus Mix choisit entre Médiane des modèles et Moyenne des modèles.</string>
     <string name="guide_settings_1_title">Unités</string>
     <string name="guide_settings_1_detail">Changez les unités de température, de vent, de pression, de précipitations, de vagues et d’isotherme zéro depuis leurs libellés dans le tableau de bord et la grille.</string>
     <string name="guide_settings_2_title">Apparence</string>
