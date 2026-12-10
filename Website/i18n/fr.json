@@ -73,7 +73,20 @@
     "Android phones and tablets": "Téléphones et tablettes Android",
     "Android 8.0 or later.": "Android 8.0 ou version ultérieure.",
     "Coming soon to Google Play": "Bientôt sur Google Play",
-    "Wear OS 3 or later. Install it from Google Play on the watch, or from the phone listing.": "Wear OS 3 ou version ultérieure. Installez-la depuis Google Play sur la montre ou depuis la fiche du téléphone."
+    "Wear OS 3 or later. Install it from Google Play on the watch, or from the phone listing.": "Wear OS 3 ou version ultérieure. Installez-la depuis Google Play sur la montre ou depuis la fiche du téléphone.",
+    ", or visit": ", ou consultez",
+    ", which serves models from national weather services and other providers. Its data is licensed under CC BY 4.0.": ", qui fournit des modèles de services météorologiques nationaux et d’autres fournisseurs. Ses données sont sous licence CC BY 4.0.",
+    "About": "À propos",
+    "About Ventus": "À propos de Ventus",
+    "Forecast data": "Données de prévision",
+    "Forecasts, wave data and place search come from": "Les prévisions, les données de vagues et la recherche de lieux proviennent de",
+    "Last update:": "Dernière mise à jour :",
+    "Open source": "Open source",
+    "The Ventus source code is published on": "Le code source de Ventus est publié sur",
+    "Ventus is an independent app made in Patagonia, Argentina. It runs on iPhone, iPad, Mac and Apple Watch. See": "Ventus est une app indépendante conçue en Patagonie, en Argentine. Elle fonctionne sur iPhone, iPad, Mac et Apple Watch. Voir",
+    "Ventus shows wind, gusts, waves and weather for any place in the world, and combines several forecast models into one clear forecast.": "Ventus affiche le vent, les rafales, les vagues et la météo pour n’importe quel lieu du monde, et combine plusieurs modèles de prévision en une prévision claire.",
+    "Who makes it": "Qui la fait",
+    "under the MIT license. The license covers the Ventus software only, not weather data or third-party trademarks.": "sous licence MIT. La licence couvre uniquement le logiciel Ventus, pas les données météo ni les marques de tiers."
   },
   "regions": {
     "Africa": "Afrique",

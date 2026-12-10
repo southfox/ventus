@@ -73,7 +73,20 @@
     "Android phones and tablets": "Android-Smartphones und -Tablets",
     "Android 8.0 or later.": "Android 8.0 oder neuer.",
     "Coming soon to Google Play": "Bald bei Google Play",
-    "Wear OS 3 or later. Install it from Google Play on the watch, or from the phone listing.": "Wear OS 3 oder neuer. Installiere sie über Google Play auf der Uhr oder über den Eintrag auf dem Smartphone."
+    "Wear OS 3 or later. Install it from Google Play on the watch, or from the phone listing.": "Wear OS 3 oder neuer. Installiere sie über Google Play auf der Uhr oder über den Eintrag auf dem Smartphone.",
+    ", or visit": ", oder besuche",
+    ", which serves models from national weather services and other providers. Its data is licensed under CC BY 4.0.": ", das Modelle nationaler Wetterdienste und anderer Anbieter bereitstellt. Seine Daten stehen unter der Lizenz CC BY 4.0.",
+    "About": "Über Ventus",
+    "About Ventus": "Über Ventus",
+    "Forecast data": "Vorhersagedaten",
+    "Forecasts, wave data and place search come from": "Vorhersagen, Wellendaten und die Ortssuche stammen von",
+    "Last update:": "Letzte Aktualisierung:",
+    "Open source": "Open Source",
+    "The Ventus source code is published on": "Der Quellcode von Ventus ist veröffentlicht auf",
+    "Ventus is an independent app made in Patagonia, Argentina. It runs on iPhone, iPad, Mac and Apple Watch. See": "Ventus ist eine unabhängige App aus Patagonien, Argentinien. Sie läuft auf iPhone, iPad, Mac und Apple Watch. Hier steht,",
+    "Ventus shows wind, gusts, waves and weather for any place in the world, and combines several forecast models into one clear forecast.": "Ventus zeigt Wind, Böen, Wellen und Wetter für jeden Ort der Welt und kombiniert mehrere Vorhersagemodelle zu einer klaren Vorhersage.",
+    "Who makes it": "Wer sie macht",
+    "under the MIT license. The license covers the Ventus software only, not weather data or third-party trademarks.": "unter der MIT-Lizenz. Die Lizenz gilt nur für die Ventus-Software, nicht für Wetterdaten oder Marken Dritter."
   },
   "regions": {
     "Africa": "Afrika",
