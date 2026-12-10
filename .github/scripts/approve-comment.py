@@ -1,6 +1,8 @@
 import argparse
 import importlib.util
 import os
+import sys
+import urllib.error
 from pathlib import Path
 
 COMMANDS = {"/approve", "👍", ":+1:", ":thumbsup:"}
@@ -44,16 +46,28 @@ def main():
             approved = False
             print(f"#{args.pr}: not open, nothing to approve")
         else:
-            api.request("POST", f"/repos/{args.repo}/pulls/{args.pr}/reviews", {
-                "commit_id": pull["head"]["sha"],
-                "event": "APPROVE",
-                "body": f"Approved by the repository owner's comment ({args.login}).",
-            })
+            try:
+                api.request("POST", f"/repos/{args.repo}/pulls/{args.pr}/reviews", {
+                    "commit_id": pull["head"]["sha"],
+                    "event": "APPROVE",
+                    "body": f"Approved by the repository owner's comment ({args.login}).",
+                })
+            except urllib.error.HTTPError as error:
+                print(
+                    f"::error title=Approve by comment::GitHub refused the approval ({error.code}). "
+                    "Turn on Settings → Actions → General → \"Allow GitHub Actions to create and approve pull requests\"."
+                )
+                write_output(False)
+                sys.exit(1)
             api.request("POST", f"/repos/{args.repo}/issues/comments/{args.comment_id}/reactions", {"content": "+1"})
             print(f"#{args.pr}: approved at {pull['head']['sha'][:7]}")
     else:
         print(f"#{args.pr}: comment is not an approval from the owner")
 
+    write_output(approved)
+
+
+def write_output(approved):
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
         with open(output, "a") as handle:
