@@ -20,15 +20,6 @@
       }
     },
     {
-      "identity" : "astronomykit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/heirloomlogic/AstronomyKit.git",
-      "state" : {
-        "revision" : "aa94f880dfdda22bb8270234504ce9b2f8b1478f",
-        "version" : "1.1.0+upstream-2.1.19"
-      }
-    },
-    {
       "identity" : "firebase-ios-sdk",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/firebase/firebase-ios-sdk.git",
@@ -141,8 +132,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/southfox/ventus-core.git",
       "state" : {
-        "revision" : "a50d24d08ecc9cf0e49214c73c7bcd700f927311",
-        "version" : "0.1.1"
+        "revision" : "21af511c39ad25a1b3cb0b1b4014ac0eb28ba422",
+        "version" : "0.2.0"
       }
     },
     {
