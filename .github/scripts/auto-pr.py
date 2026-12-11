@@ -301,8 +301,12 @@ def open_command(args):
         number = None
     if existing:
         pull = existing[0]
-        body = refresh(pull.get("body") or "", number, issue, messages, files)
-        if body != (pull.get("body") or ""):
+        current = pull.get("body") or ""
+        if "<!-- ventus:auto-pr:summary -->" in current:
+            body = refresh(current, number, issue, messages, files)
+        else:
+            body = render(current, number, issue, messages, files)
+        if body != current:
             api.request("PATCH", f"/repos/{args.repo}/pulls/{pull['number']}", {"body": body})
             print(f"#{pull['number']}: generated sections updated")
         else:

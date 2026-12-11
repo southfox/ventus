@@ -130,6 +130,48 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(auto_pr.refresh("Hand written", 190, ISSUE, MESSAGES, FILES), "Hand written")
 
 
+class FakeApi:
+    def __init__(self, pulls):
+        self.pulls = pulls
+        self.patched = None
+
+    def request(self, method, path, data=None):
+        if method == "GET" and "/pulls?" in path:
+            return self.pulls
+        if method == "GET" and "/compare/" in path:
+            return {"ahead_by": 1, "commits": [{"commit": {"message": m}} for m in MESSAGES], "files": FILES}
+        if method == "GET" and "/issues/" in path:
+            return ISSUE
+        if method == "PATCH":
+            self.patched = data["body"]
+            return {}
+        raise AssertionError(f"unexpected {method} {path}")
+
+
+class OpenCommandTests(unittest.TestCase):
+    def run_open(self, pulls):
+        api = FakeApi(pulls)
+        original = auto_pr.helpers
+        auto_pr.helpers = lambda: api
+        try:
+            args = type("Args", (), {"repo": "forescoop/ventus", "branch": "190_widget-reopen", "base": "dev", "head_message": "", "fallback_token": False})
+            auto_pr.open_command(args)
+        finally:
+            auto_pr.helpers = original
+        return api
+
+    def test_fills_a_pull_request_opened_from_the_website(self):
+        api = self.run_open([{"number": 7, "body": "Reopen the window\n" + TEMPLATE}])
+        self.assertIn("<!-- ventus:auto-pr:summary -->", api.patched)
+        self.assertIn("Part of #190", api.patched)
+        self.assertIn("- [x] macOS", api.patched)
+
+    def test_refreshes_a_generated_pull_request(self):
+        body = auto_pr.render(TEMPLATE, 190, ISSUE, MESSAGES[:1], FILES[:1])
+        api = self.run_open([{"number": 7, "body": body}])
+        self.assertIn("- Keep the window after closing", api.patched)
+
+
 class TestingBlockTests(unittest.TestCase):
     def test_marks_ci_results(self):
         block = auto_pr.testing_block({
