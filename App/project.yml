@@ -1,0 +1,280 @@
+---
+name: Ventus
+include:
+- path: xcodegen/common.yml
+  relativePaths: true
+settings:
+  configs:
+    Debug:
+      VENTUS_BUNDLE_ID_PREFIX: org.forescoop.iOSnowatch
+      VENTUS_DISPLAY_NAME: Ventus
+      VENTUS_APP_DIR: "$(SRCROOT)"
+      VENTUS_APP_ICON: AppIcon
+      VENTUS_IOS_ENTITLEMENTS: "$(VENTUS_APP_DIR)/Ventus_App.entitlements"
+    Release:
+      VENTUS_BUNDLE_ID_PREFIX: org.forescoop.iOSnowatch
+      VENTUS_DISPLAY_NAME: Ventus
+      VENTUS_APP_DIR: "$(SRCROOT)"
+      VENTUS_APP_ICON: AppIcon
+      VENTUS_IOS_ENTITLEMENTS: "$(VENTUS_APP_DIR)/Ventus_App.entitlements"
+targets:
+  VentusClip:
+    type: application.on-demand-install-capable
+    platform: iOS
+    sources:
+    - path: VentusClip/VentusClipApp.swift
+    - path: Ventus/Images.xcassets
+      buildPhase: resources
+    - path: Localizable.xcstrings
+      buildPhase: resources
+    - path: Privacy/Clip/PrivacyInfo.xcprivacy
+      buildPhase: resources
+    - path: Localization/en.lproj/InfoPlist.strings
+      buildPhase: resources
+    - path: Localization/de.lproj/InfoPlist.strings
+      buildPhase: resources
+    - path: Localization/es.lproj/InfoPlist.strings
+      buildPhase: resources
+    - path: Localization/fr.lproj/InfoPlist.strings
+      buildPhase: resources
+    - path: Localization/pt-BR.lproj/InfoPlist.strings
+      buildPhase: resources
+    settings:
+      configs:
+        Debug:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+          CODE_SIGN_ENTITLEMENTS: "$(VENTUS_APP_DIR)/VentusClip/VentusClip.entitlements"
+          CURRENT_PROJECT_VERSION: '65'
+          INFOPLIST_FILE: "$(VENTUS_APP_DIR)/VentusClip/Info.plist"
+          IPHONEOS_DEPLOYMENT_TARGET: '26.0'
+          LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          MARKETING_VERSION: 1.2.0
+          PRODUCT_BUNDLE_IDENTIFIER: "$(VENTUS_BUNDLE_ID_PREFIX).Clip"
+          PRODUCT_NAME: "$(TARGET_NAME)"
+          SDKROOT: iphoneos
+          SUPPORTED_PLATFORMS: iphoneos iphonesimulator
+          SWIFT_VERSION: '5.0'
+          TARGETED_DEVICE_FAMILY: '1,2'
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+          CODE_SIGN_ENTITLEMENTS: "$(VENTUS_APP_DIR)/VentusClip/VentusClip.entitlements"
+          CURRENT_PROJECT_VERSION: '65'
+          INFOPLIST_FILE: "$(VENTUS_APP_DIR)/VentusClip/Info.plist"
+          IPHONEOS_DEPLOYMENT_TARGET: '26.0'
+          LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          MARKETING_VERSION: 1.2.0
+          PRODUCT_BUNDLE_IDENTIFIER: "$(VENTUS_BUNDLE_ID_PREFIX).Clip"
+          PRODUCT_NAME: "$(TARGET_NAME)"
+          SDKROOT: iphoneos
+          SUPPORTED_PLATFORMS: iphoneos iphonesimulator
+          SWIFT_VERSION: '5.0'
+          TARGETED_DEVICE_FAMILY: '1,2'
+          CODE_SIGN_IDENTITY[sdk=iphoneos*]: iPhone Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=iphoneos*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER: ''
+          PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]: Ventus Clip App Store
+    dependencies:
+    - package: VentusCore
+      product: Ventus
+    - package: VentusPackage
+      product: VentusProviders
+  VentusIOS:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER: ''
+        Release:
+          CODE_SIGN_IDENTITY[sdk=iphoneos*]: iPhone Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=iphoneos*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER: ''
+          PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]: Ventus iOS App Store
+    dependencies:
+    - target: VentusClip
+  VentusVisionOS:
+    settings:
+      configs:
+        Debug:
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_IDENTITY[sdk=xros*]: Apple Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          DEVELOPMENT_TEAM[sdk=xros*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER[sdk=xros*]: Ventus iOS App Store
+  VentusWatchOnly:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_IDENTITY[sdk=watchos*]: iPhone Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=watchos*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER: ''
+          PROVISIONING_PROFILE_SPECIFIER[sdk=watchos*]: Ventus Watch App Store
+  VentusWatchWidgets:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_IDENTITY[sdk=watchos*]: iPhone Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=watchos*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER: ''
+          PROVISIONING_PROFILE_SPECIFIER[sdk=watchos*]: Ventus Watch Widgets App Store
+  VentusIOSWidgets:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_IDENTITY[sdk=iphoneos*]: iPhone Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=iphoneos*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER: ''
+          PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]: Ventus iOS Widgets App Store
+  VentusMacWidgets:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_IDENTITY: Apple Development
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER: Ventus Mac Widgets Development
+        Release:
+          CODE_SIGN_IDENTITY[sdk=macosx*]: Apple Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          DEVELOPMENT_TEAM[sdk=macosx*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]: Ventus Mac Widgets App Store
+  VentusMacOS:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_IDENTITY: Apple Development
+          CODE_SIGN_IDENTITY[sdk=macosx*]: Apple Development
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER: ''
+        Release:
+          CODE_SIGN_IDENTITY[sdk=macosx*]: Apple Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          DEVELOPMENT_TEAM[sdk=macosx*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]: Ventus Mac App Store
+  VentusTVOS:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_IDENTITY[sdk=appletvos*]: Apple Distribution
+          CODE_SIGN_STYLE: Manual
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          DEVELOPMENT_TEAM[sdk=appletvos*]: 27XTSJS68A
+          PROVISIONING_PROFILE_SPECIFIER[sdk=appletvos*]: Ventus tvOS App Store
+schemes:
+  VentusIOS:
+    build:
+      targets:
+        VentusIOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusMacOS:
+    build:
+      targets:
+        VentusMacOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusTVOS:
+    build:
+      targets:
+        VentusTVOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusVisionOS:
+    build:
+      targets:
+        VentusVisionOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusWatchOnly:
+    build:
+      targets:
+        VentusWatchOnly: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusClip:
+    build:
+      targets:
+        VentusClip: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

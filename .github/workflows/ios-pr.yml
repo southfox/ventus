@@ -100,6 +100,9 @@ jobs:
           key: spm-app-${{ runner.os }}-${{ hashFiles('App/Ventus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
           restore-keys: spm-app-${{ runner.os }}-
 
+      - name: Generate Xcode projects
+        run: App/Scripts/generate-projects.sh
+
       - name: Build ${{ matrix.scheme }}
         env:
           SCHEME: ${{ matrix.scheme }}
