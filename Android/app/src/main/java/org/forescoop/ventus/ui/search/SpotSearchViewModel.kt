@@ -211,7 +211,7 @@ class SpotSearchViewModel(
         spotNames[id]?.let { return it }
         val city = ForecastLocations.city(id) ?: return null
         coordinates[id] = city.latitude to city.longitude
-        return SearchSpot(id, city.name, city.region).also { spotNames[id] = it }
+        return SearchSpot(id, city.name, city.localizedRegion).also { spotNames[id] = it }
     }
 
     private fun updateSaved(locations: List<SavedLocation>) {

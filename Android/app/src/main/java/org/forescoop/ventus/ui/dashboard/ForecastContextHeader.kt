@@ -197,12 +197,11 @@ private fun HeaderAction(
 }
 
 internal fun headerSubtitle(spotForecast: SpotForecast): String {
-    if (spotForecast.isCoordinateLocation) {
-        return listOf(spotForecast.coordinateText, spotForecast.altitude.takeIf { it != 0 }?.let { "$it m" })
-            .filterNotNull()
-            .joinToString(" · ")
-    }
-    return listOfNotNull(spotForecast.countryName?.takeIf { it.isNotBlank() }).joinToString(" · ")
+    spotForecast.countryName?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+    if (!spotForecast.isCoordinateLocation) return ""
+    return listOf(spotForecast.coordinateText, spotForecast.altitude.takeIf { it != 0 }?.let { "$it m" })
+        .filterNotNull()
+        .joinToString(" · ")
 }
 
 private fun localTimeZoneName(spotForecast: SpotForecast): String? {

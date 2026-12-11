@@ -31,7 +31,7 @@ object ForecastSelection {
             runCatching { gson.fromJson(raw, Array<SavedLocation>::class.java).toList() }.getOrNull()
         }.orEmpty().firstOrNull { it.spotId == spotId && it.latitude != null && it.longitude != null }
         if (saved != null) return SelectedPlace(saved.latitude!!, saved.longitude!!, saved.name, saved.placeDescription, spotId)
-        return ForecastLocations.city(spotId)?.let { SelectedPlace(it.latitude, it.longitude, it.name, it.region, spotId) }
+        return ForecastLocations.city(spotId)?.let { SelectedPlace(it.latitude, it.longitude, it.name, it.localizedRegion, spotId) }
     }
 
     suspend fun knownSpotId(store: PreferenceStore, spotId: String?): String =

@@ -89,7 +89,7 @@ object WearForecastSource {
             ?: city?.let { it.latitude to it.longitude }
             ?: throw ForecastUnavailableException("No coordinates for $spotId")
         val name = city?.name ?: WearStore(context).spots.firstOrNull { it.id == spotId }?.name?.takeIf { it.isNotBlank() }
-        provider.forecast(ForecastLocation(latitude, longitude, name, country = city?.region, spotId = spotId), provider.defaultModelIds).withMix()
+        provider.forecast(ForecastLocation(latitude, longitude, name, country = city?.localizedRegion, spotId = spotId), provider.defaultModelIds).withMix()
     }
 
     fun clear(context: Context) {

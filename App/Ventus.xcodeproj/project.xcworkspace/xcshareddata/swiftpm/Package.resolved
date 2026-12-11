@@ -132,8 +132,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/forescoop/ventus-core.git",
       "state" : {
-        "revision" : "21af511c39ad25a1b3cb0b1b4014ac0eb28ba422",
-        "version" : "0.2.0"
+        "revision" : "a4e67a0912e2c121233a0785839942273494c5f9",
+        "version" : "0.3.0"
       }
     },
     {
