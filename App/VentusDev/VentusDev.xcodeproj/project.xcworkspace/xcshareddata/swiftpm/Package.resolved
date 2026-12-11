@@ -150,8 +150,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/forescoop/ventus-windguru.git",
       "state" : {
-        "revision" : "8886954afe6c7fb81d72e854e9690d1f3abd505e",
-        "version" : "0.1.1"
+        "revision" : "c57345c9eaabc0486d25bacaadf6c8e092b33dbf",
+        "version" : "0.2.0"
       }
     }
   ],
