@@ -10,6 +10,9 @@
 import SwiftUI
 import Ventus
 import VentusProviders
+#if DEBUG && canImport(VentusWindguru)
+import VentusWindguru
+#endif
 import VentusFirebase
 
 @main
@@ -19,6 +22,9 @@ struct VisionVentusApp: App {
 
     init() {
         VentusProviders.register()
+#if DEBUG && canImport(VentusWindguru)
+        ForecastProviderRegistry.registerDevelopmentProvider(WindguruForecastService.option)
+#endif
         environment.analytics.configure()
         environment.syncRemoteConfig()
     }

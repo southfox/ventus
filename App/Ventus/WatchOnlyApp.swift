@@ -11,6 +11,9 @@ import SwiftUI
 import WatchKit
 import Ventus
 import VentusProviders
+#if DEBUG && canImport(VentusWindguru)
+import VentusWindguru
+#endif
 import VentusFirebase
 
 @main
@@ -29,6 +32,9 @@ class WatchExtensionDelegate: NSObject, WKApplicationDelegate {
 
     override init() {
         VentusProviders.register()
+#if DEBUG && canImport(VentusWindguru)
+        ForecastProviderRegistry.registerDevelopmentProvider(WindguruForecastService.option)
+#endif
         super.init()
     }
 

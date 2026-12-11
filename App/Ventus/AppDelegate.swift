@@ -9,6 +9,9 @@
 import Ventus
 import VentusFirebase
 import VentusProviders
+#if DEBUG && canImport(VentusWindguru)
+import VentusWindguru
+#endif
 
 #if os(macOS)
 import Cocoa
@@ -20,6 +23,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     override init() {
         VentusProviders.register()
+#if DEBUG && canImport(VentusWindguru)
+        ForecastProviderRegistry.registerDevelopmentProvider(WindguruForecastService.option)
+#endif
         super.init()
     }
     private var window: NSWindow?
@@ -148,6 +154,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     override init() {
         VentusProviders.register()
+#if DEBUG && canImport(VentusWindguru)
+        ForecastProviderRegistry.registerDevelopmentProvider(WindguruForecastService.option)
+#endif
         super.init()
     }
 
