@@ -66,6 +66,32 @@ jobs:
       - name: Run script tests
         run: python3 -m unittest discover -s .github/scripts/tests -v
 
+  projects:
+    name: Xcode projects
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
+    runs-on: macos-26
+    timeout-minutes: 10
+    env:
+      XCODEGEN_VERSION: 2.49.0
+      XCODEGEN_SHA256: ae5598b33a19ad1e23e775d6648f97375c3529c970905f489358a21055b65e53
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: |
+          curl -sSL -o "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Projects match App/project.yml and App/VentusDev/project.yml
+        run: |
+          (cd App && xcodegen generate --spec project.yml --quiet)
+          (cd App/VentusDev && xcodegen generate --spec project.yml --quiet)
+          if ! git diff --exit-code --stat -- App/Ventus.xcodeproj App/VentusDev/VentusDev.xcodeproj; then
+            echo "::error title=Xcode projects::The committed projects differ from the XcodeGen spec. Run 'xcodegen generate' in App/ and App/VentusDev/ and commit the result."
+            exit 1
+          fi
+
   android:
     name: Android
     needs: changes
@@ -118,7 +144,7 @@ jobs:
 
   result:
     name: Result
-    needs: [changes, test, scripts, build, android]
+    needs: [changes, test, scripts, projects, build, android]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     outputs:

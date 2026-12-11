@@ -3,587 +3,527 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 60;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0949AC9EFF8D106CBABCEB3D /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = B5B9F3AB2071D8F34E9BC07B /* VentusWindguru */; };
-		2718F6420ABE880BEC3A0AF0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5BEB4163513E7BCDE4C014A0 /* PrivacyInfo.xcprivacy */; };
-		4A9161EB60FBCF3300EE99DB /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 70ECD6CAE3C049433A117F7B /* InfoPlist.strings */; };
-		574D750E4894A7F2CA56D286 /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = 9B00BE4B6851F3C83DB8A10E /* VentusProviders */; };
-		6E86215FF207A20B1CC4A982 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E3C7C058E4CBAFACCE70037C /* PrivacyInfo.xcprivacy */; };
-		6F6676D0656E396368EB1411 /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = 7B8E607505D9FC804B118844 /* VentusProviders */; };
-		701CB5F0B221FC177A36A322 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
-		7343110DACB1666706E00938 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
-		82E7E0F626ABE555240170EB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */; };
-		864D331DB35973DF8C57E32E /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = 3B42E6472AFD416E9D475BA0 /* VentusWindguru */; };
-		980E864B3040D6CB00F05C31 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = F90000000000000000000003 /* VentusFirebase */; };
-		980E864C3040D6CB00F05C31 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = F90000000000000000000005 /* VentusFirebase */; };
-		980E864D3040D6CB00F05C31 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = F90000000000000000000004 /* VentusFirebase */; };
-		980E864E3040D6CB00F05C31 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = F90000000000000000000001 /* VentusFirebase */; };
-		980E864F3040D6CB00F05C31 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = F90000000000000000000002 /* VentusFirebase */; };
-		98688A0B22D5936700A09AD0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 98688A0A22D5936700A09AD0 /* Assets.xcassets */; };
-		98688A0E22D5936700A09AD0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 98688A0C22D5936700A09AD0 /* Main.storyboard */; };
-		98688A1422D5938500A09AD0 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
-		987A6DCF22D595D400662010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 987A6DCE22D595D400662010 /* Assets.xcassets */; };
-		98DC785522D5963C00F72DBA /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
-		9A51D669D03BE4782DB9BD4D /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = DBA71DA6F0542211DC324FE3 /* VentusWindguru */; };
-		9C66739BBC3BFC5E50182D6E /* VentusWatchOnly.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000011 /* VentusWatchOnly.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		A00100000000000000000007 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
-		A00100000000000000000009 /* VentusLaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDE1AFB9204008FA782 /* VentusLaunchScreen.xib */; };
-		A0010000000000000000000A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
-		A0010000000000000000000B /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = A0010000000000000000000C /* Ventus */; };
-		A35C5D77FE2D21AE2DDB6445 /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = AA17269C3AEFB11B9D47262E /* VentusProviders */; };
-		A5BC26C6F04CB4BDF60051BC /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = 978B598ED2EAE84B07B081B0 /* VentusProviders */; };
-		A70066C4F4975CB32952FB76 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */; };
-		A8769D6D09B7B1CB303D6268 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5BEB4163513E7BCDE4C014A0 /* PrivacyInfo.xcprivacy */; };
-		AA0100000000000000000001 /* WatchOnlyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000012 /* WatchOnlyApp.swift */; };
-		AA0100000000000000000002 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = AA0100000000000000000009 /* Ventus */; };
-		B00100000000000000000007 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
-		B0010000000000000000000A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
-		B0010000000000000000000B /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = B0010000000000000000000C /* Ventus */; };
-		C0DE00000000000000000014 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE00000000000000000004 /* Ventus */; };
-		C0DE00000000000000000015 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE00000000000000000005 /* Ventus */; };
-		C0DE00000000000000000102 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
-		C0DE00000000000000000103 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
-		C0DE00000000000000000104 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
-		C0DE00000000000000000105 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
-		C0DE00000000000000000106 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
-		C26F5375EA870397CE51E91F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000100 /* Localizable.xcstrings */; };
-		D00100000000000000000001 /* VentusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00100000000000000000002 /* VentusWidgetBundle.swift */; };
-		D00100000000000000000003 /* VentusWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = D00100000000000000000004 /* VentusWidgets */; };
-		D00100000000000000000005 /* VentusWatchWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = D00100000000000000000006 /* VentusWatchWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		D5C342812FCFB111DE02DD2A /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = 42E165ED31174880B7AB4869 /* VentusWindguru */; };
-		DF99334F2432BD7C57AD1DC6 /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = DABD564D6C2A4A644FCB30DB /* VentusProviders */; };
-		E00100000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E00100000000000000000002 /* Assets.xcassets */; };
-		E10100000000000000000001 /* VentusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00100000000000000000002 /* VentusWidgetBundle.swift */; };
-		E10100000000000000000002 /* VentusWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = E1010000000000000000000A /* VentusWidgets */; };
-		E10100000000000000000003 /* VentusIOSWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = E10100000000000000000004 /* VentusIOSWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		E8E1C5680CA53F099BAF39D8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */; };
-		EE40FBEFC3CE2FE48B937DDE /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = 465D29D7FD0FB1C1B99EC6A3 /* VentusWindguru */; };
-		F00100000000000000000001 /* VisionVentusApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100000000000000000003 /* VisionVentusApp.swift */; };
-		F10100000000000000000001 /* VentusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00100000000000000000002 /* VentusWidgetBundle.swift */; };
-		F10100000000000000000002 /* VentusWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = F1010000000000000000000A /* VentusWidgets */; };
-		F10100000000000000000003 /* VentusMacWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F10100000000000000000004 /* VentusMacWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		F279442E52A9C4D2E7456EC8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3DCE1FF91550683F1678E91F /* Assets.xcassets */; };
-		F6B6F343774891C1BD50CD0D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 70ECD6CAE3C049433A117F7B /* InfoPlist.strings */; };
-		FB0100000000000000000002 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FB0100000000000000000001 /* GoogleService-Info.plist */; };
-		FB0200000000000000000002 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FB0200000000000000000001 /* GoogleService-Info.plist */; };
-		FB0300000000000000000002 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FB0300000000000000000001 /* GoogleService-Info.plist */; };
-		FB0400000000000000000002 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FB0400000000000000000001 /* GoogleService-Info.plist */; };
+		0207B8F25C87E328A6701CA0 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 574D8CCD5D2B7C5FE9FC63DA /* InfoPlist.strings */; };
+		11536CB527E648FECD0506B1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E2053CA16584B828BAF3209 /* AppDelegate.swift */; };
+		1414FACB790EF542122A6CA4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */; };
+		1CAE662F1C04358C12943A36 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E2064D0275D97E9ADE5574EB /* InfoPlist.strings */; };
+		1D1BEA96EB36214CDE40CCC3 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = A0D7A06620E43C487283E26E /* VentusFirebase */; };
+		1E3D45A3675ED90657019FF9 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = C2EB1AFD6B453A7102C018B3 /* VentusFirebase */; };
+		2429496B225C53D02AAE08B2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1731F6F594568D64B382FD2 /* PrivacyInfo.xcprivacy */; };
+		262C20B87403D3DFC9DDDD4B /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E2064D0275D97E9ADE5574EB /* InfoPlist.strings */; };
+		298C192B46A0B069FBFF881A /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = E24AF1273DE229F62484D1D6 /* VentusProviders */; };
+		2A3F29D17441455B6B369176 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A97D7382C583DA5B4512454F /* InfoPlist.strings */; };
+		2CEF477AA7A21F0726DDE889 /* VentusWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = 21270659A8966E1E59530CA5 /* VentusWidgets */; };
+		2CFFA87FE6D5AE0A573CCCC2 /* VentusMacWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C7FB688FD23E0D4EF467C32A /* VentusMacWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		347FBACCE6403F695CC53D3D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1731F6F594568D64B382FD2 /* PrivacyInfo.xcprivacy */; };
+		36EC457D403BF60D62F469B2 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = D158F51FC856EAB885206E7B /* VentusFirebase */; };
+		3714815FC8D753C3A701F784 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F183329B612A09B0A3E51E2B /* Assets.xcassets */; };
+		398F264794C339A9BB337430 /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = 27C7B0B8F6E21D165F433EF6 /* VentusWindguru */; };
+		411A4B2479151E78B84B66C8 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = 97220BB7FD73A62121E1D2EA /* Ventus */; };
+		4130D316F69BA22956D1C399 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = CD44E7C0317C3B7DDECFAE98 /* Ventus */; };
+		448C36A323FEE6F3205CC717 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = 4FC965013200B80E3D6C8B50 /* Ventus */; };
+		4CF71B854A7659FDDA0EAC81 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = A1E0B368B38D3C7395C7FB80 /* GoogleService-Info.plist */; };
+		4EE70008FC056C99B53D0984 /* VentusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193C6B0A445FE7B40CA703CE /* VentusWidgetBundle.swift */; };
+		5312CBEA8F6A3EFB0E9559B0 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = 8A3092F379387EAA6C69A869 /* Ventus */; };
+		5C7300057C73195A342999A2 /* VentusLaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 37618F6126B5DC801EEC3E4F /* VentusLaunchScreen.xib */; };
+		5C86CBF4135F6D2A56849792 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 574D8CCD5D2B7C5FE9FC63DA /* InfoPlist.strings */; };
+		5D8F37B07DF85349052C0AE6 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 858A931CB138A4BEE468BB10 /* Images.xcassets */; };
+		61A83C09920E13531D59E259 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = D99C6FA6C8A5D2379FF72653 /* GoogleService-Info.plist */; };
+		622E9AE132ED6A89326D7292 /* VentusWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = 76542E357D5F3CD860BAE827 /* VentusWidgets */; };
+		67C9DC22704D36B69CADDB37 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */; };
+		72F092B936515B5C3D1C73BA /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3804BE164C5ACB0DBAEDE6CF /* InfoPlist.strings */; };
+		7D327CC26A0A30A5147B5B56 /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = A93110FAAF9BC3C385FAD7D6 /* VentusFirebase */; };
+		84CCBC156CB13EAE05EDA8C1 /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = 3F10330F61A3114DC96F88ED /* VentusWindguru */; };
+		8525EE722F9A565E4EE45540 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E2053CA16584B828BAF3209 /* AppDelegate.swift */; };
+		85277E2473C5D66E2C6DC2C7 /* VentusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193C6B0A445FE7B40CA703CE /* VentusWidgetBundle.swift */; };
+		85FD250DEB32768B0C24C782 /* WatchOnlyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C842E7C90A587473D2EE186 /* WatchOnlyApp.swift */; };
+		872A3DDF685F3F72A2910795 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5FD3A44509529D2E43B94490 /* Assets.xcassets */; };
+		895309A76FCCE7E74AF6FF26 /* VentusWatchOnly.app in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = BE6FFA52C79B42892FAFE7A4 /* VentusWatchOnly.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8C5FA9C1BF8277AD6CE4E459 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A97D7382C583DA5B4512454F /* InfoPlist.strings */; };
+		90065BBDA7679753B4FF1CFB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1731F6F594568D64B382FD2 /* PrivacyInfo.xcprivacy */; };
+		97D15ED80BB51D7A63E09850 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6DEDCED72619825FD9C2F7D9 /* Assets.xcassets */; };
+		98004D67FA5E294CCCE0C2BE /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = DD752BD7204133CB3E7F6A38 /* VentusProviders */; };
+		9D79951B3F3E560B7CC17FCC /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = 22F9AB20D6CF2F981349492F /* VentusProviders */; };
+		9E4B3A00B2148F3FB9A3DF78 /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = 8CD05B088A1D6543E2CD5240 /* VentusWindguru */; };
+		A83512A8BFC2C2B88A2A2278 /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = 2D6EA1E3133101A3EB8826F6 /* VentusWindguru */; };
+		A8FBACAF62916930DEDE75A4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3804BE164C5ACB0DBAEDE6CF /* InfoPlist.strings */; };
+		ABCDC205F201792C6E77E0B1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 37ACC823B7267044140D5FE6 /* PrivacyInfo.xcprivacy */; };
+		AE02FFE99D427743BD606050 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D6558E6C04BF2E7357D39452 /* Main.storyboard */; };
+		B3A7742053A7BC77A225D512 /* VentusIOSWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F699265D05389E2991A81780 /* VentusIOSWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B807EFF77D96B3798FB6D472 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */; };
+		B81F5F19A55E7E5349BE85CE /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */; };
+		BAD61DEECC8625E6F4AE8695 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 80CFAD5A9A68836904837E4D /* Assets.xcassets */; };
+		BD86353F7C2B141D4374A4DB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 37ACC823B7267044140D5FE6 /* PrivacyInfo.xcprivacy */; };
+		BF3378CF39A0F0485C5E2ECA /* VentusFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = 65EAD8FA76CE32DBE8432C2F /* VentusFirebase */; };
+		BF4988CBC2A573A8BFC9352E /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = F309E051B9005781A69314A1 /* InfoPlist.strings */; };
+		C1B9C21E26F6A1471E8B6A53 /* VisionVentusApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A393665999D21AAC30613DFA /* VisionVentusApp.swift */; };
+		C311C01F50C017C578FD9672 /* VentusWindguru in Frameworks */ = {isa = PBXBuildFile; productRef = C7EE0DE8F9CD6CA10EA5CE1F /* VentusWindguru */; };
+		C991F159A4FE3398506E8C10 /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = 34FBE9B563D9AD95BA649A71 /* VentusProviders */; };
+		CA1D06631D8A5AF0AF30CC0C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */; };
+		CB17CF964FF0F4F16DB5671B /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = F309E051B9005781A69314A1 /* InfoPlist.strings */; };
+		D112CE4F3D32725D273194A5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 31B9782D846AD86DE2BB0705 /* PrivacyInfo.xcprivacy */; };
+		D33439756A702AB90DF613B7 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */; };
+		DC87C59E7138D00409DFF939 /* VentusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193C6B0A445FE7B40CA703CE /* VentusWidgetBundle.swift */; };
+		DE4D3FDA66245709B64BE0E1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */; };
+		E0EBFAD5EF53B928DC89B86A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E2053CA16584B828BAF3209 /* AppDelegate.swift */; };
+		E33F9E7020A527C88B12A44E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 858A931CB138A4BEE468BB10 /* Images.xcassets */; };
+		E45B5A5A1DA4053CBEC4E1E7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E2053CA16584B828BAF3209 /* AppDelegate.swift */; };
+		EDAA3B462D577AB4D26A9008 /* VentusWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = 64B8497026B115AAD6573145 /* VentusWidgets */; };
+		EDD415745CBFD860212D7D89 /* VentusProviders in Frameworks */ = {isa = PBXBuildFile; productRef = ADA41D17E7CA19A9304897DC /* VentusProviders */; };
+		EF52DA401BA0966D10FD682F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */; };
+		F1E7ACF6987AF668733ADF56 /* VentusWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DEC52DD5F6D47CE8A16A550E /* VentusWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F9957AC8E54F029FC17ED409 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 47609D108719B7B4013447D6 /* GoogleService-Info.plist */; };
+		FA37F134A4902C0950A4E650 /* Ventus in Frameworks */ = {isa = PBXBuildFile; productRef = 5471E0F426F09F29BC415E51 /* Ventus */; };
+		FCFA8A42CEA84E1265F1A181 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = EEB1A620042A0FBCD9D01B92 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		98231BAA3025E34900D4E0F2 /* PBXContainerItemProxy */ = {
+		1FB48C5E72CA338B09434923 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 607FACC81AFB9204008FA782 /* Project object */;
+			containerPortal = CE0F0C54C176B2BE63F05C7A /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = E10100000000000000000005;
-			remoteInfo = VentusIOSWidgets;
-		};
-		98231BAB3025E34900D4E0F2 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 607FACC81AFB9204008FA782 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = F10100000000000000000005;
+			remoteGlobalIDString = E589D6180D574623B9C68BDC;
 			remoteInfo = VentusMacWidgets;
 		};
-		98231BAC3025E34900D4E0F2 /* PBXContainerItemProxy */ = {
+		86398F6D4F350DDB761CF3CC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 607FACC81AFB9204008FA782 /* Project object */;
+			containerPortal = CE0F0C54C176B2BE63F05C7A /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = D0010000000000000000000D;
-			remoteInfo = VentusWatchWidgets;
+			remoteGlobalIDString = 70AC312C183BECF580CA71AF;
+			remoteInfo = VentusIOSWidgets;
 		};
-		BE89264D070A2BB7AC4F7FAA /* PBXContainerItemProxy */ = {
+		9FFFD00E75D4BCCF209A060B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 607FACC81AFB9204008FA782 /* Project object */;
+			containerPortal = CE0F0C54C176B2BE63F05C7A /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = AA0100000000000000000005;
+			remoteGlobalIDString = AE5007F2927D81E72193C5B1;
 			remoteInfo = VentusWatchOnly;
+		};
+		C897FF9BEA8B62A5FAE9F71C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CE0F0C54C176B2BE63F05C7A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4DB1473662C02F01479F63D7;
+			remoteInfo = VentusWatchWidgets;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		55055349B6E2EC309D6B9417 /* Embed Watch Content */ = {
+		5BA5FEDBC6708C98B3C4B1F1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F1E7ACF6987AF668733ADF56 /* VentusWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F351817A1D4EFF11D080CC3 /* Embed Dependencies */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				9C66739BBC3BFC5E50182D6E /* VentusWatchOnly.app in Embed Watch Content */,
+				895309A76FCCE7E74AF6FF26 /* VentusWatchOnly.app in Embed Dependencies */,
 			);
-			name = "Embed Watch Content";
+			name = "Embed Dependencies";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D0010000000000000000000B /* Embed App Extensions */ = {
+		E776DC6917BCAAE62E9F5E0E /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				D00100000000000000000005 /* VentusWatchWidgets.appex in Embed App Extensions */,
+				B3A7742053A7BC77A225D512 /* VentusIOSWidgets.appex in Embed Foundation Extensions */,
 			);
-			name = "Embed App Extensions";
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E10100000000000000000008 /* Embed App Extensions */ = {
+		FC96B5256D95FF7EB7729CBC /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				E10100000000000000000003 /* VentusIOSWidgets.appex in Embed App Extensions */,
+				2CFFA87FE6D5AE0A573CCCC2 /* VentusMacWidgets.appex in Embed Foundation Extensions */,
 			);
-			name = "Embed App Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F10100000000000000000008 /* Embed App Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				F10100000000000000000003 /* VentusMacWidgets.appex in Embed App Extensions */,
-			);
-			name = "Embed App Extensions";
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		063ECC8F681D8E41C6924474 /* pt-BR */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		0E192B1C041FF1B7F5E83CE0 /* VentusMacWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = VentusMacWidgets.entitlements; sourceTree = "<group>"; };
-		3DCE1FF91550683F1678E91F /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		5BEB4163513E7BCDE4C014A0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		607FACDC1AFB9204008FA782 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
-		607FACDF1AFB9204008FA782 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/VentusLaunchScreen.xib; sourceTree = "<group>"; };
-		607FACEA1AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		95C50F37845FAC99FE6567E9 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		98688A0422D5936400A09AD0 /* VentusMacOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusMacOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		98688A0A22D5936700A09AD0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		98688A0D22D5936700A09AD0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		98688A0F22D5936700A09AD0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		98688A1022D5936700A09AD0 /* VentusMacOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VentusMacOS.entitlements; sourceTree = "<group>"; };
-		987A6DC522D595D200662010 /* VentusTVOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusTVOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		987A6DCE22D595D400662010 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		987A6DD022D595D400662010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A0010000000000000000000D /* VentusIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA0100000000000000000011 /* VentusWatchOnly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusWatchOnly.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA0100000000000000000012 /* WatchOnlyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchOnlyApp.swift; sourceTree = "<group>"; };
-		ACDAF0C692DFAC364E8699C1 /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		B0010000000000000000000D /* VentusVisionOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusVisionOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		BE2AB2B4423613AA1BAC9CD2 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		C0DE00000000000000000100 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-		C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		C6E9048F587D4FD3AB52D352 /* de */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		D00100000000000000000002 /* VentusWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentusWidgetBundle.swift; sourceTree = "<group>"; };
-		D00100000000000000000006 /* VentusWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VentusWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		D00100000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		D00100000000000000000008 /* VentusWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VentusWidgets.entitlements; sourceTree = "<group>"; };
-		E00100000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = ../VentusWatchOnly/Assets.xcassets; sourceTree = "<group>"; };
-		E10100000000000000000004 /* VentusIOSWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VentusIOSWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		E3C7C058E4CBAFACCE70037C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		F00100000000000000000003 /* VisionVentusApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionVentusApp.swift; sourceTree = "<group>"; };
-		F10100000000000000000004 /* VentusMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VentusMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		FB0100000000000000000001 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		FB0200000000000000000001 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../VentusWatchOnly/GoogleService-Info.plist"; sourceTree = "<group>"; };
-		FB0300000000000000000001 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		FB0400000000000000000001 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		0884E5AADBC8C00AB93C8B20 /* VentusIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VentusIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0C842E7C90A587473D2EE186 /* WatchOnlyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchOnlyApp.swift; sourceTree = "<group>"; };
+		193C6B0A445FE7B40CA703CE /* VentusWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentusWidgetBundle.swift; sourceTree = "<group>"; };
+		201AD2883DE1443782D5C106 /* VentusMacOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusMacOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3189A9EF9B046A33F3E5DF20 /* VentusTVOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VentusTVOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		31B9782D846AD86DE2BB0705 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		37618F6126B5DC801EEC3E4F /* VentusLaunchScreen.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VentusLaunchScreen.xib; sourceTree = "<group>"; };
+		37ACC823B7267044140D5FE6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3804BE164C5ACB0DBAEDE6CF /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = InfoPlist.strings; sourceTree = "<group>"; };
+		3E2053CA16584B828BAF3209 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		47609D108719B7B4013447D6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		574D8CCD5D2B7C5FE9FC63DA /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = InfoPlist.strings; sourceTree = "<group>"; };
+		5FD3A44509529D2E43B94490 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		6DEDCED72619825FD9C2F7D9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		80CFAD5A9A68836904837E4D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		858A931CB138A4BEE468BB10 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		868EBE2E010B01714992ACEF /* VentusVisionOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VentusVisionOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1731F6F594568D64B382FD2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A1E0B368B38D3C7395C7FB80 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		A393665999D21AAC30613DFA /* VisionVentusApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionVentusApp.swift; sourceTree = "<group>"; };
+		A479CB8D14DBF211AFFE61D3 /* ventus */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ventus; path = ../..; sourceTree = SOURCE_ROOT; };
+		A97D7382C583DA5B4512454F /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = InfoPlist.strings; sourceTree = "<group>"; };
+		BE6FFA52C79B42892FAFE7A4 /* VentusWatchOnly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VentusWatchOnly.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7FB688FD23E0D4EF467C32A /* VentusMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VentusMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D6558E6C04BF2E7357D39452 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		D99C6FA6C8A5D2379FF72653 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		DEC52DD5F6D47CE8A16A550E /* VentusWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VentusWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E2064D0275D97E9ADE5574EB /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = InfoPlist.strings; sourceTree = "<group>"; };
+		EEB1A620042A0FBCD9D01B92 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		F183329B612A09B0A3E51E2B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F309E051B9005781A69314A1 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = InfoPlist.strings; sourceTree = "<group>"; };
+		F699265D05389E2991A81780 /* VentusIOSWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VentusIOSWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		98688A0122D5936400A09AD0 /* Frameworks */ = {
+		20D8DE809C58AC9C4EFDCB63 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				980E864E3040D6CB00F05C31 /* VentusFirebase in Frameworks */,
-				C0DE00000000000000000014 /* Ventus in Frameworks */,
-				574D750E4894A7F2CA56D286 /* VentusProviders in Frameworks */,
-				864D331DB35973DF8C57E32E /* VentusWindguru in Frameworks */,
+				2CEF477AA7A21F0726DDE889 /* VentusWidgets in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		987A6DC222D595D200662010 /* Frameworks */ = {
+		3581C1EE571C49E7E4F81B4D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				980E864F3040D6CB00F05C31 /* VentusFirebase in Frameworks */,
-				C0DE00000000000000000015 /* Ventus in Frameworks */,
-				A35C5D77FE2D21AE2DDB6445 /* VentusProviders in Frameworks */,
-				0949AC9EFF8D106CBABCEB3D /* VentusWindguru in Frameworks */,
+				622E9AE132ED6A89326D7292 /* VentusWidgets in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A0010000000000000000000E /* Frameworks */ = {
+		45283DDF9C8D9B08D9560204 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				980E864B3040D6CB00F05C31 /* VentusFirebase in Frameworks */,
-				A0010000000000000000000B /* Ventus in Frameworks */,
-				A5BC26C6F04CB4BDF60051BC /* VentusProviders in Frameworks */,
-				D5C342812FCFB111DE02DD2A /* VentusWindguru in Frameworks */,
+				FA37F134A4902C0950A4E650 /* Ventus in Frameworks */,
+				7D327CC26A0A30A5147B5B56 /* VentusFirebase in Frameworks */,
+				EDD415745CBFD860212D7D89 /* VentusProviders in Frameworks */,
+				9E4B3A00B2148F3FB9A3DF78 /* VentusWindguru in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AA0100000000000000000004 /* Frameworks */ = {
+		494570110A7D36CE5D183AD5 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				980E864D3040D6CB00F05C31 /* VentusFirebase in Frameworks */,
-				AA0100000000000000000002 /* Ventus in Frameworks */,
-				DF99334F2432BD7C57AD1DC6 /* VentusProviders in Frameworks */,
-				9A51D669D03BE4782DB9BD4D /* VentusWindguru in Frameworks */,
+				5312CBEA8F6A3EFB0E9559B0 /* Ventus in Frameworks */,
+				1D1BEA96EB36214CDE40CCC3 /* VentusFirebase in Frameworks */,
+				C991F159A4FE3398506E8C10 /* VentusProviders in Frameworks */,
+				398F264794C339A9BB337430 /* VentusWindguru in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B0010000000000000000000E /* Frameworks */ = {
+		8BE60A511FB49D5A0557026E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				980E864C3040D6CB00F05C31 /* VentusFirebase in Frameworks */,
-				B0010000000000000000000B /* Ventus in Frameworks */,
-				6F6676D0656E396368EB1411 /* VentusProviders in Frameworks */,
-				EE40FBEFC3CE2FE48B937DDE /* VentusWindguru in Frameworks */,
+				4130D316F69BA22956D1C399 /* Ventus in Frameworks */,
+				1E3D45A3675ED90657019FF9 /* VentusFirebase in Frameworks */,
+				298C192B46A0B069FBFF881A /* VentusProviders in Frameworks */,
+				A83512A8BFC2C2B88A2A2278 /* VentusWindguru in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D00100000000000000000009 /* Frameworks */ = {
+		9C0D96A1DB4B0EC1E81B6CF4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D00100000000000000000003 /* VentusWidgets in Frameworks */,
+				448C36A323FEE6F3205CC717 /* Ventus in Frameworks */,
+				36EC457D403BF60D62F469B2 /* VentusFirebase in Frameworks */,
+				98004D67FA5E294CCCE0C2BE /* VentusProviders in Frameworks */,
+				C311C01F50C017C578FD9672 /* VentusWindguru in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E10100000000000000000006 /* Frameworks */ = {
+		CD878D0A5A63761791D280FF /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E10100000000000000000002 /* VentusWidgets in Frameworks */,
+				411A4B2479151E78B84B66C8 /* Ventus in Frameworks */,
+				BF3378CF39A0F0485C5E2ECA /* VentusFirebase in Frameworks */,
+				9D79951B3F3E560B7CC17FCC /* VentusProviders in Frameworks */,
+				84CCBC156CB13EAE05EDA8C1 /* VentusWindguru in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F10100000000000000000006 /* Frameworks */ = {
+		DB588801B752E33381AECEC1 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F10100000000000000000002 /* VentusWidgets in Frameworks */,
+				EDAA3B462D577AB4D26A9008 /* VentusWidgets in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		607FACC71AFB9204008FA782 = {
+		07015EEAB5ADB585A35163FF /* en.lproj */ = {
 			isa = PBXGroup;
 			children = (
-				607FACD21AFB9204008FA782 /* App */,
-				607FACE81AFB9204008FA782 /* Tests */,
-				98688A0522D5936400A09AD0 /* VentusMacOS */,
-				987A6DC622D595D200662010 /* VentusTVOS */,
-				607FACD11AFB9204008FA782 /* Products */,
-				C0DE00000000000000000100 /* Localizable.xcstrings */,
-				6259AC7BC5E440A4123D04A5 /* VentusVisionOS */,
-				6436AD535DFACFB4E35080B1 /* Privacy */,
-				654ACED318D8C5A090A9B41F /* Localization */,
+				3804BE164C5ACB0DBAEDE6CF /* InfoPlist.strings */,
 			);
-			path = ..;
+			path = en.lproj;
 			sourceTree = "<group>";
 		};
-		607FACD11AFB9204008FA782 /* Products */ = {
+		0C8846D2E96BE57E8A709707 /* Watch */ = {
 			isa = PBXGroup;
 			children = (
-				A0010000000000000000000D /* VentusIOS.app */,
-				B0010000000000000000000D /* VentusVisionOS.app */,
-				AA0100000000000000000011 /* VentusWatchOnly.app */,
-				D00100000000000000000006 /* VentusWatchWidgets.appex */,
-				E10100000000000000000004 /* VentusIOSWidgets.appex */,
-				F10100000000000000000004 /* VentusMacWidgets.appex */,
-				98688A0422D5936400A09AD0 /* VentusMacOS.app */,
-				987A6DC522D595D200662010 /* VentusTVOS.app */,
+				31B9782D846AD86DE2BB0705 /* PrivacyInfo.xcprivacy */,
 			);
-			name = Products;
+			path = Watch;
 			sourceTree = "<group>";
 		};
-		607FACD21AFB9204008FA782 /* App */ = {
+		30439BCCF146CAAFE459E41F /* Apps */ = {
 			isa = PBXGroup;
 			children = (
-				607FACD51AFB9204008FA782 /* AppDelegate.swift */,
-				F00100000000000000000003 /* VisionVentusApp.swift */,
-				AA0100000000000000000012 /* WatchOnlyApp.swift */,
-				E00100000000000000000002 /* Assets.xcassets */,
-				FB0100000000000000000001 /* GoogleService-Info.plist */,
-				FB0200000000000000000001 /* GoogleService-Info.plist */,
-				D0010000000000000000000A /* VentusWidgets */,
-				607FACDC1AFB9204008FA782 /* Images.xcassets */,
-				607FACDE1AFB9204008FA782 /* VentusLaunchScreen.xib */,
-				607FACD31AFB9204008FA782 /* Supporting Files */,
+				37ACC823B7267044140D5FE6 /* PrivacyInfo.xcprivacy */,
 			);
-			name = App;
-			path = Ventus;
-			sourceTree = "<group>";
-		};
-		607FACD31AFB9204008FA782 /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				607FACD41AFB9204008FA782 /* Info.plist */,
-			);
-			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		607FACE81AFB9204008FA782 /* Tests */ = {
-			isa = PBXGroup;
-			children = (
-				607FACE91AFB9204008FA782 /* Supporting Files */,
-			);
-			path = Tests;
-			sourceTree = "<group>";
-		};
-		607FACE91AFB9204008FA782 /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				607FACEA1AFB9204008FA782 /* Info.plist */,
-			);
-			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		6259AC7BC5E440A4123D04A5 /* VentusVisionOS */ = {
-			isa = PBXGroup;
-			children = (
-				3DCE1FF91550683F1678E91F /* Assets.xcassets */,
-			);
-			name = VentusVisionOS;
-			path = VentusVisionOS;
-			sourceTree = "<group>";
-		};
-		6436AD535DFACFB4E35080B1 /* Privacy */ = {
-			isa = PBXGroup;
-			children = (
-				95245E01EE56431875748EBA /* Apps */,
-				E5C44AB4459335D0F01BFCA4 /* Watch */,
-				D5655539BACB9462C9EE748C /* Extensions */,
-				C319A726D4074E3D8A62B511 /* Clip */,
-			);
-			name = Privacy;
-			path = Privacy;
-			sourceTree = "<group>";
-		};
-		654ACED318D8C5A090A9B41F /* Localization */ = {
-			isa = PBXGroup;
-			children = (
-				70ECD6CAE3C049433A117F7B /* InfoPlist.strings */,
-			);
-			name = Localization;
-			path = Localization;
-			sourceTree = "<group>";
-		};
-		95245E01EE56431875748EBA /* Apps */ = {
-			isa = PBXGroup;
-			children = (
-				5BEB4163513E7BCDE4C014A0 /* PrivacyInfo.xcprivacy */,
-			);
-			name = Apps;
 			path = Apps;
 			sourceTree = "<group>";
 		};
-		98688A0522D5936400A09AD0 /* VentusMacOS */ = {
+		34392CA72365B5042063E599 /* pt-BR.lproj */ = {
 			isa = PBXGroup;
 			children = (
-				98688A0A22D5936700A09AD0 /* Assets.xcassets */,
-				98688A0C22D5936700A09AD0 /* Main.storyboard */,
-				98688A0F22D5936700A09AD0 /* Info.plist */,
-				98688A1022D5936700A09AD0 /* VentusMacOS.entitlements */,
-				FB0300000000000000000001 /* GoogleService-Info.plist */,
+				574D8CCD5D2B7C5FE9FC63DA /* InfoPlist.strings */,
 			);
-			path = VentusMacOS;
+			path = "pt-BR.lproj";
 			sourceTree = "<group>";
 		};
-		987A6DC622D595D200662010 /* VentusTVOS */ = {
+		34B12F5BA19530F13C9B0E95 /* VentusTVOS */ = {
 			isa = PBXGroup;
 			children = (
-				987A6DCE22D595D400662010 /* Assets.xcassets */,
-				987A6DD022D595D400662010 /* Info.plist */,
-				FB0400000000000000000001 /* GoogleService-Info.plist */,
+				80CFAD5A9A68836904837E4D /* Assets.xcassets */,
+				47609D108719B7B4013447D6 /* GoogleService-Info.plist */,
 			);
 			path = VentusTVOS;
 			sourceTree = "<group>";
 		};
-		C319A726D4074E3D8A62B511 /* Clip */ = {
+		35D439B1236048E8A6B271ED /* VentusMacOS */ = {
 			isa = PBXGroup;
 			children = (
-				C319A726D4074E3D8A62B510 /* PrivacyInfo.xcprivacy */,
+				F183329B612A09B0A3E51E2B /* Assets.xcassets */,
+				A1E0B368B38D3C7395C7FB80 /* GoogleService-Info.plist */,
+				BDCFDE910CC03AA3E3424496 /* Base.lproj */,
 			);
-			name = Clip;
-			path = Clip;
+			path = VentusMacOS;
 			sourceTree = "<group>";
 		};
-		D0010000000000000000000A /* VentusWidgets */ = {
+		416BFFE3EC56B49BC8425CC6 /* Ventus */ = {
 			isa = PBXGroup;
 			children = (
-				D00100000000000000000002 /* VentusWidgetBundle.swift */,
-				D00100000000000000000007 /* Info.plist */,
-				D00100000000000000000008 /* VentusWidgets.entitlements */,
-				0E192B1C041FF1B7F5E83CE0 /* VentusMacWidgets.entitlements */,
+				3E2053CA16584B828BAF3209 /* AppDelegate.swift */,
+				EEB1A620042A0FBCD9D01B92 /* GoogleService-Info.plist */,
+				858A931CB138A4BEE468BB10 /* Images.xcassets */,
+				A393665999D21AAC30613DFA /* VisionVentusApp.swift */,
+				0C842E7C90A587473D2EE186 /* WatchOnlyApp.swift */,
+				936451FA46FDA5CE39796F7F /* Base.lproj */,
 			);
-			path = ../VentusWidgets;
+			path = Ventus;
 			sourceTree = "<group>";
 		};
-		D5655539BACB9462C9EE748C /* Extensions */ = {
+		44E6D1E0E090BDE1D09096DD /* VentusVisionOS */ = {
 			isa = PBXGroup;
 			children = (
-				401BECE0B0E08628AD498CD6 /* PrivacyInfo.xcprivacy */,
+				6DEDCED72619825FD9C2F7D9 /* Assets.xcassets */,
 			);
-			name = Extensions;
+			path = VentusVisionOS;
+			sourceTree = "<group>";
+		};
+		604BFDAFA9CE142D27432215 = {
+			isa = PBXGroup;
+			children = (
+				F2A1DAAFB8ADF1963D8F7C7C /* App */,
+				85A624DEC90238F1DD2D7E9F /* Packages */,
+				AF013C0D6A934BB0B24F57BE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		85A624DEC90238F1DD2D7E9F /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A479CB8D14DBF211AFFE61D3 /* ventus */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		936451FA46FDA5CE39796F7F /* Base.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				37618F6126B5DC801EEC3E4F /* VentusLaunchScreen.xib */,
+			);
+			path = Base.lproj;
+			sourceTree = "<group>";
+		};
+		93D5F0BD89369F33C983AD42 /* VentusWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				193C6B0A445FE7B40CA703CE /* VentusWidgetBundle.swift */,
+			);
+			path = VentusWidgets;
+			sourceTree = "<group>";
+		};
+		9A036BCE4D36401D76FE2729 /* fr.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				E2064D0275D97E9ADE5574EB /* InfoPlist.strings */,
+			);
+			path = fr.lproj;
+			sourceTree = "<group>";
+		};
+		A4B4A66CCF24072648FAF3F0 /* VentusWatchOnly */ = {
+			isa = PBXGroup;
+			children = (
+				5FD3A44509529D2E43B94490 /* Assets.xcassets */,
+				D99C6FA6C8A5D2379FF72653 /* GoogleService-Info.plist */,
+			);
+			path = VentusWatchOnly;
+			sourceTree = "<group>";
+		};
+		ABB910F2F675D34AECCD44DD /* de.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				F309E051B9005781A69314A1 /* InfoPlist.strings */,
+			);
+			path = de.lproj;
+			sourceTree = "<group>";
+		};
+		AF013C0D6A934BB0B24F57BE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0884E5AADBC8C00AB93C8B20 /* VentusIOS.app */,
+				F699265D05389E2991A81780 /* VentusIOSWidgets.appex */,
+				201AD2883DE1443782D5C106 /* VentusMacOS.app */,
+				C7FB688FD23E0D4EF467C32A /* VentusMacWidgets.appex */,
+				3189A9EF9B046A33F3E5DF20 /* VentusTVOS.app */,
+				868EBE2E010B01714992ACEF /* VentusVisionOS.app */,
+				BE6FFA52C79B42892FAFE7A4 /* VentusWatchOnly.app */,
+				DEC52DD5F6D47CE8A16A550E /* VentusWatchWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AF7AE50C93E36A41185EFB65 /* es.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				A97D7382C583DA5B4512454F /* InfoPlist.strings */,
+			);
+			path = es.lproj;
+			sourceTree = "<group>";
+		};
+		B2918AA93C891F041E6BEB22 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				ABB910F2F675D34AECCD44DD /* de.lproj */,
+				07015EEAB5ADB585A35163FF /* en.lproj */,
+				AF7AE50C93E36A41185EFB65 /* es.lproj */,
+				9A036BCE4D36401D76FE2729 /* fr.lproj */,
+				34392CA72365B5042063E599 /* pt-BR.lproj */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		B502384725E5BDA06F7B0B16 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				A1731F6F594568D64B382FD2 /* PrivacyInfo.xcprivacy */,
+			);
 			path = Extensions;
 			sourceTree = "<group>";
 		};
-		E5C44AB4459335D0F01BFCA4 /* Watch */ = {
+		B85A21700C386024471B51B3 /* Privacy */ = {
 			isa = PBXGroup;
 			children = (
-				E3C7C058E4CBAFACCE70037C /* PrivacyInfo.xcprivacy */,
+				30439BCCF146CAAFE459E41F /* Apps */,
+				B502384725E5BDA06F7B0B16 /* Extensions */,
+				0C8846D2E96BE57E8A709707 /* Watch */,
 			);
-			name = Watch;
-			path = Watch;
+			path = Privacy;
+			sourceTree = "<group>";
+		};
+		BDCFDE910CC03AA3E3424496 /* Base.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				D6558E6C04BF2E7357D39452 /* Main.storyboard */,
+			);
+			path = Base.lproj;
+			sourceTree = "<group>";
+		};
+		F2A1DAAFB8ADF1963D8F7C7C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6A2FB8E1AC98DA9D5E2F272A /* Localizable.xcstrings */,
+				B2918AA93C891F041E6BEB22 /* Localization */,
+				B85A21700C386024471B51B3 /* Privacy */,
+				416BFFE3EC56B49BC8425CC6 /* Ventus */,
+				35D439B1236048E8A6B271ED /* VentusMacOS */,
+				34B12F5BA19530F13C9B0E95 /* VentusTVOS */,
+				44E6D1E0E090BDE1D09096DD /* VentusVisionOS */,
+				A4B4A66CCF24072648FAF3F0 /* VentusWatchOnly */,
+				93D5F0BD89369F33C983AD42 /* VentusWidgets */,
+			);
+			name = App;
+			path = ..;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		98688A0322D5936400A09AD0 /* VentusMacOS */ = {
+		07258854AF2F9D193D6A7423 /* VentusIOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 98688A1122D5936700A09AD0 /* Build configuration list for PBXNativeTarget "VentusMacOS" */;
+			buildConfigurationList = 59AC31D794D041A9FA681E8C /* Build configuration list for PBXNativeTarget "VentusIOS" */;
 			buildPhases = (
-				98688A0022D5936400A09AD0 /* Sources */,
-				98688A0122D5936400A09AD0 /* Frameworks */,
-				98688A0222D5936400A09AD0 /* Resources */,
-				F10100000000000000000008 /* Embed App Extensions */,
+				59E40193386EA5E25094D02E /* Sources */,
+				3FBE73C8DE9E49070201F381 /* Resources */,
+				9C0D96A1DB4B0EC1E81B6CF4 /* Frameworks */,
+				E776DC6917BCAAE62E9F5E0E /* Embed Foundation Extensions */,
+				8F351817A1D4EFF11D080CC3 /* Embed Dependencies */,
+				31A43744CF7D5633B1F477AC /* Version Launch Screen */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				F10100000000000000000009 /* PBXTargetDependency */,
-			);
-			name = VentusMacOS;
-			packageProductDependencies = (
-				C0DE00000000000000000004 /* Ventus */,
-				F90000000000000000000001 /* VentusFirebase */,
-				9B00BE4B6851F3C83DB8A10E /* VentusProviders */,
-				3B42E6472AFD416E9D475BA0 /* VentusWindguru */,
-			);
-			productName = VentusMacOS;
-			productReference = 98688A0422D5936400A09AD0 /* VentusMacOS.app */;
-			productType = "com.apple.product-type.application";
-		};
-		987A6DC422D595D200662010 /* VentusTVOS */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 987A6DD122D595D400662010 /* Build configuration list for PBXNativeTarget "VentusTVOS" */;
-			buildPhases = (
-				987A6DC122D595D200662010 /* Sources */,
-				987A6DC222D595D200662010 /* Frameworks */,
-				987A6DC322D595D200662010 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = VentusTVOS;
-			packageProductDependencies = (
-				C0DE00000000000000000005 /* Ventus */,
-				F90000000000000000000002 /* VentusFirebase */,
-				AA17269C3AEFB11B9D47262E /* VentusProviders */,
-				B5B9F3AB2071D8F34E9BC07B /* VentusWindguru */,
-			);
-			productName = VentusTVOS;
-			productReference = 987A6DC522D595D200662010 /* VentusTVOS.app */;
-			productType = "com.apple.product-type.application";
-		};
-		A0010000000000000000000F /* VentusIOS */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A00100000000000000000010 /* Build configuration list for PBXNativeTarget "VentusIOS" */;
-			buildPhases = (
-				A00100000000000000000011 /* Sources */,
-				A0010000000000000000000E /* Frameworks */,
-				A00100000000000000000012 /* Resources */,
-				E10100000000000000000008 /* Embed App Extensions */,
-				55055349B6E2EC309D6B9417 /* Embed Watch Content */,
-				B10C00000000000000000A01 /* Version Launch Screen */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				E10100000000000000000009 /* PBXTargetDependency */,
-				E984300B468D65DE65EC5EB6 /* PBXTargetDependency */,
+				C9702E5C159E25C5866E89A6 /* PBXTargetDependency */,
+				55FEC158B1EB7AB16002A6A8 /* PBXTargetDependency */,
 			);
 			name = VentusIOS;
 			packageProductDependencies = (
-				A0010000000000000000000C /* Ventus */,
-				F90000000000000000000003 /* VentusFirebase */,
-				978B598ED2EAE84B07B081B0 /* VentusProviders */,
-				42E165ED31174880B7AB4869 /* VentusWindguru */,
+				4FC965013200B80E3D6C8B50 /* Ventus */,
+				D158F51FC856EAB885206E7B /* VentusFirebase */,
+				DD752BD7204133CB3E7F6A38 /* VentusProviders */,
+				C7EE0DE8F9CD6CA10EA5CE1F /* VentusWindguru */,
 			);
 			productName = VentusIOS;
-			productReference = A0010000000000000000000D /* VentusIOS.app */;
+			productReference = 0884E5AADBC8C00AB93C8B20 /* VentusIOS.app */;
 			productType = "com.apple.product-type.application";
 		};
-		AA0100000000000000000005 /* VentusWatchOnly */ = {
+		4DB1473662C02F01479F63D7 /* VentusWatchWidgets */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA0100000000000000000006 /* Build configuration list for PBXNativeTarget "VentusWatchOnly" */;
+			buildConfigurationList = E06D1F212E13877D350FDFFD /* Build configuration list for PBXNativeTarget "VentusWatchWidgets" */;
 			buildPhases = (
-				AA0100000000000000000003 /* Sources */,
-				AA0100000000000000000004 /* Frameworks */,
-				E00100000000000000000003 /* Resources */,
-				D0010000000000000000000B /* Embed App Extensions */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				D0010000000000000000000C /* PBXTargetDependency */,
-			);
-			name = VentusWatchOnly;
-			packageProductDependencies = (
-				AA0100000000000000000009 /* Ventus */,
-				F90000000000000000000004 /* VentusFirebase */,
-				DABD564D6C2A4A644FCB30DB /* VentusProviders */,
-				DBA71DA6F0542211DC324FE3 /* VentusWindguru */,
-			);
-			productName = VentusWatchOnly;
-			productReference = AA0100000000000000000011 /* VentusWatchOnly.app */;
-			productType = "com.apple.product-type.application";
-		};
-		B0010000000000000000000F /* VentusVisionOS */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B00100000000000000000010 /* Build configuration list for PBXNativeTarget "VentusVisionOS" */;
-			buildPhases = (
-				B00100000000000000000011 /* Sources */,
-				B0010000000000000000000E /* Frameworks */,
-				B00100000000000000000012 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = VentusVisionOS;
-			packageProductDependencies = (
-				B0010000000000000000000C /* Ventus */,
-				F90000000000000000000005 /* VentusFirebase */,
-				7B8E607505D9FC804B118844 /* VentusProviders */,
-				465D29D7FD0FB1C1B99EC6A3 /* VentusWindguru */,
-			);
-			productName = VentusVisionOS;
-			productReference = B0010000000000000000000D /* VentusVisionOS.app */;
-			productType = "com.apple.product-type.application";
-		};
-		D0010000000000000000000D /* VentusWatchWidgets */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = D0010000000000000000000E /* Build configuration list for PBXNativeTarget "VentusWatchWidgets" */;
-			buildPhases = (
-				D0010000000000000000000F /* Sources */,
-				D00100000000000000000009 /* Frameworks */,
-				18DFD2C9D6313BBF73A0F9C1 /* Resources */,
+				F455184592F89FBC24564ED9 /* Sources */,
+				85AE274DFAD5969DB19B902B /* Resources */,
+				DB588801B752E33381AECEC1 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -591,19 +531,44 @@
 			);
 			name = VentusWatchWidgets;
 			packageProductDependencies = (
-				D00100000000000000000004 /* VentusWidgets */,
+				64B8497026B115AAD6573145 /* VentusWidgets */,
 			);
 			productName = VentusWatchWidgets;
-			productReference = D00100000000000000000006 /* VentusWatchWidgets.appex */;
+			productReference = DEC52DD5F6D47CE8A16A550E /* VentusWatchWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		E10100000000000000000005 /* VentusIOSWidgets */ = {
+		6756AA37F192E41F2A69F6BA /* VentusMacOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = E1010000000000000000000D /* Build configuration list for PBXNativeTarget "VentusIOSWidgets" */;
+			buildConfigurationList = 5448291884DEB98C1C18B368 /* Build configuration list for PBXNativeTarget "VentusMacOS" */;
 			buildPhases = (
-				E10100000000000000000007 /* Sources */,
-				E10100000000000000000006 /* Frameworks */,
-				07DBDAE42279D56A1F45A765 /* Resources */,
+				B846BD6022C49310F138999B /* Sources */,
+				E23C3639BF478AFAD11C176F /* Resources */,
+				CD878D0A5A63761791D280FF /* Frameworks */,
+				FC96B5256D95FF7EB7729CBC /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D270CD79C29B20A0649B697F /* PBXTargetDependency */,
+			);
+			name = VentusMacOS;
+			packageProductDependencies = (
+				97220BB7FD73A62121E1D2EA /* Ventus */,
+				65EAD8FA76CE32DBE8432C2F /* VentusFirebase */,
+				22F9AB20D6CF2F981349492F /* VentusProviders */,
+				3F10330F61A3114DC96F88ED /* VentusWindguru */,
+			);
+			productName = VentusMacOS;
+			productReference = 201AD2883DE1443782D5C106 /* VentusMacOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		70AC312C183BECF580CA71AF /* VentusIOSWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA5E42A7D4FB0EB880BD3AF7 /* Build configuration list for PBXNativeTarget "VentusIOSWidgets" */;
+			buildPhases = (
+				A82A22AE821748FF37D38BE1 /* Sources */,
+				7F888E496D71A2FB96910067 /* Resources */,
+				20D8DE809C58AC9C4EFDCB63 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -611,19 +576,67 @@
 			);
 			name = VentusIOSWidgets;
 			packageProductDependencies = (
-				E1010000000000000000000A /* VentusWidgets */,
+				21270659A8966E1E59530CA5 /* VentusWidgets */,
 			);
 			productName = VentusIOSWidgets;
-			productReference = E10100000000000000000004 /* VentusIOSWidgets.appex */;
+			productReference = F699265D05389E2991A81780 /* VentusIOSWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		F10100000000000000000005 /* VentusMacWidgets */ = {
+		AE5007F2927D81E72193C5B1 /* VentusWatchOnly */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F1010000000000000000000D /* Build configuration list for PBXNativeTarget "VentusMacWidgets" */;
+			buildConfigurationList = 231E33BC4D6B6AAAED4061C0 /* Build configuration list for PBXNativeTarget "VentusWatchOnly" */;
 			buildPhases = (
-				F10100000000000000000007 /* Sources */,
-				F10100000000000000000006 /* Frameworks */,
-				D0EF21D3DF90E9CD18033BA1 /* Resources */,
+				EDD8DCAC76F8505994838A5B /* Sources */,
+				1629244A90CC4CEA0189B50C /* Resources */,
+				8BE60A511FB49D5A0557026E /* Frameworks */,
+				5BA5FEDBC6708C98B3C4B1F1 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F70A3D61E97855F8EF4B0048 /* PBXTargetDependency */,
+			);
+			name = VentusWatchOnly;
+			packageProductDependencies = (
+				CD44E7C0317C3B7DDECFAE98 /* Ventus */,
+				C2EB1AFD6B453A7102C018B3 /* VentusFirebase */,
+				E24AF1273DE229F62484D1D6 /* VentusProviders */,
+				2D6EA1E3133101A3EB8826F6 /* VentusWindguru */,
+			);
+			productName = VentusWatchOnly;
+			productReference = BE6FFA52C79B42892FAFE7A4 /* VentusWatchOnly.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B29BA939C213489CBF7D1627 /* VentusVisionOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4586E81EAEF00766B6FF8C81 /* Build configuration list for PBXNativeTarget "VentusVisionOS" */;
+			buildPhases = (
+				50EC3975FB97BB65D4B08752 /* Sources */,
+				30A093C6554F89CAD4B98290 /* Resources */,
+				45283DDF9C8D9B08D9560204 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VentusVisionOS;
+			packageProductDependencies = (
+				5471E0F426F09F29BC415E51 /* Ventus */,
+				A93110FAAF9BC3C385FAD7D6 /* VentusFirebase */,
+				ADA41D17E7CA19A9304897DC /* VentusProviders */,
+				8CD05B088A1D6543E2CD5240 /* VentusWindguru */,
+			);
+			productName = VentusVisionOS;
+			productReference = 868EBE2E010B01714992ACEF /* VentusVisionOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E589D6180D574623B9C68BDC /* VentusMacWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D85CEC5E694E87E6CA4195D /* Build configuration list for PBXNativeTarget "VentusMacWidgets" */;
+			buildPhases = (
+				CE0DAB9F48CCF6F463BEBD54 /* Sources */,
+				ACA73C7C46ACF6AD13FF84B3 /* Resources */,
+				3581C1EE571C49E7E4F81B4D /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -631,193 +644,202 @@
 			);
 			name = VentusMacWidgets;
 			packageProductDependencies = (
-				F1010000000000000000000A /* VentusWidgets */,
+				76542E357D5F3CD860BAE827 /* VentusWidgets */,
 			);
 			productName = VentusMacWidgets;
-			productReference = F10100000000000000000004 /* VentusMacWidgets.appex */;
+			productReference = C7FB688FD23E0D4EF467C32A /* VentusMacWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		F0AE515CE536CFD492574F51 /* VentusTVOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91359DD10550BF6CF76514F3 /* Build configuration list for PBXNativeTarget "VentusTVOS" */;
+			buildPhases = (
+				26C46CE6588526D800FBAC87 /* Sources */,
+				D5BBF9FE5D263E7B5952BD27 /* Resources */,
+				494570110A7D36CE5D183AD5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VentusTVOS;
+			packageProductDependencies = (
+				8A3092F379387EAA6C69A869 /* Ventus */,
+				A0D7A06620E43C487283E26E /* VentusFirebase */,
+				34FBE9B563D9AD95BA649A71 /* VentusProviders */,
+				27C7B0B8F6E21D165F433EF6 /* VentusWindguru */,
+			);
+			productName = VentusTVOS;
+			productReference = 3189A9EF9B046A33F3E5DF20 /* VentusTVOS.app */;
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		607FACC81AFB9204008FA782 /* Project object */ = {
+		CE0F0C54C176B2BE63F05C7A /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 1020;
-				LastUpgradeCheck = 1420;
-				ORGANIZATIONNAME = Ventus;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					98688A0322D5936400A09AD0 = {
-						CreatedOnToolsVersion = 10.2.1;
-						ProvisioningStyle = Automatic;
-						SystemCapabilities = {
-							com.apple.NetworkExtensions = {
-								enabled = 0;
-							};
-							com.apple.Sandbox = {
-								enabled = 1;
-							};
-						};
-					};
-					987A6DC422D595D200662010 = {
-						CreatedOnToolsVersion = 10.2.1;
+					07258854AF2F9D193D6A7423 = {
 						ProvisioningStyle = Automatic;
 					};
-					A0010000000000000000000F = {
-						SystemCapabilities = {
-							com.apple.AssociatedDomains = {
-								enabled = 1;
-							};
-						};
-					};
-					AC1C0000000000000000000F = {
-						CreatedOnToolsVersion = 2700;
-						SystemCapabilities = {
-							com.apple.AssociatedDomains = {
-								enabled = 1;
-							};
-							com.apple.OnDemandInstallCapable = {
-								enabled = 1;
-							};
-						};
-					};
-					F10100000000000000000005 = {
-						CreatedOnToolsVersion = 2700;
+					4DB1473662C02F01479F63D7 = {
 						ProvisioningStyle = Automatic;
-						SystemCapabilities = {
-							com.apple.ApplicationGroups.Mac = {
-								enabled = 1;
-							};
-							com.apple.Sandbox = {
-								enabled = 1;
-							};
-						};
+					};
+					6756AA37F192E41F2A69F6BA = {
+						DevelopmentTeam = 27XTSJS68A;
+						ProvisioningStyle = Automatic;
+					};
+					70AC312C183BECF580CA71AF = {
+						ProvisioningStyle = Automatic;
+					};
+					AE5007F2927D81E72193C5B1 = {
+						ProvisioningStyle = Automatic;
+					};
+					B29BA939C213489CBF7D1627 = {
+						DevelopmentTeam = 27XTSJS68A;
+						ProvisioningStyle = Automatic;
+					};
+					E589D6180D574623B9C68BDC = {
+						DevelopmentTeam = 27XTSJS68A;
+						ProvisioningStyle = Automatic;
+					};
+					F0AE515CE536CFD492574F51 = {
+						DevelopmentTeam = 27XTSJS68A;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = 607FACCB1AFB9204008FA782 /* Build configuration list for PBXProject "VentusDev" */;
-			compatibilityVersion = "Xcode 3.2";
+			buildConfigurationList = 1E4790113DD181BDA2DDE701 /* Build configuration list for PBXProject "VentusDev" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
-				es,
-				de,
-				fr,
-				"pt-BR",
 				Base,
+				en,
 			);
-			mainGroup = 607FACC71AFB9204008FA782;
+			mainGroup = 604BFDAFA9CE142D27432215;
+			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */,
-				F69FD442F51A6903463E1DB6 /* XCRemoteSwiftPackageReference "ventus-core" */,
-				B668B65D3B1964B8191F1B6C /* XCRemoteSwiftPackageReference "ventus-windguru" */,
+				5A2A3B3E328703DF072C01C4 /* XCRemoteSwiftPackageReference "ventus-core" */,
+				6BC406F354B424A7D8675A76 /* XCRemoteSwiftPackageReference "ventus-windguru" */,
+				ED0B42151C1849390FD92E71 /* XCLocalSwiftPackageReference "../.." */,
 			);
-			productRefGroup = 607FACD11AFB9204008FA782 /* Products */;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AF013C0D6A934BB0B24F57BE /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A0010000000000000000000F /* VentusIOS */,
-				B0010000000000000000000F /* VentusVisionOS */,
-				AA0100000000000000000005 /* VentusWatchOnly */,
-				D0010000000000000000000D /* VentusWatchWidgets */,
-				E10100000000000000000005 /* VentusIOSWidgets */,
-				F10100000000000000000005 /* VentusMacWidgets */,
-				98688A0322D5936400A09AD0 /* VentusMacOS */,
-				987A6DC422D595D200662010 /* VentusTVOS */,
+				07258854AF2F9D193D6A7423 /* VentusIOS */,
+				B29BA939C213489CBF7D1627 /* VentusVisionOS */,
+				AE5007F2927D81E72193C5B1 /* VentusWatchOnly */,
+				4DB1473662C02F01479F63D7 /* VentusWatchWidgets */,
+				70AC312C183BECF580CA71AF /* VentusIOSWidgets */,
+				E589D6180D574623B9C68BDC /* VentusMacWidgets */,
+				6756AA37F192E41F2A69F6BA /* VentusMacOS */,
+				F0AE515CE536CFD492574F51 /* VentusTVOS */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		07DBDAE42279D56A1F45A765 /* Resources */ = {
+		1629244A90CC4CEA0189B50C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7343110DACB1666706E00938 /* Localizable.xcstrings in Resources */,
-				E8E1C5680CA53F099BAF39D8 /* PrivacyInfo.xcprivacy in Resources */,
+				872A3DDF685F3F72A2910795 /* Assets.xcassets in Resources */,
+				61A83C09920E13531D59E259 /* GoogleService-Info.plist in Resources */,
+				1414FACB790EF542122A6CA4 /* Localizable.xcstrings in Resources */,
+				D112CE4F3D32725D273194A5 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		18DFD2C9D6313BBF73A0F9C1 /* Resources */ = {
+		30A093C6554F89CAD4B98290 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				701CB5F0B221FC177A36A322 /* Localizable.xcstrings in Resources */,
-				A70066C4F4975CB32952FB76 /* PrivacyInfo.xcprivacy in Resources */,
+				97D15ED80BB51D7A63E09850 /* Assets.xcassets in Resources */,
+				E33F9E7020A527C88B12A44E /* Images.xcassets in Resources */,
+				B807EFF77D96B3798FB6D472 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		98688A0222D5936400A09AD0 /* Resources */ = {
+		3FBE73C8DE9E49070201F381 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				98688A0B22D5936700A09AD0 /* Assets.xcassets in Resources */,
-				98688A0E22D5936700A09AD0 /* Main.storyboard in Resources */,
-				C0DE00000000000000000102 /* Localizable.xcstrings in Resources */,
-				FB0300000000000000000002 /* GoogleService-Info.plist in Resources */,
-				2718F6420ABE880BEC3A0AF0 /* PrivacyInfo.xcprivacy in Resources */,
-				F6B6F343774891C1BD50CD0D /* InfoPlist.strings in Resources */,
+				FCFA8A42CEA84E1265F1A181 /* GoogleService-Info.plist in Resources */,
+				5D8F37B07DF85349052C0AE6 /* Images.xcassets in Resources */,
+				A8FBACAF62916930DEDE75A4 /* InfoPlist.strings in Resources */,
+				CB17CF964FF0F4F16DB5671B /* InfoPlist.strings in Resources */,
+				2A3F29D17441455B6B369176 /* InfoPlist.strings in Resources */,
+				262C20B87403D3DFC9DDDD4B /* InfoPlist.strings in Resources */,
+				5C86CBF4135F6D2A56849792 /* InfoPlist.strings in Resources */,
+				67C9DC22704D36B69CADDB37 /* Localizable.xcstrings in Resources */,
+				BD86353F7C2B141D4374A4DB /* PrivacyInfo.xcprivacy in Resources */,
+				5C7300057C73195A342999A2 /* VentusLaunchScreen.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		987A6DC322D595D200662010 /* Resources */ = {
+		7F888E496D71A2FB96910067 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				987A6DCF22D595D400662010 /* Assets.xcassets in Resources */,
-				C0DE00000000000000000103 /* Localizable.xcstrings in Resources */,
-				FB0400000000000000000002 /* GoogleService-Info.plist in Resources */,
+				EF52DA401BA0966D10FD682F /* Localizable.xcstrings in Resources */,
+				90065BBDA7679753B4FF1CFB /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A00100000000000000000012 /* Resources */ = {
+		85AE274DFAD5969DB19B902B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A00100000000000000000009 /* VentusLaunchScreen.xib in Resources */,
-				A0010000000000000000000A /* Images.xcassets in Resources */,
-				C0DE00000000000000000106 /* Localizable.xcstrings in Resources */,
-				FB0100000000000000000002 /* GoogleService-Info.plist in Resources */,
-				A8769D6D09B7B1CB303D6268 /* PrivacyInfo.xcprivacy in Resources */,
-				4A9161EB60FBCF3300EE99DB /* InfoPlist.strings in Resources */,
+				D33439756A702AB90DF613B7 /* Localizable.xcstrings in Resources */,
+				2429496B225C53D02AAE08B2 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B00100000000000000000012 /* Resources */ = {
+		ACA73C7C46ACF6AD13FF84B3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B0010000000000000000000A /* Images.xcassets in Resources */,
-				C0DE00000000000000000105 /* Localizable.xcstrings in Resources */,
-				F279442E52A9C4D2E7456EC8 /* Assets.xcassets in Resources */,
+				DE4D3FDA66245709B64BE0E1 /* Localizable.xcstrings in Resources */,
+				347FBACCE6403F695CC53D3D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D0EF21D3DF90E9CD18033BA1 /* Resources */ = {
+		D5BBF9FE5D263E7B5952BD27 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C26F5375EA870397CE51E91F /* Localizable.xcstrings in Resources */,
-				82E7E0F626ABE555240170EB /* PrivacyInfo.xcprivacy in Resources */,
+				BAD61DEECC8625E6F4AE8695 /* Assets.xcassets in Resources */,
+				F9957AC8E54F029FC17ED409 /* GoogleService-Info.plist in Resources */,
+				CA1D06631D8A5AF0AF30CC0C /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E00100000000000000000003 /* Resources */ = {
+		E23C3639BF478AFAD11C176F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E00100000000000000000001 /* Assets.xcassets in Resources */,
-				C0DE00000000000000000104 /* Localizable.xcstrings in Resources */,
-				FB0200000000000000000002 /* GoogleService-Info.plist in Resources */,
-				6E86215FF207A20B1CC4A982 /* PrivacyInfo.xcprivacy in Resources */,
+				3714815FC8D753C3A701F784 /* Assets.xcassets in Resources */,
+				4CF71B854A7659FDDA0EAC81 /* GoogleService-Info.plist in Resources */,
+				72F092B936515B5C3D1C73BA /* InfoPlist.strings in Resources */,
+				BF4988CBC2A573A8BFC9352E /* InfoPlist.strings in Resources */,
+				8C5FA9C1BF8277AD6CE4E459 /* InfoPlist.strings in Resources */,
+				1CAE662F1C04358C12943A36 /* InfoPlist.strings in Resources */,
+				0207B8F25C87E328A6701CA0 /* InfoPlist.strings in Resources */,
+				B81F5F19A55E7E5349BE85CE /* Localizable.xcstrings in Resources */,
+				AE02FFE99D427743BD606050 /* Main.storyboard in Resources */,
+				ABCDC205F201792C6E77E0B1 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		B10C00000000000000000A01 /* Version Launch Screen */ = {
+		31A43744CF7D5633B1F477AC /* Version Launch Screen */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -836,136 +858,359 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/../Scripts/version-launch-screen.sh\"\n";
-			showEnvVarsInLog = 0;
+			shellScript = "\"${VENTUS_APP_DIR}/Scripts/version-launch-screen.sh\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		98688A0022D5936400A09AD0 /* Sources */ = {
+		26C46CE6588526D800FBAC87 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				98688A1422D5938500A09AD0 /* AppDelegate.swift in Sources */,
+				E0EBFAD5EF53B928DC89B86A /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		987A6DC122D595D200662010 /* Sources */ = {
+		50EC3975FB97BB65D4B08752 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				98DC785522D5963C00F72DBA /* AppDelegate.swift in Sources */,
+				8525EE722F9A565E4EE45540 /* AppDelegate.swift in Sources */,
+				C1B9C21E26F6A1471E8B6A53 /* VisionVentusApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A00100000000000000000011 /* Sources */ = {
+		59E40193386EA5E25094D02E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A00100000000000000000007 /* AppDelegate.swift in Sources */,
+				E45B5A5A1DA4053CBEC4E1E7 /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AA0100000000000000000003 /* Sources */ = {
+		A82A22AE821748FF37D38BE1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA0100000000000000000001 /* WatchOnlyApp.swift in Sources */,
+				4EE70008FC056C99B53D0984 /* VentusWidgetBundle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B00100000000000000000011 /* Sources */ = {
+		B846BD6022C49310F138999B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B00100000000000000000007 /* AppDelegate.swift in Sources */,
-				F00100000000000000000001 /* VisionVentusApp.swift in Sources */,
+				11536CB527E648FECD0506B1 /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D0010000000000000000000F /* Sources */ = {
+		CE0DAB9F48CCF6F463BEBD54 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D00100000000000000000001 /* VentusWidgetBundle.swift in Sources */,
+				85277E2473C5D66E2C6DC2C7 /* VentusWidgetBundle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E10100000000000000000007 /* Sources */ = {
+		EDD8DCAC76F8505994838A5B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E10100000000000000000001 /* VentusWidgetBundle.swift in Sources */,
+				85FD250DEB32768B0C24C782 /* WatchOnlyApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F10100000000000000000007 /* Sources */ = {
+		F455184592F89FBC24564ED9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F10100000000000000000001 /* VentusWidgetBundle.swift in Sources */,
+				DC87C59E7138D00409DFF939 /* VentusWidgetBundle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		D0010000000000000000000C /* PBXTargetDependency */ = {
+		55FEC158B1EB7AB16002A6A8 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = D0010000000000000000000D /* VentusWatchWidgets */;
-			targetProxy = 98231BAC3025E34900D4E0F2 /* PBXContainerItemProxy */;
+			target = AE5007F2927D81E72193C5B1 /* VentusWatchOnly */;
+			targetProxy = 9FFFD00E75D4BCCF209A060B /* PBXContainerItemProxy */;
 		};
-		E10100000000000000000009 /* PBXTargetDependency */ = {
+		C9702E5C159E25C5866E89A6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = E10100000000000000000005 /* VentusIOSWidgets */;
-			targetProxy = 98231BAA3025E34900D4E0F2 /* PBXContainerItemProxy */;
+			target = 70AC312C183BECF580CA71AF /* VentusIOSWidgets */;
+			targetProxy = 86398F6D4F350DDB761CF3CC /* PBXContainerItemProxy */;
 		};
-		E984300B468D65DE65EC5EB6 /* PBXTargetDependency */ = {
+		D270CD79C29B20A0649B697F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = VentusWatchOnly;
-			target = AA0100000000000000000005 /* VentusWatchOnly */;
-			targetProxy = BE89264D070A2BB7AC4F7FAA /* PBXContainerItemProxy */;
+			target = E589D6180D574623B9C68BDC /* VentusMacWidgets */;
+			targetProxy = 1FB48C5E72CA338B09434923 /* PBXContainerItemProxy */;
 		};
-		F10100000000000000000009 /* PBXTargetDependency */ = {
+		F70A3D61E97855F8EF4B0048 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = F10100000000000000000005 /* VentusMacWidgets */;
-			targetProxy = 98231BAB3025E34900D4E0F2 /* PBXContainerItemProxy */;
+			target = 4DB1473662C02F01479F63D7 /* VentusWatchWidgets */;
+			targetProxy = C897FF9BEA8B62A5FAE9F71C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
-/* Begin PBXVariantGroup section */
-		607FACDE1AFB9204008FA782 /* VentusLaunchScreen.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				607FACDF1AFB9204008FA782 /* Base */,
-			);
-			name = VentusLaunchScreen.xib;
-			sourceTree = "<group>";
-		};
-		70ECD6CAE3C049433A117F7B /* InfoPlist.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				BE2AB2B4423613AA1BAC9CD2 /* en */,
-				C6E9048F587D4FD3AB52D352 /* de */,
-				ACDAF0C692DFAC364E8699C1 /* es */,
-				95C50F37845FAC99FE6567E9 /* fr */,
-				063ECC8F681D8E41C6924474 /* pt-BR */,
-			);
-			name = InfoPlist.strings;
-			sourceTree = "<group>";
-		};
-		98688A0C22D5936700A09AD0 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				98688A0D22D5936700A09AD0 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
-		607FACED1AFB9204008FA782 /* Debug */ = {
+		0B5DD8660ED2BC4FA6EF93DD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = VisionAppIcon;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusVisionOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				"DEVELOPMENT_TEAM[sdk=xros*]" = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/Ventus_App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MODULE_NAME = VentusApp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		176932472BA194D3F0F2A74C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusWidgets/VentusMacWidgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = 27XTSJS68A;
+				ENABLE_DEBUG_DYLIB = NO;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusWidgets/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX).ForescoopMacWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		18D176A8DCFE2A1E566908ED /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "VENTUS_DEV $(inherited)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 4.0;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				VALIDATE_PRODUCT = YES;
+				VENTUS_APP_DIR = "$(SRCROOT)/..";
+				VENTUS_APP_ICON = AppIconDev;
+				VENTUS_BUNDLE_ID_PREFIX = org.forescoop.ventusdev;
+				VENTUS_DISPLAY_NAME = "Ventus Dev";
+				VENTUS_IOS_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusDev/VentusDev.entitlements";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		1DAE123615DE6E17475DAB99 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(VENTUS_APP_ICON)";
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusWatchOnly.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=watchos*]" = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusWatchOnly-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX).ForescoopWatchOnly";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		39C17ACF1CB2DCA95A192F93 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(VENTUS_APP_ICON)";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusMacOS/VentusMacOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = 27XTSJS68A;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusMacOS/Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.weather";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4ECFD878B1279925989EF7BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusTVOS/VentusTVOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusTVOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		6354A0AC0D438B3E1BDC1B6B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = VisionAppIcon;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusVisionOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/Ventus_App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MODULE_NAME = VentusApp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		71886B2121C2383BE17D0B78 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(VENTUS_APP_ICON)";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusMacOS/VentusMacOS.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusMacOS/Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.weather";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		824264AEB04134DDEED7BDB5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1023,173 +1268,167 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 4.0;
 				TVOS_DEPLOYMENT_TARGET = 26.0;
+				VENTUS_APP_DIR = "$(SRCROOT)/..";
+				VENTUS_APP_ICON = AppIconDev;
 				VENTUS_BUNDLE_ID_PREFIX = org.forescoop.ventusdev;
 				VENTUS_DISPLAY_NAME = "Ventus Dev";
+				VENTUS_IOS_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusDev/VentusDev.entitlements";
 				WATCHOS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Debug;
 		};
-		607FACEE1AFB9204008FA782 /* Release */ = {
+		8631EA7E12A3E9E42509CD03 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu99;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusWidgets/VentusWidgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusWidgets/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "VENTUS_DEV $(inherited)";
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 4.0;
-				TVOS_DEPLOYMENT_TARGET = 26.0;
-				VALIDATE_PRODUCT = YES;
-				VENTUS_BUNDLE_ID_PREFIX = org.forescoop.ventusdev;
-				VENTUS_DISPLAY_NAME = "Ventus Dev";
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Release;
-		};
-		98688A1222D5936700A09AD0 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = ../VentusMacOS/VentusMacOS.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				INFOPLIST_FILE = ../VentusMacOS/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.weather";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
-					"@executable_path/../Frameworks",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX).ForescoopWidgets";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		98688A1322D5936700A09AD0 /* Release */ = {
+		B4B35BAAA3E38CD44445A2D2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = ../VentusMacOS/VentusMacOS.entitlements;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(VENTUS_APP_ICON)";
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_IOS_ENTITLEMENTS)";
 				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 27XTSJS68A;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				INFOPLIST_FILE = ../VentusMacOS/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.weather";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		987A6DD222D595D400662010 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = ../VentusTVOS/VentusTVOS.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				INFOPLIST_FILE = ../VentusTVOS/Info.plist;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/Ventus_App-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev;
+				MODULE_NAME = VentusApp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = appletvos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 3;
-				TVOS_DEPLOYMENT_TARGET = 26.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C240BD5E5693389FEDDEF624 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(VENTUS_APP_ICON)";
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusWatchOnly.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusWatchOnly-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX).ForescoopWatchOnly";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Debug;
 		};
-		987A6DD322D595D400662010 /* Release */ = {
+		CA33DC5347DF29C3DEE6EA78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusWidgets/VentusWidgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=watchos*]" = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusWidgets/Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX).ForescoopWatchOnly.ForescoopWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		DC967B7A0DCC022DAA1AC496 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(VENTUS_APP_ICON)";
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_IOS_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/Ventus_App-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MODULE_NAME = VentusApp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DCD2FD8F85593F1EE74B369C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusWidgets/VentusWidgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusWidgets/Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX).ForescoopWatchOnly.ForescoopWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		E5DF20AE75A47A562FED7738 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusWidgets/VentusMacWidgets.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 27XTSJS68A;
+				ENABLE_DEBUG_DYLIB = NO;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusWidgets/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX).ForescoopMacWidgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FAB3B25A77947989F91333A8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
@@ -1200,18 +1439,18 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = ../VentusTVOS/VentusTVOS.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusTVOS/VentusTVOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 27XTSJS68A;
 				"DEVELOPMENT_TEAM[sdk=appletvos*]" = 27XTSJS68A;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
-				INFOPLIST_FILE = ../VentusTVOS/Info.plist;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusTVOS/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				SWIFT_VERSION = 5.0;
@@ -1220,378 +1459,126 @@
 			};
 			name = Release;
 		};
-		A00100000000000000000013 /* Debug */ = {
+		FFF67F7B05B9160A528E4277 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
-				CODE_SIGN_ENTITLEMENTS = ../VentusDev/VentusDev.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				INFOPLIST_FILE = "../Ventus_App-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MODULE_NAME = VentusApp;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		A00100000000000000000014 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
-				CODE_SIGN_ENTITLEMENTS = ../VentusDev/VentusDev.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VENTUS_APP_DIR)/VentusWidgets/VentusWidgets.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 27XTSJS68A;
-				INFOPLIST_FILE = "../Ventus_App-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MODULE_NAME = VentusApp;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		AA0100000000000000000007 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
-				CODE_SIGN_ENTITLEMENTS = ../VentusWatchOnly.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				INFOPLIST_FILE = "../VentusWatchOnly-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev.ForescoopWatchOnly;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Debug;
-		};
-		AA0100000000000000000008 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
-				CODE_SIGN_ENTITLEMENTS = ../VentusWatchOnly.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=watchos*]" = 27XTSJS68A;
-				INFOPLIST_FILE = "../VentusWatchOnly-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev.ForescoopWatchOnly;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Release;
-		};
-		B00100000000000000000013 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = VisionAppIcon;
-				CODE_SIGN_ENTITLEMENTS = ../VentusVisionOS.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				INFOPLIST_FILE = "../Ventus_App-Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MODULE_NAME = VentusApp;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = xros;
-				SUPPORTED_PLATFORMS = "xros xrsimulator";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 7;
-				XROS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Debug;
-		};
-		B00100000000000000000014 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = VisionAppIcon;
-				CODE_SIGN_ENTITLEMENTS = ../VentusVisionOS.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				"DEVELOPMENT_TEAM[sdk=xros*]" = 27XTSJS68A;
-				INFOPLIST_FILE = "../Ventus_App-Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MODULE_NAME = VentusApp;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = xros;
-				SUPPORTED_PLATFORMS = "xros xrsimulator";
-				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 7;
-				XROS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Release;
-		};
-		D00100000000000000000010 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = ../VentusWidgets/VentusWidgets.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				INFOPLIST_FILE = ../VentusWidgets/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev.ForescoopWatchOnly.ForescoopWidgets;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Debug;
-		};
-		D00100000000000000000011 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = ../VentusWidgets/VentusWidgets.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=watchos*]" = 27XTSJS68A;
-				INFOPLIST_FILE = ../VentusWidgets/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev.ForescoopWatchOnly.ForescoopWidgets;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "watchos watchsimulator";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Release;
-		};
-		E1010000000000000000000B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = ../VentusWidgets/VentusWidgets.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				INFOPLIST_FILE = ../VentusWidgets/Info.plist;
+				INFOPLIST_FILE = "$(VENTUS_APP_DIR)/VentusWidgets/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev.ForescoopWidgets;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VENTUS_BUNDLE_ID_PREFIX).ForescoopWidgets";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		E1010000000000000000000C /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = ../VentusWidgets/VentusWidgets.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 27XTSJS68A;
-				INFOPLIST_FILE = ../VentusWidgets/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev.ForescoopWidgets;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		F1010000000000000000000B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = ../VentusWidgets/VentusMacWidgets.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				ENABLE_DEBUG_DYLIB = NO;
-				INFOPLIST_FILE = ../VentusWidgets/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../../../../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev.ForescoopMacWidgets;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = macosx;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		F1010000000000000000000C /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = ../VentusWidgets/VentusMacWidgets.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 27XTSJS68A;
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 27XTSJS68A;
-				ENABLE_DEBUG_DYLIB = NO;
-				INFOPLIST_FILE = ../VentusWidgets/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../../../../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.forescoop.ventusdev.ForescoopMacWidgets;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-				SUPPORTED_PLATFORMS = macosx;
-				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		607FACCB1AFB9204008FA782 /* Build configuration list for PBXProject "VentusDev" */ = {
+		1E4790113DD181BDA2DDE701 /* Build configuration list for PBXProject "VentusDev" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				607FACED1AFB9204008FA782 /* Debug */,
-				607FACEE1AFB9204008FA782 /* Release */,
+				824264AEB04134DDEED7BDB5 /* Debug */,
+				18D176A8DCFE2A1E566908ED /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		98688A1122D5936700A09AD0 /* Build configuration list for PBXNativeTarget "VentusMacOS" */ = {
+		231E33BC4D6B6AAAED4061C0 /* Build configuration list for PBXNativeTarget "VentusWatchOnly" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				98688A1222D5936700A09AD0 /* Debug */,
-				98688A1322D5936700A09AD0 /* Release */,
+				C240BD5E5693389FEDDEF624 /* Debug */,
+				1DAE123615DE6E17475DAB99 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		987A6DD122D595D400662010 /* Build configuration list for PBXNativeTarget "VentusTVOS" */ = {
+		4586E81EAEF00766B6FF8C81 /* Build configuration list for PBXNativeTarget "VentusVisionOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				987A6DD222D595D400662010 /* Debug */,
-				987A6DD322D595D400662010 /* Release */,
+				6354A0AC0D438B3E1BDC1B6B /* Debug */,
+				0B5DD8660ED2BC4FA6EF93DD /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		A00100000000000000000010 /* Build configuration list for PBXNativeTarget "VentusIOS" */ = {
+		4D85CEC5E694E87E6CA4195D /* Build configuration list for PBXNativeTarget "VentusMacWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A00100000000000000000013 /* Debug */,
-				A00100000000000000000014 /* Release */,
+				E5DF20AE75A47A562FED7738 /* Debug */,
+				176932472BA194D3F0F2A74C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		AA0100000000000000000006 /* Build configuration list for PBXNativeTarget "VentusWatchOnly" */ = {
+		5448291884DEB98C1C18B368 /* Build configuration list for PBXNativeTarget "VentusMacOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AA0100000000000000000007 /* Debug */,
-				AA0100000000000000000008 /* Release */,
+				71886B2121C2383BE17D0B78 /* Debug */,
+				39C17ACF1CB2DCA95A192F93 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		B00100000000000000000010 /* Build configuration list for PBXNativeTarget "VentusVisionOS" */ = {
+		59AC31D794D041A9FA681E8C /* Build configuration list for PBXNativeTarget "VentusIOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				B00100000000000000000013 /* Debug */,
-				B00100000000000000000014 /* Release */,
+				DC967B7A0DCC022DAA1AC496 /* Debug */,
+				B4B35BAAA3E38CD44445A2D2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		D0010000000000000000000E /* Build configuration list for PBXNativeTarget "VentusWatchWidgets" */ = {
+		91359DD10550BF6CF76514F3 /* Build configuration list for PBXNativeTarget "VentusTVOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				D00100000000000000000010 /* Debug */,
-				D00100000000000000000011 /* Release */,
+				4ECFD878B1279925989EF7BF /* Debug */,
+				FAB3B25A77947989F91333A8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		E1010000000000000000000D /* Build configuration list for PBXNativeTarget "VentusIOSWidgets" */ = {
+		CA5E42A7D4FB0EB880BD3AF7 /* Build configuration list for PBXNativeTarget "VentusIOSWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				E1010000000000000000000B /* Debug */,
-				E1010000000000000000000C /* Release */,
+				8631EA7E12A3E9E42509CD03 /* Debug */,
+				FFF67F7B05B9160A528E4277 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		F1010000000000000000000D /* Build configuration list for PBXNativeTarget "VentusMacWidgets" */ = {
+		E06D1F212E13877D350FDFFD /* Build configuration list for PBXNativeTarget "VentusWatchWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F1010000000000000000000B /* Debug */,
-				F1010000000000000000000C /* Release */,
+				DCD2FD8F85593F1EE74B369C /* Debug */,
+				CA33DC5347DF29C3DEE6EA78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */ = {
+		ED0B42151C1849390FD92E71 /* XCLocalSwiftPackageReference "../.." */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../..;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		B668B65D3B1964B8191F1B6C /* XCRemoteSwiftPackageReference "ventus-windguru" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/forescoop/ventus-windguru.git";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 0.2.0;
-			};
-		};
-		F69FD442F51A6903463E1DB6 /* XCRemoteSwiftPackageReference "ventus-core" */ = {
+		5A2A3B3E328703DF072C01C4 /* XCRemoteSwiftPackageReference "ventus-core" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/forescoop/ventus-core.git";
 			requirement = {
@@ -1599,125 +1586,120 @@
 				minimumVersion = 0.1.0;
 			};
 		};
+		6BC406F354B424A7D8675A76 /* XCRemoteSwiftPackageReference "ventus-windguru" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/forescoop/ventus-windguru.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.2.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		3B42E6472AFD416E9D475BA0 /* VentusWindguru */ = {
+		21270659A8966E1E59530CA5 /* VentusWidgets */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = B668B65D3B1964B8191F1B6C /* XCRemoteSwiftPackageReference "ventus-windguru" */;
-			productName = VentusWindguru;
-		};
-		42E165ED31174880B7AB4869 /* VentusWindguru */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = B668B65D3B1964B8191F1B6C /* XCRemoteSwiftPackageReference "ventus-windguru" */;
-			productName = VentusWindguru;
-		};
-		465D29D7FD0FB1C1B99EC6A3 /* VentusWindguru */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = B668B65D3B1964B8191F1B6C /* XCRemoteSwiftPackageReference "ventus-windguru" */;
-			productName = VentusWindguru;
-		};
-		7B8E607505D9FC804B118844 /* VentusProviders */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
-			productName = VentusProviders;
-		};
-		978B598ED2EAE84B07B081B0 /* VentusProviders */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
-			productName = VentusProviders;
-		};
-		9B00BE4B6851F3C83DB8A10E /* VentusProviders */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
-			productName = VentusProviders;
-		};
-		A0010000000000000000000C /* Ventus */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F69FD442F51A6903463E1DB6 /* XCRemoteSwiftPackageReference "ventus-core" */;
-			productName = Ventus;
-		};
-		AA0100000000000000000009 /* Ventus */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F69FD442F51A6903463E1DB6 /* XCRemoteSwiftPackageReference "ventus-core" */;
-			productName = Ventus;
-		};
-		AA17269C3AEFB11B9D47262E /* VentusProviders */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
-			productName = VentusProviders;
-		};
-		B0010000000000000000000C /* Ventus */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F69FD442F51A6903463E1DB6 /* XCRemoteSwiftPackageReference "ventus-core" */;
-			productName = Ventus;
-		};
-		B5B9F3AB2071D8F34E9BC07B /* VentusWindguru */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = B668B65D3B1964B8191F1B6C /* XCRemoteSwiftPackageReference "ventus-windguru" */;
-			productName = VentusWindguru;
-		};
-		C0DE00000000000000000004 /* Ventus */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F69FD442F51A6903463E1DB6 /* XCRemoteSwiftPackageReference "ventus-core" */;
-			productName = Ventus;
-		};
-		C0DE00000000000000000005 /* Ventus */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F69FD442F51A6903463E1DB6 /* XCRemoteSwiftPackageReference "ventus-core" */;
-			productName = Ventus;
-		};
-		D00100000000000000000004 /* VentusWidgets */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
 			productName = VentusWidgets;
 		};
-		DABD564D6C2A4A644FCB30DB /* VentusProviders */ = {
+		22F9AB20D6CF2F981349492F /* VentusProviders */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
 			productName = VentusProviders;
 		};
-		DBA71DA6F0542211DC324FE3 /* VentusWindguru */ = {
+		27C7B0B8F6E21D165F433EF6 /* VentusWindguru */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = B668B65D3B1964B8191F1B6C /* XCRemoteSwiftPackageReference "ventus-windguru" */;
+			package = 6BC406F354B424A7D8675A76 /* XCRemoteSwiftPackageReference "ventus-windguru" */;
 			productName = VentusWindguru;
 		};
-		E1010000000000000000000A /* VentusWidgets */ = {
+		2D6EA1E3133101A3EB8826F6 /* VentusWindguru */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			package = 6BC406F354B424A7D8675A76 /* XCRemoteSwiftPackageReference "ventus-windguru" */;
+			productName = VentusWindguru;
+		};
+		34FBE9B563D9AD95BA649A71 /* VentusProviders */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VentusProviders;
+		};
+		3F10330F61A3114DC96F88ED /* VentusWindguru */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6BC406F354B424A7D8675A76 /* XCRemoteSwiftPackageReference "ventus-windguru" */;
+			productName = VentusWindguru;
+		};
+		4FC965013200B80E3D6C8B50 /* Ventus */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A2A3B3E328703DF072C01C4 /* XCRemoteSwiftPackageReference "ventus-core" */;
+			productName = Ventus;
+		};
+		5471E0F426F09F29BC415E51 /* Ventus */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A2A3B3E328703DF072C01C4 /* XCRemoteSwiftPackageReference "ventus-core" */;
+			productName = Ventus;
+		};
+		64B8497026B115AAD6573145 /* VentusWidgets */ = {
+			isa = XCSwiftPackageProductDependency;
 			productName = VentusWidgets;
 		};
-		F1010000000000000000000A /* VentusWidgets */ = {
+		65EAD8FA76CE32DBE8432C2F /* VentusFirebase */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = VentusFirebase;
+		};
+		76542E357D5F3CD860BAE827 /* VentusWidgets */ = {
+			isa = XCSwiftPackageProductDependency;
 			productName = VentusWidgets;
 		};
-		F90000000000000000000001 /* VentusFirebase */ = {
+		8A3092F379387EAA6C69A869 /* Ventus */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			package = 5A2A3B3E328703DF072C01C4 /* XCRemoteSwiftPackageReference "ventus-core" */;
+			productName = Ventus;
+		};
+		8CD05B088A1D6543E2CD5240 /* VentusWindguru */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6BC406F354B424A7D8675A76 /* XCRemoteSwiftPackageReference "ventus-windguru" */;
+			productName = VentusWindguru;
+		};
+		97220BB7FD73A62121E1D2EA /* Ventus */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A2A3B3E328703DF072C01C4 /* XCRemoteSwiftPackageReference "ventus-core" */;
+			productName = Ventus;
+		};
+		A0D7A06620E43C487283E26E /* VentusFirebase */ = {
+			isa = XCSwiftPackageProductDependency;
 			productName = VentusFirebase;
 		};
-		F90000000000000000000002 /* VentusFirebase */ = {
+		A93110FAAF9BC3C385FAD7D6 /* VentusFirebase */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
 			productName = VentusFirebase;
 		};
-		F90000000000000000000003 /* VentusFirebase */ = {
+		ADA41D17E7CA19A9304897DC /* VentusProviders */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = VentusProviders;
+		};
+		C2EB1AFD6B453A7102C018B3 /* VentusFirebase */ = {
+			isa = XCSwiftPackageProductDependency;
 			productName = VentusFirebase;
 		};
-		F90000000000000000000004 /* VentusFirebase */ = {
+		C7EE0DE8F9CD6CA10EA5CE1F /* VentusWindguru */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			package = 6BC406F354B424A7D8675A76 /* XCRemoteSwiftPackageReference "ventus-windguru" */;
+			productName = VentusWindguru;
+		};
+		CD44E7C0317C3B7DDECFAE98 /* Ventus */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A2A3B3E328703DF072C01C4 /* XCRemoteSwiftPackageReference "ventus-core" */;
+			productName = Ventus;
+		};
+		D158F51FC856EAB885206E7B /* VentusFirebase */ = {
+			isa = XCSwiftPackageProductDependency;
 			productName = VentusFirebase;
 		};
-		F90000000000000000000005 /* VentusFirebase */ = {
+		DD752BD7204133CB3E7F6A38 /* VentusProviders */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = C0DE00000000000000000000 /* XCLocalSwiftPackageReference ".." */;
-			productName = VentusFirebase;
+			productName = VentusProviders;
+		};
+		E24AF1273DE229F62484D1D6 /* VentusProviders */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VentusProviders;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = 607FACC81AFB9204008FA782 /* Project object */;
+	rootObject = CE0F0C54C176B2BE63F05C7A /* Project object */;
 }
