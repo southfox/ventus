@@ -27,7 +27,7 @@ android {
 }
 
 dependencies {
-    api(project(":core"))
+    api("org.forescoop.ventus:core")
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.ui.graphics)
     api(libs.androidx.material.icons.extended)
