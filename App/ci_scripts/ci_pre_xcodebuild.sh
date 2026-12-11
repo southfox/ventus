@@ -1,8 +1,9 @@
 #!/bin/sh
 set -eu
 
-if [ "${CI_XCODEBUILD_ACTION:-}" = "archive" ] && [ -n "${CI_BUILD_NUMBER:-}" ]; then
+if [ "${CI_XCODEBUILD_ACTION:-}" = "archive" ]; then
     cd "$CI_PRIMARY_REPOSITORY_PATH"
     VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' App/Ventus_App-Info.plist)"
-    ./upload-testflight.swift --version "$VERSION" --build-number "$CI_BUILD_NUMBER" --set-build-number-only
+    STAMP="$(TZ=America/Argentina/Buenos_Aires date +%Y%m%d%H%M%S)"
+    ./upload-testflight.swift --version "$VERSION" --build-number "$STAMP" --set-build-number-only
 fi
