@@ -26,12 +26,23 @@ use Open-Meteo. Provider attribution appears in the apps.
 
 The modules follow the Apple apps' layout ([#396](https://github.com/forescoop/ventus/issues/396), [#412](https://github.com/forescoop/ventus/issues/412)):
 
-| Module | Contains |
-|---|---|
-| `:core` | Models, storage, the city list and the provider contract: `ForecastProvider`, `ForecastLocation`, `ForecastModelInfo`, `ForecastProviderRegistry` and `ForecastModelSelection` (`data/provider`). Knows no provider. |
-| `:openmeteo` | `OpenMeteoForecastProvider` and its client, model catalog and translator. |
-| `:ui` | Shared Compose views for phone and Wear. |
-| `:app`, `:wear` | The phone and Wear OS apps. They register providers at startup and use only the contract. |
+| Module | Repository | Contains |
+|---|---|---|
+| `org.forescoop.ventus:core` | [ventus-core](https://github.com/forescoop/ventus-core), `android/` | Models, storage, the city list and the provider contract: `ForecastProvider`, `ForecastLocation`, `ForecastModelInfo`, `ForecastProviderRegistry` and `ForecastModelSelection` (`data/provider`). Knows no provider. |
+| `org.forescoop.ventus:openmeteo` | [ventus-openmeteo](https://github.com/forescoop/ventus-openmeteo), `android/` | `OpenMeteoForecastProvider` and its client, model catalog and translator. |
+| `:ui` | this repo | Shared Compose views for phone and Wear. |
+| `:app`, `:wear` | this repo | The phone and Wear OS apps. They register providers at startup and use only the contract. |
+
+### Core and providers from other repositories
+
+`settings.gradle.kts` includes the core and each provider as a Gradle composite build, from source. The version of each is pinned in `dependencies.properties` (a tag, branch or commit), the way `Package.resolved` pins the Swift packages. At sync time Gradle fetches each pinned ref into `.deps/<repo>` (ignored by git) and refetches when the pin changes, so a fresh clone, Android Studio and CI need no extra step.
+
+To work on the app and a provider together, point Gradle at your own checkout in `local.properties`:
+
+```properties
+ventus-core.dir=../../ventus-core
+ventus-openmeteo.dir=../../ventus-openmeteo
+```
 
 ### Two apps: product flavors
 
@@ -46,8 +57,9 @@ The dev flavor skips the Firebase config, so Remote Config stays off there and t
 
 ### Adding a provider
 
-1. Implement `ForecastProvider` from `:core` in a new module, as `:openmeteo` does.
-2. Register it next to Open-Meteo in `VentusApplication.onCreate` and `WearForecastSource`.
+1. Implement `ForecastProvider` from the core in an `android/` build in the provider's repository, as ventus-openmeteo does.
+2. Pin it in `dependencies.properties`, add it to the list in `settings.gradle.kts`, and depend on it from `:app` and `:wear`.
+3. Register it next to Open-Meteo in `VentusApplication.onCreate` and `WearForecastSource`.
 
 ## Build and checks
 
