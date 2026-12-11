@@ -1,7 +1,9 @@
 # Ventus
 
 This repository contains the Swift/SwiftUI Apple apps and packages (`App/`,
-`Sources/`, `Tests/`), the Kotlin/Jetpack Compose Android app (`Android/`),
+`Sources/`, `Tests/`), the Kotlin/Jetpack Compose Android app (`Android/`: `:core` with the
+provider contract, one module per provider such as `:openmeteo`, and `store`/`dev`
+flavors of `:app` and `:wear`),
 the Firebase Hosting website (`Website/`), and shared automation (`.github/`).
 The forecast core and views live in `forescoop/ventus-core`, and each forecast
 provider in its own repo (`forescoop/ventus-openmeteo`, public;

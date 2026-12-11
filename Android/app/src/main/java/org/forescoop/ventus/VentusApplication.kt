@@ -19,14 +19,17 @@ import org.forescoop.ventus.data.local.PreferenceStore
 import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.data.model.PrecipitationMixMode
 import org.forescoop.ventus.data.remote.RemoteConfigSync
-import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
+import org.forescoop.ventus.data.provider.ForecastProvider
+import org.forescoop.ventus.data.provider.ForecastProviderRegistry
+import org.forescoop.ventus.openmeteo.OpenMeteoForecastProvider
 
 class VentusApplication : Application() {
     val analytics: AnalyticsLogging by lazy { DebugAnalyticsLogger() }
-    val openMeteoRepository: OpenMeteoRepository by lazy { OpenMeteoRepository() }
+    val forecastProvider: ForecastProvider get() = ForecastProviderRegistry.current
 
     override fun onCreate() {
         super.onCreate()
+        ForecastProviderRegistry.register(OpenMeteoForecastProvider())
         RemoteConfigSync.start(this)
         
         // Apply settings on startup

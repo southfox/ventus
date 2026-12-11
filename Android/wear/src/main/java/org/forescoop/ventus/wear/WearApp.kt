@@ -1,6 +1,6 @@
 package org.forescoop.ventus.wear
 
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 import android.app.RemoteInput
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult

@@ -22,13 +22,42 @@ use Open-Meteo. Provider attribution appears in the apps.
     - OkHttp + Gson for Open-Meteo requests
     - Android DataStore for local persistence
 
+## Architecture
+
+The modules follow the Apple apps' layout ([#396](https://github.com/forescoop/ventus/issues/396), [#412](https://github.com/forescoop/ventus/issues/412)):
+
+| Module | Contains |
+|---|---|
+| `:core` | Models, storage, the city list and the provider contract: `ForecastProvider`, `ForecastLocation`, `ForecastModelInfo`, `ForecastProviderRegistry` and `ForecastModelSelection` (`data/provider`). Knows no provider. |
+| `:openmeteo` | `OpenMeteoForecastProvider` and its client, model catalog and translator. |
+| `:ui` | Shared Compose views for phone and Wear. |
+| `:app`, `:wear` | The phone and Wear OS apps. They register providers at startup and use only the contract. |
+
+### Two apps: product flavors
+
+`:app` and `:wear` each have two flavors, like the Apple projects generated from one spec:
+
+| Flavor | App ID | Name | Icons | `BuildConfig.VENTUS_DEV` |
+|---|---|---|---|---|
+| `store` | `org.forescoop.ventus` | Ventus | normal | `false` |
+| `dev` | `org.forescoop.ventus.dev` | Ventus Dev | orange flask badge | `true` |
+
+The dev flavor skips the Firebase config, so Remote Config stays off there and the app uses its built-in defaults. Private providers will be registered only in the dev flavor.
+
+### Adding a provider
+
+1. Implement `ForecastProvider` from `:core` in a new module, as `:openmeteo` does.
+2. Register it next to Open-Meteo in `VentusApplication.onCreate` and `WearForecastSource`.
+
 ## Build and checks
 
 Open the project in Android Studio or install JDK 17 and Android SDK 35, then run:
 
 ```sh
-./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+./gradlew testDebugUnitTest testStoreDebugUnitTest testDevDebugUnitTest lintDebug lintStoreDebug :app:assembleStoreDebug
 ```
+
+`./install-testapp.swift --dev` builds and installs Ventus Dev instead of Ventus.
 
 The checked-in Gradle wrapper downloads the configured Gradle version. CI runs
 unit tests and lint on pull requests targeting `dev` or `main`, pushes to those

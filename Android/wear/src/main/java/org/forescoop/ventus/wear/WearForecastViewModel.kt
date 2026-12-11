@@ -1,7 +1,7 @@
 package org.forescoop.ventus.wear
 
 import org.forescoop.ventus.data.local.LegacyCredentials
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope

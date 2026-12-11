@@ -115,7 +115,7 @@ jobs:
           build-mode: manual
       - name: Build the Android apps
         working-directory: Android
-        run: ./gradlew :app:assembleDebug :wear:assembleDebug --no-daemon --no-build-cache
+        run: ./gradlew :app:assembleStoreDebug :wear:assembleStoreDebug --no-daemon --no-build-cache
       - uses: github/codeql-action/analyze@v3
         with:
           category: /language:java-kotlin

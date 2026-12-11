@@ -45,7 +45,7 @@ jobs:
         id: tests
         run: |
           set +e
-          ./gradlew testDebugUnitTest --no-daemon
+          ./gradlew testDebugUnitTest testStoreDebugUnitTest testDevDebugUnitTest --no-daemon
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Build test report
@@ -69,7 +69,7 @@ jobs:
       - name: Run lint
         id: lint
         if: always()
-        run: ./gradlew lintDebug --no-daemon
+        run: ./gradlew lintDebug lintStoreDebug --no-daemon
 
       - name: Upload test and lint reports
         if: always()
@@ -104,10 +104,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           build-root-directory: Android
-      - run: ./gradlew :app:assembleDebug --no-daemon
+      - run: ./gradlew :app:assembleStoreDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ventus-android-debug-apk
-          path: Android/app/build/outputs/apk/debug/*.apk
+          path: Android/app/build/outputs/apk/store/debug/*.apk
           if-no-files-found: error
           retention-days: 14

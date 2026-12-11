@@ -3,7 +3,7 @@ package org.forescoop.ventus.ui.common
 import com.google.gson.Gson
 import kotlinx.coroutines.flow.first
 import org.forescoop.ventus.data.local.PreferenceStore
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 import org.forescoop.ventus.ui.dashboard.SelectedCoordinate
 import org.forescoop.ventus.ui.search.SavedLocation
 import org.forescoop.ventus.ui.search.SpotSearchViewModel

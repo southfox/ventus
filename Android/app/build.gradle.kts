@@ -6,6 +6,9 @@ plugins {
 
 if (file("google-services.json").exists()) {
     apply(plugin = libs.plugins.google.services.get().pluginId)
+    tasks.configureEach {
+        if (name.startsWith("processDev") && name.endsWith("GoogleServices")) enabled = false
+    }
 }
 
 android {
@@ -33,6 +36,19 @@ android {
                 keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").orNull
                 keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").orNull
             }
+        }
+    }
+
+    flavorDimensions += "app"
+    productFlavors {
+        create("store") {
+            dimension = "app"
+            buildConfigField("boolean", "VENTUS_DEV", "false")
+        }
+        create("dev") {
+            dimension = "app"
+            applicationIdSuffix = ".dev"
+            buildConfigField("boolean", "VENTUS_DEV", "true")
         }
     }
 
@@ -69,6 +85,7 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":openmeteo"))
     implementation(project(":ui"))
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.config)

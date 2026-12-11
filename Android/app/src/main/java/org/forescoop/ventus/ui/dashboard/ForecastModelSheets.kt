@@ -1,5 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.data.provider.ForecastModelSelection
 import org.forescoop.ventus.data.remote.RemoteSettings
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
@@ -67,7 +68,7 @@ fun ForecastModelPickerSheet(
     var selection by remember(models, selectedIds) { mutableStateOf(initial) }
     val accent = MaterialTheme.colorScheme.primary
     val allSelected = selection.containsAll(allIds)
-    val defaultIds = OpenMeteoModels.defaults(allIds)
+    val defaultIds = ForecastModelSelection.defaults(allIds)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,

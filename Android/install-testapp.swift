@@ -13,7 +13,8 @@
 //  Usage:
 //    ./install-testapp.swift                       # bump build number, build debug APK, install
 //    ./install-testapp.swift --release              # build a release APK instead of debug
-//    ./install-testapp.swift --apk app/build/outputs/apk/debug/app-debug.apk   # skip build, just install
+//    ./install-testapp.swift --dev                  # build Ventus Dev (org.forescoop.ventus.dev) instead of Ventus
+//    ./install-testapp.swift --apk app/build/outputs/apk/store/debug/app-store-debug.apk   # skip build, just install
 //    ./install-testapp.swift --install            # build only, and push to a device connected with USB
 //    ./install-testapp.swift --no-bump               # skip the build-number bump
 //
@@ -103,6 +104,7 @@ let fileManager = FileManager.default
 
 var explicitAPKPath: String? = nil
 var buildRelease = false
+var buildDev = false
 var shouldInstall = false
 var shouldBump = true
 
@@ -116,6 +118,8 @@ while index < arguments.count {
         explicitAPKPath = arguments[index]
     case "--release":
         buildRelease = true
+    case "--dev":
+        buildDev = true
     case "--install":
         shouldInstall = true
     case "--no-bump":
@@ -184,12 +188,13 @@ if let explicitAPKPath {
     }
 
     // 2. Build
-    let gradleTask = buildRelease ? ":app:assembleRelease" : ":app:assembleDebug"
+    let flavor = buildDev ? "dev" : "store"
+    let gradleTask = ":app:assemble\(flavor.capitalized)\(buildRelease ? "Release" : "Debug")"
     step("Building APK (\(gradleTask))")
     let buildStatus = run(gradlew, [gradleTask], cwd: projectDir, env: ["ANDROID_HOME": androidHome, "ANDROID_SDK_ROOT": androidHome])
     guard buildStatus == 0 else { fail("./gradlew \(gradleTask) failed (status \(buildStatus))") }
 
-    let variantDir = buildRelease ? "release" : "debug"
+    let variantDir = "\(flavor)/\(buildRelease ? "release" : "debug")"
     let outputsDir = "\(projectDir)/app/build/outputs/apk/\(variantDir)"
 
     // Check for APK in the variant directory, including possible subdirectories (flavors)

@@ -1,6 +1,6 @@
 package org.forescoop.ventus.ui.search
 
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 
 import java.util.Locale
 

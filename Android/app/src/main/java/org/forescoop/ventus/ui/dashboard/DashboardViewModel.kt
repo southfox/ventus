@@ -1,6 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.ui.R as UiR
 import org.forescoop.ventus.data.remote.RemoteSettings
@@ -35,8 +35,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.forescoop.ventus.data.model.RecentForecastCache
 import org.forescoop.ventus.ui.common.ForecastSelection
-import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoModel
-import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
+import org.forescoop.ventus.data.provider.ForecastLocation
+import org.forescoop.ventus.data.provider.ForecastModelSelection
+import org.forescoop.ventus.data.provider.ForecastProvider
 import org.forescoop.ventus.ui.common.*
 import org.forescoop.ventus.analytics.AnalyticsEvent
 import org.forescoop.ventus.analytics.AnalyticsLogging
@@ -65,7 +66,7 @@ sealed class DashboardUiState {
 class DashboardViewModel(
     application: Application,
     private val analytics: AnalyticsLogging,
-    private val repository: OpenMeteoRepository,
+    private val provider: ForecastProvider,
     private val locationTracker: LocationTracker
 ) : AndroidViewModel(application) {
 
@@ -122,7 +123,7 @@ class DashboardViewModel(
         .map { it?.let(::modelSelectionKey) }
         .distinctUntilChanged()
         .flatMapLatest { key -> if (key == null) flowOf(null) else preferenceStore.getString(key) }
-        .map { raw -> OpenMeteoModels.selection(raw) }
+        .map { raw -> ForecastModelSelection.selection(raw) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
     private val displayedForecast: StateFlow<SpotForecast?> = combine(
@@ -137,7 +138,7 @@ class DashboardViewModel(
 
     fun setModelSelection(ids: Set<String>) {
         val forecast = _spotForecast.value ?: return
-        val value = OpenMeteoModels.stored(ids)
+        val value = ForecastModelSelection.stored(ids)
         viewModelScope.launch { preferenceStore.saveString(modelSelectionKey(forecast), value) }
     }
 
@@ -280,12 +281,8 @@ class DashboardViewModel(
                     _error.value = string(R.string.location_saved_with_old_source)
                     return@launch
                 }
-                val forecast = repository.forecast(
-                    latitude = location.latitude,
-                    longitude = location.longitude,
-                    name = location.name,
-                    country = location.country,
-                    spotId = spotId
+                val forecast = provider.forecast(
+                    ForecastLocation(location.latitude, location.longitude, location.name, country = location.country, spotId = spotId)
                 ).withMix()
                 
                 _spotForecast.value = forecast
@@ -328,7 +325,7 @@ class DashboardViewModel(
                     }
                     if (showStoredForecast(recentKey)) return@launch
                 }
-                val forecast = repository.forecast(latitude = latitude, longitude = longitude, name = name).named(name).withMix()
+                val forecast = provider.forecast(ForecastLocation(latitude, longitude, name)).named(name).withMix()
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
                 rememberForecast(recentKey, forecast)
@@ -377,7 +374,7 @@ class DashboardViewModel(
                     }
                 }
 
-                val forecast = repository.forecast(latitude = location.latitude, longitude = location.longitude).withMix()
+                val forecast = provider.forecast(ForecastLocation(location.latitude, location.longitude)).withMix()
 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
@@ -537,17 +534,3 @@ data class SelectedCoordinate(val latitude: Double, val longitude: Double, val n
 
 private const val KEY_LAST_COORDINATE = ForecastSelection.KEY_LAST_COORDINATE
 
-internal object OpenMeteoModels {
-    private val defaults = OpenMeteoModel.defaultModels.toSet()
-
-    fun selection(raw: String?): Set<String> =
-        raw.orEmpty().split(",").filter { OpenMeteoModel.model(it.trim()) != null }.map { it.trim() }.toSet().ifEmpty { defaults }
-
-    fun defaults(available: Collection<String>): Set<String> =
-        defaults.intersect(available.toSet()).ifEmpty { available.toSet() }
-
-    fun stored(ids: Set<String>): String {
-        val known = ids.filter { OpenMeteoModel.model(it) != null }.toSet()
-        return if (known.isEmpty() || known == defaults) "" else known.sorted().joinToString(",")
-    }
-}

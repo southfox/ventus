@@ -131,7 +131,7 @@ class MainActivity : AppCompatActivity() {
                         DashboardViewModel(
                             app, 
                             analytics, 
-                            app.openMeteoRepository,
+                            app.forecastProvider,
                             locationTracker
                         ) 
                     }

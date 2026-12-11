@@ -1,4 +1,4 @@
-package org.forescoop.ventus.data.remote.openmeteo
+package org.forescoop.ventus.openmeteo
 
 data class OpenMeteoModel(val id: String, val identifier: String, val name: String, val provider: String) {
     companion object {

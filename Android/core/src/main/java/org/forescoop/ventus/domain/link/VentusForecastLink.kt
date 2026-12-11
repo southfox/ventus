@@ -2,7 +2,7 @@ package org.forescoop.ventus.domain.link
 
 import java.net.URI
 import java.net.URLDecoder
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 
 data class VentusForecastLink(val spotId: String) {
     fun url(host: String = "ventus.ar"): String {

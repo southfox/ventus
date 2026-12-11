@@ -58,7 +58,8 @@ import org.forescoop.ventus.data.model.withMix
 import org.forescoop.ventus.data.model.ForecastWidgetEntry
 import org.forescoop.ventus.data.model.ForecastWidgetHour
 import org.forescoop.ventus.ui.common.ForecastSelection
-import org.forescoop.ventus.ui.dashboard.OpenMeteoModels
+import org.forescoop.ventus.data.provider.ForecastLocation
+import org.forescoop.ventus.data.provider.ForecastModelSelection
 import org.forescoop.ventus.ui.common.ForecastUnitPreferences
 import org.forescoop.ventus.ui.common.TemperatureUnit
 import org.forescoop.ventus.ui.common.WeatherColorScale
@@ -108,7 +109,7 @@ class ForecastWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val app = context.applicationContext as VentusApplication
-        val repo = app.openMeteoRepository
+        val provider = app.forecastProvider
         val prefs = PreferenceStore(context)
         val (spotId, place) = ForecastSelection.current(prefs)
         val windUnit = WindSpeedUnit.fromWindguruPreference(prefs.getString(PreferenceStore.KEY_WIND_UNIT).first()) ?: WindSpeedUnit.KNOTS
@@ -118,8 +119,8 @@ class ForecastWidget : GlanceAppWidget() {
         val entry = try {
             requireNotNull(place)
             val mixMode = PrecipitationMixMode.from(prefs.getString(ForecastPrecipitationSettings.KEY_MIX_MODE).first())
-            val selectedModels = OpenMeteoModels.selection(prefs.getString(place.modelSelectionKey).first())
-            val forecast = repo.forecast(place.latitude, place.longitude, place.name, place.country, place.spotId)
+            val selectedModels = ForecastModelSelection.selection(prefs.getString(place.modelSelectionKey).first())
+            val forecast = provider.forecast(ForecastLocation(place.latitude, place.longitude, place.name, country = place.country, spotId = place.spotId))
                 .withMix(mixMode)
                 .restrictedTo(selectedModels)
                 .withMix(mixMode)

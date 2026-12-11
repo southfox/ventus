@@ -7,7 +7,7 @@
 //
 package org.forescoop.ventus.data.model
 
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 import com.google.gson.annotations.SerializedName
 
 open class Spot(

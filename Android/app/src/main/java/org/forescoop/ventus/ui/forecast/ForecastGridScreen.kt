@@ -1,6 +1,6 @@
 package org.forescoop.ventus.ui.forecast
 
-import org.forescoop.ventus.ui.dashboard.OpenMeteoModels
+import org.forescoop.ventus.data.provider.ForecastModelSelection
 import org.forescoop.ventus.ui.R as UiR
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.semantics.onClick
@@ -285,7 +285,7 @@ private fun GridModelBar(
                 label = { Text(model.info?.modelName ?: id, maxLines = 1) }
             )
         }
-        val defaultIds = OpenMeteoModels.defaults(allIds)
+        val defaultIds = ForecastModelSelection.defaults(allIds)
         if (effective != defaultIds) {
             androidx.compose.material3.TextButton(onClick = { onSelectionChange(defaultIds) }) {
                 Text(stringResource(R.string.models_reset_defaults))
