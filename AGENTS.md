@@ -3,6 +3,11 @@
 This repository contains the Swift/SwiftUI Apple apps and packages (`App/`,
 `Sources/`, `Tests/`), the Kotlin/Jetpack Compose Android app (`Android/`),
 the Firebase Hosting website (`Website/`), and shared automation (`.github/`).
+The forecast core and views live in `forescoop/ventus-core`, and each forecast
+provider in its own repo (`forescoop/ventus-openmeteo`, public;
+`forescoop/ventus-windguru`, private). `App/Ventus.xcodeproj` is the App Store
+app with public providers only; `App/VentusDev/VentusDev.xcodeproj` is Ventus
+Dev, which also links private providers and registers them under `VENTUS_DEV`.
 
 ## Code Review Rules
 
@@ -32,6 +37,9 @@ loss, security, and user-visible regressions; leave formatting and lint to CI.
   An intentional data reset or minimum-OS change should be explicit in the PR.
 - Check website routes, Firebase Hosting configuration, and universal/App Clip
   links together when changing URLs or domain associations.
+- Flag any change that makes `App/Ventus.xcodeproj` reference a private repo
+  or register a private provider, or that defines `VENTUS_DEV` outside
+  `VentusDev.xcodeproj`.
 - For CI changes, check PR event coverage, token permissions, fork behavior,
   and failure propagation. Flag paths that expose secrets to untrusted code,
   publish from an unintended branch, or allow auto-merge after failed checks.
