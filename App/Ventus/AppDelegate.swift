@@ -9,7 +9,7 @@
 import Ventus
 import VentusFirebase
 import VentusProviders
-#if DEBUG && canImport(VentusWindguru)
+#if VENTUS_DEV && canImport(VentusWindguru)
 import VentusWindguru
 #endif
 
@@ -23,8 +23,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     override init() {
         VentusProviders.register()
-#if DEBUG && canImport(VentusWindguru)
-        ForecastProviderRegistry.registerDevelopmentProvider(WindguruForecastService.option)
+#if VENTUS_DEV && canImport(VentusWindguru)
+        ForecastProviderRegistry.register(WindguruForecastService.option)
 #endif
         super.init()
     }
@@ -154,8 +154,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     override init() {
         VentusProviders.register()
-#if DEBUG && canImport(VentusWindguru)
-        ForecastProviderRegistry.registerDevelopmentProvider(WindguruForecastService.option)
+#if VENTUS_DEV && canImport(VentusWindguru)
+        ForecastProviderRegistry.register(WindguruForecastService.option)
 #endif
         super.init()
     }
