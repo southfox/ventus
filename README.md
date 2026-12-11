@@ -97,27 +97,31 @@ Release 1.1 ships on iPhone, iPad, Mac, Apple Watch, Android phones and tablets,
 
 `VentusIOS` is the iOS app target. `VentusWatchOnly` is the watchOS app, embedded in and companion to `VentusIOS`.
 
-## Add the framework
+## Repositories
 
-Add this repository in Xcode's **Package Dependencies** UI, or declare it in a package manifest:
+Ventus is split across four repositories in the [forescoop](https://github.com/forescoop) organization:
 
-```swift
-.package(url: "https://github.com/forescoop/ventus.git", from: "0.1.0")
-```
+| Repository | Visibility | Contents |
+|---|---|---|
+| [forescoop/ventus](https://github.com/forescoop/ventus) | public | The apps (`App/`), the Android app, the website, CI, and the small `VentusProviders`, `VentusWidgets` and `VentusFirebase` packages |
+| [forescoop/ventus-core](https://github.com/forescoop/ventus-core) | public | The `Ventus` package: forecast domain, `ForecastProviding`, the provider registry, the combined provider, views and view models |
+| [forescoop/ventus-openmeteo](https://github.com/forescoop/ventus-openmeteo) | public | The Open-Meteo provider (`VentusOpenMeteo`) |
+| forescoop/ventus-windguru | private | The Windguru provider (`VentusWindguru`), used only by Ventus Dev |
 
-Add the `Ventus` product to your target, then import it:
-
-```swift
-import Ventus
-```
-
-The package container is named `VentusPackage`; its public library product and module are both named `Ventus`.
+Each package is versioned with its own tags. Providers depend only on `ventus-core`; the core never imports a provider.
 
 ## Run the app
 
-Open [App/Ventus.xcodeproj](App/Ventus.xcodeproj) in Xcode. It resolves the local Swift package directly and contains shared schemes for iOS, macOS, tvOS, visionOS, and watchOS.
+There are two Xcode projects. Both build the same sources, assets and Info.plists:
 
-To exercise the framework and its bundled fixtures from the command line:
+| Project | App | Providers | Who can build it |
+|---|---|---|---|
+| [App/Ventus.xcodeproj](App/Ventus.xcodeproj) | **Ventus**, the App Store app (`org.forescoop.iOSnowatch`) | Public only (Open-Meteo) | Anyone |
+| [App/VentusDev/VentusDev.xcodeproj](App/VentusDev/VentusDev.xcodeproj) | **Ventus Dev** (`org.forescoop.ventusdev`), with flask-badged icons and no App Clip | Public plus private (Windguru) | Only with access to `forescoop/ventus-windguru` |
+
+Ventus Dev defines the `VENTUS_DEV` compilation condition in its Debug and Release configurations, and registers private providers only under it. The two apps share the App Group, so they share settings and saved places on one device. CI builds and tests only `Ventus.xcodeproj`.
+
+To run the app repo's own package tests from the command line:
 
 ```sh
 swift test
@@ -135,12 +139,23 @@ Updating from 1.0 migrates saved Windguru locations to coordinates where possibl
 
 ## Architecture
 
-The app targets depend on `ForecastProviding`, rather than on the network implementation directly. `OpenMeteoForecastService` uses `URLSession` to fetch forecasts, waves and places, and `OpenMeteoForecastTranslator` maps the responses into the shared forecast domain (`SpotForecast`, one forecast per model). `OpenMeteoSpotLoader` turns a saved place, map point or city link into coordinates and blends the models for the widgets, watch, App Clip, alerts and Siri. Tests inject stub providers.
+Forecast providers plug in through the `ForecastProviding` protocol in `ventus-core`, and each app project chooses which ones it ships:
+
+- **Registry.** At launch each app registers its providers with `ForecastProviderRegistry.register(_:)`. `VentusProviders.register()` registers the public ones (today Open-Meteo); Ventus Dev also registers Windguru under `#if VENTUS_DEV && canImport(VentusWindguru)`. The registry starts empty; with nothing registered, `current` fails with `noProviderRegistered`.
+- **Several providers at once.** When more than one provider is registered and turned on (Settings → Forecast providers), `CombinedForecastProvider` loads from all of them. Forecast models are grouped by provider, each group with Select all / Select none, and the Ventus Mix averages every selected model equally.
+- **Open-Meteo.** `OpenMeteoForecastService` uses `URLSession` to fetch forecasts, waves and places, and `OpenMeteoForecastTranslator` maps the responses into the shared forecast domain (`SpotForecast`, one forecast per model). `ForecastPlaceLoader` turns a saved place, map point or city link into coordinates and blends the models for the widgets, watch, App Clip, alerts and Siri.
+- Tests inject stub providers, so no test makes network requests.
+
+### Adding a provider
+
+1. Create a package that depends on `ventus-core` and implements `ForecastProviding`: model list, forecast for coordinates, and place search.
+2. Expose a `ForecastProviderOption` (ID, name, short name for the widget footer, models).
+3. Register it in the app: in `VentusProviders.register()` for a public provider, or behind `#if VENTUS_DEV` in the app entry points for a private one. Private providers are linked only from `VentusDev.xcodeproj`.
 
 The [PlantUML source](docs/architecture.puml) is the canonical diagram. Regenerate `docs/architecture.png` with PlantUML after changing it:
 
 ```sh
-plantuml -tpng docs/architecture.puml
+PLANTUML_LIMIT_SIZE=16384 plantuml -tpng docs/architecture.puml
 ```
 
 ## Migration notes

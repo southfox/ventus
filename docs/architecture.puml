@@ -16,12 +16,14 @@ skinparam database {
   BorderColor #A67820
 }
 
-package "Apple platform applications" #F5F8FB {
-  [App targets\niOS / iPadOS: VentusIOS\nmacOS: VentusMacOS\ntvOS: VentusTVOS\nvisionOS: VentusVisionOS\nwatchOS: VentusWatchOnly] as apps
+package "forescoop/ventus (public): apps" #F5F8FB {
+  [Ventus.xcodeproj: App Store app\nVentusIOS, VentusMacOS, VentusTVOS,\nVentusVisionOS, VentusWatchOnly] as apps
+  [VentusDev/VentusDev.xcodeproj: Ventus Dev\nsame targets and sources,\nVENTUS_DEV in Debug and Release] as devApps
   [watchOS Widget Extension\nVentusWatchWidgets] as watchWidget
+  [VentusProviders\nregisters public providers] as publicProviders
 }
 
-package "Swift packages" #E9F4EC {
+package "forescoop/ventus-core (public)" #E9F4EC {
   package "Ventus" #F8FCF8 {
     package "Views" #F8FCF8 {
       [Dashboard and workspace\nForecastDashboardView\nlocation menu] as dashboard
@@ -41,8 +43,9 @@ package "Swift packages" #E9F4EC {
     package "Domain and services" #F1F8EE {
       [Forecast domain\nSpotForecast, Forecast,\nmodels and units] as domain
       interface "ForecastProviding" as forecastProtocol
-      [OpenMeteoForecastService\nURLSession client and translator] as service
-      [OpenMeteoSpotLoader\ncoordinates and model blend for\nwidgets, watch, App Clip, alerts, Siri] as loader
+      [ForecastProviderRegistry\nproviders registered by the app,\nper-provider switches] as registry
+      [CombinedForecastProvider\nloads from every enabled provider] as combined
+      [ForecastPlaceLoader\ncoordinates and model blend for\nwidgets, watch, App Clip, alerts, Siri] as loader
       [Stub providers\npreviews and tests] as mock
       [VentusSpotlightIndexer\ncurrent forecast and locations] as spotlight
       [Forecast intelligence\nFoundation Models with\ndeterministic fallback] as intelligence
@@ -54,6 +57,17 @@ package "Swift packages" #E9F4EC {
     [Canvas graph\ndata, smooth paths, legend\nand model comparison] as graph
   }
 
+}
+
+package "forescoop/ventus-openmeteo (public)" #E9F4EC {
+  [OpenMeteoForecastService\nURLSession client and translator] as service
+}
+
+package "forescoop/ventus-windguru (private)" #F3EEF8 {
+  [WindguruForecastService\nVentus Dev only] as windguru
+}
+
+package "forescoop/ventus (public): app packages" #E9F4EC {
   package "VentusWidgets" #F8FCF8 {
     [Widget timeline provider\nand forecast entry] as widgetProvider
     [Adaptive widget view\nstandard and accessory families] as widgetView
@@ -73,6 +87,14 @@ cloud "On-device Apple Intelligence" as appleIntelligence
 
 apps --> dashboard
 apps --> platformViews
+apps --> publicProviders : register
+devApps --> publicProviders : register
+devApps --> windguru : register under\nVENTUS_DEV
+devApps ..> apps : same sources
+publicProviders --> service
+registry --> combined
+combined --> forecastProtocol
+dashboardVM --> registry : current provider
 apps --> watchWidget
 watchWidget --> widgetProvider
 
@@ -101,6 +123,7 @@ service --> openmeteo : coordinates, models\nand variables
 widgetProvider --> loader
 loader --> forecastProtocol
 forecastProtocol <|.. service
+forecastProtocol <|.. windguru
 forecastProtocol <|.. mock
 service --> domain : maps API responses
 weatherViews --> resources : animations and particles

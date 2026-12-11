@@ -12,7 +12,7 @@ spec.loader.exec_module(changed_areas)
 class ClassifyTests(unittest.TestCase):
     def test_swift_only(self):
         self.assertEqual(
-            changed_areas.classify(["Sources/Ventus/Classes/Model/Forecast.swift"]),
+            changed_areas.classify(["Sources/VentusProviders/VentusProviders.swift"]),
             {"apple": True, "android": False},
         )
 
@@ -53,14 +53,11 @@ class PlatformTests(unittest.TestCase):
         return changed_areas.apple_platforms(list(paths))
 
     def test_shared_code_builds_everything(self):
-        self.assertEqual(self.platforms("Sources/Ventus/Classes/Model/Forecast.swift"), changed_areas.ALL)
+        self.assertEqual(self.platforms("Sources/VentusProviders/VentusProviders.swift"), changed_areas.ALL)
         self.assertEqual(self.platforms("App/Ventus.xcodeproj/project.pbxproj"), changed_areas.ALL)
         self.assertEqual(self.platforms("Package.resolved"), changed_areas.ALL)
 
     def test_platform_folders_build_only_their_platform(self):
-        self.assertEqual(self.platforms("Sources/Ventus/Classes/View/TVOS/TVHome.swift"), {"tvOS"})
-        self.assertEqual(self.platforms("Sources/Ventus/Classes/View/VisionOS/Window.swift"), {"visionOS"})
-        self.assertEqual(self.platforms("Sources/Ventus/Classes/View/WatchOS/Days.swift"), {"watchOS"})
         self.assertEqual(self.platforms("App/VentusMacOS/Info.plist"), {"macOS"})
         self.assertEqual(self.platforms("App/VentusTVOS/Info.plist"), {"tvOS"})
         self.assertEqual(self.platforms("App/VentusVisionOS.entitlements"), {"visionOS"})
@@ -69,8 +66,11 @@ class PlatformTests(unittest.TestCase):
         self.assertEqual(self.platforms("App/Ventus/AppDelegate.swift"), {"iOS", "macOS", "tvOS"})
 
     def test_widgets_build_their_hosts(self):
-        self.assertEqual(self.platforms("Sources/Ventus/Classes/View/Widget/Row.swift"), {"iOS", "macOS", "watchOS"})
+        self.assertEqual(self.platforms("Sources/VentusWidgets/ForecastWidgetProvider.swift"), {"iOS", "macOS", "watchOS"})
         self.assertEqual(self.platforms("App/VentusWidgets/VentusMacWidgets.entitlements"), {"macOS"})
+
+    def test_ventus_dev_project_builds_nothing(self):
+        self.assertEqual(self.platforms("App/VentusDev/VentusDev.xcodeproj/project.pbxproj"), set())
 
     def test_non_app_files_build_nothing(self):
         self.assertEqual(self.platforms("README.md", "Android/app/build.gradle", "Website/public/index.html", ".github/x.yml", "Tests/VentusTests/A.swift"), set())
@@ -113,6 +113,6 @@ class FilesArgumentTests(unittest.TestCase):
         self.assertEqual((out["apple"], out["android"]), ("false", "true"))
 
     def test_swift_push_runs_apple(self):
-        out = self.run_main(["Sources/Ventus/Classes/Model/Forecast.swift", ""])
+        out = self.run_main(["Sources/VentusProviders/VentusProviders.swift", ""])
         self.assertEqual(out["apple"], "true")
         self.assertEqual(out["has-builds"], "true")
