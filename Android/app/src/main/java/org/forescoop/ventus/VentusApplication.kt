@@ -30,6 +30,7 @@ class VentusApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         ForecastProviderRegistry.register(OpenMeteoForecastProvider())
+        DevProviders.register(this)
         RemoteConfigSync.start(this)
         
         // Apply settings on startup

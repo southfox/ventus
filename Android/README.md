@@ -44,6 +44,18 @@ ventus-core.dir=../../ventus-core
 ventus-openmeteo.dir=../../ventus-openmeteo
 ```
 
+### Private providers in Ventus Dev
+
+The private Windguru provider is included only on a machine that asks for it in `local.properties`, either from a checkout or from the commit pinned in `dependencies.properties` (which needs read access to forescoop/ventus-windguru):
+
+```properties
+ventus-windguru.dir=../../ventus-windguru
+# or
+ventus.windguru=true
+```
+
+Then the `dev` flavor of `:app` and `:wear` compiles `src/providers/windguru` instead of `src/providers/public`, which registers `WindguruForecastProvider` next to Open-Meteo. With more than one provider registered, `ForecastProviderRegistry.current` is a `CombinedForecastProvider`: every provider's models are offered, each request goes to the provider that owns the model, and the results are merged so the mix averages across providers. The `store` flavor always compiles `src/providers/public` and never depends on a private provider; CI builds without it.
+
 ### Two apps: product flavors
 
 `:app` and `:wear` each have two flavors, like the Apple projects generated from one spec:

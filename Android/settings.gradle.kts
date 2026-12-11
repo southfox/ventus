@@ -42,7 +42,7 @@ fun checkout(repo: String): File {
     }
     val stamp = dir.resolve(".git/ventus-ref")
     if (!stamp.exists() || stamp.readText() != ref) {
-        git(dir, "fetch", "--quiet", "--depth", "1", "origin", ref)
+        git(dir, "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=60", "fetch", "--quiet", "--depth", "1", "origin", ref)
         git(dir, "checkout", "--quiet", "--force", "FETCH_HEAD")
         stamp.writeText(ref)
     }
@@ -52,6 +52,9 @@ fun checkout(repo: String): File {
     return dir
 }
 
-listOf("ventus-core", "ventus-openmeteo").forEach { repo ->
+val local = properties(file("local.properties"))
+val windguru = local.getProperty("ventus-windguru.dir") != null || local.getProperty("ventus.windguru") == "true"
+
+(listOf("ventus-core", "ventus-openmeteo") + listOfNotNull("ventus-windguru".takeIf { windguru })).forEach { repo ->
     includeBuild(checkout(repo).resolve("android")) { name = repo }
 }
