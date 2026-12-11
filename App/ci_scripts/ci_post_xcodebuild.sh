@@ -7,7 +7,6 @@ set -eu
 cd "$CI_PRIMARY_REPOSITORY_PATH"
 REPOSITORY="${GITHUB_REPOSITORY:-forescoop/ventus}"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' App/Ventus_App-Info.plist)"
-BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' App/Ventus_App-Info.plist)"
 case "${CI_PRODUCT_PLATFORM:-}" in
     iOS) PLATFORM="iOS (with watchOS, App Clip and widgets)" ;;
     xrOS|visionOS) PLATFORM="visionOS" ;;
@@ -18,7 +17,7 @@ GH_TOKEN="${GITHUB_TOKEN:-}" /usr/bin/python3 .github/scripts/testflight-notes.p
     --repo "$REPOSITORY" \
     --sha "$CI_COMMIT" \
     --version "$VERSION" \
-    --build "$BUILD" \
+    --build "$CI_BUILD_NUMBER" \
     --platform "$PLATFORM" \
     --output App/TestFlight/WhatToTest.en-US.txt \
     || echo "Could not write TestFlight notes; the build itself is not affected."
@@ -28,7 +27,7 @@ GH_TOKEN="${GITHUB_TOKEN:-}" /usr/bin/python3 .github/scripts/testflight-notes.p
 GH_TOKEN="$GITHUB_TOKEN" /usr/bin/python3 .github/scripts/post-comments.py \
     --repo "$REPOSITORY" \
     --sha "$CI_COMMIT" \
-    --marker "testflight-$BUILD" \
-    --title "✈️ TestFlight $VERSION ($BUILD) from Xcode Cloud" \
+    --marker "testflight-$CI_BUILD_NUMBER" \
+    --title "✈️ TestFlight $VERSION ($CI_BUILD_NUMBER) from Xcode Cloud" \
     --row "$PLATFORM" "Archived; uploading to TestFlight (testers get it once Apple finishes processing)" \
     || echo "Could not post GitHub comments; the build itself is not affected."
