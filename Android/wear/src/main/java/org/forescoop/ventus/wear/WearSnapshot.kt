@@ -69,7 +69,10 @@ data class WearSnapshot(
 object WearForecastSource {
     private const val KEY_SNAPSHOT = "snapshot"
     private val gson = Gson()
-    private val registration = lazy { ForecastProviderRegistry.register(OpenMeteoForecastProvider()) }
+    private val registration = lazy {
+        ForecastProviderRegistry.register(OpenMeteoForecastProvider())
+        DevProviders.register()
+    }
 
     private val provider: ForecastProvider
         get() {

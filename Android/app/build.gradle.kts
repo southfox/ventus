@@ -133,3 +133,14 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 }
+
+val windguru = gradle.includedBuilds.any { it.name == "ventus-windguru" }
+
+android.sourceSets {
+    getByName("store").java.srcDir("src/providers/public/java")
+    getByName("dev").java.srcDir(if (windguru) "src/providers/windguru/java" else "src/providers/public/java")
+}
+
+dependencies {
+    if (windguru) "devImplementation"("org.forescoop.ventus:windguru")
+}

@@ -45,6 +45,9 @@ loss, security, and user-visible regressions; leave formatting and lint to CI.
 - Flag any change that makes `App/project.yml` or `App/xcodegen/common.yml`
   reference a private repo or register a private provider, or that defines
   `VENTUS_DEV` outside `App/VentusDev/project.yml`.
+- On Android, flag any change that lets the `store` flavor or `main` source
+  set depend on or register a private provider; private providers belong only
+  in `src/providers/windguru` of the `dev` flavor.
 - For CI changes, check PR event coverage, token permissions, fork behavior,
   and failure propagation. Flag paths that expose secrets to untrusted code,
   publish from an unintended branch, or allow auto-merge after failed checks.
