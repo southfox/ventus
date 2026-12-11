@@ -1,5 +1,7 @@
-package org.forescoop.ventus.data.remote.openmeteo
+package org.forescoop.ventus.openmeteo
 
+import org.forescoop.ventus.data.location.ForecastLocations
+import org.forescoop.ventus.data.provider.ForecastLocation
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
@@ -12,15 +14,6 @@ import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.SpotForecastDeserializer
 import org.forescoop.ventus.data.model.TimeWeather
 import org.forescoop.ventus.data.model.TimeWeatherDeserializer
-
-data class ForecastPlace(
-    val name: String,
-    val latitude: Double,
-    val longitude: Double,
-    val region: String? = null,
-    val country: String? = null,
-    val timeZone: String? = null
-)
 
 class OpenMeteoRepository(private val client: OpenMeteoClient = OpenMeteoClient()) {
 
@@ -48,7 +41,7 @@ class OpenMeteoRepository(private val client: OpenMeteoClient = OpenMeteoClient(
         spotForecast(json)
     }
 
-    suspend fun searchPlaces(query: String, languageCode: String): List<ForecastPlace> {
+    suspend fun searchPlaces(query: String, languageCode: String): List<ForecastLocation> {
         val trimmed = query.trim()
         if (trimmed.length < 2) return emptyList()
         val json = client.get(OpenMeteoTranslator.searchUrl(trimmed, languageCode))
@@ -64,7 +57,7 @@ class OpenMeteoRepository(private val client: OpenMeteoClient = OpenMeteoClient(
 
         fun spotForecast(json: JsonObject): SpotForecast = gson.fromJson(json, SpotForecast::class.java)
 
-        fun places(json: JsonObject): List<ForecastPlace> {
+        fun places(json: JsonObject): List<ForecastLocation> {
             val results = json.get("results")?.takeIf { it.isJsonArray }?.asJsonArray ?: return emptyList()
             return results.mapNotNull { element ->
                 val item = element.takeIf { it.isJsonObject }?.asJsonObject ?: return@mapNotNull null
@@ -72,7 +65,7 @@ class OpenMeteoRepository(private val client: OpenMeteoClient = OpenMeteoClient(
                 val name = text("name") ?: return@mapNotNull null
                 val latitude = OpenMeteoTranslator.number(item.get("latitude")) ?: return@mapNotNull null
                 val longitude = OpenMeteoTranslator.number(item.get("longitude")) ?: return@mapNotNull null
-                ForecastPlace(name, latitude, longitude, text("admin1"), text("country"), text("timezone"))
+                ForecastLocation(latitude, longitude, name, text("admin1"), text("country"), text("timezone"))
             }
         }
     }

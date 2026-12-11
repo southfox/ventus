@@ -8,7 +8,7 @@
 
 package org.forescoop.ventus.ui.search
 
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -122,7 +122,7 @@ private fun rememberSpotSearchViewModel(): SpotSearchViewModel {
         SpotSearchViewModel(
             application,
             application.analytics,
-            application.openMeteoRepository
+            application.forecastProvider
         )
     })
 }

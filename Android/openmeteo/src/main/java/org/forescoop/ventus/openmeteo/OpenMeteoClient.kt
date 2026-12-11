@@ -1,4 +1,4 @@
-package org.forescoop.ventus.data.remote.openmeteo
+package org.forescoop.ventus.openmeteo
 
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser

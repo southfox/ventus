@@ -82,7 +82,7 @@ private fun rememberDashboardViewModel(): DashboardViewModel {
         DashboardViewModel(
             application, 
             application.analytics, 
-            application.openMeteoRepository,
+            application.forecastProvider,
             LocationTracker(application)
         )
     })

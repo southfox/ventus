@@ -27,8 +27,8 @@ import org.forescoop.ventus.analytics.AnalyticsEvent
 import org.forescoop.ventus.analytics.AnalyticsLogging
 import org.forescoop.ventus.analytics.log
 import org.forescoop.ventus.data.local.PreferenceStore
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
-import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
+import org.forescoop.ventus.data.location.ForecastLocations
+import org.forescoop.ventus.data.provider.ForecastProvider
 
 data class SpotSearchState(
     val query: String = "",
@@ -66,7 +66,7 @@ data class SpotSearchState(
 class SpotSearchViewModel(
     application: Application,
     private val analytics: AnalyticsLogging,
-    private val repository: OpenMeteoRepository
+    private val provider: ForecastProvider
 ) : AndroidViewModel(application) {
 
     private val preferenceStore = PreferenceStore(application)
@@ -132,9 +132,9 @@ class SpotSearchViewModel(
 
     private suspend fun searchPlaces(term: String) {
         try {
-            val places = repository.searchPlaces(term, java.util.Locale.getDefault().language).map { place ->
+            val places = provider.searchPlaces(term, java.util.Locale.getDefault().language).map { place ->
                 val subtitle = listOfNotNull(place.region, place.country).filter { it != place.name }.distinct().joinToString(", ")
-                PendingLocation.Place(place.latitude, place.longitude, place.name, subtitle)
+                PendingLocation.Place(place.latitude, place.longitude, place.name.orEmpty(), subtitle)
             }
             analytics.log(AnalyticsEvent.SpotSearchPerformed(term, places.size))
             _state.update { if (it.trimmedQuery == term) it.copy(placeResults = places, placesQuery = term, searchingPlaces = false) else it }

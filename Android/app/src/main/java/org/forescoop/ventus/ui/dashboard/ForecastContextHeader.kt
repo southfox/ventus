@@ -1,6 +1,6 @@
 package org.forescoop.ventus.ui.dashboard
 
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
+import org.forescoop.ventus.data.location.ForecastLocations
 import android.content.Intent
 import android.net.Uri
 import android.text.format.DateUtils

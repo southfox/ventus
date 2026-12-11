@@ -8,10 +8,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.forescoop.ventus.data.model.SpotForecast
 import org.forescoop.ventus.data.model.withMix
-import org.forescoop.ventus.data.remote.openmeteo.ForecastLocations
-import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoException
-import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoModel
-import org.forescoop.ventus.data.remote.openmeteo.OpenMeteoRepository
+import org.forescoop.ventus.data.location.ForecastLocations
+import org.forescoop.ventus.data.provider.ForecastLocation
+import org.forescoop.ventus.data.provider.ForecastProvider
+import org.forescoop.ventus.data.provider.ForecastProviderRegistry
+import org.forescoop.ventus.data.provider.ForecastUnavailableException
+import org.forescoop.ventus.openmeteo.OpenMeteoForecastProvider
 
 data class WearSnapshotHour(
     val label: String,
@@ -67,7 +69,13 @@ data class WearSnapshot(
 object WearForecastSource {
     private const val KEY_SNAPSHOT = "snapshot"
     private val gson = Gson()
-    private val repository by lazy { OpenMeteoRepository() }
+    private val registration = lazy { ForecastProviderRegistry.register(OpenMeteoForecastProvider()) }
+
+    private val provider: ForecastProvider
+        get() {
+            registration.value
+            return ForecastProviderRegistry.current
+        }
 
     suspend fun forecast(
         context: Context,
@@ -76,9 +84,9 @@ object WearForecastSource {
         val city = ForecastLocations.city(spotId)
         val (latitude, longitude) = ForecastLocations.coordinate(spotId)
             ?: city?.let { it.latitude to it.longitude }
-            ?: throw OpenMeteoException(null, "No coordinates for $spotId")
+            ?: throw ForecastUnavailableException("No coordinates for $spotId")
         val name = city?.name ?: WearStore(context).spots.firstOrNull { it.id == spotId }?.name?.takeIf { it.isNotBlank() }
-        repository.forecast(latitude, longitude, name, city?.region, spotId, OpenMeteoModel.defaultModels).withMix()
+        provider.forecast(ForecastLocation(latitude, longitude, name, country = city?.region, spotId = spotId), provider.defaultModelIds).withMix()
     }
 
     fun clear(context: Context) {
@@ -86,7 +94,7 @@ object WearForecastSource {
         WearSurfaces.requestUpdate(context)
     }
 
-    suspend fun searchPlaces(query: String) = repository.searchPlaces(query, java.util.Locale.getDefault().language)
+    suspend fun searchPlaces(query: String) = provider.searchPlaces(query, java.util.Locale.getDefault().language)
 
     fun snapshot(context: Context): WearSnapshot? =
         context.getSharedPreferences(WearStore.PREFS, Context.MODE_PRIVATE).getString(KEY_SNAPSHOT, null)

@@ -1,5 +1,7 @@
-package org.forescoop.ventus.data.remote.openmeteo
+package org.forescoop.ventus.openmeteo
 
+import org.forescoop.ventus.data.location.ForecastLocations
+import org.forescoop.ventus.data.provider.ForecastLocation
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import kotlinx.coroutines.runBlocking
@@ -147,8 +149,8 @@ class OpenMeteoTranslatorTest {
     @Test
     fun searchResultsBecomePlaces() {
         val places = OpenMeteoRepository.places(json("""{"results":[{"name":"Mar del Plata","latitude":-38.0,"longitude":-57.55,"admin1":"Buenos Aires","country":"Argentina","timezone":"America/Argentina/Buenos_Aires"},{"name":"Broken"}]}"""))
-        assertEquals(listOf(ForecastPlace("Mar del Plata", -38.0, -57.55, "Buenos Aires", "Argentina", "America/Argentina/Buenos_Aires")), places)
-        assertEquals(emptyList<ForecastPlace>(), OpenMeteoRepository.places(JsonObject()))
+        assertEquals(listOf(ForecastLocation(-38.0, -57.55, "Mar del Plata", "Buenos Aires", "Argentina", "America/Argentina/Buenos_Aires")), places)
+        assertEquals(emptyList<ForecastLocation>(), OpenMeteoRepository.places(JsonObject()))
     }
 
     @Test(expected = OpenMeteoException::class)
@@ -167,7 +169,7 @@ class OpenMeteoTranslatorTest {
         assertEquals(2, spot.forecasts.size)
         assertEquals(-41.1281, spot.latitude, 0.0)
         assertEquals("-38.0055, -57.5426", OpenMeteoRepository(client).forecast(-38.00551, -57.54259, modelIds = listOf("9001")).idSpot)
-        assertEquals(emptyList<ForecastPlace>(), OpenMeteoRepository(client).searchPlaces(" a ", "en"))
+        assertEquals(emptyList<ForecastLocation>(), OpenMeteoRepository(client).searchPlaces(" a ", "en"))
     }
 
     @Test

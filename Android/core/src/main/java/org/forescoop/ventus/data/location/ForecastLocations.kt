@@ -1,4 +1,4 @@
-package org.forescoop.ventus.data.remote.openmeteo
+package org.forescoop.ventus.data.location
 
 data class VentusCity(val spotId: String, val name: String, val region: String, val latitude: Double, val longitude: Double)
 

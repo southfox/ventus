@@ -31,6 +31,19 @@ android {
         }
     }
 
+    flavorDimensions += "app"
+    productFlavors {
+        create("store") {
+            dimension = "app"
+            buildConfigField("boolean", "VENTUS_DEV", "false")
+        }
+        create("dev") {
+            dimension = "app"
+            applicationIdSuffix = ".dev"
+            buildConfigField("boolean", "VENTUS_DEV", "true")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -50,12 +63,14 @@ android {
     }
 
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 }
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":openmeteo"))
     implementation(project(":ui"))
     implementation(libs.play.services.wearable)
     implementation(libs.kotlinx.coroutines.play.services)
