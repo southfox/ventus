@@ -83,6 +83,9 @@ jobs:
           key: spm-archive-${{ runner.os }}-${{ hashFiles('App/Ventus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
           restore-keys: spm-archive-${{ runner.os }}-
 
+      - name: Generate Xcode projects
+        run: App/Scripts/generate-projects.sh
+
       - name: Install signing certificates and profiles
         env:
           PLATFORM: ${{ inputs.platform }}

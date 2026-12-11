@@ -14,3 +14,20 @@ App/TestFlight/
 
 __pycache__/
 *.pyc
+
+App/Ventus.xcodeproj/*
+App/VentusDev/VentusDev.xcodeproj/*
+!App/Ventus.xcodeproj/project.xcworkspace/
+!App/VentusDev/VentusDev.xcodeproj/project.xcworkspace/
+App/*.xcodeproj/project.xcworkspace/*
+App/VentusDev/*.xcodeproj/project.xcworkspace/*
+!App/*.xcodeproj/project.xcworkspace/xcshareddata/
+!App/VentusDev/*.xcodeproj/project.xcworkspace/xcshareddata/
+App/*.xcodeproj/project.xcworkspace/xcshareddata/*
+App/VentusDev/*.xcodeproj/project.xcworkspace/xcshareddata/*
+!App/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+!App/VentusDev/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+App/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
+App/VentusDev/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
+!App/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+!App/VentusDev/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved

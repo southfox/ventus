@@ -55,6 +55,9 @@ class PlatformTests(unittest.TestCase):
     def test_shared_code_builds_everything(self):
         self.assertEqual(self.platforms("Sources/VentusProviders/VentusProviders.swift"), changed_areas.ALL)
         self.assertEqual(self.platforms("App/Ventus.xcodeproj/project.pbxproj"), changed_areas.ALL)
+        self.assertEqual(self.platforms("App/project.yml"), changed_areas.ALL)
+        self.assertEqual(self.platforms("App/xcodegen/common.yml"), changed_areas.ALL)
+        self.assertEqual(self.platforms("App/Scripts/generate-projects.sh"), changed_areas.ALL)
         self.assertEqual(self.platforms("Package.resolved"), changed_areas.ALL)
 
     def test_platform_folders_build_only_their_platform(self):
@@ -71,6 +74,7 @@ class PlatformTests(unittest.TestCase):
 
     def test_ventus_dev_project_builds_nothing(self):
         self.assertEqual(self.platforms("App/VentusDev/VentusDev.xcodeproj/project.pbxproj"), set())
+        self.assertEqual(self.platforms("App/VentusDev/project.yml"), set())
 
     def test_non_app_files_build_nothing(self):
         self.assertEqual(self.platforms("README.md", "Android/app/build.gradle", "Website/public/index.html", ".github/x.yml", "Tests/VentusTests/A.swift"), set())

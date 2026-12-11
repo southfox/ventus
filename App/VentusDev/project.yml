@@ -1,0 +1,194 @@
+---
+name: VentusDev
+include:
+- path: "../xcodegen/common.yml"
+  relativePaths: true
+packages:
+  VentusWindguru:
+    url: https://github.com/forescoop/ventus-windguru.git
+    minorVersion: 0.2.0
+settings:
+  configs:
+    Debug:
+      VENTUS_BUNDLE_ID_PREFIX: org.forescoop.ventusdev
+      VENTUS_DISPLAY_NAME: Ventus Dev
+      VENTUS_APP_DIR: "$(SRCROOT)/.."
+      VENTUS_APP_ICON: AppIconDev
+      VENTUS_IOS_ENTITLEMENTS: "$(VENTUS_APP_DIR)/VentusDev/VentusDev.entitlements"
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG VENTUS_DEV $(inherited)
+    Release:
+      VENTUS_BUNDLE_ID_PREFIX: org.forescoop.ventusdev
+      VENTUS_DISPLAY_NAME: Ventus Dev
+      VENTUS_APP_DIR: "$(SRCROOT)/.."
+      VENTUS_APP_ICON: AppIconDev
+      VENTUS_IOS_ENTITLEMENTS: "$(VENTUS_APP_DIR)/VentusDev/VentusDev.entitlements"
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: VENTUS_DEV $(inherited)
+targets:
+  VentusIOS:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=iphoneos*]: 27XTSJS68A
+    dependencies:
+    - package: VentusWindguru
+      product: VentusWindguru
+  VentusVisionOS:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          DEVELOPMENT_TEAM[sdk=xros*]: 27XTSJS68A
+    dependencies:
+    - package: VentusWindguru
+      product: VentusWindguru
+  VentusWatchOnly:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=watchos*]: 27XTSJS68A
+    dependencies:
+    - package: VentusWindguru
+      product: VentusWindguru
+  VentusWatchWidgets:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=watchos*]: 27XTSJS68A
+  VentusIOSWidgets:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: ''
+          DEVELOPMENT_TEAM[sdk=iphoneos*]: 27XTSJS68A
+  VentusMacWidgets:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_IDENTITY: Apple Development
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          DEVELOPMENT_TEAM[sdk=macosx*]: 27XTSJS68A
+  VentusMacOS:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_IDENTITY: Apple Development
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          DEVELOPMENT_TEAM[sdk=macosx*]: 27XTSJS68A
+    dependencies:
+    - package: VentusWindguru
+      product: VentusWindguru
+  VentusTVOS:
+    settings:
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          DEVELOPMENT_TEAM: 27XTSJS68A
+          DEVELOPMENT_TEAM[sdk=appletvos*]: 27XTSJS68A
+    dependencies:
+    - package: VentusWindguru
+      product: VentusWindguru
+schemes:
+  VentusIOS:
+    build:
+      targets:
+        VentusIOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusMacOS:
+    build:
+      targets:
+        VentusMacOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusTVOS:
+    build:
+      targets:
+        VentusTVOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusVisionOS:
+    build:
+      targets:
+        VentusVisionOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VentusWatchOnly:
+    build:
+      targets:
+        VentusWatchOnly: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

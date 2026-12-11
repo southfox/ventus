@@ -112,14 +112,34 @@ Each package is versioned with its own tags. Providers depend only on `ventus-co
 
 ## Run the app
 
-There are two Xcode projects. Both build the same sources, assets and Info.plists:
+The Xcode projects are not in git: they are generated from an [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec. After cloning, and after pulling a change to the spec, run:
+
+```sh
+App/Scripts/generate-projects.sh
+```
+
+It uses `xcodegen` if version 2.49.0 is installed, and otherwise downloads that release once and checks its SHA-256. It writes two projects. Both build the same sources, assets and Info.plists:
 
 | Project | App | Providers | Who can build it |
 |---|---|---|---|
-| [App/Ventus.xcodeproj](App/Ventus.xcodeproj) | **Ventus**, the App Store app (`org.forescoop.iOSnowatch`) | Public only (Open-Meteo) | Anyone |
-| [App/VentusDev/VentusDev.xcodeproj](App/VentusDev/VentusDev.xcodeproj) | **Ventus Dev** (`org.forescoop.ventusdev`), with flask-badged icons and no App Clip | Public plus private (Windguru) | Only with access to `forescoop/ventus-windguru` |
+| `App/Ventus.xcodeproj` | **Ventus**, the App Store app (`org.forescoop.iOSnowatch`) | Public only (Open-Meteo) | Anyone |
+| `App/VentusDev/VentusDev.xcodeproj` | **Ventus Dev** (`org.forescoop.ventusdev`), with flask-badged icons and no App Clip | Public plus private (Windguru) | Only with access to `forescoop/ventus-windguru` |
 
 Ventus Dev defines the `VENTUS_DEV` compilation condition in its Debug and Release configurations, and registers private providers only under it. The two apps share the App Group, so they share settings and saved places on one device. CI builds and tests only `Ventus.xcodeproj`.
+
+### Editing the projects
+
+Changes made in Xcode's project editor are lost at the next generation. Change targets, files and build settings in the spec, then regenerate. Source files are picked up from their folders, so adding a file to an existing folder only needs a regeneration.
+
+| File | Contains |
+|---|---|
+| `App/xcodegen/common.yml` | Everything both apps share: targets, files, build settings, Watch and widget embedding, the launch-screen script |
+| `App/project.yml` | The App Store app: bundle ID prefix, icons, App Store signing, the App Clip, schemes |
+| `App/VentusDev/project.yml` | Ventus Dev: its bundle ID prefix and icons, automatic signing, `VENTUS_DEV`, the private Windguru package, schemes |
+
+Shared build settings read a few per-app variables: `VENTUS_BUNDLE_ID_PREFIX`, `VENTUS_DISPLAY_NAME`, `VENTUS_APP_DIR`, `VENTUS_APP_ICON` and `VENTUS_IOS_ENTITLEMENTS`.
+
+Only each project's `Package.resolved` is committed, which pins package versions for everyone and for Xcode Cloud. GitHub Actions and Xcode Cloud (`App/ci_scripts/ci_post_clone.sh`, `App/VentusDev/ci_scripts/ci_post_clone.sh`) run the same script before building.
 
 To run the app repo's own package tests from the command line:
 
