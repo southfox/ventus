@@ -1,3 +1,7 @@
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -11,6 +15,9 @@ if (file("google-services.json").exists()) {
     }
 }
 
+val buildStamp: String = providers.environmentVariable("VENTUS_BUILD_STAMP").orNull
+    ?: ZonedDateTime.now(ZoneId.of("America/Argentina/Buenos_Aires")).format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
+
 android {
     namespace = "org.forescoop.ventus"
     compileSdk = 37
@@ -20,7 +27,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = providers.environmentVariable("ANDROID_VERSION_CODE").orNull?.toIntOrNull() ?: 19
-        versionName = "1.0.0"
+        versionName = "1.0.0 ($buildStamp)"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

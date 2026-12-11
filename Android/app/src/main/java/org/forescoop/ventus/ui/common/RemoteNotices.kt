@@ -48,7 +48,7 @@ fun RemoteNotices() {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val version = remember {
-        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty().substringBefore(" ")
     }
     var dismissed by rememberSaveable { mutableStateOf("") }
 
