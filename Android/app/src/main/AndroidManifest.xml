@@ -56,6 +56,26 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/forecast_widget_info" />
         </receiver>
+        <receiver
+            android:name=".ui.widget.MediumForecastWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/forecast_widget_medium_info" />
+        </receiver>
+        <receiver
+            android:name=".ui.widget.LargeForecastWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/forecast_widget_large_info" />
+        </receiver>
     </application>
 
 </manifest>
