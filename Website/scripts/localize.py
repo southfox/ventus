@@ -13,7 +13,7 @@ CLIENT_KEYS = ["Language", "{city} forecast — Ventus"]
 LOCAL_LINKS = {"/": "", "/about/": "about/", "/support/": "support/", "/privacy/": "privacy/", "/#download": "#download"}
 ATTRIBUTES = ("alt", "title", "aria-label", "content", "placeholder")
 UNTRANSLATED = {
-    "Ventus", "Windguru", "Open-Meteo.com", "GitHub", "Bariloche", "App Store", "Google Play", "Mac App Store", "Mac", "Apple Watch", "Wear OS",
+    "Ventus", "Windguru", "Open-Meteo.com", "GitHub", "Bariloche", "App Store", "Mac App Store", "Mac", "Apple Watch", "Wear OS",
     "iPhone · iPad · Mac · Apple Watch", "ventus.ar/forecast/bariloche", "admin@ventus.ar", "#07131e", "noindex",
     "↗ 18 km/h", "32 km/h", "English", "Deutsch", "Español", "Français", "Português (Brasil)",
 }
