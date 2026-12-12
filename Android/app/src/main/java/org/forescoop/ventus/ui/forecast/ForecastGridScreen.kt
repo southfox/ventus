@@ -47,6 +47,7 @@ import java.util.Date
 @Composable
 fun ForecastGridScreen(
     spotForecast: SpotForecast,
+    onOpenModels: (() -> Unit)? = null,
     viewModel: ForecastGridViewModel = viewModel(),
     onNavigateToDashboard: () -> Unit,
     onNavigateToGrid: () -> Unit,
@@ -164,7 +165,8 @@ fun ForecastGridScreen(
                 spotForecast = spotForecast,
                 lastUpdatedAt = lastUpdatedAt,
                 onSelectLocation = onNavigateToSearch,
-                onRefresh = onRefresh
+                onRefresh = onRefresh,
+                onOpenModels = onOpenModels
             )
             GridModelBar(
                 models = availableModels,

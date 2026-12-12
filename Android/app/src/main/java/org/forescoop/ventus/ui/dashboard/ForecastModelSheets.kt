@@ -4,6 +4,11 @@ import org.forescoop.ventus.data.provider.ForecastModelSelection
 import org.forescoop.ventus.data.remote.RemoteSettings
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
+import org.forescoop.ventus.data.provider.ForecastModelInfo
+import androidx.compose.material.icons.filled.Circle
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,20 +60,26 @@ import org.forescoop.ventus.ui.theme.VentusSpacing
 import java.util.Locale
 import kotlin.math.roundToInt
 
+data class ForecastModelGroup(val name: String, val models: List<ForecastModelInfo>)
+
+private val resolutionPattern = Regex("""\s*\d+(?:[.,]\d+)?\s*km\b""", RegexOption.IGNORE_CASE)
+
+internal fun modelShortName(name: String): String = name.replace(resolutionPattern, "").trim().ifEmpty { name }
+
+internal fun modelResolution(name: String): String? = resolutionPattern.find(name)?.value?.trim()
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ForecastModelPickerSheet(
-    models: List<ForecastModel>,
+    groups: List<ForecastModelGroup>,
     selectedIds: Set<String>,
     onDone: (Set<String>) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val allIds = models.mapNotNull { it.model }
+    val allIds = groups.flatMap { group -> group.models.map { it.id } }.distinct()
     val initial = selectedIds.filter { it in allIds }.toSet().ifEmpty { allIds.toSet() }
-    var selection by remember(models, selectedIds) { mutableStateOf(initial) }
+    var selection by remember(groups, selectedIds) { mutableStateOf(initial) }
     val accent = MaterialTheme.colorScheme.primary
-    val allSelected = selection.containsAll(allIds)
-    val defaultIds = ForecastModelSelection.defaults(allIds)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -97,68 +108,28 @@ fun ForecastModelPickerSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    pluralStringResource(R.plurals.models_selected_count, selection.size, selection.size, allIds.size),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = accent,
-                    modifier = Modifier.weight(1f)
-                )
-                TextButton(onClick = { selection = if (allSelected) emptySet() else allIds.toSet() }) {
-                    Text(stringResource(if (allSelected) R.string.models_deselect_all else R.string.models_select_all))
+            SelectAllRow(
+                title = pluralStringResource(R.plurals.models_selected_count, selection.size, selection.size, allIds.size),
+                titleColor = accent,
+                ids = allIds,
+                selection = selection,
+                onChange = { selection = it }
+            )
+            groups.forEach { group ->
+                val ids = group.models.map { it.id }
+                if (group.name.isNotEmpty()) {
+                    SelectAllRow(
+                        title = group.name,
+                        detail = "${ids.count { it in selection }}/${ids.size}",
+                        ids = ids,
+                        selection = selection,
+                        onChange = { selection = it }
+                    )
                 }
-            }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surface, VentusShapes.card)
-                    .padding(horizontal = VentusSpacing.l)
-            ) {
-                models.forEachIndexed { index, source ->
-                    val id = source.model ?: return@forEachIndexed
-                    val isSelected = id in selection
-                    val name = source.info?.modelName ?: id
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .clickable(role = Role.Checkbox) {
-                                selection = if (isSelected) selection - id else selection + id
-                            }
-                            .semantics(mergeDescendants = true) {
-                                toggleableState = ToggleableState(isSelected)
-                            }
-                    ) {
-                        Icon(
-                            imageVector = if (isSelected) Icons.Filled.CheckBox else Icons.Outlined.CheckBoxOutlineBlank,
-                            contentDescription = null,
-                            tint = if (isSelected) accent else MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(Modifier.width(VentusSpacing.m))
-                        Text(
-                            name,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = if (isSelected) accent else MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    if (index < models.lastIndex) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f), thickness = 0.5.dp)
-                    }
+                group.models.forEach { model ->
+                    val isSelected = model.id in selection
+                    ModelCard(model, isSelected) { selection = if (isSelected) selection - model.id else selection + model.id }
                 }
-            }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surface, VentusShapes.card)
-                    .clickable(enabled = selection != defaultIds, role = Role.Button) { selection = defaultIds }
-                    .padding(horizontal = VentusSpacing.l, vertical = 14.dp)
-            ) {
-                val tint = if (selection == defaultIds) MaterialTheme.colorScheme.outline else accent
-                Icon(Icons.Outlined.Restore, contentDescription = null, tint = tint)
-                Spacer(Modifier.width(VentusSpacing.s))
-                Text(stringResource(R.string.models_reset_defaults), style = MaterialTheme.typography.labelLarge, color = tint)
             }
             Text(
                 text = stringResource(
@@ -173,6 +144,70 @@ fun ForecastModelPickerSheet(
                 modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = VentusSpacing.l)
             )
         }
+    }
+}
+
+@Composable
+private fun SelectAllRow(
+    title: String,
+    ids: List<String>,
+    selection: Set<String>,
+    onChange: (Set<String>) -> Unit,
+    detail: String? = null,
+    titleColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSurface
+) {
+    val allSelected = selection.containsAll(ids)
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Text(title, style = MaterialTheme.typography.titleMedium, color = titleColor, fontWeight = FontWeight.SemiBold)
+        detail?.let {
+            Spacer(Modifier.width(VentusSpacing.s))
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Spacer(Modifier.weight(1f))
+        TextButton(onClick = { onChange(if (allSelected) selection - ids.toSet() else selection + ids) }) {
+            Text(stringResource(if (allSelected) R.string.models_deselect_all else R.string.models_select_all))
+        }
+    }
+}
+
+@Composable
+private fun ModelCard(model: ForecastModelInfo, isSelected: Boolean, onToggle: () -> Unit) {
+    val accent = MaterialTheme.colorScheme.primary
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
+    Row(
+        verticalAlignment = Alignment.Top,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 76.dp)
+            .background(if (isSelected) accent.copy(alpha = 0.18f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), shape)
+            .border(if (isSelected) 1.5.dp else 1.dp, if (isSelected) accent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), shape)
+            .clip(shape)
+            .clickable(role = Role.Checkbox, onClick = onToggle)
+            .semantics(mergeDescendants = true) { toggleableState = ToggleableState(isSelected) }
+            .padding(14.dp)
+    ) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                modelShortName(model.name),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = if (isSelected) accent else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1
+            )
+            modelResolution(model.name)?.let {
+                Text(stringResource(R.string.models_resolution, it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            model.summary?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3)
+            }
+        }
+        Spacer(Modifier.width(VentusSpacing.s))
+        Icon(
+            imageVector = if (isSelected) Icons.Filled.CheckCircle else Icons.Filled.Circle,
+            contentDescription = null,
+            tint = if (isSelected) accent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+            modifier = Modifier.size(26.dp)
+        )
     }
 }
 

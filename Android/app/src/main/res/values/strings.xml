@@ -148,6 +148,7 @@
     <string name="models_choose_hint">Choose the models used in your weather forecast.</string>
     <string name="models_select_all">Select all</string>
     <string name="models_deselect_all">Deselect all</string>
+    <string name="models_resolution">%1$s resolution</string>
     <string name="models_reset_defaults">Reset to defaults</string>
     <string name="models_select_one">Select at least one model.</string>
     <string name="models_tap_done">Tap Done to update the forecast.</string>

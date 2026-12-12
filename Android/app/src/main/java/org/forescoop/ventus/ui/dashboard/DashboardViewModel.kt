@@ -1,5 +1,7 @@
 package org.forescoop.ventus.ui.dashboard
 
+import org.forescoop.ventus.data.provider.ForecastModelInfo
+import org.forescoop.ventus.data.provider.ForecastProviderRegistry
 import org.forescoop.ventus.data.location.ForecastLocations
 import org.forescoop.ventus.data.model.ForecastPrecipitationSettings
 import org.forescoop.ventus.ui.R as UiR
@@ -136,9 +138,20 @@ class DashboardViewModel(
         .map { forecast -> forecast?.forecasts?.filter { it.model != MIX_MODEL_ID && it.info != null && it.model !in RemoteSettings.current.hiddenModelIds }.orEmpty() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
+    fun modelGroups(): List<ForecastModelGroup> {
+        val hidden = RemoteSettings.current.hiddenModelIds
+        val providers = ForecastProviderRegistry.providers
+        val groups = providers.map { source -> ForecastModelGroup(source.name, source.models.filter { it.id !in hidden }) }
+        val known = groups.flatMap { group -> group.models.map { it.id } }.toSet()
+        val extra = availableModels.value.mapNotNull { model ->
+            model.model?.takeIf { it !in known }?.let { ForecastModelInfo(it, model.info?.modelName ?: it, "") }
+        }
+        return (groups + listOfNotNull(extra.takeIf { it.isNotEmpty() }?.let { ForecastModelGroup("", it) })).filter { it.models.isNotEmpty() }
+    }
+
     fun setModelSelection(ids: Set<String>) {
         val forecast = _spotForecast.value ?: return
-        val shown = availableModels.value.mapNotNull { it.model }
+        val shown = availableModels.value.mapNotNull { it.model } + modelGroups().flatMap { group -> group.models.map { it.id } }
         val value = ForecastModelSelection.stored(ForecastModelSelection.afterChoosing(ids, selectedModelIds.value, shown))
         viewModelScope.launch { preferenceStore.saveString(modelSelectionKey(forecast), value) }
     }

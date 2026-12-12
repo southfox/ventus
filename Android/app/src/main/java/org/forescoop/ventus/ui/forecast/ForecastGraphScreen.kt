@@ -37,6 +37,7 @@ import org.forescoop.ventus.ui.common.*
 @Composable
 fun ForecastGraphScreen(
     spotForecast: SpotForecast,
+    onOpenModels: (() -> Unit)? = null,
     tempUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
     windColors: List<CustomColor> = emptyList(),
     temperatureColors: List<CustomColor> = emptyList(),
@@ -89,7 +90,8 @@ fun ForecastGraphScreen(
                 spotForecast = spotForecast,
                 lastUpdatedAt = lastUpdatedAt,
                 onSelectLocation = onNavigateToSearch,
-                onRefresh = onRefresh
+                onRefresh = onRefresh,
+                onOpenModels = onOpenModels
             )
 
             if (points.isEmpty()) {

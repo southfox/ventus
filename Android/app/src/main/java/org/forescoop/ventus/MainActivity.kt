@@ -10,6 +10,9 @@ package org.forescoop.ventus
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.flow.first
 import android.os.Bundle
 import android.view.KeyEvent
@@ -202,6 +205,20 @@ class MainActivity : AppCompatActivity() {
                 val isTelevision = androidx.compose.runtime.remember {
                     packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
                 }
+                var showModelPicker by rememberSaveable { mutableStateOf(false) }
+                if (showModelPicker) {
+                    val pickerSelected by dashboardViewModel.selectedModelIds.collectAsState()
+                    val pickerModels by dashboardViewModel.availableModels.collectAsState()
+                    org.forescoop.ventus.ui.dashboard.ForecastModelPickerSheet(
+                        groups = remember(pickerModels) { dashboardViewModel.modelGroups() },
+                        selectedIds = pickerSelected,
+                        onDone = {
+                            dashboardViewModel.setModelSelection(it)
+                            showModelPicker = false
+                        },
+                        onDismiss = { showModelPicker = false }
+                    )
+                }
                 NavHost(
                     navController = navController,
                     startDestination = "dashboard",
@@ -245,6 +262,7 @@ class MainActivity : AppCompatActivity() {
                             val gridModels by dashboardViewModel.availableModels.collectAsState()
                             val gridSelectedModels by dashboardViewModel.selectedModelIds.collectAsState()
                             ForecastGridScreen(
+                                onOpenModels = { showModelPicker = true },
                                 spotForecast = success.spotForecast,
                                 lastUpdatedAt = gridLastUpdated,
                                 onRefresh = { dashboardViewModel.retry() },
@@ -315,6 +333,7 @@ class MainActivity : AppCompatActivity() {
                         if (state is DashboardUiState.Success) {
                             val success = state as DashboardUiState.Success
                             org.forescoop.ventus.ui.overview.ForecastOverviewScreen(
+                                onOpenModels = { showModelPicker = true },
                                 spotForecast = success.spotForecast,
                                 summary = success.summary,
                                 units = org.forescoop.ventus.ui.overview.OverviewUnits(
@@ -358,6 +377,7 @@ class MainActivity : AppCompatActivity() {
                             val graphHourStep by dashboardViewModel.gridHourStep.collectAsState()
                             val graphLastUpdated by dashboardViewModel.lastUpdatedAt.collectAsState()
                             ForecastGraphScreen(
+                                onOpenModels = { showModelPicker = true },
                                 lastUpdatedAt = graphLastUpdated,
                                 onRefresh = { dashboardViewModel.retry() },
                                 spotForecast = success.spotForecast,

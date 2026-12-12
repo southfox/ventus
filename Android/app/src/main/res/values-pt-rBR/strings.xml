@@ -144,6 +144,7 @@
     <string name="models_choose_hint">Escolha os modelos usados na sua previsão.</string>
     <string name="models_select_all">Selecionar tudo</string>
     <string name="models_deselect_all">Desmarcar tudo</string>
+    <string name="models_resolution">Resolução %1$s</string>
     <string name="models_reset_defaults">Restaurar padrões</string>
     <string name="models_select_one">Selecione pelo menos um modelo.</string>
     <string name="models_tap_done">Toque em Concluído para atualizar a previsão.</string>

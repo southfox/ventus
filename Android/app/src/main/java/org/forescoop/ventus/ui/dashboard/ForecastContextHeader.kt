@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -57,7 +58,8 @@ fun ForecastContextHeader(
     lastUpdatedAt: Long?,
     onSelectLocation: () -> Unit,
     onRefresh: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenModels: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val accent = MaterialTheme.colorScheme.primary
@@ -121,6 +123,10 @@ fun ForecastContextHeader(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+                }
+                onOpenModels?.let {
+                    HeaderAction(Icons.Outlined.Memory, stringResource(R.string.models_title), it)
+                    Spacer(Modifier.width(VentusSpacing.s))
                 }
                 HeaderAction(Icons.Outlined.Refresh, stringResource(R.string.refresh_forecast), onRefresh)
                 if (hasCoordinate) {
