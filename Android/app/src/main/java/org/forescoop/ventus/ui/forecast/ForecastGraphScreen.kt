@@ -141,7 +141,7 @@ private fun createPoints(source: SpotForecast, tempUnit: TemperatureUnit = Tempe
                 date = eventDate,
                 wind = (prev.wind + next.wind) / 2,
                 gust = (prev.gust + next.gust) / 2,
-                direction = prev.direction?.let { p -> next.direction?.let { n -> (p + n) / 2 } } ?: prev.direction ?: next.direction,
+                direction = prev.direction?.let { p -> next.direction?.let { n -> circularMean(p, n) } } ?: prev.direction ?: next.direction,
                 cloudCover = (prev.cloudCover + next.cloudCover) / 2,
                 humidity = (prev.humidity + next.humidity) / 2,
                 pressure = (prev.pressure + next.pressure) / 2,
@@ -174,4 +174,11 @@ private fun createPoints(source: SpotForecast, tempUnit: TemperatureUnit = Tempe
     }
     
     return (daylightPoints + moonPoints).sortedBy { it.date }
+}
+
+internal fun circularMean(first: Double, second: Double): Double {
+    val a = Math.toRadians(first)
+    val b = Math.toRadians(second)
+    val degrees = Math.toDegrees(Math.atan2(Math.sin(a) + Math.sin(b), Math.cos(a) + Math.cos(b)))
+    return (degrees + 360.0) % 360.0
 }
