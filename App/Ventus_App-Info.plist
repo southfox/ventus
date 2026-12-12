@@ -67,5 +67,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>VentusAppGroup</key>
+	<string>$(VENTUS_APP_GROUP)</string>
 </dict>
 </plist>

@@ -570,6 +570,6 @@ settings:
 packages:
   VentusCore:
     url: https://github.com/forescoop/ventus-core.git
-    from: 0.1.0
+    branch: dev
   VentusPackage:
     path: "../.."

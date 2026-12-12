@@ -3,14 +3,21 @@ name: VentusDev
 include:
 - path: "../xcodegen/common.yml"
   relativePaths: true
+- path: "../xcodegen/local-packages.yml"
+  relativePaths: true
+  enable: ${VENTUS_LOCAL_PACKAGES}
+- path: local-packages.yml
+  relativePaths: true
+  enable: ${VENTUS_LOCAL_PACKAGES}
 packages:
   VentusWindguru:
     url: https://github.com/forescoop/ventus-windguru.git
-    minorVersion: 0.2.0
+    branch: dev
 settings:
   configs:
     Debug:
       VENTUS_BUNDLE_ID_PREFIX: org.forescoop.ventusdev
+      VENTUS_APP_GROUP: group.org.forescoop.ventusdev
       VENTUS_DISPLAY_NAME: Ventus Dev
       VENTUS_APP_DIR: "$(SRCROOT)/.."
       VENTUS_APP_ICON: AppIconDev
@@ -18,6 +25,7 @@ settings:
       SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG VENTUS_DEV $(inherited)
     Release:
       VENTUS_BUNDLE_ID_PREFIX: org.forescoop.ventusdev
+      VENTUS_APP_GROUP: group.org.forescoop.ventusdev
       VENTUS_DISPLAY_NAME: Ventus Dev
       VENTUS_APP_DIR: "$(SRCROOT)/.."
       VENTUS_APP_ICON: AppIconDev

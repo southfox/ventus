@@ -3,16 +3,21 @@ name: Ventus
 include:
 - path: xcodegen/common.yml
   relativePaths: true
+- path: xcodegen/local-packages.yml
+  relativePaths: true
+  enable: ${VENTUS_LOCAL_PACKAGES}
 settings:
   configs:
     Debug:
       VENTUS_BUNDLE_ID_PREFIX: org.forescoop.iOSnowatch
+      VENTUS_APP_GROUP: group.org.forescoop.shared
       VENTUS_DISPLAY_NAME: Ventus
       VENTUS_APP_DIR: "$(SRCROOT)"
       VENTUS_APP_ICON: AppIcon
       VENTUS_IOS_ENTITLEMENTS: "$(VENTUS_APP_DIR)/Ventus_App.entitlements"
     Release:
       VENTUS_BUNDLE_ID_PREFIX: org.forescoop.iOSnowatch
+      VENTUS_APP_GROUP: group.org.forescoop.shared
       VENTUS_DISPLAY_NAME: Ventus
       VENTUS_APP_DIR: "$(SRCROOT)"
       VENTUS_APP_ICON: AppIcon

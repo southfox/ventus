@@ -1,0 +1,5 @@
+packages:
+  ventus-core:
+    path: "../../../ventus-core"
+  ventus-openmeteo:
+    path: "../../../ventus-openmeteo"
