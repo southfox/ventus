@@ -27,7 +27,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = providers.environmentVariable("ANDROID_VERSION_CODE").orNull?.toIntOrNull() ?: 19
-        versionName = "1.0.0 ($buildStamp)"
+        versionName = "1.2.0 ($buildStamp)"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

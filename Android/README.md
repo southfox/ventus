@@ -5,10 +5,10 @@ folder of the [ventus](https://github.com/forescoop/ventus) repository, next to 
 Swift/SwiftUI apps, as its own Gradle project. It was imported from the former
 `forescoop-android` repository with its full git history.
 
-## Android 1.0 scope
+## Android 1.2 scope
 
-The phone, tablet and standalone Wear OS apps ship as version 1.0.0, independently
-of Apple's 1.2.0 release. Android TV is out of scope. The Android 1.0 release
+The phone, tablet and standalone Wear OS apps ship as version 1.2.0, the same
+version as Apple: one codebase, one release. Android TV is out of scope. The release
 candidate and readiness checklist are tracked in [#260](https://github.com/forescoop/ventus/issues/260)
 and [#365](https://github.com/forescoop/ventus/issues/365).
 
@@ -111,10 +111,9 @@ APK before installation.
 ## Release flow
 
 Android follows `dev` for development. First merge the reviewed release-preparation
-PR into `dev`; then tag the release candidate there as `android-v1.0.0-rc.N` and submit
-that snapshot to Google Play. After Google approves it, merge the same approved
-snapshot to `master` and tag it `android-v1.0.0`. The `android-` prefix keeps these
-tags apart from Apple's `vX.Y.Z` tags (`v1.0.0` is already Apple's). Also tag
-ventus-core and ventus-openmeteo at the commits pinned in `dependencies.properties`.
-`versionName` is `1.0.0 (yyyyMMddHHmmss)`, the build time in Argentina. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/forescoop/ventus/issues/332),
+PR into `dev`; then tag the release candidate there as `v1.2.0-rc.N`, shared with
+Apple, and submit that snapshot to Google Play. After approval, merge the same
+snapshot to `master` and tag it `v1.2.0`. Also tag ventus-core and ventus-openmeteo
+at the commits pinned in `dependencies.properties`.
+`versionName` is `1.2.0 (yyyyMMddHHmmss)`, the build time in Argentina. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/forescoop/ventus/issues/332),
 [#364](https://github.com/forescoop/ventus/issues/364) and [#365](https://github.com/forescoop/ventus/issues/365).

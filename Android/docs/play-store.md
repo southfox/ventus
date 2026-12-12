@@ -1,7 +1,7 @@
 # Google Play release
 
-Android phone/tablet and Wear OS ship as version `1.0.0`, independently of
-Apple's `1.2.0`. The package is `org.forescoop.ventus`; phone/tablet require
+Android phone/tablet and Wear OS ship as version `1.2.0`, the same version as
+Apple. The package is `org.forescoop.ventus`; phone/tablet require
 Android 8.0 (API 26) or later and Wear OS requires API 30 or later. Both target
 API 36 and compile against API 37.
 
@@ -50,10 +50,9 @@ configuration before submission.
 The manual **Android release** workflow runs Android CI, builds signed AABs and
 uploads them to the selected phone and Wear OS tracks. First merge the reviewed
 release-preparation PR into `dev`. Then tag the approved RC snapshot on `dev` as
-`android-v1.0.0-rc.N` and dispatch the production submission from that tag; the
-workflow refuses any other ref. After Google approves the release, merge that same
-snapshot to `master` and tag it `android-v1.0.0`. The prefix keeps these tags apart
-from Apple's `vX.Y.Z` tags. Tag ventus-core and ventus-openmeteo at the commits
+`v1.2.0-rc.N` (shared with Apple) and dispatch the production submission from that
+tag; the workflow refuses any other ref. After Google approves the release, merge
+that same snapshot to `master` and tag it `v1.2.0`. Tag ventus-core and ventus-openmeteo at the commits
 pinned in `Android/dependencies.properties` too. See
 [#260](https://github.com/forescoop/ventus/issues/260) and
 [#365](https://github.com/forescoop/ventus/issues/365).
