@@ -133,7 +133,7 @@
       "location" : "https://github.com/forescoop/ventus-core.git",
       "state" : {
         "branch" : "dev",
-        "revision" : "8327589bf47fad127bde7ae4aa25202bab894eaf"
+        "revision" : "3feb1ff71eeb63304590b11fb76b84e1b26e9032"
       }
     },
     {
@@ -142,7 +142,7 @@
       "location" : "https://github.com/forescoop/ventus-openmeteo.git",
       "state" : {
         "branch" : "dev",
-        "revision" : "6a3428bc5052b5e9994624f190db5a0e55d3bab1"
+        "revision" : "fc9ecfc42547a31ce26a8eb5b0b034f5bb759054"
       }
     },
     {
@@ -151,7 +151,7 @@
       "location" : "https://github.com/forescoop/ventus-windguru.git",
       "state" : {
         "branch" : "dev",
-        "revision" : "a81e7ec80903640d6d897316624bd52a641fe776"
+        "revision" : "049e0ab46f8acaddfa0206b35b40fc68f955be9a"
       }
     }
   ],
