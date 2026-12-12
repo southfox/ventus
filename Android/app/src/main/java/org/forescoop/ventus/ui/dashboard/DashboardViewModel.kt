@@ -138,7 +138,8 @@ class DashboardViewModel(
 
     fun setModelSelection(ids: Set<String>) {
         val forecast = _spotForecast.value ?: return
-        val value = ForecastModelSelection.stored(ids)
+        val shown = availableModels.value.mapNotNull { it.model }
+        val value = ForecastModelSelection.stored(ForecastModelSelection.afterChoosing(ids, selectedModelIds.value, shown))
         viewModelScope.launch { preferenceStore.saveString(modelSelectionKey(forecast), value) }
     }
 
