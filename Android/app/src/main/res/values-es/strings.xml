@@ -145,6 +145,7 @@
     <string name="models_choose_hint">Elige los modelos que usa tu pronóstico.</string>
     <string name="models_select_all">Seleccionar todo</string>
     <string name="models_deselect_all">Deseleccionar todo</string>
+    <string name="models_resolution">Resolución %1$s</string>
     <string name="models_reset_defaults">Restablecer valores predeterminados</string>
     <string name="models_select_one">Selecciona al menos un modelo.</string>
     <string name="models_tap_done">Toca Listo para actualizar el pronóstico.</string>

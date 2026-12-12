@@ -137,7 +137,7 @@ fun DashboardScreen(
                 val comparisonSources = state.spotForecast.forecasts.filter { it.model != MIX_MODEL_ID && it.info != null }
                 if (showModelPicker) {
                     ForecastModelPickerSheet(
-                        models = availableModels,
+                        groups = remember(availableModels) { viewModel.modelGroups() },
                         selectedIds = selectedModelIds,
                         onDone = {
                             viewModel.setModelSelection(it)
@@ -189,7 +189,8 @@ fun DashboardScreen(
                         spotForecast = state.spotForecast,
                         lastUpdatedAt = lastUpdatedAt,
                         onSelectLocation = onNavigateToSearch,
-                        onRefresh = { viewModel.retry() }
+                        onRefresh = { viewModel.retry() },
+                        onOpenModels = { showModelPicker = true }
                     )
 
                     // Status banner

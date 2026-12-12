@@ -143,6 +143,7 @@
     <string name="models_choose_hint">Wähle die Modelle für deine Wettervorhersage.</string>
     <string name="models_select_all">Alle auswählen</string>
     <string name="models_deselect_all">Alle abwählen</string>
+    <string name="models_resolution">Auflösung %1$s</string>
     <string name="models_reset_defaults">Auf Standard zurücksetzen</string>
     <string name="models_select_one">Wähle mindestens ein Modell.</string>
     <string name="models_tap_done">Tippe auf Fertig, um die Vorhersage zu aktualisieren.</string>

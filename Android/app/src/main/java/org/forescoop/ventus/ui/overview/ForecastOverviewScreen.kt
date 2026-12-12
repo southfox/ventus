@@ -123,6 +123,7 @@ fun SpotForecast.overviewDays(todayLabel: String, locale: Locale = Locale.getDef
 @Composable
 fun ForecastOverviewScreen(
     spotForecast: SpotForecast,
+    onOpenModels: (() -> Unit)? = null,
     summary: String,
     units: OverviewUnits,
     lastUpdatedAt: Long?,
@@ -156,7 +157,8 @@ fun ForecastOverviewScreen(
                         spotForecast = spotForecast,
                         lastUpdatedAt = lastUpdatedAt,
                         onSelectLocation = onNavigateToSearch,
-                        onRefresh = onRefresh
+                        onRefresh = onRefresh,
+                        onOpenModels = onOpenModels
                     )
                     OverviewContent(spotForecast, summary, units)
                 }
