@@ -19,6 +19,14 @@ else
     fi
 fi
 
+ROOT_DIR="$(cd "$APP_DIR/.." && pwd)"
+if [ -z "${CI:-}" ] && git -C "$ROOT_DIR" rev-parse --git-dir >/dev/null 2>&1 \
+    && [ -z "$(git -C "$ROOT_DIR" config --get core.hooksPath || true)" ] \
+    && [ -d "$ROOT_DIR/.githooks" ]; then
+    git -C "$ROOT_DIR" config core.hooksPath .githooks
+    echo "Turned on .githooks: the Xcode projects are regenerated after pull, checkout and rebase."
+fi
+
 (cd "$APP_DIR" && "$XCODEGEN" generate --spec project.yml --quiet)
 (cd "$APP_DIR/VentusDev" && "$XCODEGEN" generate --spec project.yml --quiet)
 echo "Generated App/Ventus.xcodeproj and App/VentusDev/VentusDev.xcodeproj with XcodeGen $VERSION."

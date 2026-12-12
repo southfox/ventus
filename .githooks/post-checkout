@@ -1,0 +1,4 @@
+#!/bin/sh
+[ "$3" = "1" ] || exit 0
+[ "$1" = "$2" ] && exit 0
+exec "$(dirname "$0")/regenerate-projects"

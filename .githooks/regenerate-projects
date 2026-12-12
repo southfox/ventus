@@ -1,0 +1,8 @@
+#!/bin/sh
+ROOT="$(git rev-parse --show-toplevel)"
+SCRIPT="$ROOT/App/Scripts/generate-projects.sh"
+[ -f "$SCRIPT" ] || exit 0
+if ! sh "$SCRIPT"; then
+    echo "warning: could not regenerate the Xcode projects; run App/Scripts/generate-projects.sh" >&2
+fi
+exit 0

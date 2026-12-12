@@ -118,7 +118,7 @@ The Xcode projects are not in git: they are generated from an [XcodeGen](https:/
 App/Scripts/generate-projects.sh
 ```
 
-It uses `xcodegen` if version 2.49.0 is installed, and otherwise downloads that release once and checks its SHA-256. It writes two projects. Both build the same sources, assets and Info.plists:
+It uses `xcodegen` if version 2.49.0 is installed, and otherwise downloads that release once and checks its SHA-256. The first run also turns on the repo's git hooks (`.githooks/`), which run the script again after every `git pull`, branch switch and rebase, so the projects always match the checked-out branch. Generation problems are printed as a warning and never stop the git command. To turn the hooks off, run `git config --unset core.hooksPath`. It writes two projects. Both build the same sources, assets and Info.plists:
 
 | Project | App | Providers | Who can build it |
 |---|---|---|---|
