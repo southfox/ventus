@@ -20,6 +20,7 @@
     <string name="wear_tile_gusts">Böen %1$s</string>
     <string name="wear_complication_wind">Wind</string>
     <string name="wear_complication_temperature">Temperatur</string>
+    <string name="wear_complication_forecast">Vorhersage</string>
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, Böen %4$s</string>
     <string name="wear_also_apple">Auch für iPhone, iPad, Mac und Apple Watch.</string>
     <string name="wear_independent">Ventus ist eine unabhängig entwickelte App und steht in keiner Verbindung zu Open-Meteo oder dessen Anbietern von Vorhersagemodellen und wird von ihnen nicht unterstützt.</string>
