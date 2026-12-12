@@ -10,7 +10,7 @@ import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUp
 object WearSurfaces {
     fun requestUpdate(context: Context) {
         runCatching { TileService.getUpdater(context).requestUpdate(ForecastTileService::class.java) }
-        listOf(WindComplicationService::class.java, TemperatureComplicationService::class.java).forEach { service ->
+        listOf(WindComplicationService::class.java, TemperatureComplicationService::class.java, ForecastComplicationService::class.java).forEach { service ->
             runCatching {
                 ComplicationDataSourceUpdateRequester.create(context, ComponentName(context, service)).requestUpdateAll()
             }
