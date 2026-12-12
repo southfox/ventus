@@ -375,7 +375,8 @@ class DashboardViewModel(
                     }
                 }
 
-                val forecast = provider.forecast(ForecastLocation(location.latitude, location.longitude)).withMix()
+                val name = locationTracker.placeName(location.latitude, location.longitude)
+                val forecast = provider.forecast(ForecastLocation(location.latitude, location.longitude, name)).withMix()
 
                 _spotForecast.value = forecast
                 _lastUpdatedAt.value = System.currentTimeMillis()
