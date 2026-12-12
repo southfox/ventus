@@ -8,7 +8,7 @@ Swift/SwiftUI apps, as its own Gradle project. It was imported from the former
 ## Android 1.0 scope
 
 The phone, tablet and standalone Wear OS apps ship as version 1.0.0, independently
-of Apple's 1.1.0 release. Android TV is out of scope. The Android 1.0 release
+of Apple's 1.2.0 release. Android TV is out of scope. The Android 1.0 release
 candidate and readiness checklist are tracked in [#260](https://github.com/forescoop/ventus/issues/260)
 and [#365](https://github.com/forescoop/ventus/issues/365).
 
@@ -111,8 +111,10 @@ APK before installation.
 ## Release flow
 
 Android follows `dev` for development. First merge the reviewed release-preparation
-PR into `dev`; then tag the release candidate there as `v1.0.0-rc.N` and submit
+PR into `dev`; then tag the release candidate there as `android-v1.0.0-rc.N` and submit
 that snapshot to Google Play. After Google approves it, merge the same approved
-snapshot to `master` and tag it `v1.0.0`. Keep this release independent of Apple's
-1.1.0 tags. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/forescoop/ventus/issues/332),
+snapshot to `master` and tag it `android-v1.0.0`. The `android-` prefix keeps these
+tags apart from Apple's `vX.Y.Z` tags (`v1.0.0` is already Apple's). Also tag
+ventus-core and ventus-openmeteo at the commits pinned in `dependencies.properties`.
+`versionName` is `1.0.0 (yyyyMMddHHmmss)`, the build time in Argentina. The Open-Meteo migration and store readiness are tracked in [#332](https://github.com/forescoop/ventus/issues/332),
 [#364](https://github.com/forescoop/ventus/issues/364) and [#365](https://github.com/forescoop/ventus/issues/365).
