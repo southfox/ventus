@@ -21,7 +21,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 36
         versionCode = providers.environmentVariable("ANDROID_VERSION_CODE").orNull?.toIntOrNull()?.plus(1) ?: 20
-        versionName = "1.0.0 ($buildStamp)"
+        versionName = "1.2.0 ($buildStamp)"
     }
 
     val releaseKeystore = providers.environmentVariable("ANDROID_KEYSTORE_PATH").orNull
