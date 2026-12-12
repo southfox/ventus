@@ -44,7 +44,9 @@ loss, security, and user-visible regressions; leave formatting and lint to CI.
   links together when changing URLs or domain associations.
 - Flag any change that makes `App/project.yml` or `App/xcodegen/common.yml`
   reference a private repo or register a private provider, or that defines
-  `VENTUS_DEV` outside `App/VentusDev/project.yml`.
+  `VENTUS_DEV` outside `App/VentusDev/project.yml`. Ventus Dev keeps its own
+  App Group (`VENTUS_APP_GROUP`); flag any change that points it, or a
+  hard-coded group string, at the Store app's `group.org.forescoop.shared`.
 - On Android, flag any change that lets the `store` flavor or `main` source
   set depend on or register a private provider; private providers belong only
   in `src/providers/windguru` of the `dev` flavor.

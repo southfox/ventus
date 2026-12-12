@@ -21,5 +21,7 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
+	<key>VentusAppGroup</key>
+	<string>$(VENTUS_APP_GROUP)</string>
 </dict>
 </plist>

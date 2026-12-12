@@ -1,0 +1,3 @@
+packages:
+  ventus-windguru:
+    path: "../../../ventus-windguru-package"

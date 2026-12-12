@@ -125,7 +125,19 @@ It uses `xcodegen` if version 2.49.0 is installed, and otherwise downloads that 
 | `App/Ventus.xcodeproj` | **Ventus**, the App Store app (`org.forescoop.iOSnowatch`) | Public only (Open-Meteo) | Anyone |
 | `App/VentusDev/VentusDev.xcodeproj` | **Ventus Dev** (`org.forescoop.ventusdev`), with flask-badged icons and no App Clip | Public plus private (Windguru) | Only with access to `forescoop/ventus-windguru` |
 
-Ventus Dev defines the `VENTUS_DEV` compilation condition in its Debug and Release configurations, and registers private providers only under it. The two apps share the App Group, so they share settings and saved places on one device. CI builds and tests only `Ventus.xcodeproj`.
+Ventus Dev defines the `VENTUS_DEV` compilation condition in its Debug and Release configurations, and registers private providers only under it. Each app has its own App Group (`VENTUS_APP_GROUP`: `group.org.forescoop.shared` for Ventus, `group.org.forescoop.ventusdev` for Ventus Dev), so their settings, saved places, caches and widgets stay separate on one device. CI builds and tests only `Ventus.xcodeproj`.
+
+### Packages during development
+
+The apps use `ventus-core`, `ventus-openmeteo` and (Ventus Dev) `ventus-windguru` from their `dev` branches. The committed `Package.resolved` files (`Package.resolved`, and one inside each generated project's `project.xcworkspace`) pin the exact commits that are built, also on Xcode Cloud. After a package change merges, update them with **File → Packages → Update to Latest Package Versions** (or `swift package update`) and commit them. Android pins the same commits in `Android/dependencies.properties`.
+
+To build against your local checkouts of those repos, next to this one, without pushing anything:
+
+```sh
+VENTUS_LOCAL_PACKAGES=YES App/Scripts/generate-projects.sh
+```
+
+Don't commit the `Package.resolved` files while using local packages; run the script again without the variable first. When a build goes to the App Store, every repo is tagged at the commits it used, with the same release-candidate name (for example `1.2.0-rc.1`).
 
 ### Editing the projects
 
