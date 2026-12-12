@@ -5,9 +5,10 @@ Ventus rassemble clairement les prévisions de vent et de météo de lieux du mo
 • Graphique : vent, rafales, température, pluie, nuages et vagues sur la période prévue
 • Aperçu : les jours à venir résumés
 • Ventus Mix : moyenne égale des modèles sélectionnés ou comparaison côte à côte
+• Choisissez les modèles de prévision, chacun avec une courte description ; tous activés par défaut
 • Recherchez des lieux, enregistrez vos favoris sur l’appareil, retrouvez vos recherches récentes et utilisez votre position actuelle
 • Lever et coucher du soleil, phases de la lune
-• Widgets d’écran d’accueil en quatre tailles
+• Widgets d’écran d’accueil en trois tailles
 • Wear OS : application météo autonome, tuile et complications de montre
 • Unités pour le vent, la température, la pluie, la pression, l’isotherme zéro et les vagues
 • Thèmes clair et sombre, grand texte et prise en charge de TalkBack
