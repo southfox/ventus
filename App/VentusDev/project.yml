@@ -81,6 +81,11 @@ targets:
           CODE_SIGN_STYLE: Automatic
           DEVELOPMENT_TEAM: ''
           DEVELOPMENT_TEAM[sdk=watchos*]: 27XTSJS68A
+    dependencies:
+    - package: VentusWindguru
+      product: VentusWindguru
+    - package: VentusPackage
+      product: VentusProviders
   VentusIOSWidgets:
     settings:
       configs:
@@ -91,6 +96,11 @@ targets:
           CODE_SIGN_STYLE: Automatic
           DEVELOPMENT_TEAM: ''
           DEVELOPMENT_TEAM[sdk=iphoneos*]: 27XTSJS68A
+    dependencies:
+    - package: VentusWindguru
+      product: VentusWindguru
+    - package: VentusPackage
+      product: VentusProviders
   VentusMacWidgets:
     settings:
       configs:
@@ -102,6 +112,11 @@ targets:
           CODE_SIGN_STYLE: Automatic
           DEVELOPMENT_TEAM: 27XTSJS68A
           DEVELOPMENT_TEAM[sdk=macosx*]: 27XTSJS68A
+    dependencies:
+    - package: VentusWindguru
+      product: VentusWindguru
+    - package: VentusPackage
+      product: VentusProviders
   VentusMacOS:
     settings:
       configs:
