@@ -1,5 +1,9 @@
 package org.forescoop.ventus.wear
 
+import androidx.compose.ui.graphics.toArgb
+import org.forescoop.ventus.ui.common.WeatherColorScale
+import org.forescoop.ventus.ui.common.formatWindDirection
+
 import android.content.Context
 import androidx.concurrent.futures.SuspendToFutureAdapter
 import androidx.wear.protolayout.ActionBuilders
@@ -54,32 +58,27 @@ class ForecastTileService : TileService() {
                 column.addContent(text(snapshot.spotName, 13f, SECONDARY))
                 column.addContent(
                     LayoutElementBuilders.Row.Builder()
-                        .setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_BOTTOM)
-                        .addContent(text(windText(current.windKnots, windUnit), 34f, PRIMARY, bold = true))
-                        .addContent(text(" ${windUnit.label} ${current.directionName ?: ""}".trimEnd(), 13f, ON_SURFACE))
+                        .setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER)
+                        .addContent(text(temperatureText(current.temperatureCelsius, temperatureUnit), 30f, temperatureColor(current.temperatureCelsius), bold = true))
+                        .addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(8f)).build())
+                        .addContent(
+                            LayoutElementBuilders.Column.Builder()
+                                .addContent(text("${formatWindDirection(current.directionDegrees, false)} ${windText(current.windKnots, windUnit)} ${windUnit.label}", 13f, ON_SURFACE, bold = true))
+                                .addContent(text(context.getString(R.string.wear_tile_gusts, windText(current.gustKnots, windUnit)), 11f, SECONDARY))
+                                .build()
+                        )
                         .build()
-                )
-                column.addContent(
-                    text(
-                        context.getString(
-                            R.string.wear_tile_gust_temperature,
-                            windText(current.gustKnots, windUnit),
-                            temperatureText(current.temperatureCelsius, temperatureUnit)
-                        ),
-                        13f,
-                        ON_SURFACE
-                    )
                 )
                 column.addContent(spacer(8f))
                 val next = LayoutElementBuilders.Row.Builder()
-                snapshot.hours.drop(1).take(3).forEachIndexed { index, hour ->
-                    if (index > 0) next.addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(10f)).build())
+                snapshot.hours.drop(1).take(4).forEachIndexed { index, hour ->
+                    if (index > 0) next.addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(8f)).build())
                     next.addContent(
                         LayoutElementBuilders.Column.Builder()
                             .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
-                            .addContent(text(hour.time, 11f, SECONDARY))
-                            .addContent(text(windText(hour.windKnots, windUnit), 15f, ON_SURFACE, bold = true))
-                            .addContent(text(hour.directionName ?: "--", 11f, SECONDARY))
+                            .addContent(text(hour.time, 10f, SECONDARY))
+                            .addContent(text(temperatureText(hour.temperatureCelsius, temperatureUnit), 14f, temperatureColor(hour.temperatureCelsius), bold = true))
+                            .addContent(text(windText(hour.windKnots, windUnit), 10f, SECONDARY))
                             .build()
                     )
                 }
@@ -123,6 +122,9 @@ class ForecastTileService : TileService() {
                 current.directionName ?: "--"
             ) + ". " + temperatureText(current.temperatureCelsius, store.temperatureUnit)
         }
+
+        private fun temperatureColor(celsius: Double?): Int =
+            celsius?.let { WeatherColorScale.temperatureColor(it).toArgb() } ?: ON_SURFACE
 
         private fun spacer(height: Float) = LayoutElementBuilders.Spacer.Builder().setHeight(dp(height)).build()
 

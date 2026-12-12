@@ -17,7 +17,7 @@
     <string name="wear_attribution">Données météo d’Open-Meteo.com</string>
     <string name="wear_tile_label">Ventus vent</string>
     <string name="wear_tile_empty">Ouvrez Ventus pour charger la prévision</string>
-    <string name="wear_tile_gust_temperature">Rafales %1$s · %2$s</string>
+    <string name="wear_tile_gusts">Rafales %1$s</string>
     <string name="wear_complication_wind">Vent</string>
     <string name="wear_complication_temperature">Température</string>
     <string name="wear_complication_wind_long">%1$s %2$s %3$s, rafales %4$s</string>

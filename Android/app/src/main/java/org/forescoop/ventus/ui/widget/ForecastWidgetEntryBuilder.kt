@@ -49,7 +49,15 @@ object ForecastWidgetEntryBuilder {
         val rainValue = weather?.precipitation(hour) ?: weather?.precipitation1(hour) ?: 0.0
         val range = forecast.dailyTemperatureRange(hour)
 
-        val hourly = forecast.overviewHours(limit = 7).drop(1).map { h ->
+        fun windText(knots: Double) = String.format(locale, "%.0f %s", Knots(knots).value(prefs.windSpeedUnit), prefs.windSpeedUnit.label)
+        val zone = java.util.TimeZone.getTimeZone(forecast.tz ?: "UTC")
+        fun middayHour(hours: List<String>): String? = hours.minByOrNull { h ->
+            val calendar = java.util.Calendar.getInstance(zone)
+            forecast.forecastDate(h)?.let { calendar.time = it }
+            kotlin.math.abs(calendar.get(java.util.Calendar.HOUR_OF_DAY) - 12)
+        }
+
+        val hourly = forecast.overviewHours(limit = 11).drop(1).map { h ->
             val t = weather?.temperatureReal(h) ?: weather?.temperature(h) ?: 0.0
             ForecastWidgetHour(
                 label = ForecastDateFormatter.formatHour(context, forecast.forecastDate(h), forecast.tz),
@@ -59,8 +67,12 @@ object ForecastWidgetEntryBuilder {
             )
         }
 
-        val daily = forecast.overviewDays(context.getString(UiR.string.today), locale, maxDays = 5).map { day ->
+        val daily = forecast.overviewDays(context.getString(UiR.string.today), locale, maxDays = 11).map { day ->
+            val midday = middayHour(day.hours)
             ForecastWidgetDay(
+                wind = midday?.let { weather?.windSpeed(it) }?.let(::windText),
+                gust = midday?.let { weather?.windGustsKnots(it) }?.let(::windText),
+                windDirectionDegrees = midday?.let { weather?.windDirection(it) },
                 label = day.label,
                 symbolName = day.symbolName,
                 low = degrees(day.low),
@@ -76,8 +88,8 @@ object ForecastWidgetEntryBuilder {
             locationName = forecast.displayName,
             temperature = String.format(locale, "%.0f%s", Temperature(tempValue).value(tempUnit), tempUnit.label),
             temperatureCelsius = tempValue,
-            wind = String.format(locale, "%.0f %s", Knots(windValue).value(prefs.windSpeedUnit), prefs.windSpeedUnit.label),
-            gust = String.format(locale, "%.0f %s", Knots(gustValue).value(prefs.windSpeedUnit), prefs.windSpeedUnit.label),
+            wind = windText(windValue),
+            gust = windText(gustValue),
             windDirection = weather?.windDirectionName(hour) ?: "--",
             windDirectionDegrees = weather?.windDirection(hour) ?: 0.0,
             rain = String.format(locale, "%.1f mm", rainValue),

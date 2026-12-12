@@ -87,7 +87,7 @@ data class OverviewUnits(
     val freezingLevel: FreezingLevelUnit
 )
 
-data class OverviewDay(val label: String, val symbolName: String, val low: Double, val high: Double)
+data class OverviewDay(val label: String, val symbolName: String, val low: Double, val high: Double, val hours: List<String> = emptyList())
 
 fun SpotForecast.overviewHours(limit: Int = 25): List<String> {
     val current = currentForecastHour?.toIntOrNull() ?: return availableForecastHours.take(limit)
@@ -114,7 +114,8 @@ fun SpotForecast.overviewDays(todayLabel: String, locale: Locale = Locale.getDef
                 label = if (key == today) todayLabel else formatter.format(entries.first().second),
                 symbolName = conditionIcon(entries.map { it.first }).symbolName,
                 low = temperatures.min(),
-                high = temperatures.max()
+                high = temperatures.max(),
+                hours = entries.map { it.first }
             )
         }
 }

@@ -15,6 +15,10 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.drawText
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.res.stringResource
@@ -101,13 +105,14 @@ fun ForecastGraphContent(
             onToggle = { visibleLayers = GraphLayerSelection.toggle(visibleLayers, it) },
             onShowOnly = { visibleLayers = GraphLayerSelection.showOnly(visibleLayers, it, allLayers) }
         )
-        selectedIndex?.let { samples.getOrNull(it) }?.let { sample ->
-            GraphValuesCard(sample, tempUnit, timeZone, visibleLayers, onClose = { selectedIndex = null })
-        }
+        var viewportWidth by remember { mutableStateOf(0) }
+        val selectedSample = selectedIndex?.let { samples.getOrNull(it) }
+        val selectedLabel = selectedSample?.let { ForecastDateFormatter.formatHour(context, it.date, timeZone) }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
+                .onSizeChanged { viewportWidth = it.width }
                 .horizontalScroll(scrollState)
                 .padding(vertical = 8.dp)
         ) {
@@ -123,11 +128,26 @@ fun ForecastGraphContent(
                             val hours = (offset.x - GraphHorizontalInset.toPx()) / GraphHourWidth.toPx()
                             val date = Date(first.date.time + (hours * 3_600_000f).toLong())
                             val index = GraphLayerSelection.nearestIndex(samples, date)
-                            selectedIndex = if (index == selectedIndex) null else index
+                            selectedIndex = if (selectedIndex != null) null else index
                         }
                     }
             ) {
-                drawForecastGraph(samples, events, textMeasurer, colors, visibleLayers, selectedIndex)
+                drawForecastGraph(samples, events, textMeasurer, colors, visibleLayers, selectedIndex, selectedLabel)
+            }
+            selectedSample?.let { sample ->
+                val first = samples.first()
+                val cardWidth = 236.dp
+                val gap = 14.dp
+                val markerX = GraphHorizontalInset + GraphHourWidth * ((sample.date.time - first.date.time) / 3_600_000f)
+                val visibleLeft = with(density) { scrollState.value.toDp() }
+                val visibleRight = visibleLeft + with(density) { viewportWidth.toDp() }
+                val proposed = if (markerX + gap + cardWidth <= visibleRight) markerX + gap else markerX - gap - cardWidth
+                val cardX = proposed.coerceIn(visibleLeft + 4.dp, maxOf(visibleRight - cardWidth - 4.dp, visibleLeft + 4.dp))
+                GraphValuesCard(
+                    sample, tempUnit, timeZone, visibleLayers, colors,
+                    modifier = Modifier.offset(x = cardX, y = 44.dp).width(cardWidth),
+                    onClose = { selectedIndex = null }
+                )
             }
         }
     }
@@ -155,8 +175,6 @@ fun ForecastGraphLegend(
     onToggle: (GraphLayer) -> Unit = {},
     onShowOnly: (GraphLayer) -> Unit = {}
 ) {
-    val windStops = colors?.windStops ?: ForecastGraphScale.windKnots
-    val temperatureStops = colors?.temperatureStops ?: ForecastGraphScale.temperatureCelsius
     val tempLabel = (colors?.tempUnit ?: TemperatureUnit.CELSIUS).label
     val layers = GraphLayer.entries.filter { hasWave || it != GraphLayer.WAVE }
     Row(
@@ -166,16 +184,7 @@ fun ForecastGraphLegend(
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         layers.forEach { layer ->
-            val brush = when (layer) {
-                GraphLayer.WIND -> SolidColor(MaterialTheme.colorScheme.onSurface)
-                GraphLayer.GUSTS -> Brush.horizontalGradient(*ForecastGraphScale.gradientStops(windStops, 0.0, 35.0))
-                GraphLayer.CLOUDS -> SolidColor(Color.Gray.copy(alpha = 0.55f))
-                GraphLayer.HUMIDITY -> SolidColor(GraphHumidityColor)
-                GraphLayer.PRESSURE -> SolidColor(GraphPressureColor)
-                GraphLayer.TEMPERATURE -> Brush.horizontalGradient(*ForecastGraphScale.gradientStops(temperatureStops, 5.0, 30.0))
-                GraphLayer.RAIN -> SolidColor(GraphPressureColor.copy(alpha = 0.6f))
-                GraphLayer.WAVE -> SolidColor(GraphWaveColor)
-            }
+            val brush = graphLayerBrush(layer, colors)
             val name = stringResource(layer.labelRes)
             val label = when (layer) {
                 GraphLayer.WIND -> "$name (kt)"
@@ -238,36 +247,51 @@ private fun GraphValuesCard(
     tempUnit: TemperatureUnit,
     timeZone: String?,
     visibleLayers: Set<GraphLayer>,
+    colors: ForecastGraphColors,
+    modifier: Modifier = Modifier,
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
     val values = graphSampleValues(context, sample, tempUnit).filter { it.first in visibleLayers }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
-            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
-            .semantics(mergeDescendants = true) { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }
-            .padding(start = 12.dp, top = 6.dp, bottom = 6.dp)
+    androidx.compose.material3.Surface(
+        modifier = modifier
+            .clickable(onClick = onClose)
+            .semantics(mergeDescendants = true) { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+        shadowElevation = 6.dp
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(
                 ForecastDateFormatter.formatDay(sample.date, timeZone) + " · " + ForecastDateFormatter.formatHour(context, sample.date, timeZone),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary
             )
-            Text(
-                values.joinToString("  ·  ") { "${context.getString(it.first.labelRes)} ${it.second}" },
-                style = MaterialTheme.typography.bodySmall
-            )
+            values.forEach { (layer, value) ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(modifier = Modifier.size(width = 14.dp, height = 8.dp).background(graphLayerBrush(layer, colors), RoundedCornerShape(2.dp)))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(layer.labelRes), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    Text(value, style = MaterialTheme.typography.bodySmall, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                }
+            }
         }
-        androidx.compose.material3.IconButton(onClick = onClose) {
-            androidx.compose.material3.Icon(
-                androidx.compose.material.icons.Icons.Default.Close,
-                contentDescription = stringResource(R.string.graph_close_values)
-            )
-        }
+    }
+}
+
+@Composable
+private fun graphLayerBrush(layer: GraphLayer, colors: ForecastGraphColors?): Brush {
+    val windStops = colors?.windStops ?: ForecastGraphScale.windKnots
+    val temperatureStops = colors?.temperatureStops ?: ForecastGraphScale.temperatureCelsius
+    return when (layer) {
+        GraphLayer.WIND -> SolidColor(MaterialTheme.colorScheme.onSurface)
+        GraphLayer.GUSTS -> Brush.horizontalGradient(*ForecastGraphScale.gradientStops(windStops, 0.0, 35.0))
+        GraphLayer.CLOUDS -> SolidColor(Color.Gray.copy(alpha = 0.55f))
+        GraphLayer.HUMIDITY -> SolidColor(GraphHumidityColor)
+        GraphLayer.PRESSURE -> SolidColor(GraphPressureColor)
+        GraphLayer.TEMPERATURE -> Brush.horizontalGradient(*ForecastGraphScale.gradientStops(temperatureStops, 5.0, 30.0))
+        GraphLayer.RAIN -> SolidColor(GraphPressureColor.copy(alpha = 0.6f))
+        GraphLayer.WAVE -> SolidColor(GraphWaveColor)
     }
 }
 
@@ -312,7 +336,8 @@ private fun DrawScope.drawForecastGraph(
     textMeasurer: TextMeasurer,
     colors: ForecastGraphColors,
     visible: Set<GraphLayer> = GraphLayer.entries.toSet(),
-    selectedIndex: Int? = null
+    selectedIndex: Int? = null,
+    selectedLabel: String? = null
 ) {
     if (samples.isEmpty()) return
     val inset = GraphHorizontalInset.toPx()
@@ -585,8 +610,24 @@ private fun DrawScope.drawForecastGraph(
 
     selectedIndex?.let { samples.getOrNull(it) }?.let {
         val markerX = xs[selectedIndex]
-        drawLine(Color(0xFF2F6FE0), Offset(markerX, axisHeight), Offset(markerX, bottom), 2.dp.toPx())
-        drawCircle(Color(0xFF2F6FE0), radius = 4.dp.toPx(), center = Offset(markerX, axisHeight))
+        val accent = Color(0xFF2F6FE0)
+        drawLine(
+            accent, Offset(markerX, axisHeight - 2.dp.toPx()), Offset(markerX, bottom), 1.5.dp.toPx(),
+            pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))
+        )
+        selectedLabel?.let { label ->
+            val layout = textMeasurer.measure(label, androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold))
+            val pillWidth = layout.size.width + 16.dp.toPx()
+            val pillHeight = layout.size.height + 6.dp.toPx()
+            val centerY = 27.dp.toPx()
+            drawRoundRect(
+                accent,
+                topLeft = Offset(markerX - pillWidth / 2, centerY - pillHeight / 2),
+                size = androidx.compose.ui.geometry.Size(pillWidth, pillHeight),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(pillHeight / 2)
+            )
+            drawText(layout, topLeft = Offset(markerX - layout.size.width / 2, centerY - layout.size.height / 2))
+        }
     }
 }
 
