@@ -5,9 +5,10 @@ Ventus brings wind and weather forecasts for places around the world into a clea
 • Graph: wind, gusts, temperature, rain, clouds and waves across the forecast
 • Overview: the days ahead summarised
 • Ventus Mix: an equal average of selected forecast models, or compare models side by side
+• Pick the forecast models, each with a short description; all are on by default
 • Search places, save favorites on your device, revisit recent searches and use your current location
 • Sunrise, sunset and moon phases
-• Home-screen widgets in four sizes
+• Home-screen widgets in three sizes
 • Wear OS: a standalone forecast app, Tile and watch complications
 • Units for wind, temperature, rain, pressure, freezing level and waves
 • Light and dark themes, large text and TalkBack support

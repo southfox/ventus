@@ -5,9 +5,10 @@ Ventus zeigt Wind- und Wettervorhersagen für Orte auf der ganzen Welt übersich
 • Grafik: Wind, Böen, Temperatur, Regen, Wolken und Wellen im Vorhersagezeitraum
 • Übersicht: die kommenden Tage zusammengefasst
 • Ventus Mix: ein gleich gewichteter Mittelwert der gewählten Vorhersagemodelle oder ein Vergleich nebeneinander
+• Vorhersagemodelle auswählen, jedes mit einer kurzen Beschreibung; anfangs sind alle aktiv
 • Orte suchen, Favoriten auf dem Gerät speichern, letzte Suchen erneut aufrufen und den aktuellen Standort verwenden
 • Sonnenauf- und -untergang sowie Mondphasen
-• Startbildschirm-Widgets in vier Größen
+• Startbildschirm-Widgets in drei Größen
 • Wear OS: eigenständige Vorhersage-App, Kachel und Zifferblatt-Komplikationen
 • Einheiten für Wind, Temperatur, Regen, Luftdruck, Nullgradgrenze und Wellen
 • Helles und dunkles Design, große Schrift und TalkBack-Unterstützung

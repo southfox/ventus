@@ -5,9 +5,10 @@ Ventus reúne pronósticos de viento y tiempo de lugares de todo el mundo en una
 • Gráfico: viento, ráfagas, temperatura, lluvia, nubes y olas durante el pronóstico
 • Resumen: los próximos días resumidos
 • Ventus Mix: un promedio simple de los modelos seleccionados o compáralos lado a lado
+• Elige los modelos de pronóstico, cada uno con una breve descripción; todos activados de entrada
 • Busca lugares, guarda favoritos en el dispositivo, vuelve a búsquedas recientes y usa tu ubicación actual
 • Salida y puesta del sol y fases lunares
-• Widgets de pantalla de inicio en cuatro tamaños
+• Widgets de pantalla de inicio en tres tamaños
 • Wear OS: app de pronóstico independiente, mosaico y complicaciones para el reloj
 • Unidades de viento, temperatura, lluvia, presión, nivel de congelación y olas
 • Temas claro y oscuro, texto grande y compatibilidad con TalkBack
